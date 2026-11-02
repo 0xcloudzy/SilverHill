@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-02",
+  "local_tests": 73,
+  "result": "passed",
+  "privileged_local_calls": "mocked",
+  "command": "python -B -m unittest discover -s infra/tests -q",
+  "executed_bundles": {
+    "silverhill-network-pilot-20261102-1.tar.gz": {
+      "sha256": "aaf9c6418fa541f5acbf9221ce054eea9168da16db6058d9b47659762ff92721",
+      "source_files": 3
+    },
+    "silverhill-network-pilot-20261102-2.tar.gz": {
+      "sha256": "c9a6a68089be1be9e98583160798f2474b39a0c90c856305e5dc03fdcbe6edf0",
+      "source_files": 3
+    }
+  },
+  "current_guard_and_broker_match_executed_bundle": true
+}

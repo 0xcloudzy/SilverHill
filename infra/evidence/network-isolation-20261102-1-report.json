@@ -1,0 +1,30 @@
+{
+  "status": "failed",
+  "mode": "network-isolation",
+  "checks": [
+    "all six TCP and one UDP forbidden sentinels reachable before guard; no closed-port false passes",
+    "cleanup restores original IPv4/IPv6 filter rules and preserves all original running containers"
+  ],
+  "failures": [
+    "CalledProcessError: Command '['/usr/bin/python3', '-I', '/opt/silverhill-network-pilot-20261102-1/network_guard.py', 'install', '--project', '/opt/silverhill-network-pilot-20261102-1']' returned non-zero exit status 1."
+  ],
+  "cleanup_errors": [],
+  "started_unix": 1793632559.715545,
+  "original_running_containers": 10,
+  "scope": "single-host neutral gVisor fixtures; no WAN or final multi-host proof",
+  "operation_error": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "/opt/silverhill-network-pilot-20261102-1/network_guard.py",
+      "install",
+      "--project",
+      "/opt/silverhill-network-pilot-20261102-1"
+    ],
+    "stdout": "",
+    "stderr": "Network guard refused or failed: [Errno 2] No such file or directory: '/proc/sys/net/bridge/bridge-nf-call-iptables'\n"
+  },
+  "host_filter_rules_restored": true,
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793632563.6959054
+}

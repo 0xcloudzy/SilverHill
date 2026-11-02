@@ -108,6 +108,19 @@ an app alongside an uncertain source writer. A failed reset may leave partial
 source; a later successful reset restores the starter. See the focused
 [fault pilot](pilot/ACCESS_FAULTS.md) and checklist A11/A12 for executed scope.
 
+## Guarded networking in new plans
+
+New output requires `network_guard.py`, `network-spec.json` and an installed
+root-owned `network-state.json`. Prepare the owned internal bridge and filtering
+prerequisites before installing its allowlist. Specify the final checker sources;
+an empty checker list supports host checking only. Startup verifies/restores fully
+absent owned rules before Compose and the broker checks them before access.
+Changed/partial rules or missing prerequisites refuse operations. Containers use
+loopback-only DNS upstream and runtime checks reject changes. See
+[network guard operations](NETWORK_GUARD.md); guarded actual reboot, external
+devices, final routes and dynamic DNS still require evidence. Older frozen pilots
+retain their historical policies; they are not final participant deployments.
+
 ## Local validation
 
 ```text

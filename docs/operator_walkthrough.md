@@ -91,6 +91,25 @@ The local suite now passes 64. Checksummed JSON and final poweroff also worked
 over the same connection, so no fresh login near shutdown was needed. See the
 [full evidence and limits](../infra/evidence/access-faults-20261102-analysis.md).
 
+## Service networking now guarded in the fixture
+
+gVisor isolates the application runtime. The new network guard separately limits
+where that application can connect: intended opponent challenge TCP stays allowed,
+while host management and other destinations are dropped. Its 19 live checkpoints
+first proved the negative endpoints were listening, then proved the guard blocked
+them. A synthetic backend/laptop/API stands in for private destinations; actual
+device and final routing checks remain necessary.
+
+The first run refused missing Linux bridge-filtering support instead of claiming
+protection from rules the packets would bypass. The corrected test temporarily
+loaded support, enabled only its own bridge, and restored the original module,
+settings and filter rules afterward. Both teams' game connections and host
+checking worked. Missing rules were detected; fully absent rules could be restored
+only on an empty prepared bridge. New plans require these checks before startup
+or team access, with local-only DNS upstream. The local suite now passes 73 tests.
+EC2 Stopped was independently verified. See the
+[evidence and remaining limits](../infra/evidence/network-isolation-20261102-analysis.md).
+
 ## What remains unverified
 
 AWS is stopped again. Final real-service boot/recovery, venue devices, multi-host routing,

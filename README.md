@@ -18,6 +18,7 @@ have passed; final isolation, real-service storage/recovery and scale remain ope
 - Docker Compose diagnostics using pinned, already-loaded images and private backends.
 - Per-device WireGuard enrollment with per-team source mapping and revocation tests.
 - Restricted participant website routes, separate from organizer administration.
+- Verified challenge-bridge allowlists, host/IPv6 restrictions and guarded startup.
 - gVisor team workspaces: application-user source editing, logs, restart and source reset.
 - Bounded source/data storage with measured disk/inode limits and mount identity guards.
 - Disabled-by-default participant access and reviewed storage-first startup templates.
@@ -35,7 +36,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 64 passing tests | Files, mocked Docker/key generation, storage, access and reset-fault guards |
+| Local automated suite | 73 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
@@ -45,11 +46,15 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 | Disk-backed SSH | 19 checkpoints and six resets passed; forwarding/storage/identity refusals verified | Three loopback teams; final WAN access still open |
 | Real host reboot | Seven fixture checks passed; disks attached before automatic app startup; data retained | Three teams; report preserved from SSH stdout; SCP transfer issue recorded |
 | Reset fault recovery | Four unsafe refusals, locking and SIGTERM/SIGKILL recovery passed; focused timeout/normal-reset tail passed | Attempt 2 retains failed assertion status; attempt 3 passed 12 checks; [scope](infra/evidence/access-faults-20261102-analysis.md) |
+| Service egress guard | 19 live checks passed; intended attacks/checking work, live negative TCP/UDP sentinels blocked | Two neutral teams, one synthetic backend/laptop/API; final routes/devices, real reboot and dynamic DNS open |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
 The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) passed all eight
 checks. Disk-backed SSH passed 19 checks and a real three-team reboot passed seven.
 Real-challenge recovery, final network isolation and event volume scale remain open.
+The [network guard](infra/NETWORK_GUARD.md) passes a controlled single-host fixture;
+its [evidence](infra/evidence/network-isolation-20261102-analysis.md) distinguishes
+that result from final event isolation.
 Live reset-fault checks also verify existing-channel report checksums and final
 poweroff, closing the later transport gate without changing earlier provenance.
 See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.

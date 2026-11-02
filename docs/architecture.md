@@ -61,3 +61,10 @@ SIGTERM cleanup and next-operation SIGKILL recovery passed controlled live tests
 unknown ownership or uncertain cleanup refuses app recovery. An interrupted reset
 may leave partial source until a successful reset. This does not establish
 reboot-during-reset or malicious-service network isolation.
+
+New guarded plans add a bridge-level TCP destination allowlist, host INPUT and
+IPv6 restrictions, exact rule/identity/priority verification and local-only DNS
+upstream. Startup requires the guard before apps start; access checks it again.
+A controlled 19-check gVisor fixture passed and restored original host filter/
+module state. Final checker/device routes, dynamic DNS and guarded actual reboot
+remain separate gates; see [network guard scope](../infra/NETWORK_GUARD.md).

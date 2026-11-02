@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "test": "network-isolation-20261102-2",
+  "started_unix": 1793632994.8138752,
+  "finished_unix": 1793633029.9928062,
+  "bundle_sha256": "c9a6a68089be1be9e98583160798f2474b39a0c90c856305e5dc03fdcbe6edf0",
+  "ssh_exit_code": 0,
+  "report_status": "passed",
+  "report_payload_sha256": "38c592c049db136e8a509a2297ba4f53065e902c8ceec59c51f30c8349548615",
+  "capture": "exact framed payload from the same SSH connection that requested final poweroff",
+  "report_frame_checksum_verified": true,
+  "separate_scp_required": false,
+  "scheduled_shutdown_minutes": 10,
+  "remote_test_limit_seconds": 240,
+  "final_poweroff_requested_in_same_connection": true,
+  "ec2_stopped_independently_verified": true,
+  "result": "19 live network checks passed; original filter/module state restored; no cleanup errors; ten originals preserved"
+}

@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "mode": "network-isolation",
+  "checks": [
+    "bridge filtering enabled for owned bridge; preexisting global settings preserved or prior no-filtering behavior retained",
+    "all six TCP and one UDP forbidden sentinels reachable before guard; no closed-port false passes",
+    "owned bridge-scoped IPv4/IPv6 guard installed before fixture apps start",
+    "both gVisor teams can initiate attacks on the declared opponent TCP service",
+    "host checker connections and service response traffic remain usable",
+    "compromised-service TCP blocked to host management with live sentinel",
+    "compromised-service TCP blocked to backend with live sentinel",
+    "compromised-service TCP blocked to participant laptop sentinel with live sentinel",
+    "compromised-service TCP blocked to Docker API sentinel with live sentinel",
+    "compromised-service TCP blocked to undeclared peer port with live sentinel",
+    "compromised-service TCP blocked to undeclared destination with live sentinel",
+    "compromised-service UDP blocked to an independently live sentinel",
+    "IPv4/IPv6 metadata TCP attempts fail; no metadata data requested",
+    "actual service DNS upstream restricted to container loopback; embedded DNS forwarding not dynamically instrumented",
+    "actual isolated broker module refuses incomplete firewall before container access",
+    "partial guard state refuses automatic repair even on empty network",
+    "fully absent owned chains restored before apps; unrelated host policies untouched",
+    "container recreation and full-chain restoration retain intended allow/deny behavior",
+    "cleanup restores original IPv4/IPv6 filter rules and preserves all original running containers"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "started_unix": 1793633017.2666814,
+  "original_running_containers": 10,
+  "scope": "single-host neutral gVisor fixtures; no WAN or final multi-host proof",
+  "bridge_filtering": {
+    "module_loaded_by_pilot": true,
+    "per_bridge_ipv4_ipv6": true,
+    "global_settings_during_test": {
+      "bridge-nf-call-arptables": "0",
+      "bridge-nf-call-ip6tables": "0",
+      "bridge-nf-call-iptables": "0",
+      "bridge-nf-filter-pppoe-tagged": "0",
+      "bridge-nf-filter-vlan-tagged": "0",
+      "bridge-nf-pass-vlan-input-dev": "0"
+    }
+  },
+  "guard_counters": {
+    "F": "Chain SH0C10DB5596F (2 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n      21     1066 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate ESTABLISHED\n       8      449 SH0C10DB5596G  0    --  sh-netp2 *       0.0.0.0/0            0.0.0.0/0           \n       0        0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           \n",
+    "G": "Chain SH0C10DB5596G (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       1       60 ACCEPT     6    --  *      *       0.0.0.0/0            10.182.1.2           tcp dpt:8080\n       1       60 ACCEPT     6    --  *      *       0.0.0.0/0            10.182.2.2           tcp dpt:8080\n       6      329 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           \n",
+    "H": "Chain SH0C10DB5596H (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n      20     1125 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate ESTABLISHED\n       1       60 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           \n"
+  },
+  "host_filter_rules_restored": true,
+  "bridge_module_state_restored": true,
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793633032.402843
+}

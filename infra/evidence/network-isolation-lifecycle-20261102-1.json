@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "test": "network-isolation-20261102-1",
+  "started_unix": 1793632538.9737449,
+  "finished_unix": 1793632561.2500587,
+  "bundle_sha256": "aaf9c6418fa541f5acbf9221ce054eea9168da16db6058d9b47659762ff92721",
+  "ssh_exit_code": 1,
+  "report_status": "failed",
+  "report_payload_sha256": "93a1805a13466fccc84be799b900dc129bcad76321f2440544e47dea56bdb7ac",
+  "capture": "exact framed payload from the same SSH connection that requested final poweroff",
+  "report_frame_checksum_verified": true,
+  "separate_scp_required": false,
+  "scheduled_shutdown_minutes": 10,
+  "remote_test_limit_seconds": 240,
+  "final_poweroff_requested_in_same_connection": true,
+  "ec2_stopped_independently_verified": true,
+  "result": "missing br_netfilter support refused before firewall installation; positive baseline and original-state cleanup passed"
+}

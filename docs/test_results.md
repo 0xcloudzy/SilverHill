@@ -45,7 +45,7 @@ persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
-Sixty-four tests cover roster bounds, actual-device enrollment, separate storage
+Seventy-three tests cover roster bounds, actual-device enrollment, separate storage
 plans, disabled access, caller/command/runtime/mount guards, data/source separation,
 cooldown, error preservation, diagnostic cycle/timeout handling, resource-counter
 retention and safe app restart on reset-helper failure. New coverage adds storage
@@ -129,6 +129,23 @@ cases were skipped. All three runs report no cleanup errors and preserved ten
 original containers before shutdown. Report-frame SHA-256 and final poweroff
 worked in the same SSH connection; attempt 3 SSH exit was 0. Individual failure
 statuses are preserved. The current local suite passes 64 tests.
+
+## Compromised-service network fixture
+
+[Raw reports and analysis](../infra/evidence/network-isolation-20261102-analysis.md):
+the first attempt refused missing bridge filtering before rule installation;
+its positive baseline and cleanup passed, overall status remains failed. A fresh
+corrected run passed 19 checkpoints in 15.14 seconds. Intended opponent TCP and
+host checker responses worked, while six independently live TCP and one live UDP
+negative sentinels were blocked. Metadata TCP failed without fetching data.
+
+Rule tampering caused isolated broker-module refusal; partial state was retained;
+fully absent owned chains restored on an empty prepared network and recreation
+retained allow/deny behavior. Original filter/module/settings snapshots matched,
+ten originals preserved and no cleanup errors. Exact streamed report checksum,
+SSH exit 0, final shutdown and EC2 Stopped were verified. Local suite: 73 tests.
+Synthetic sentinels are not actual laptops/backends, dynamic DNS was not instrumented,
+and simulated chain loss is not a guarded real reboot. N11 stays partial.
 
 ## Remaining event gates
 

@@ -6,7 +6,7 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 64 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 73 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |
@@ -16,13 +16,13 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Scaling | Approved 12-minute run: 300/300 successful checks, zero missing results/restarts/OOM | Real service load and five-hour elapsed run |
 | VPN authentication | Real WireGuard handshakes, exact /32 peer identities | Real Windows/macOS/Linux devices and venue Internet |
 | Team mapping | All 200 identities passed sequentially; revocation persisted after restart; active test peers still passed | Real external-device concurrency and WAN reconnect tests |
-| Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Final isolation including compromised-service egress, host/metadata protection and untrusted patch execution |
+| Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Controlled gVisor egress guard passed 19 checks; final checker/device routes, guarded reboot, dynamic DNS and real-service isolation remain |
 | Public endpoint | Private bundles generated; no Internet ingress configured | Review endpoint and ingress rule, then real-device test |
 | Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; missing-runtime/remaining forwarding cases, real participant devices and real-service compatibility remain |
-| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 64 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
+| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 73 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
 | Challenges | Author handover complete; diagnostic example retained | Author supplies real services/checkers and restart-safe persistent data |
 | AWS quota | Earlier Sydney console check: applied quota 32 Standard On-Demand vCPUs, 2 then utilized | Instance eligibility/availability and final measured allocation |
-| Billing | Earlier console observation: Free plan, $120 displayed credits and $0 amount due; actual usage/balance not reconciled | Recheck before launch; retain total â‚¹5,000 envelope |
+| Billing | Earlier console observation: Free plan, $120 displayed credits and $0 amount due; actual usage/balance not reconciled | Recheck before launch; retain total Ã¢â€šÂ¹5,000 envelope |
 | Venue/runbook | Procedures and open gates recorded | Venue network, backup connectivity, solo-operator procedures and final rehearsal |
 
 ## Inputs that determine the final deployment

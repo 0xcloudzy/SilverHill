@@ -10,6 +10,24 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Latest network checkpoint:** `network_guard.py` adds owned bridge-only IPv4
+game/checker allowlists, host INPUT restriction and IPv6 drop hooks, with exact
+network/endpoint/rule/priority verification. New workspace output includes
+`network-spec.json` and guard-required policy/state. Startup verifies/restores
+fully absent chains on an empty prepared bridge before Compose; partial state
+refuses repair. Broker checks the guard before any access. App DNS upstream must
+be container loopback; dynamic resolver behavior remains uninstrumented.
+
+The first pilot refused missing `br_netfilter` before changing rules. Corrected
+fresh pilot temporarily loaded that module, kept globals off, enabled only its
+owned bridge, and restored the original module/settings and normalized IPv4/IPv6
+filter snapshots. Nineteen live checks passed in 15.14 seconds, no cleanup errors,
+ten originals preserved; checksum stream/SSH exit 0 and final poweroff succeeded.
+EC2 Stopped verified. Local suite: 73 tests. See
+[network guard operations](infra/NETWORK_GUARD.md) and
+[reports/limitations](infra/evidence/network-isolation-20261102-analysis.md).
+Final checker routing, actual devices, guarded real reboot and dynamic DNS are open.
+
 **Latest access/recovery checkpoint, 2 November:** 64 offline tests pass. Broker
 reset helpers use target-derived names, ownership/image labels, separate create
 and attached start, confirmed removal by ID before app restart, SIGTERM cleanup

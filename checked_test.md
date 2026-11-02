@@ -7,12 +7,21 @@ current event plan after comparing Kubernetes benefits, costs and migration work
 No Kubernetes cluster or related cloud spend was initiated.
 
 **Current state:** EC2 `silverhill-dev` is **Stopped**, independently verified
-in the console after the latest focused fault-recovery run, as after each prior
+in the console after the latest network-isolation run, as after each prior
 disk-backed SSH, reboot and fault attempt.
 Disk-backed SSH passed 19 checks and six resets; reboot passed seven checks,
 including automatic storage-first startup and retained source/data for all three
 fixture teams. Both cleanups report no errors; all ten original development
-containers were preserved/recovered. Local suite: **64 passing tests**.
+containers were preserved/recovered. Local suite: **73 passing tests**.
+
+Latest network work: the corrected two-team/one-sentinel gVisor run passed
+**19 checkpoints in 15.14 seconds**. Intended opponent TCP and host checker
+responses worked; six live TCP and one live UDP negative sentinels were blocked.
+Metadata TCP failed without requesting data; rule-tamper refusal, full-chain
+restoration and container recreation passed. Original filter rules/kernel-module
+state restored and ten originals preserved; no cleanup errors. The first attempt
+refused unloaded bridge filtering before rule changes and remains failed.
+See [network evidence and limits](infra/evidence/network-isolation-20261102-analysis.md).
 
 Latest reset-fault work: attempt 2 passed 18 checkpoints (four unsafe container
 refusals, failed helper, global locking, SIGTERM and SIGKILL recovery) before an
@@ -29,8 +38,8 @@ The reboot JSON was extracted from the complete recorded SSH output; a separate
 SCP download failed because the short poweroff timer blocked new PAM logins.
 Its remote file-byte checksum is not verified. Stop was completed through EC2.
 
-**Next:** missing-runtime and remaining forwarding cases, compromised-service
-network isolation, actual participant devices and final real-service integration.
+**Next:** missing-runtime/remaining forwarding cases, guarded-network real reboot,
+actual participant devices, final checker/multi-host routes and real services.
 Reset interruption/timeout and operation locking now pass the controlled fixture;
 S15/F05 remain partial for real services, final scale and broader recovery.
 Framed/checksummed report capture plus final poweroff in the same SSH connection
@@ -190,13 +199,28 @@ All completed VPN tests used private local/namespace transport, not venue Intern
   and venue throughput/latency at the actual enrolled device count.
 - [ ] N10 — **PENDING:** final multi-host routes preserve FAUST team identity across
   both challenge hosts, submissions, participant website and management access.
-- [ ] N11 — **PENDING:** final compromised-service egress cannot reach host
+- [ ] N11 — **PARTIAL:** final compromised-service egress cannot reach host
   management, Docker, cloud metadata, database/backend or participant laptops;
   intended attacks on opponent challenge services must still work.
+  The owned single-host neutral gVisor fixture now passes 19 checks (N13);
+  actual laptop/backend routes, final hosts and dynamic DNS remain open.
 - [ ] N12 — **PENDING:** real enrollment/distribution/revocation with the actual
   roster, reconnect after final gateway restart, and lost-device replacement.
+- [x] N13 — **PASSED, 2 November:** before/after live sentinels establish six
+  forbidden TCP and one UDP destinations; guard blocks them while both teams'
+  intended challenge TCP and host checker responses work. Metadata TCP attempts
+  fail without fetching data. Two teams plus one synthetic backend/laptop/API
+  sentinel, 15.14 seconds; not actual participant devices or final network paths.
+- [x] N14 — **PASSED within fixture:** an incomplete rule set refuses the actual
+  isolated broker module; partial state refuses automatic repair. Fully absent
+  owned chains restore on an empty prepared network, recreation retains allow/
+  deny behavior, cleanup restores normalized IPv4/IPv6 filter and module/settings
+  state. All ten originals preserved; streamed checksum and final shutdown pass.
+- [ ] N15 — **PENDING:** guarded startup after a real reboot with module/per-bridge
+  preparation and final checker source routes; dynamic embedded-DNS instrumentation,
+  final-service protocol coverage and all final host/metadata/backend/laptop paths.
 
-## 5. Local automated tests — 22 passing, latest run 2 November
+## 5. Local automated tests — 73 passing, latest run 2 November
 
 Sources: [local preparation suite](infra/tests/test_local_preparation.py),
 [pilot preparation/reporting suite](infra/tests/test_access_pilot_preparation.py).
@@ -241,6 +265,10 @@ These tests use temporary local files and mocked Docker/key/privileged operation
 - [x] L22 — Corrected reset helper has finite 64-slot headroom, keeps app data
   unmounted, retains gVisor/no-network/memory restrictions and attempts to restart
   the application even when the helper fails (mocked Docker regression).
+- [x] L23 — Guard configuration, exact endpoint ports, bounded 80-team/two-service
+  rule count, private checker allowlist, bridge flags, hook priority, owned cleanup,
+  missing-guard broker/startup refusal and DNS configuration are covered locally.
+  Privileged/Docker operations are mocked; the live scope is recorded separately.
 
 Run when code changes justify it:
 

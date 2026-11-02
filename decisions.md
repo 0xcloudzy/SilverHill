@@ -2,7 +2,19 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Current work state:** reset-failure recovery now uses identifiable helpers,
+**Latest network decision:** add a dedicated bridge guard before new team
+services start, retaining intended challenge TCP and host checking while dropping
+other service-origin destinations. Generated policies require verified rules and
+local-only DNS upstream; exact network/rule/hook drift refuses access/startup.
+Corrected live run passed 19 checkpoints in 15.14 seconds, no cleanup errors;
+original filter/module state restored, ten originals preserved, EC2 Stopped
+independently verified. Local suite: 73 passing tests. First attempt refused the
+missing bridge-filtering module before rule changes and remains failed.
+Host module/per-bridge boot preparation is explicit; do not silently rewrite
+global settings. Final routes/devices, guarded actual reboot and dynamic DNS
+remain open. [Evidence and scope](infra/evidence/network-isolation-20261102-analysis.md).
+
+**Earlier reset-recovery checkpoint:** reset-failure recovery now uses identifiable helpers,
 verified removal before app restart and recovery on the next locked operation
 after a hard-killed broker. Actual unsafe-container refusals, failed-helper,
 locking and SIGTERM/SIGKILL checks passed within attempt 2's 18 checkpoints;
