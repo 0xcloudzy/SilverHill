@@ -22,6 +22,15 @@ The first access-pilot report has now been downloaded to `infra/evidence/access-
 
 ## How to maintain this record
 
+**Event date and operator capacity, 2 November:** organizer confirms event on
+14 November 2026 and no teammate available to operate Kubernetes. Retain Compose
+for the event based on the remaining 12-day preparation/rehearsal window, not an
+assertion that Kubernetes adds no value. Kubernetes supplies centralized scheduling
+and workload replacement; current fixed placement does not provide those features.
+Managed EKS adds cluster-hour fees; self-managed Kubernetes still consumes resources
+and operator time. Comparison is in `docs/orchestration_comparison.md`. No cloud
+or cluster change approved or performed by this discussion.
+
 **Orchestration clarification, 2 November:** use Docker Compose per host with
 fixed team/service placement and existing organizer tools. No Kubernetes/EKS or
 Swarm rollout. Compose provides local container lifecycle, not automatic cross-host
@@ -83,7 +92,9 @@ Status meanings: **adopted** = current direction; **verified** = supported by su
 ## D01 — Event scope and budget: adopted
 
 - SilverHill is an in-person, five-hour attack–defence CTF. Latest organizer registration update, 2 November: about **70 teams and 144 people**, with variable team sizes including solo teams and larger groups. This supersedes the original 40–50 teams of four assumption. Team count drives separate service copies/checker work; registered device count drives VPN enrollment.
-- The event date, venue connectivity, final service count and participant access details still need confirmation.
+- Event date is **14 November 2026**, confirmed by the organizer on 2 November.
+  The organizer will operate infrastructure alone. Venue connectivity, final
+  service count and remaining participant access details still need confirmation.
 - The user reports college reimbursement up to ₹5,000 and intends to handle payment. Minimise cash expenditure and use eligible AWS credits first. ₹5,000 is a ceiling, not a target or an AWS-enforced account limit.
 - Earlier ₹15,000 infrastructure approval drafts and 72-hour hosting estimates were superseded by a ₹5,000 proposal based on limited runtime, credits and contingency. Do not confuse an older event proposal's overall budget with this infrastructure budget.
 

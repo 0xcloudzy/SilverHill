@@ -37,9 +37,10 @@ policies can restart a container on its current host; they do not provide automa
 cross-host scheduling or data failover. Multi-host routing and host-loss recovery
 remain explicit implementation/test gates.
 
-Revisit a cluster orchestrator only for a demonstrated requirement such as
-automatic placement/recovery across a larger fleet, with an approved operational
-and resource budget. Team count alone does not establish that requirement.
+Revisit a cluster orchestrator for demonstrated placement/recovery requirements
+across hosts, with an approved operational and resource budget. Team count alone
+does not establish that requirement. The organizer is operating alone and the
+event is 14 November 2026; see the [comparison and cost rationale](orchestration_comparison.md).
 
 Reference: [Compose deployment model](https://docs.docker.com/compose/how-tos/production/).
 

@@ -2,6 +2,10 @@
 
 Updated 2 November 2026 IST. The original three-team demo remains separate from the new diagnostic deployments. Treat each evidence item according to its scope.
 
+Event date confirmed: **14 November 2026**. Organizer will operate infrastructure
+alone. Keep the remaining 12-day rehearsal window in deployment decisions;
+see [orchestration comparison](../docs/orchestration_comparison.md).
+
 Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 22 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
@@ -22,7 +26,7 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 
 ## Inputs that determine the final deployment
 
-1. Event date and venue/network availability.
+1. Venue/network availability for the confirmed 14 November event.
 2. Final number of services, their protocol/ports/images, persistence and resource measurements.
 3. Actual per-team device roster and SSH public keys for the accepted restricted application-user model.
 4. A real participant device and connectivity window for the VPN test.

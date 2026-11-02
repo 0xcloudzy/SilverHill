@@ -2,6 +2,10 @@
 
 Last updated: **2 November 2026, IST**.
 
+Event: **14 November 2026**; one infrastructure operator. Compose remains the
+current event plan after comparing Kubernetes benefits, costs and migration work.
+No Kubernetes cluster or related cloud spend was initiated.
+
 **Current state:** development server `silverhill-dev` is **Stopped**, confirmed
 by the organizer after the completed startup comparison on 2 November. All three
 live reports are saved locally. A failed 32-slot helper recorded 20 PID limit

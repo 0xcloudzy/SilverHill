@@ -10,6 +10,12 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Event context, 2 November:** organizer confirms 14 November 2026 and solo
+infrastructure operation. `docs/orchestration_comparison.md` explains desired-state
+scheduling, differences from fixed Compose placement, migration work, EKS cluster
+fees and self-managed overhead. Current event recommendation remains Compose;
+no Kubernetes implementation or new cloud activity occurred.
+
 **Orchestration, 2 November:** Docker Compose manages containers on each host;
 Kubernetes/EKS/Swarm are outside the current plan. Fixed placement, team access,
 backup and monitoring use the repository tools. Cross-host routing, storage
