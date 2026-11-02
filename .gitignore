@@ -1,0 +1,34 @@
+# Local secrets, private exports and generated runtime state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql
+*.tar
+*.tar.gz
+*.tar.bz2
+*.zip
+*.sha256
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+/research/
+/private/
+/backups/
+/exported-evidence/
+/infra/private/
+/infra/generated/
+# VPN/device configurations are private; reviewed server templates are allowed.
+*.conf
+!infra/templates/*.conf
+# Only these non-secret frozen fixtures are versioned from prepared output.
+/infra/pilot/prepared/*
+!/infra/pilot/prepared/compose.yaml
+!/infra/pilot/prepared/access-policy.json
+!/infra/pilot/prepared/plan.json
