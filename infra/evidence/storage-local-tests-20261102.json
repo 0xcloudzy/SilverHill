@@ -1,0 +1,11 @@
+{
+  "checked_date": "2026-11-02",
+  "kind": "local-offline",
+  "command": "python -B -m unittest discover -s infra/tests -q",
+  "tests_run": 39,
+  "result": "passed",
+  "aws_calls": false,
+  "linux_mounts": false,
+  "docker_daemon_calls": false,
+  "scope": "Planning, mocked privileged operations, refusal paths, isolated Python module import, pilot bounds. Live disk/full/remount/reboot not tested."
+}

@@ -35,7 +35,11 @@ remains substantially available and the charges are eligible. The displayed USD
 balance. Existing consumption must be reconciled; this estimate does not establish
 zero prior cost. The 20-hour figures are totals, not daily allowances or permission
 for extra runtime. Stop the development host while a full fleet is running where
-possible, and approve test sessions before starting compute.
+possible. Organizer now delegates routine bounded testing within the discussed
+budget and asks before significant or unexpected spending/expansion. The prepared
+storage test reuses the existing development host/disk with a ten-minute shutdown
+and five-minute command; no new paid resource is needed. This does not authorize
+unbounded retries, continuous hosting or an increased fleet.
 
 Using the project's earlier conservative INR 100/USD planning conversion and an
 18% tax reserve gives approximately INR 4,768 for this envelope. That is arithmetic,

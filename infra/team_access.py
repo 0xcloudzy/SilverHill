@@ -76,11 +76,28 @@ def validate_container(info, selected, policy, team, service):
         raise ValueError('Resource ceilings must be configured')
 
 
+def load_storage(path):
+    # The broker runs with Python -I: load this exact trusted sibling explicitly,
+    # without adding participant-controlled locations to Python's import path.
+    import importlib.util
+    helper = Path(__file__).resolve().with_name('storage.py')
+    trusted(helper)
+    spec = importlib.util.spec_from_file_location('silverhill_bounded_storage', helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.Store.load(path)
+
+
 def execute(policy, selected, team, service, action):
     if policy.get('participant_access_enabled') is not True:
         raise ValueError('Participant access is disabled pending organizer validation')
     if action not in ACTIONS:
         raise ValueError('Unsupported team operation')
+    if policy.get('storage_required') is True:
+        # New workspace plans refuse all access when bounded storage is absent or changed.
+        # The older RAM-backed diagnostic policy has no such requirement.
+        load_storage(Path(policy['storage_state'])).verify(
+            {selected['source_volume'], selected['data_volume']})
     name = selected['container']
     info = json.loads(subprocess.check_output(DOCKER+['inspect',name], timeout=10))[0]
     validate_container(info, selected, policy, team, service)

@@ -29,6 +29,19 @@ These commands write files only. Each team/service gets its own source/data volu
 
 The game network is explicitly external and must be configured separately. The earlier single-host diagnostic gateway is not a completed multi-host router: cross-host routes, VPN source identity, application-to-host/metadata/backend restrictions and management reachability need their own approved setup and tests.
 
+## Bounded storage and boot gate
+
+New output includes `storage-plan.json` and the storage module. Defaults reserve
+64 MiB source + 128 MiB data per team/service with finite inode counts; service
+authors must supply measured requirements. See [storage](STORAGE.md).
+
+New access policies set `storage_required: true`; broker operations verify the
+selected mounted source/data pair before application access. Docker restart is
+`no` so a host reboot cannot automatically start these new containers before the
+organizer attaches/verifies their storage. Boot automation remains unimplemented.
+The [disk pilot](pilot/STORAGE_PILOT.md) is prepared; real Linux and SSH/disk results
+remain pending. The old frozen RAM fixture and its evidence are unchanged.
+
 ## Team access
 
 Intended participant commands, after enrollment and installation:
@@ -64,10 +77,11 @@ keys have not been enrolled. Remaining gates include durable bounded storage,
 actual SSH forwarding/terminal tests, fail-closed unsafe-container tests,
 interrupted helper cleanup, final routing and compromised-service egress limits.
 
-The organizer operates AWS and runs remote commands. A further resource-consuming
-session needs separate scoped approval; the completed session does not authorize
-repeats, timer extensions, new instances or billing changes. Keep AWS stopped
-while preparing the next reviewable test.
+The organizer now delegates routine bounded work, including remote commands once
+the existing instance is started and its current address supplied. Ask before
+significant spending, expanding the setup or billing changes. Keep AWS stopped
+during local preparation; the prepared disk pilot has a five-minute test and
+ten-minute poweroff deadline, with no automatic retry or extension.
 
 ## Local validation
 

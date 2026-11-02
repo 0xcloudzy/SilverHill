@@ -10,6 +10,20 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Bounded storage prepared locally, 2 November:** `infra/storage.py` plans and
+provisions separate fully allocated ext4 image files for source/data, with finite
+inodes/bytes, host reserves, a root-owned UUID journal and attach/detach/verify
+commands. New workspace output includes `storage-plan.json` and required broker
+storage verification. Broker loads the exact trusted module under isolated Python.
+New app restart policy is `no` until storage-before-app boot recovery is validated.
+Thirty-nine local tests pass, with privileged operations mocked. No Linux/AWS
+provisioning has run. The three-team 384-MiB pilot is prepared for disk-full, inode,
+restart/reset and remount tests; real reboot and SSH/disk integration remain open.
+See [storage](infra/STORAGE.md), [pilot](infra/pilot/STORAGE_PILOT.md) and
+[walkthrough](docs/operator_walkthrough.md). Organizer now delegates routine bounded
+work and asks before significant spend/expansion; current server remains stopped.
+
+
 **Corrected validation completed, 2 November:**
 `infra/evidence/reset-validation-20261102-1-report.json` passes 13 checkpoints and
 all six resets (three teams × two cycles) through authenticated SSH/gVisor.
@@ -381,7 +395,7 @@ The October/earlier-November prototype evidence below was user-supplied. In the 
 | VPN local integration | Real generated peers reached Docker services and FAUST with distinct team identities; Internet/venue pending |
 | Participant patch management / real-service full-scale load | Pending |
 
-Latest scheduled rehearsal: 1 November 2026, 22:37:06–23:37:06 IST, 120-second rounds. Latest scheduled host shutdown: 2 November 2026, 01:23:28 IST. These are historical session timestamps, not a guarantee of current runtime state. Inspect host clock, GameControl and `shutdown --show` before resuming. Starting an engine with an expired schedule is not a fresh rehearsal.
+Latest scheduled rehearsal: 1 November 2026, 22:39:06–23:39:06 IST, 120-second rounds. Latest scheduled host shutdown: 2 November 2026, 01:23:28 IST. These are historical session timestamps, not a guarantee of current runtime state. Inspect host clock, GameControl and `shutdown --show` before resuming. Starting an engine with an expired schedule is not a fresh rehearsal.
 
 ### Independent infrastructure continuation, 1–2 November
 

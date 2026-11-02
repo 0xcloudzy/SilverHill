@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 from roster import load
 from generate import APP
+from storage import make_plan
 
 SLUG = re.compile(r'[a-z][a-z0-9-]{0,29}')
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
@@ -51,7 +52,9 @@ def prepare(roster, specifications, out, host, first, last):
     if not 1 <= first <= last <= len(counts):
         raise ValueError('Invalid team range for this host')
     network = f'silverhill-{host}-game'
-    policy = {'participant_access_enabled': False, 'network': network, 'reset_image': APP, 'teams': {}}
+    policy = {'participant_access_enabled': False, 'network': network, 'reset_image': APP,
+              'storage_required': True, 'storage_state': f'/var/lib/silverhill-storage/{host}/state.json',
+              'teams': {}}
     definitions, volumes = {}, {}
     for team in range(first, last + 1):
         team_services = {}
@@ -65,7 +68,9 @@ def prepare(roster, specifications, out, host, first, last):
             definitions[name] = dict(image=spec['image'], pull_policy='never', container_name=name, runtime='runsc',
                 user='1000:1000', init=True, read_only=True, cap_drop=['ALL'],
                 security_opt=['no-new-privileges:true'], working_dir='/workspace',
-                command=spec['command'], restart='unless-stopped',
+                # Storage must be verified/attached before an organizer starts this project.
+                # Do not let Docker restart it into unmounted directories after a host reboot.
+                command=spec['command'], restart='no',
                 mem_limit=f'{spec["memory_mib"]}m', cpus=spec['cpus'], pids_limit=64,
                 volumes=[f'{source}:/workspace', f'{data}:/data'],
                 tmpfs=['/tmp:rw,nosuid,noexec,size=16m,uid=1000,gid=1000,mode=0700'],
@@ -83,11 +88,12 @@ def prepare(roster, specifications, out, host, first, last):
         services=definitions, volumes=volumes,
         networks={'game': {'external': True, 'name': network}}), indent=2)+'\n')
     (out/'access-policy.json').write_text(json.dumps(policy, indent=2)+'\n')
+    (out/'storage-plan.json').write_text(json.dumps(make_plan(policy, host), indent=2)+'\n')
     (out/'plan.json').write_text(json.dumps(dict(status='prepared-not-deployed', host=host,
         teams=list(range(first,last+1)), actual_devices=sum(counts[n] for n in range(first,last+1)),
         service_containers=len(definitions), runtime='runsc', network_preconfigured=False,
         source_and_data_initialized=False), indent=2)+'\n')
-    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py']:
+    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py']:
         shutil.copyfile(Path(__file__).parent/name, out/name)
     print(json.dumps({'prepared':str(out), 'service_containers':len(definitions), 'started':False}))
 

@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch, Mock
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import storage
 import generate
 import peers
 import roster
@@ -24,6 +25,9 @@ import reset_source
 
 class LocalPreparation(unittest.TestCase):
     def setUp(self):
+        storage_patch = patch.object(team_access, 'load_storage')
+        self.storage_loader = storage_patch.start()
+        self.addCleanup(storage_patch.stop)
         self.scratch = tempfile.TemporaryDirectory(prefix='silverhill-local-tests-')
         self.root = Path(self.scratch.name).resolve()
         if self.root.parent != Path(tempfile.gettempdir()).resolve():
@@ -103,10 +107,15 @@ class LocalPreparation(unittest.TestCase):
         configuration=json.loads((out/'compose.yaml').read_text())
         self.assertEqual(len(configuration['services']),140)
         self.assertEqual(len(configuration['volumes']),280)
+        storage_plan=json.loads((out/'storage-plan.json').read_text())
+        self.assertEqual(len(storage_plan['volumes']),280)
+        self.assertEqual(storage.total_mib(storage_plan),26880)
+        self.assertTrue(policy['storage_required'])
         self.assertEqual(json.loads((out/'plan.json').read_text())['actual_devices'],144)
         for item in configuration['services'].values():
             self.assertEqual(item['runtime'],'runsc')
             self.assertEqual(item['user'],'1000:1000')
+            self.assertEqual(item['restart'],'no')
             self.assertNotIn('ports',item)
         with self.assertRaises(ValueError): team_access.target(policy,'70','unknown')
 
@@ -152,6 +161,9 @@ class LocalPreparation(unittest.TestCase):
             self.assertEqual(args[args.index('--user')+1],'1000:1000')
             self.assertIn(selected['container'],args)
             self.assertNotIn('--privileged',args)
+            self.storage_loader.assert_called_once_with(Path(policy['storage_state']))
+            self.storage_loader.return_value.verify.assert_called_once_with(
+                {selected['source_volume'],selected['data_volume']})
 
     def test_prepared_policy_cannot_open_participant_access(self):
         _,policy=self.plan(); selected=team_access.target(policy,'70','notes')

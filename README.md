@@ -18,7 +18,8 @@ cycles. Durable storage, remaining isolation and real-service validation are ope
 - Per-device WireGuard enrollment with per-team source mapping and revocation tests.
 - Restricted participant website routes, separate from organizer administration.
 - gVisor team workspaces: application-user source editing, logs, restart and source reset.
-- Separate source/data storage plans with resource limits and disabled-by-default access.
+- Bounded source/data storage tooling with allocation/mount guards; Linux validation pending.
+- Disabled-by-default participant access and manual app startup until boot recovery is verified.
 - Consistent database snapshots, isolated restore checks and private off-host backup tools.
 - Monitoring, complete-round guards, expiry checks and synthetic scoring benchmarks.
 
@@ -29,13 +30,16 @@ by challenge authors. The bundled Practice Store and HTTP fixture are diagnostic
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 22 passing tests | Files, mocked Docker/key generation and access guards |
+| Local automated suite | 39 passing tests | Files, mocked Docker/key generation, storage and access guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
 | Corrected source reset | Six of six resets passed; data and logs retained | Three teams × two cycles; RAM storage, neutral fixture |
 | Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; earlier failures retained |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
+
+The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) is prepared and has
+not run. See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.
 
 See [test results](docs/test_results.md), the living [checklist](checked_test.md)
 and [remaining readiness gates](infra/READINESS.md). Failed/partial runs are retained.

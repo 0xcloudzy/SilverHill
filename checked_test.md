@@ -14,10 +14,17 @@ Starter files were restored, edits removed, per-team data retained and logs
 accessible. No operation or cleanup errors; all ten original containers preserved.
 The reset helper's finite 64-PID ceiling is now verified in this private fixture.
 
-**Next:** prepare durable, bounded source/data storage and remaining access/isolation
-tests. RAM-backed pilot storage proves container restart/reset retention only,
-not host-reboot persistence or final challenge capacity. Keep AWS stopped;
-another resource-consuming session requires a separately scoped approval.
+**Next:** [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md), prepared but
+not run. New storage code, workspace plans and required broker checks pass 39 local
+tests; Linux allocation/disk-full/remount behaviour remains unverified. F05 stays
+open, including actual host reboot and recovery. AWS remains stopped.
+
+**Operating scope update:** organizer authorizes routine bounded implementation,
+testing and GitHub/docs updates without asking at each step; ask before high or
+unexpected AWS spending or expanding the setup. Current live-test plan reuses the
+existing host with 384 MiB of existing-disk storage, five-minute test and ten-minute
+shutdown. The organizer will initially start it and send the current public IP;
+remote commands/report transfer/shutdown can then be handled by the operator.
 
 ## How this file is maintained
 
@@ -270,6 +277,43 @@ storage was 64 MiB RAM. Production accounts/keys have not been distributed.
   report and confirmed EC2 Stopped. One approved session completed; no repeat
   or timer extension is authorized by that approval.
 
+## 6A. Bounded disk storage — local preparation and planned live tests
+
+Evidence: [implementation](infra/STORAGE.md), [pilot procedure](infra/pilot/STORAGE_PILOT.md).
+The following local checks are included in the 39-test suite; they do not mount
+filesystems, run Docker or establish host-reboot persistence.
+
+- [x] S01 — Offline plans preserve separate source/data identities; 70 teams ×
+  two services yields 280 volumes and 26,880 MiB explicit reservation.
+- [x] S02 — Reject invalid paths, duplicate/unpaired volumes, boolean/out-of-range
+  limits; require a finite total-allocation ceiling and backing-host reserve.
+- [x] S03 — Verification rejects ordinary directories, wrong backing images/UUIDs,
+  missing mount options, wrong ownership and excessive block/inode bounds.
+- [x] S04 — Refuse incomplete provisioning, foreign Docker volume options and
+  detaching any volume still referenced by a container; operations are mocked.
+- [x] S05 — New broker verifies selected source/data before application access;
+  missing storage fails before Docker access. Exact trusted module loads under -I.
+- [x] S06 — New plans disable automatic app restart; pilot fixtures retain finite
+  CPU/RAM/PID limits, no network, source-only reset and app restart on helper failure.
+- [x] S07 — Pilot shutdown-window validation refuses missing/wrong/expired/far
+  deadlines. Source-only bundle is prepared and its manifest inspected locally.
+- [ ] S08 — **PREPARED:** live six-filesystem allocation, UID/GID, mount restrictions,
+  UUID/loop/Docker identity and fixed block/inode bounds on the existing host.
+- [ ] S09 — **PREPARED:** data ENOSPC for every fixture team; own source and other
+  teams remain writable, with markers retained after removing test fill files.
+- [ ] S10 — **PREPARED:** team 1 inode exhaustion while blocks remain; other teams
+  remain writable; cleanup retains legitimate markers.
+- [ ] S11 — **PREPARED:** all three teams retain source/data through container
+  restart and preserve data during the source-only reset helper on disk.
+- [ ] S12 — **PREPARED:** unmounted directories fail verification; state reload,
+  remount and container recreation retain source/data. This is not a host reboot.
+- [ ] S13 — **PREPARED:** ownership-checked cleanup, originals preserved, report
+  downloaded and EC2 Stopped after the disk pilot.
+- [ ] S14 — **PENDING:** complete SSH/broker source-edit/restart/reset flow with the
+  new required storage guard against real mounted disk volumes.
+- [ ] S15 — **PENDING:** actual host reboot, filesystem checking/boot ordering,
+  recovery and real-service storage sizing/backup at final volume scale.
+
 ## 7. Final challenges, storage and event-scale rehearsal
 
 These depend on the author's actual services/checkers and approved resources.
@@ -372,3 +416,10 @@ The operator is not authoring the real challenges under the current agreement.
   six resets passed, with no operation/cleanup errors and ten originals preserved.
   Organizer confirms AWS Stopped. A08/A09/A16 closed within the fixture scope;
   persistent storage, remaining isolation and real event capacity stay open.
+
+- 2 November, disk-storage preparation: implemented fixed-size ext4 image-backed
+  volumes, host reserve/allocation checks, mount/UUID/volume identity verification
+  and required storage checks for new workspace policies. Automatic app restart
+  is disabled until boot recovery is implemented. All 39 local tests pass. The
+  384-MiB three-team disk-full/inode/restart/reset/remount bundle is prepared;
+  no AWS or privileged Linux operations ran. S08–S15 and F05 remain open.

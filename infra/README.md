@@ -4,6 +4,11 @@ This directory continues the AWS/FAUST work. Challenge authoring is intentionall
 
 **New local preparation:** [team-container setup and access](WORKSPACES.md) covers the 70-team registration update. Diagnostic generators now accept up to 80 teams; VPN enrollment supports actual per-team counts of 1..6 devices. After the earlier failed diagnostics and measured helper PID-limit correction, the corrected three-team SSH/gVisor pilot passed all six source resets and 13 checkpoints. Durable storage and remaining isolation gates stay open; see the root checklist.
 
+[Bounded team storage](STORAGE.md) is now implemented locally, with a prepared
+[384-MiB disk pilot](pilot/STORAGE_PILOT.md). All 39 local tests pass; real Linux
+allocation/disk-full/remount and host reboot remain unverified. New workspace
+plans require storage verification and keep automatic app startup disabled.
+
 The generated deployment is an **isolated diagnostic rehearsal**, not the final multi-host event. It uses the already-tested, pinned FAUST image and its upstream Practice Store example. No cloud fleet is purchased by these tools. It never resets `silverhill-dev`.
 
 ## Rehearsal

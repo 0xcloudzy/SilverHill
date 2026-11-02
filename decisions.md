@@ -6,10 +6,12 @@ Last updated: 2 November 2026 (IST).
 corrected three-team validation. All six resets and 13 checkpoints passed with
 no operation/cleanup errors; ten original containers were preserved. The finite
 64-PID helper ceiling is verified in this neutral, RAM-backed fixture.
-Twenty-two local tests pass. Deployment uses Compose per host; no Kubernetes/EKS
+Thirty-nine local tests pass after the bounded-storage implementation below.
+Deployment uses Compose per host; no Kubernetes/EKS
 cluster is planned. Real challenges, final isolation/storage/networking and the
 full event rehearsal remain pending. Ask before further resource-heavy sessions,
-new paid resources, runtime extensions or billing changes.
+new paid resources, runtime extensions or billing changes. Routine bounded work
+is now delegated as recorded in the latest operating-scope entry below.
 
 **Overnight pause, requested 2 November:** continue tomorrow. AWS console showed `silverhill-dev` stopped at the pause check; do not start it for cleanup. Local 80-team/variable-device/container-access preparation is saved and its 13 offline tests passed. The proposed up-to-20-minute gVisor/SSH pilot has NOT been approved or executed. Request approval before that resource-consuming step; retain the disk, source and private backups.
 
@@ -22,6 +24,28 @@ This is the current decision record. Read [tech.md](tech.md) for components, fil
 The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
 
 ## How to maintain this record
+
+**Delegated routine work and storage preparation, 2 November:** organizer asks the
+operator to handle implementation/tests/docs/GitHub, asking only for significant
+AWS spending or expanding scope, and explain completed work afterward. No new
+account credentials are requested. AWS CLI has no configured login; after local
+preparation the organizer will start the existing instance and provide its new
+public IP. Existing SSH credentials can then be used for bounded testing and shutdown.
+
+Prepared `infra/storage.py`: separate fully allocated ext4 source/data images,
+finite block/inode bounds, host-space reserve, no overwrite/reformat on retry,
+root-owned journal and real mount/image/UUID/Docker verification. New workspace
+policies require storage verification before access; app automatic restart is
+intentionally disabled until boot recovery is implemented and tested. Defaults
+64-MiB source/128-MiB data/4,096 inodes are provisional. This loop-filesystem backend
+needs live and scale evaluation; it is not final event storage approval.
+
+Thirty-nine local tests pass. A five-minute / ten-minute shutdown pilot is prepared
+for three neutral teams using 384 MiB on the existing disk, no new cloud resources,
+installs, Docker restart or ingress. Live disk/remount checks and actual host reboot
+remain unchecked. See `infra/STORAGE.md`, `infra/pilot/STORAGE_PILOT.md` and the
+walkthrough `docs/operator_walkthrough.md`. No AWS work occurred in preparation.
+
 
 **Corrected validation completed, 2 November:**
 [report](infra/evidence/reset-validation-20261102-1-report.json) records all six

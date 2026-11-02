@@ -45,11 +45,23 @@ persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
-Twenty-two tests cover roster bounds, actual-device enrollment, separate storage
+Thirty-nine tests cover roster bounds, actual-device enrollment, separate storage
 plans, disabled access, caller/command/runtime/mount guards, data/source separation,
 cooldown, error preservation, diagnostic cycle/timeout handling, resource-counter
-retention and safe app restart on reset-helper failure. Docker and privileged
+retention and safe app restart on reset-helper failure. New coverage adds storage
+plan/allocation/reserve bounds, mount/image/UUID/volume refusal, in-use detach,
+storage-aware broker routing, isolated module loading and bounded pilot/shutdown
+handling. Docker and privileged
 operations are mocked. This does not certify a hostile production environment.
+
+## Bounded disk storage — not yet run
+
+The [backend](../infra/STORAGE.md) and [pilot](../infra/pilot/STORAGE_PILOT.md) are
+prepared locally. Six 64-MiB filesystems will test disk-full/inode limits,
+container restart, source reset and detach/reattach retention. No Linux mount,
+gVisor/disk execution or new AWS session has occurred. A later successful remount
+will still not establish host-reboot/automatic boot recovery or final volume scale.
+The storage-aware broker path is locally tested; live SSH integration is pending.
 
 ## Remaining event gates
 

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-02",
+  "bundle": "infra/pilot/silverhill-storage-pilot-20261102-1.tar.gz",
+  "sha256": "f4bd6bd9eed0af0df0cab24949081efec8b15e06a047a2831cb931d71c777e3c",
+  "bytes": 10359,
+  "source_files": {
+    "storage.py": "46f1edb4222664613fece2afbbb54ce74f5e87210dd1165d25466c8a68e0763c",
+    "reset_source.py": "fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c",
+    "run_storage_pilot.py": "c965c8882ce1c6dfd63057e7c4a06c74810bce662be4f90bd72330a23fa2cc7f",
+    "storage_probe.py": "14c9063c69273bc9d2139e4f67c624dbe7ee29bdfe9a555629f5c0a7b23aaf16"
+  },
+  "manifest_verified": true,
+  "allocation_mib": 384,
+  "linux_execution": "not-run",
+  "aws_started": false
+}
