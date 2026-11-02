@@ -77,6 +77,8 @@ def validate_container(info, selected, policy, team, service):
         raise ValueError('Host/device access is forbidden')
     if host.get('Memory', 0) <= 0 or host.get('PidsLimit', 0) <= 0 or host.get('NanoCpus', 0) <= 0:
         raise ValueError('Resource ceilings must be configured')
+    if policy.get('network_guard_required') is True and host.get('Dns')!=['127.0.0.1']:
+        raise ValueError('External DNS forwarding is forbidden for guarded services')
 
 
 def load_storage(path):
@@ -91,11 +93,21 @@ def load_storage(path):
     return module.Store.load(path)
 
 
+def load_network_guard(path):
+    import importlib.util
+    helper=Path(__file__).resolve().with_name('network_guard.py');trusted(helper)
+    spec=importlib.util.spec_from_file_location('silverhill_network_guard',helper)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.Guard.load(path)
+
+
 def execute(policy, selected, team, service, action):
     if policy.get('participant_access_enabled') is not True:
         raise ValueError('Participant access is disabled pending organizer validation')
     if action not in ACTIONS:
         raise ValueError('Unsupported team operation')
+    if policy.get('network_guard_required') is True:
+        load_network_guard(Path(policy['network_state'])).verify(policy)
     if policy.get('storage_required') is True:
         # New workspace plans refuse all access when bounded storage is absent or changed.
         # The older RAM-backed diagnostic policy has no such requirement.

@@ -1,0 +1,220 @@
+#!/usr/bin/python3 -I
+"""Owned bridge-only IPv4 game allowlist and IPv6 drop; never changes global policies."""
+import argparse
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+DOCKER=['/usr/bin/docker','--host','unix:///var/run/docker.sock']
+
+
+def command(args, **kwargs):
+    return subprocess.run([str(x) for x in args],check=True,capture_output=True,text=True,timeout=10,**kwargs)
+
+
+def trusted(path):
+    import stat
+    if not path.is_absolute():raise ValueError('Expected absolute organizer network state')
+    for part in (path,*path.parents):
+        info=part.lstat()
+        if stat.S_ISLNK(info.st_mode) or info.st_uid!=0 or info.st_mode&0o022:
+            raise ValueError('Network code/state must be root-owned and not team-writable')
+
+
+def endpoints(policy):
+    result=[]
+    for team,services in policy['teams'].items():
+        if not re.fullmatch(r'[1-9][0-9]?',team) or not 1<=int(team)<=80:
+            raise ValueError('Invalid network team identity')
+        if not 1<=len(services)<=2:raise ValueError('Expected one or two team services')
+        for selected in services.values():
+            address=str(ipaddress.IPv4Address(selected['game_address']));port=selected['port']
+            if type(port)!=int or not 1024<=port<=65535:raise ValueError('Invalid game port')
+            result.append([address,port])
+    if not result or len(result)>160 or len({x[0] for x in result})!=len(result):
+        raise ValueError('Ambiguous game addresses')
+    return sorted(result)
+
+
+def configuration(policy, network, checkers):
+    identifier=network['Id'];bridge=network['Options'].get('com.docker.network.bridge.name','br-'+identifier[:12])
+    if not re.fullmatch(r'[0-9a-f]{64}',identifier) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,15}',bridge):
+        raise ValueError('Invalid Docker bridge identity')
+    if network['Name']!=policy['network'] or network['Driver']!='bridge' or network['Internal'] is not True \
+            or network.get('EnableIPv6') or network.get('Labels',{}).get('silverhill.kind')!='guarded-game':
+        raise ValueError('Expected owned internal IPv4-only game bridge')
+    configs=network['IPAM']['Config']
+    if len(configs)!=1:raise ValueError('Expected one game subnet')
+    subnet=ipaddress.IPv4Network(configs[0]['Subnet'])
+    if not subnet.subnet_of(ipaddress.IPv4Network('10.0.0.0/8')) or not 16<=subnet.prefixlen<=24:
+        raise ValueError('Expected bounded private game subnet')
+    peers=endpoints(policy)
+    if any(ipaddress.IPv4Address(ip) not in subnet or ip in
+           [str(subnet.network_address),str(subnet.broadcast_address),configs[0].get('Gateway')] for ip,port in peers):
+        raise ValueError('Game endpoint outside subnet or on gateway')
+    if not isinstance(checkers,list) or len(checkers)>16:raise ValueError('Invalid checker allowlist')
+    allowed=[]
+    for value in checkers:
+        ip=ipaddress.IPv4Address(value)
+        if not any(ip in ipaddress.IPv4Network(net) for net in ['10.0.0.0/8','172.16.0.0/12','192.168.0.0/16']) \
+                or ip in subnet:raise ValueError('Checker must be an explicit private address outside game bridge')
+        allowed.append(str(ip))
+    return dict(schema_version=1,network=network['Name'],network_id=identifier,bridge=bridge,
+        subnet=str(subnet),endpoints=peers,checker_sources=sorted(set(allowed)),
+        prefix='SH'+hashlib.sha256(identifier.encode()).hexdigest()[:10].upper())
+
+
+def rules(state):
+    prefix=state['prefix'];bridge=state['bridge']
+    destinations=[]
+    for ip,port in state['endpoints']:
+        destinations.append(['-d',ip+'/32','-p','tcp','-m','tcp','--dport',str(port),'-j','ACCEPT'])
+    destinations.append(['-j','DROP'])
+    forward=[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT'],
+             ['-i',bridge,'-j',prefix+'G']]
+    for checker in state['checker_sources']:
+        forward.append(['-o',bridge,'-s',checker+'/32','-j',prefix+'G'])
+    forward.append(['-j','DROP'])
+    return {('iptables',prefix+'G'):destinations,('iptables',prefix+'F'):forward,
+        ('iptables',prefix+'H'):[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT'],['-j','DROP']],
+        ('ip6tables',prefix+'6'):[['-j','DROP']]}
+
+
+def hooks(state):
+    p=state['prefix'];b=state['bridge']
+    return [('iptables','DOCKER-USER',['-i',b,'-j',p+'F']),
+            ('iptables','DOCKER-USER',['-o',b,'-j',p+'F']),
+            ('iptables','INPUT',['-i',b,'-j',p+'H']),
+            ('ip6tables','INPUT',['-i',b,'-j',p+'6']),
+            ('ip6tables','FORWARD',['-i',b,'-j',p+'6']),
+            ('ip6tables','FORWARD',['-o',b,'-j',p+'6'])]
+
+
+def firewall(tool,*args):return command(['/usr/sbin/'+tool,'-w','5',*args])
+
+
+def bridge_filtering(bridge):
+    for protocol in ['iptables','ip6tables']:
+        global_path=Path('/proc/sys/net/bridge')/('bridge-nf-call-'+protocol)
+        per_bridge=Path('/sys/class/net')/bridge/'bridge'/('nf_call_'+protocol)
+        # Loading the module is an explicit host prerequisite, never a hidden
+        # side effect of guard verification. Kernel filtering is enabled by
+        # either the global setting or this bridge's own flag.
+        if not global_path.is_file() or not (global_path.read_text().strip()=='1'
+                or per_bridge.read_text().strip()=='1'):
+            raise ValueError('Bridge filtering support/flags missing; prepare the host and owned bridge first')
+
+
+class Guard:
+    def __init__(self,state):self.state=state
+
+    @classmethod
+    def load(cls,path):
+        trusted(path)
+        state=json.loads(path.read_text())
+        if state.get('phase')!='ready':raise ValueError('Network guard is not ready')
+        return cls(state)
+
+    def topology(self,policy,empty=False):
+        network=json.loads(command(DOCKER+['network','inspect',self.state['network']]).stdout)[0]
+        expected=configuration(policy,network,self.state['checker_sources'])
+        if {key:self.state.get(key) for key in expected}!=expected:
+            raise ValueError('Network identity or game endpoint mapping changed')
+        if empty and network.get('Containers'):raise ValueError('Stop/remove game containers before changing guard')
+        bridge_filtering(self.state['bridge'])
+        firewall('iptables','-S','DOCKER-USER')
+        forwarding=[shlex.split(line) for line in firewall('iptables','-S','FORWARD').stdout.splitlines()
+                    if line.startswith('-A ')]
+        if not forwarding or forwarding[0]!=['-A','FORWARD','-j','DOCKER-USER']:
+            raise ValueError('Docker user chain must precede other IPv4 forwarding rules')
+
+    def verify(self,policy):
+        self.topology(policy)
+        for (tool,chain),expected in rules(self.state).items():
+            lines=[shlex.split(line) for line in firewall(tool,'-S',chain).stdout.splitlines()]
+            if lines!=[['-N',chain]]+[['-A',chain,*rule] for rule in expected]:
+                raise ValueError('Network guard rules changed or are incomplete')
+        grouped={}
+        for tool,parent,rule in hooks(self.state):grouped.setdefault((tool,parent),[]).append(rule)
+        for (tool,parent),expected in grouped.items():
+            actual=[shlex.split(line) for line in firewall(tool,'-S',parent).stdout.splitlines()
+                    if line.startswith('-A ')]
+            # Install in reverse order at position 1; our entire scoped prefix
+            # must precede unrelated ACCEPT rules and Docker's forwarding rules.
+            if actual[:len(expected)]!=[['-A',parent,*rule] for rule in expected]:
+                raise ValueError('Network guard hook priority changed or is incomplete')
+        return {'status':'verified','endpoints':len(self.state['endpoints']),'ipv6':'blocked'}
+
+    def preflight(self,policy):
+        self.topology(policy,empty=True)
+        for tool,chain in rules(self.state):
+            result=subprocess.run(['/usr/sbin/'+tool,'-w','5','-S',chain],capture_output=True,timeout=10)
+            if result.returncode!=1:raise ValueError('Guard chain exists or firewall unavailable; refusing reuse')
+
+    def install(self,policy):
+        self.preflight(policy)
+        # Only fresh owned chains; failure leaves a recorded non-ready guard for
+        # review. Never flush or restore the host's complete firewall.
+        for tool,chain in rules(self.state):firewall(tool,'-N',chain)
+        for (tool,chain),entries in rules(self.state).items():
+            for rule in entries:firewall(tool,'-A',chain,*rule)
+        for tool,parent,rule in reversed(hooks(self.state)):firewall(tool,'-I',parent,'1',*rule)
+        return self.verify(policy)
+
+    def remove(self,policy):
+        self.topology(policy,empty=True);self.verify(policy)
+        for tool,parent,rule in hooks(self.state):firewall(tool,'-D',parent,*rule)
+        for tool,chain in rules(self.state):firewall(tool,'-F',chain)
+        for tool,chain in rules(self.state):firewall(tool,'-X',chain)
+
+    def ensure(self,policy):
+        try:return self.verify(policy)
+        except (ValueError,subprocess.SubprocessError):
+            # A reboot can remove every volatile chain. Recreate only on an
+            # empty network with all chain names absent. Partial/tampered state
+            # or an attached application always refuses installation.
+            return self.install(policy)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action',choices=['install','verify','remove'])
+    parser.add_argument('--project',type=Path,required=True)
+    args=parser.parse_args()
+    if sys.platform!='linux' or os.geteuid()!=0:raise ValueError('Linux root session required')
+    trusted(Path(__file__).resolve());trusted(args.project)
+    policy_path=args.project/'access-policy.json';trusted(policy_path)
+    policy=json.loads(policy_path.read_text());path=args.project/'network-state.json'
+    import fcntl
+    lockdir=Path('/run/silverhill-access');lockdir.mkdir(mode=0o700,exist_ok=True);trusted(lockdir)
+    fd=os.open(lockdir/'operations.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+    with os.fdopen(fd,'a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if args.action=='install':
+            trusted(args.project/'network-spec.json')
+            spec=json.loads((args.project/'network-spec.json').read_text())
+            if set(spec)!={'checker_sources'}:raise ValueError('Unexpected network spec fields')
+            network=json.loads(command(DOCKER+['network','inspect',policy['network']]).stdout)[0]
+            state=configuration(policy,network,spec['checker_sources']);state['phase']='installing'
+            Guard(state).preflight(policy)
+            with path.open('x') as output:
+                os.chmod(path,0o600);json.dump(state,output)
+            result=Guard(state).install(policy)
+            state['phase']='ready';path.write_text(json.dumps(state,indent=2)+'\n')
+        else:
+            guard=Guard.load(path)
+            result=guard.verify(policy) if args.action=='verify' else guard.remove(policy)
+            if args.action=='remove':path.unlink()
+    print(json.dumps(result or {'status':'removed'}))
+
+
+if __name__=='__main__':
+    try:main()
+    except (ValueError,KeyError,OSError,subprocess.SubprocessError) as error:
+        print('Network guard refused or failed: '+str(error),file=sys.stderr);raise SystemExit(1)

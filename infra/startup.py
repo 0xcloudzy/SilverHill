@@ -51,7 +51,7 @@ def validate_project(policy, compose, plan, storage, broker):
             raise ValueError('Implicit or changed volume definition')
     allowed = {'image','pull_policy','container_name','runtime','user','init','read_only','cap_drop',
                'security_opt','working_dir','command','restart','mem_limit','cpus','pids_limit',
-               'volumes','tmpfs','environment','labels','networks','logging'}
+               'volumes','tmpfs','environment','labels','networks','logging','dns'}
     for name, (team, service, selected) in expected.items():
         spec = compose['services'][name]
         if not set(spec) <= allowed or spec.get('container_name') != name or spec.get('image') != selected['image'] \
@@ -64,6 +64,8 @@ def validate_project(policy, compose, plan, storage, broker):
                 or set(spec.get('networks', {})) != {'game'} \
                 or spec.get('labels') != {'silverhill.kind':'team-service','silverhill.team':team,'silverhill.service':service}:
             raise ValueError('Unexpected mounts/network/ownership')
+        if policy.get('network_guard_required') is True and spec.get('dns')!=['127.0.0.1']:
+            raise ValueError('Guarded services require local-only DNS upstream')
     return expected
 
 
@@ -99,9 +101,15 @@ class Project:
     def start(self):
         existing = self.inspect()
         running = [info for info in existing.values() if info['State']['Running']]
+        guard=None
+        if self.policy.get('network_guard_required') is True:
+            if self.policy.get('network_state')!=str(self.path/'network-state.json'):
+                raise ValueError('Unexpected network guard state path')
+            guard=self.broker.load_network_guard(Path(self.policy['network_state']))
         if running:
             # Never remove running applications or mount over their storage.
             self.store.verify()
+            if guard:guard.verify(self.policy)
         else:
             allowed_ids = {info['Id'] for info in existing.values()}
             for row in self.plan['volumes']:
@@ -113,6 +121,7 @@ class Project:
                 self.storage.command(self.storage.DOCKER + ['rm', info['Id']])
             # This attaches existing images; it never formats or allocates new ones.
             self.store.attach()
+        if guard:guard.ensure(self.policy)
         self.storage.command(self.storage.DOCKER + ['compose', '-f', self.path/'compose.yaml',
                              'up', '-d', '--wait', '--wait-timeout', '45'], timeout=90)
         current = self.inspect()

@@ -54,6 +54,7 @@ def prepare(roster, specifications, out, host, first, last):
         raise ValueError('Invalid team range for this host')
     network = f'silverhill-{host}-game'
     policy = {'participant_access_enabled': False, 'network': network, 'reset_image': APP,
+              'network_guard_required': True, 'network_state': '/opt/silverhill/network-state.json',
               'storage_required': True, 'storage_state': f'/var/lib/silverhill-storage/{host}/state.json',
               'teams': {}}
     definitions, volumes = {}, {}
@@ -69,6 +70,7 @@ def prepare(roster, specifications, out, host, first, last):
             definitions[name] = dict(image=spec['image'], pull_policy='never', container_name=name, runtime='runsc',
                 user='1000:1000', init=True, read_only=True, cap_drop=['ALL'],
                 security_opt=['no-new-privileges:true'], working_dir='/workspace',
+                dns=['127.0.0.1'],
                 # Storage must be verified/attached before an organizer starts this project.
                 # Do not let Docker restart it into unmounted directories after a host reboot.
                 command=spec['command'], restart='no',
@@ -89,6 +91,7 @@ def prepare(roster, specifications, out, host, first, last):
         services=definitions, volumes=volumes,
         networks={'game': {'external': True, 'name': network}}), indent=2)+'\n')
     (out/'access-policy.json').write_text(json.dumps(policy, indent=2)+'\n')
+    (out/'network-spec.json').write_text(json.dumps({'checker_sources':[]},indent=2)+'\n')
     (out/'storage-plan.json').write_text(json.dumps(make_plan(policy, host), indent=2)+'\n')
     (out/'plan.json').write_text(json.dumps(dict(status='prepared-not-deployed', host=host,
         teams=list(range(first,last+1)), actual_devices=sum(counts[n] for n in range(first,last+1)),
@@ -98,7 +101,7 @@ def prepare(roster, specifications, out, host, first, last):
     from pathlib import PurePosixPath
     (out/'silverhill-workspaces.service').write_text(unit_text(
         PurePosixPath('/opt/silverhill/startup.py'), PurePosixPath('/opt/silverhill'), host))
-    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py']:
+    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py','network_guard.py']:
         shutil.copyfile(Path(__file__).parent/name, out/name)
     print(json.dumps({'prepared':str(out), 'service_containers':len(definitions), 'started':False}))
 

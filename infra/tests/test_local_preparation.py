@@ -25,6 +25,8 @@ import reset_source
 
 class LocalPreparation(unittest.TestCase):
     def setUp(self):
+        network_patch=patch.object(team_access,'load_network_guard')
+        self.network_loader=network_patch.start();self.addCleanup(network_patch.stop)
         storage_patch = patch.object(team_access, 'load_storage')
         self.storage_loader = storage_patch.start()
         self.addCleanup(storage_patch.stop)
@@ -56,7 +58,7 @@ class LocalPreparation(unittest.TestCase):
             'Config':{'User':'1000:1000','Labels':{'silverhill.kind':'team-service','silverhill.team':team,'silverhill.service':service}},
             'HostConfig':{'Runtime':'runsc','Privileged':False,'ReadonlyRootfs':True,'CapDrop':['ALL'],
                 'CapAdd':None,'SecurityOpt':['no-new-privileges:true'],'Memory':128*1024*1024,
-                'PidsLimit':64,'NanoCpus':250000000},
+                'PidsLimit':64,'NanoCpus':250000000,'Dns':['127.0.0.1']},
             'NetworkSettings':{'Networks':{policy['network']:{}}},
             'Mounts':[{'Type':'volume','Destination':dest,'Name':selected[key],'RW':True} for dest,key in
                       [('/workspace','source_volume'),('/data','data_volume')]]}
@@ -145,6 +147,7 @@ class LocalPreparation(unittest.TestCase):
         item=copy.deepcopy(original); item['Mounts'].append(copy.deepcopy(item['Mounts'][0])); bad.append(item)
         item=copy.deepcopy(original); item['Mounts'].append({'Type':'bind','Destination':'/host','Source':'/'}); bad.append(item)
         item=copy.deepcopy(original); item['NetworkSettings']['Networks']['backend']={}; bad.append(item)
+        item=copy.deepcopy(original); item['HostConfig']['Dns']=['8.8.8.8']; bad.append(item)
         for item in bad:
             with self.assertRaises(ValueError): team_access.validate_container(item,selected,policy,'70','notes')
         with patch.object(team_access.subprocess,'check_output',return_value=json.dumps(bad[0]).join(['[',']']).encode()), \

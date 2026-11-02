@@ -76,6 +76,16 @@ class StorageFirstStartup(unittest.TestCase):
         self.assertEqual(result['containers'],3);self.assertEqual(result['boot_id'],'new-boot-id')
         self.assertFalse(any('provision' in str(call) or 'mkfs' in str(call) for call in project.storage.command.call_args_list))
 
+    def test_network_guard_must_be_ready_before_compose_start(self):
+        project=self.project();events=[]
+        project.policy.update(network_guard_required=True,network_state=str(project.path/'network-state.json'))
+        guard=Mock();guard.ensure.side_effect=ValueError('guard incomplete')
+        project.broker=Mock(load_network_guard=Mock(return_value=guard))
+        project.storage.command.return_value=SimpleNamespace(stdout='')
+        with patch.object(project,'inspect',return_value={}):
+            with self.assertRaisesRegex(ValueError,'incomplete'):project.start()
+        self.assertFalse(any('compose' in call.args[0] for call in project.storage.command.call_args_list))
+
     def test_persistent_guard_uses_fixed_absolute_deadline_not_a_new_relative_timeout(self):
         texts=reboot.guard_units(1793626000)
         timer=texts[reboot.GUARD+'.timer']
