@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "mode": "bounded-storage-remount",
+  "status": "passed",
+  "checks": [
+    "six separate fully allocated ext4 source/data filesystems with finite inode limits",
+    "three non-root gVisor containers write only their own source/data markers",
+    "each team reaches data ENOSPC while other teams remain writable; markers survive cleanup",
+    "inode exhaustion is enforced independently of blocks; neighboring teams remain writable",
+    "all three teams retain edited source and data after container restart",
+    "source-only reset restores starter and preserves all three data markers on disk",
+    "verification refuses unmounted backing directories",
+    "state reload, filesystem detach/reattach and container recreation preserve source/data"
+  ],
+  "failures": [],
+  "operation_errors": [],
+  "cleanup_errors": [],
+  "allocation_mib": 384,
+  "host_reboot_tested": false,
+  "automatic_boot_recovery_tested": false,
+  "original_running_containers": 10,
+  "started_unix": 1793620897.2557623,
+  "filesystems": [
+    {
+      "name": "silverhill-team001-diskprobe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team001-diskprobe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team002-diskprobe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team002-diskprobe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team003-diskprobe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team003-diskprobe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    }
+  ],
+  "inode_probe": {
+    "inode_enospc": true,
+    "files_created": 499,
+    "available_inodes": 0
+  },
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793620911.3279972
+}

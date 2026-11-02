@@ -11,6 +11,7 @@
   },
   "manifest_verified": true,
   "allocation_mib": 384,
-  "linux_execution": "not-run",
-  "aws_started": false
+  "linux_execution": "passed; see storage-pilot-20261102-1-report.json",
+  "aws_started": true,
+  "final_ec2_state": "Stopped"
 }

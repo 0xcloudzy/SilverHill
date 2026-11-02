@@ -36,10 +36,12 @@ by challenge authors. The bundled Practice Store and HTTP fixture are diagnostic
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
 | Corrected source reset | Six of six resets passed; data and logs retained | Three teams × two cycles; RAM storage, neutral fixture |
 | Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; earlier failures retained |
+| Bounded disk pilot | Eight checks passed; block/inode limits and restart/reset/remount retention | Three neutral teams, 384 MiB; host reboot and storage-aware SSH pending |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
-The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) is prepared and has
-not run. See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.
+The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) passed all eight
+checks. Host reboot, live storage-aware SSH and final volume scale remain open.
+See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.
 
 See [test results](docs/test_results.md), the living [checklist](checked_test.md)
 and [remaining readiness gates](infra/READINESS.md). Failed/partial runs are retained.

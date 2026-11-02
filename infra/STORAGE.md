@@ -1,7 +1,9 @@
 # Bounded team storage
 
-Prepared locally on 2 November 2026. **Not yet provisioned or tested on Linux.**
-The earlier successful access pilot used RAM; it does not validate this backend.
+**Three-team Linux/gVisor disk pilot passed on 2 November 2026:** all eight
+checks passed; block/inode limits and restart/reset/remount retention verified.
+[Report](evidence/storage-pilot-20261102-1-report.json). Actual host reboot and
+full storage-aware SSH integration remain unverified. The older access pilot used RAM.
 See the living [checklist](../checked_test.md) and [storage pilot](pilot/STORAGE_PILOT.md).
 
 ## Storage layout and limits
@@ -33,7 +35,7 @@ apply a 70-team/two-service plan to the small development host. Final disk sizes
 must follow measured service requirements and the approved budget.
 
 This backend is a bounded prototype for evaluation. Many filesystems/loop devices
-add operational and I/O overhead; the three-team test will not establish the
+add operational and I/O overhead; the successful three-team test does not establish the
 performance of 140 or 280 volumes. Separate block limits do not provide IOPS
 fairness, protect against kernel failures or replace backups.
 
@@ -104,7 +106,10 @@ ordering, final volume scale and off-host challenge-data recovery remain open.
 The local suite passes 39 tests, including allocation/reserve bounds, identity
 checks, missing-mount refusal, foreign volume refusal, in-use detach refusal,
 storage-aware broker routing, isolated-module loading and pilot bounds. Privileged
-operations are mocked. No real disk-full/remount/reboot result exists yet.
+operations are mocked. Separately, the real three-team disk pilot passed all
+eight checks with no operation/cleanup errors and ten original containers preserved.
+The operator downloaded its report, requested shutdown and verified EC2 Stopped.
+Actual reboot and storage-aware SSH results remain pending.
 
 Implementation follows the documented primitives:
 [file allocation](https://man7.org/linux/man-pages/man3/posix_fallocate.3.html),

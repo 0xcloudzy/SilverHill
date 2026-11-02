@@ -10,7 +10,19 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
-**Bounded storage prepared locally, 2 November:** `infra/storage.py` plans and
+**Disk pilot completed, 2 November:**
+`infra/evidence/storage-pilot-20261102-1-report.json` passes all eight checks in
+14.07 seconds. Six fully allocated 64-MiB filesystems each have 512 inodes; data
+ENOSPC for every team left own source and neighbors writable. Team 1 inode
+exhaustion created 499 empty probe files while blocks remained. Restart, source-only
+reset, missing-mount refusal, state reload/remount and container recreation passed.
+No operation/cleanup errors; ten original containers preserved. Operator managed
+start/timer/test/report/shutdown using the existing signed-in browser and SSH key;
+EC2 Stopped independently verified. S08–S13 closed, while live storage-aware SSH,
+actual host reboot/boot activation and final volume scale remain open. No new
+cloud resources, packages, Docker restart or public listener.
+
+**Earlier local preparation, 2 November:** `infra/storage.py` plans and
 provisions separate fully allocated ext4 image files for source/data, with finite
 inodes/bytes, host reserves, a root-owned UUID journal and attach/detach/verify
 commands. New workspace output includes `storage-plan.json` and required broker
@@ -214,7 +226,7 @@ These files exist in the restored AWS project and in the backup archive; they ar
 | `config/checker.sudoers` | Enables the checkermaster's required descriptor handling before running service-facing checker subprocesses as nobody; not participant sudo access |
 | `config/watch_availability.py` | Historical diagnostic helper for detecting fresh DOWN / recovery status after a deliberate outage; inspect before reuse |
 | `source/` | Pinned FAUST source copied into the built image; archived backup excludes `.git`, so `git` commands may not work in the restored tree |
-| `source/AGENTS.md`, `source/project tooling.md` | Upstream AI-operator development guidance; project tooling.md references AGENTS.md. Plain text, not running agents |
+| `source/AGENTS.md`, `source/project tooling.md` | Upstream operator development guidance; project tooling.md references AGENTS.md. Plain text, not running agents |
 | `/opt/build-requirements.txt` (inside image) | Python dependency inventory captured when image was built |
 
 The `init` one-off service normally runs migrations, collectstatic and initialize.py. During AWS restore we overrode it to run **collectstatic only**, preserving restored content and game state.

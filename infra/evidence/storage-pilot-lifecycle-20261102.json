@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-11-02T12:06:46.104201+00:00",
+  "resource": "existing development EC2 instance",
+  "new_cloud_resources": false,
+  "start_source": "existing authenticated EC2 console",
+  "poweroff_timer_utc": "2026-11-02T12:10:55Z",
+  "test_timeout_minutes": 5,
+  "report_downloaded": true,
+  "immediate_shutdown_requested": true,
+  "final_ec2_state_verified": "Stopped",
+  "verification_source": "authenticated EC2 instance-details page",
+  "private_screenshot_saved": true,
+  "actual_billing_reconciled": false
+}

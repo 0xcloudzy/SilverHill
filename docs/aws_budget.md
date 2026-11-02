@@ -36,8 +36,8 @@ balance. Existing consumption must be reconciled; this estimate does not establi
 zero prior cost. The 20-hour figures are totals, not daily allowances or permission
 for extra runtime. Stop the development host while a full fleet is running where
 possible. Organizer now delegates routine bounded testing within the discussed
-budget and asks before significant or unexpected spending/expansion. The prepared
-storage test reuses the existing development host/disk with a ten-minute shutdown
+budget and asks before significant or unexpected spending/expansion. The completed
+storage test reused the existing development host/disk with a ten-minute shutdown
 and five-minute command; no new paid resource is needed. This does not authorize
 unbounded retries, continuous hosting or an increased fleet.
 

@@ -6,25 +6,26 @@ Event: **14 November 2026**; one infrastructure operator. Compose remains the
 current event plan after comparing Kubernetes benefits, costs and migration work.
 No Kubernetes cluster or related cloud spend was initiated.
 
-**Current state:** development server `silverhill-dev` is **Stopped**, confirmed
-by the organizer after the corrected three-team validation on 2 November.
-[Downloaded report](infra/evidence/reset-validation-20261102-1-report.json):
-13 checkpoints passed, including all six source resets (three teams, two cycles).
-Starter files were restored, edits removed, per-team data retained and logs
-accessible. No operation or cleanup errors; all ten original containers preserved.
-The reset helper's finite 64-PID ceiling is now verified in this private fixture.
+**Current state:** EC2 `silverhill-dev` is **Stopped**, verified directly in the
+AWS console after the completed disk pilot on 2 November. The operator started the
+existing instance, scheduled ten-minute poweroff, ran the five-minute-bounded test,
+downloaded the report and requested immediate shutdown. No user command was needed.
+[Report](infra/evidence/storage-pilot-20261102-1-report.json): all eight checks
+passed in 14.07 seconds, no operation/cleanup errors, ten original containers
+preserved. Six 64-MiB filesystems enforced block/inode limits; source/data survived
+restart, source reset and remount. The prior RAM-backed access pilot also remains
+passed. Thirty-nine local tests pass.
 
-**Next:** [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md), prepared but
-not run. New storage code, workspace plans and required broker checks pass 39 local
-tests; Linux allocation/disk-full/remount behaviour remains unverified. F05 stays
-open, including actual host reboot and recovery. AWS remains stopped.
+**Next:** storage-aware SSH/broker integration, then actual host reboot/boot
+ordering/recovery. S08–S13 pass within the disposable fixture; S14/S15 and F05 remain
+open. A remount is not a host reboot or event-scale capacity test.
 
-**Operating scope update:** organizer authorizes routine bounded implementation,
-testing and GitHub/docs updates without asking at each step; ask before high or
-unexpected AWS spending or expanding the setup. Current live-test plan reuses the
-existing host with 384 MiB of existing-disk storage, five-minute test and ten-minute
-shutdown. The organizer will initially start it and send the current public IP;
-remote commands/report transfer/shutdown can then be handled by the operator.
+**Operating scope:** organizer delegates routine bounded implementation/testing,
+docs/GitHub and small AWS sessions. Ask before significant or unexpected spending,
+expanding resources or changing billing. Existing authenticated browser access now
+works; the operator can manage start/address retrieval/test/report/shutdown without
+requiring organizer commands. Keep compute stopped during local preparation and
+retain finite test/shutdown deadlines; no automatic repeat of completed fixtures.
 
 ## How this file is maintained
 
@@ -297,17 +298,17 @@ filesystems, run Docker or establish host-reboot persistence.
   CPU/RAM/PID limits, no network, source-only reset and app restart on helper failure.
 - [x] S07 — Pilot shutdown-window validation refuses missing/wrong/expired/far
   deadlines. Source-only bundle is prepared and its manifest inspected locally.
-- [ ] S08 — **PREPARED:** live six-filesystem allocation, UID/GID, mount restrictions,
+- [x] S08 — **PASSED, 2 November:** live six-filesystem allocation, UID/GID, mount restrictions,
   UUID/loop/Docker identity and fixed block/inode bounds on the existing host.
-- [ ] S09 — **PREPARED:** data ENOSPC for every fixture team; own source and other
+- [x] S09 — **PASSED, 2 November:** data ENOSPC for every fixture team; own source and other
   teams remain writable, with markers retained after removing test fill files.
-- [ ] S10 — **PREPARED:** team 1 inode exhaustion while blocks remain; other teams
+- [x] S10 — **PASSED, 2 November:** team 1 inode exhaustion while blocks remain; other teams
   remain writable; cleanup retains legitimate markers.
-- [ ] S11 — **PREPARED:** all three teams retain source/data through container
+- [x] S11 — **PASSED, 2 November:** all three teams retain source/data through container
   restart and preserve data during the source-only reset helper on disk.
-- [ ] S12 — **PREPARED:** unmounted directories fail verification; state reload,
+- [x] S12 — **PASSED, 2 November:** unmounted directories fail verification; state reload,
   remount and container recreation retain source/data. This is not a host reboot.
-- [ ] S13 — **PREPARED:** ownership-checked cleanup, originals preserved, report
+- [x] S13 — **PASSED, 2 November:** ownership-checked cleanup, originals preserved, report
   downloaded and EC2 Stopped after the disk pilot.
 - [ ] S14 — **PENDING:** complete SSH/broker source-edit/restart/reset flow with the
   new required storage guard against real mounted disk volumes.
@@ -423,3 +424,10 @@ The operator is not authoring the real challenges under the current agreement.
   is disabled until boot recovery is implemented. All 39 local tests pass. The
   384-MiB three-team disk-full/inode/restart/reset/remount bundle is prepared;
   no AWS or privileged Linux operations ran. S08–S15 and F05 remain open.
+
+- 2 November, disk pilot completed: `storage-pilot-20261102-1-report.json` passes
+  all eight checks in 14.07 seconds. Data ENOSPC for all three teams left own source
+  and neighbors writable. Team 1 exhausted 512 inodes (499 probe files), with blocks
+  remaining. Restart/reset/remount retained markers. No operation/cleanup errors;
+  ten originals preserved. Report downloaded; operator independently confirms EC2
+  Stopped in the authenticated console. S08–S13 closed; S14/S15/F05 stay open.

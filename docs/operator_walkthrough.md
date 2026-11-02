@@ -44,11 +44,20 @@ is still to be implemented and tested; this version does not claim automatic rec
   It requires automatic shutdown, keeps errors and cleans up only owned resources.
 - Updated architecture/testing records and retained the earlier raw evidence.
 
-## What has not happened in this stage
+## Live storage result — 2 November
 
-AWS remains stopped. The new disk backend has not been run on Linux or gVisor.
-Disk-full behaviour, remount retention and cleanup are therefore planned checks,
-not passes. Actual host reboot, final challenges, venue devices, multi-host routing,
+The operator completed start, test, report transfer and shutdown without organizer
+commands. The [report](../infra/evidence/storage-pilot-20261102-1-report.json) passes
+all eight checks in 14.07 seconds: block/inode limits, neighboring-team writes,
+restart, source-only reset, missing-mount refusal and remount retention. No
+operation/cleanup errors; ten original containers preserved. EC2 Stopped was
+verified in the authenticated console. The test used 384 MiB on the existing disk;
+no new cloud resources were created.
+
+## What remains unverified
+
+AWS is stopped again. Full storage-aware SSH integration and actual host reboot/
+boot ordering still need tests. Final challenges, venue devices, multi-host routing,
 event-scale load, remaining isolation and the full five-hour rehearsal remain open.
 
 At the walkthrough, review the data path, the reset/PID investigation, storage

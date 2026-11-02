@@ -54,18 +54,27 @@ storage-aware broker routing, isolated module loading and bounded pilot/shutdown
 handling. Docker and privileged
 operations are mocked. This does not certify a hostile production environment.
 
-## Bounded disk storage — not yet run
+## Bounded disk storage — passed within fixture scope
 
-The [backend](../infra/STORAGE.md) and [pilot](../infra/pilot/STORAGE_PILOT.md) are
-prepared locally. Six 64-MiB filesystems will test disk-full/inode limits,
-container restart, source reset and detach/reattach retention. No Linux mount,
-gVisor/disk execution or new AWS session has occurred. A later successful remount
-will still not establish host-reboot/automatic boot recovery or final volume scale.
-The storage-aware broker path is locally tested; live SSH integration is pending.
+The [live report](../infra/evidence/storage-pilot-20261102-1-report.json) passes
+all eight checks in 14.07 seconds on the existing Ubuntu/gVisor development host.
+Six fully allocated 64-MiB image files backed separate source/data filesystems,
+each with 512 inodes. All three teams reached data ENOSPC while own source and
+neighbors remained writable. Team 1 exhausted inodes with 499 empty probe files
+while blocks remained; neighbors still wrote successfully. Source/data survived
+container restart, source-only reset, state reload/remount and container recreation.
+Unmounted directories correctly failed verification. No operation/cleanup errors;
+all ten original containers were preserved. Report downloaded and the operator
+verified EC2 Stopped in the authenticated console.
+
+This uses direct gVisor fixture operations and the trusted source-only helper.
+Full storage-aware SSH/broker integration, actual host reboot/automatic boot
+recovery and final volume scale remain unverified. S08–S13 pass; S14/S15/F05 stay
+open. The report explicitly records both reboot-related fields as false.
 
 ## Remaining event gates
 
-Real challenge patch/checker compatibility, durable quotas and reboot persistence,
+Real challenge patch/checker compatibility, final storage scale and reboot persistence,
 compromised-service egress restrictions, final multi-host routing, real participant
 devices over venue Internet, measured 70-team load, complete final recovery and a
 five-hour elapsed rehearsal all remain open.

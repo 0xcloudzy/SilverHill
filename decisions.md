@@ -2,10 +2,12 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Current work state:** organizer confirms EC2 Stopped after the completed
-corrected three-team validation. All six resets and 13 checkpoints passed with
-no operation/cleanup errors; ten original containers were preserved. The finite
-64-PID helper ceiling is verified in this neutral, RAM-backed fixture.
+**Current work state:** operator independently verifies EC2 Stopped after the
+completed disk pilot: eight checks passed in 14.07 seconds, no operation/cleanup
+errors, ten original containers preserved. Disk/inode bounds and restart/reset/
+remount retention passed for three neutral teams. Actual reboot, full storage-aware
+SSH and final event scale remain open. Earlier RAM-backed access/reset evidence
+remains passed and retained.
 Thirty-nine local tests pass after the bounded-storage implementation below.
 Deployment uses Compose per host; no Kubernetes/EKS
 cluster is planned. Real challenges, final isolation/storage/networking and the
@@ -24,6 +26,20 @@ This is the current decision record. Read [tech.md](tech.md) for components, fil
 The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
 
 ## How to maintain this record
+
+**Autonomous disk pilot completed, 2 November:** organizer explicitly asked the
+operator to start the server too. Existing authenticated browser access worked;
+no new credentials or access grants were created. Started the existing instance,
+verified its known SSH host key, scheduled ten-minute poweroff, ran the prepared
+five-minute-bounded disk test, copied the report and requested immediate shutdown.
+AWS console independently confirmed Stopped. [Report](infra/evidence/storage-pilot-20261102-1-report.json):
+eight checks passed in 14.07 seconds, no operation/cleanup errors, ten originals
+preserved. Source/data survived restart/reset/remount; block/inode limits held
+without blocking neighboring teams. S08–S13 pass; S14/S15/F05 remain open.
+No packages, Docker restart, new paid resource or ingress change. Next work is
+storage-aware SSH integration and actual reboot/boot ordering; prepare locally
+with compute stopped and retain the bounded-budget operating agreement.
+
 
 **Delegated routine work and storage preparation, 2 November:** organizer asks the
 operator to handle implementation/tests/docs/GitHub, asking only for significant

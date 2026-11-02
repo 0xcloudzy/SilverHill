@@ -39,8 +39,9 @@ New access policies set `storage_required: true`; broker operations verify the
 selected mounted source/data pair before application access. Docker restart is
 `no` so a host reboot cannot automatically start these new containers before the
 organizer attaches/verifies their storage. Boot automation remains unimplemented.
-The [disk pilot](pilot/STORAGE_PILOT.md) is prepared; real Linux and SSH/disk results
-remain pending. The old frozen RAM fixture and its evidence are unchanged.
+The [disk pilot](pilot/STORAGE_PILOT.md) passed all eight Linux/gVisor checks.
+Actual reboot, full storage-aware SSH and final volume scale remain pending.
+The old frozen RAM fixture and its evidence are unchanged.
 
 ## Team access
 
@@ -73,14 +74,14 @@ recorded in the root checklist; they led to the finite helper ceiling of 64.
 The fixture used 64 MiB temporary RAM storage and a loopback-only SSH listener.
 This verifies retention across container restart/reset, not persistent disk quotas,
 host-reboot recovery or real challenge/checker compatibility. Final accounts and
-keys have not been enrolled. Remaining gates include durable bounded storage,
+keys have not been enrolled. Remaining gates include final storage/reboot recovery,
 actual SSH forwarding/terminal tests, fail-closed unsafe-container tests,
 interrupted helper cleanup, final routing and compromised-service egress limits.
 
-The organizer now delegates routine bounded work, including remote commands once
-the existing instance is started and its current address supplied. Ask before
+The organizer delegates routine bounded work, including instance start via the
+existing signed-in console and remote commands using the existing key. Ask before
 significant spending, expanding the setup or billing changes. Keep AWS stopped
-during local preparation; the prepared disk pilot has a five-minute test and
+during preparation; the completed disk pilot had a five-minute command and
 ten-minute poweroff deadline, with no automatic retry or extension.
 
 ## Local validation

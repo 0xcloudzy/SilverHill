@@ -1,8 +1,16 @@
-# Bounded storage pilot — prepared, not run
+# Bounded storage pilot — completed and passed
 
-2 November 2026. This is the next small private test after the successful RAM-backed
-source-reset pilot. The [storage backend](../STORAGE.md) is implemented locally;
-real Linux/gVisor/disk results remain unverified.
+**Completed 2 November 2026.** [Report](../evidence/storage-pilot-20261102-1-report.json):
+all eight checks passed in 14.07 seconds, no operation/cleanup errors, ten original
+containers preserved. Six 64-MiB filesystems enforced finite block/inode limits;
+source/data survived restart, source reset and remount. The operator started the
+existing instance through its authenticated console, scheduled shutdown, ran the
+bounded test, copied the report, requested immediate shutdown and verified Stopped.
+No new paid resource, package install, Docker restart or public ingress was used.
+
+The procedure below records that completed session. Do not rerun the completed
+fixture or reuse its prior state/output paths. Reboot/boot automation and full
+storage-aware SSH remain unchecked.
 
 ## Session boundary
 
@@ -19,12 +27,13 @@ away. No automatic retry, timer extension or host reboot is included. This is a
 small use of the previously discussed development budget; unexpected costs,
 larger/new resources or a billing change require organizer approval.
 
-The organizer has authorized routine bounded work and will initially start the
-instance and provide its current public IP; remote setup/test/report download and
-shutdown can then be performed using the existing private SSH key. Credentials
-remain local. Do not keep the server running during local preparation.
+The organizer authorized routine bounded work and then explicitly requested that
+the operator start the instance too. Browser access exposed the existing signed-in
+AWS console; it was used for start/address lookup/Stopped verification. Remote
+commands used the existing local SSH key with strict checking against the known
+host key. Credentials stayed local. Keep the server stopped during preparation.
 
-## Expected checks
+## Performed checks — all passed
 
 1. Six separate fully allocated, bounded ext4 filesystems and Docker volumes.
 2. Three non-root, read-only-root gVisor containers create distinct source/data markers.
@@ -73,7 +82,7 @@ Download `~/silverhill-storage-pilot-20261102-1-report.json` to
 all failures, retained artifacts and the eventual EC2 Stopped confirmation in the
 checklist. Do not rerun the same fixture or overwrite its evidence automatically.
 
-## What remains open after a pass
+## Remaining gates after this pass
 
 A detach/reattach is not a host reboot. This session never restarts the server and
 reports `host_reboot_tested: false` and `automatic_boot_recovery_tested: false`.
