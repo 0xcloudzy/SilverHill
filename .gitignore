@@ -22,6 +22,7 @@ venv/
 /private/
 /backups/
 /exported-evidence/
+/tmp/pdfs/
 /infra/private/
 /infra/generated/
 # VPN/device configurations are private; reviewed server templates are allowed.

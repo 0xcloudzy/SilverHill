@@ -384,6 +384,13 @@ The operator is not authoring the real challenges under the current agreement.
 
 ## Evidence and update log
 
+- 2 November, author handoff: [author guide](docs/CHALLENGE_AUTHOR_GUIDE.md) and
+  [PDF](output/pdf/SilverHill_Challenge_Author_Guide.pdf) prepared against the current
+  generator/access/storage code and pinned FAUST source. All nine PDF pages rendered
+  and visually reviewed; text bounds, JSON/Python snippets and manifest-parser
+  compatibility checked. Examples are illustrations, not deployed challenges.
+  No AWS resources started. F01 and real-challenge acceptance remain open.
+
 - 2 November: checklist created from existing project records, actual local JSON
   reports, local test source/results, private-backup verification summary and
   organizer screenshots. No cloud resources started to create this file.

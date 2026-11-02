@@ -10,6 +10,15 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Author contract prepared, 2 November:** `docs/CHALLENGE_AUTHOR_GUIDE.md` and
+`output/pdf/SilverHill_Challenge_Author_Guide.pdf` describe the source/data/runtime,
+network, checker and delivery interfaces. `docs/build_challenge_author_guide.py`
+renders the same Markdown into a nine-page PDF with a vector connection diagram.
+Checked current generator schemas and FAUST revision
+`4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39`; JSON/Python illustrations, actual manifest
+parsing, PDF text bounds and all rendered pages were reviewed. Examples are not
+built/tested services. No new infrastructure deployment or AWS session occurred.
+
 **Disk pilot completed, 2 November:**
 `infra/evidence/storage-pilot-20261102-1-report.json` passes all eight checks in
 14.07 seconds. Six fully allocated 64-MiB filesystems each have 512 inodes; data

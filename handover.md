@@ -1,10 +1,10 @@
 # SilverHill: challenge-author and infrastructure handover
 
-Prepared 1 November 2026 IST. Read `decisions.md` and `tech.md` for the living project record. Challenge implementation belongs to the organizer/other author; infrastructure work continues here. This document contains no credentials or live flags.
+Prepared 1 November 2026 IST; author contract refreshed 2 November. Forward the self-contained [Challenge Author Guide](docs/CHALLENGE_AUTHOR_GUIDE.md) or its [PDF](output/pdf/SilverHill_Challenge_Author_Guide.pdf) to authors. Those specify the current runtime, source/data layout and deliverables. Read `decisions.md` and `tech.md` for the living project record. Challenge implementation belongs to the organizer/other author; infrastructure work continues here. This document contains no credentials or live flags.
 
 ## Event and established work
 
-SilverHill is a five-hour, in-person attack–defence CTF, currently about 70 teams and 144 participants with variable team sizes. Infrastructure reimbursement ceiling is ₹5,000. Final date, service count and required participant privileges remain open. AWS is the provider; college servers are excluded. Do not revive the old college-hosting plan.
+SilverHill is a five-hour, in-person attack–defence CTF on 14 November 2026, currently about 70 teams and 144 participants with variable team sizes. Infrastructure reimbursement ceiling is ₹5,000. Final service count and real-service compatibility remain open. The accepted participant model is application UID/GID 1000 with restricted source/log/restart/reset access. AWS is the provider; college servers are excluded. Do not revive the old college-hosting plan.
 
 One AWS development instance exists in Sydney: Ubuntu 24.04, m7i-flex.large, 2 vCPUs, 8 GiB RAM, 30 GiB gp3. Project `/home/ubuntu/ad-ctf/silverhill-dev`, Compose project `silverhill-dev`. Docker/Compose run on the server; the Windows organizer laptop uses SSH and browser access. Website binds server-loopback 9090, forwarded to laptop 19090. Preserve the host shutdown timer and verify the changing EC2 public address after restart.
 
@@ -63,7 +63,7 @@ Current three-team demo stores flag submissions at 10.77.0.10:6666 and identifie
 - Failure: checker detects a stopped process, broken API and deleted/wrong flag data correctly.
 - Resource rehearsal: record actual CPU, resident memory, storage growth, request/checker latency and late-game behaviour with realistic data. Do not extrapolate from the toy store.
 
-Provide versions, exact test commands, redacted pass/fail results and any untested assumptions. Challenge count and full-root access must be settled before committing the fleet budget or announcing participant instructions.
+Provide versions, exact test commands, redacted pass/fail results and any untested assumptions. Challenge count and exceptional runtime requirements must be settled before committing the fleet budget or announcing participant instructions; host-root access is outside the accepted model.
 
 ## Authoritative references in this workspace
 

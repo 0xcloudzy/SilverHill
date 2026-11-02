@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-02",
+  "guide_version": "1.0",
+  "pages": 9,
+  "pdf_sha256": "c577d6de01ebd972448245aeda7cc26bd9efd93f6d09b9096a95b85847d2babe",
+  "source_sha256": "2e3cab49c67e254240901d0daf69263131b1d1f4ec7b515a34bc42e2eb656a8f",
+  "faust_revision": "4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39",
+  "checks": [
+    "Current workspace/access/reset/storage contract inspected",
+    "Pinned checker API, local CLI, lookback and flag-ID publication inspected",
+    "Python and JSON illustration syntax checked",
+    "Deployment manifest illustration accepted by actual service_specs after image placeholder substitution",
+    "All PDF pages rendered and visually reviewed",
+    "PDF text bounds and expected content checked",
+    "No credentials or attribution references in guide/PDF"
+  ],
+  "examples_runtime_tested": false,
+  "aws_resources_started": false
+}

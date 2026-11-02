@@ -27,6 +27,17 @@ The first access-pilot report has now been downloaded to `infra/evidence/access-
 
 ## How to maintain this record
 
+**Author-facing compatibility contract, 2 November:** organizer requested a file
+to forward to challenge authors before further infrastructure work. Added
+`docs/CHALLENGE_AUTHOR_GUIDE.md` and a nine-page PDF with target connections,
+current one-container/one-port model, application UID 1000, separate editable source
+and persistent data, gVisor/limits, fair repair/checker requirements, pinned FAUST
+API, release packaging and measured-resource/acceptance handoff. Exact ports and
+multi-host/public routing still need registration; diagnostic rules are not a
+general service-port policy. No actual challenge was authored or deployed. Keep
+author solutions/checkers private and participant starter material separate.
+The PDF and examples were validated locally; AWS stayed stopped.
+
 **Autonomous disk pilot completed, 2 November:** organizer explicitly asked the
 operator to start the server too. Existing authenticated browser access worked;
 no new credentials or access grants were created. Started the existing instance,
