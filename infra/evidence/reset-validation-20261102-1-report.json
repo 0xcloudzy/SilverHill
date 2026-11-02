@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "mode": "reset-validation",
+  "status": "passed",
+  "checks": [
+    "gVisor registered on the host",
+    "three bounded non-root containers started with runsc",
+    "all three authenticated team accounts reach only their assigned broker target at UID 1000",
+    "cross-team target, command injection, team override and SFTP requests rejected",
+    "team source/data writes work; host path, Docker socket and root filesystem are unavailable",
+    "each team retains its own source and data after restart",
+    "repeated restart is rate-limited",
+    "reset cycle 1, team 1: starter restored, edits removed, data retained, logs accessible",
+    "reset cycle 1, team 2: starter restored, edits removed, data retained, logs accessible",
+    "reset cycle 1, team 3: starter restored, edits removed, data retained, logs accessible",
+    "reset cycle 2, team 1: starter restored, edits removed, data retained, logs accessible",
+    "reset cycle 2, team 2: starter restored, edits removed, data retained, logs accessible",
+    "reset cycle 2, team 3: starter restored, edits removed, data retained, logs accessible"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "operation_errors": [],
+  "storage": "64 MiB RAM; container restart/reset only, not server-reboot persistence",
+  "original_running_containers": 10,
+  "started_unix": 1793617800.4232895,
+  "runsc_version": "runsc version release-20261026.0\nspec: 1.2.1",
+  "reset_attempts": [
+    {
+      "team": 1,
+      "cycle": 1,
+      "status": "passed"
+    },
+    {
+      "team": 2,
+      "cycle": 1,
+      "status": "passed"
+    },
+    {
+      "team": 3,
+      "cycle": 1,
+      "status": "passed"
+    },
+    {
+      "team": 1,
+      "cycle": 2,
+      "status": "passed"
+    },
+    {
+      "team": 2,
+      "cycle": 2,
+      "status": "passed"
+    },
+    {
+      "team": 3,
+      "cycle": 2,
+      "status": "passed"
+    }
+  ],
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793617861.7306523
+}

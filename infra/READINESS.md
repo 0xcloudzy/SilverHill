@@ -18,7 +18,7 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Team mapping | All 200 identities passed sequentially; revocation persisted after restart; active test peers still passed | Real external-device concurrency and WAN reconnect tests |
 | Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Final isolation including compromised-service egress, host/metadata protection and untrusted patch execution |
 | Public endpoint | Private bundles generated; no Internet ingress configured | Review endpoint and ingress rule, then real-device test |
-| Defensive access | Access prerequisites pass; reset startup comparison captures pressure at 32 slots and two successes at 64; broker ceiling corrected locally | Full corrected three-team reset/data validation; persistent bounded storage, final isolation and real-service compatibility |
+| Defensive access | Corrected SSH/gVisor pilot passes 13 checkpoints and six resets across three teams/two cycles; no cleanup errors, originals preserved | Persistent bounded storage, remaining access/isolation tests and real-service compatibility |
 | Challenges | Author handover complete; diagnostic example retained | Author supplies real services/checkers and restart-safe persistent data |
 | AWS quota | Live Sydney applied quota 32 Standard On-Demand vCPUs, 2 utilized | Instance eligibility/availability and final measured allocation |
 | Billing | Live Free plan; $120 credits; current amount due $0, estimates delayed | Recheck before launch; retain total ₹5,000 envelope |

@@ -28,4 +28,8 @@ gVisor, no network, read-only root, capabilities and source/data separation rema
 as before. Nothing has been deployed by this local change.
 
 All ten original containers remained running during the probe; cleanup reported
-no errors. Full authenticated three-team/two-cycle validation is still required.
+no errors. At that point full authenticated three-team/two-cycle validation
+remained required. The subsequent
+[corrected validation](reset-validation-20261102-1-report.json) passed all six
+resets and 13 checkpoints with no operation/cleanup errors. This verifies the
+correction in the neutral fixture; it does not establish durable event storage.

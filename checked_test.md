@@ -7,19 +7,17 @@ current event plan after comparing Kubernetes benefits, costs and migration work
 No Kubernetes cluster or related cloud spend was initiated.
 
 **Current state:** development server `silverhill-dev` is **Stopped**, confirmed
-by the organizer after the completed startup comparison on 2 November. All three
-live reports are saved locally. A failed 32-slot helper recorded 20 PID limit
-events; both 64-slot helpers passed, one using 34 slots. Another 32-slot attempt
-passed, so the old limit fails intermittently. No cleanup errors; ten original
-containers preserved. The broker's helper ceiling is corrected to 64 locally;
-full team-access validation is still pending. Organizer approved one corrected
-three-team verification on 2 November: three-minute test / ten-minute shutdown,
-manual execution on the existing host. It has not yet run.
+by the organizer after the corrected three-team validation on 2 November.
+[Downloaded report](infra/evidence/reset-validation-20261102-1-report.json):
+13 checkpoints passed, including all six source resets (three teams, two cycles).
+Starter files were restored, edits removed, per-team data retained and logs
+accessible. No operation or cleanup errors; all ten original containers preserved.
+The reset helper's finite 64-PID ceiling is now verified in this private fixture.
 
-**Next:** run the already-approved [corrected reset validation](infra/pilot/RESET_VALIDATION.md):
-two reset cycles for all three teams through real SSH/gVisor, preserving data.
-Keep AWS stopped during preparation and review; standalone helper passes alone
-do not close the full access/reset gate.
+**Next:** prepare durable, bounded source/data storage and remaining access/isolation
+tests. RAM-backed pilot storage proves container restart/reset retention only,
+not host-reboot persistence or final challenge capacity. Keep AWS stopped;
+another resource-consuming session requires a separately scoped approval.
 
 ## How this file is maintained
 
@@ -102,8 +100,8 @@ Evidence: [technical run history](tech.md), [50d final report](infra/evidence/50
 | `silverhill-rehearsal-50` | **FAILED:** checker OOM at 768 MiB; saved snapshot has 100 tasks/flags and 0 completed checks | Fresh diagnostics used a 3-GiB checker cap; D02 later passed. Old failure remains recorded. |
 | `silverhill-rehearsal-50b` | **PARTIAL:** 390/400 checks; 10 missing at a partial final round | Whole-round guard added and tested; D02 later passed with an aligned duration. |
 | `silverhill-rehearsal-50c` | **INTERRUPTED:** user-requested stop during tick 5; snapshot has 300 tasks/flags and 268 checks | Saved and stopped; not called a completed rehearsal. |
-| First access pilot, 2 November | **FAILED:** seven checkpoints passed; team 2 reset helper exited 2 | Cause truncated from stderr. A08 below remains unchecked; no successful retry. |
-| Reset diagnostic `20261102-1` | **FAILED:** seven checkpoints passed; all three resets failed in cycle 1 (exit 2, then two startup EOF / exit 125 errors) | Full SSH errors saved; second cycle skipped. Helpers' own resource state still needed. |
+| First access pilot, 2 November | **FAILED:** seven checkpoints passed; team 2 reset helper exited 2 | Cause truncated from stderr. Preserved historical failure; corrected validation later passed A08/A16. |
+| Reset diagnostic `20261102-1` | **FAILED:** seven checkpoints passed; all three resets failed in cycle 1 (exit 2, then two startup EOF / exit 125 errors) | Full SSH errors saved; second cycle skipped. Subsequent PID probe and corrected validation are recorded below. |
 
 Historical failure records are not requests to rerun obsolete projects.
 
@@ -132,6 +130,8 @@ are recorded there and/or retained on the stopped host; not all are downloaded.
   organizer again confirmed Stopped; cleanup reported no errors.
   Startup-comparison report is also downloaded; ten originals preserved, no
   cleanup errors, and organizer confirms Stopped after that session.
+  Corrected validation: report downloaded, six resets passed, no cleanup errors,
+  ten originals preserved; organizer again confirms Stopped.
 - [ ] R08 — **PENDING:** restore the complete final deployment onto a fresh host,
   including final images, challenge data, game state and participant routing.
 - [ ] R09 — **PENDING:** final-deployment recovery/failover with measured downtime,
@@ -239,16 +239,14 @@ storage was 64 MiB RAM. Production accounts/keys have not been distributed.
   `/etc` in the app root. This is a narrow functional check, not escape certification.
 - [x] A06 — All three teams retain distinct source/data markers after own-service restart.
 - [x] A07 — Immediate repeat restart is refused by the cooldown.
-- [ ] A08 — **FAILED / NEXT:** source reset restores starter, removes edits,
-  retains application data and permits logs for **all three teams**. First run
-  stopped at team 2: reset helper exit 2. Root cause is unknown because the runner
-  kept only the final 500 stderr characters. The local reporting fix is not a reset fix.
-  Second run: all three failed in cycle 1; team 1 helper exit 2, teams 2/3 gVisor
-  startup EOF / exit 125. Full cause is still unconfirmed.
-- [ ] A09 — **PENDING:** capture the complete reset failure in a fresh approved
-  diagnostic, fix the confirmed cause, then pass A08 without weakening isolation.
-  PID exhaustion is now observed in a failing standalone helper; correction to
-  64 is local only. Full access/data validation is still pending.
+- [x] A08 — Corrected three-team validation, 2 November: all six source resets
+  restored the HTTP starter, removed edits, retained each team's application data
+  and allowed logs. Evidence: [report](infra/evidence/reset-validation-20261102-1-report.json).
+  This uses a neutral fixture and RAM storage, not real-service/reboot persistence.
+- [x] A09 — Complete diagnostic errors and standalone PID counters captured;
+  observed PID pressure justified helper ceiling 32 → 64. Corrected broker passed
+  A08 with the same isolation settings. This does not prove every earlier EOF had
+  that cause; prior failed reports and the mixed comparison finding are retained.
 - [ ] A10 — **PENDING:** end-to-end SSH forwarding/tunnel rejection and allowed
   interactive terminal behaviour; effective config checking alone is insufficient.
 - [ ] A11 — **PENDING:** runtime/ownership/mount/policy refusal tests against actual
@@ -266,10 +264,11 @@ storage was 64 MiB RAM. Production accounts/keys have not been distributed.
   diagnostic experiment, not all four reset outcomes or the full team workflow.
   Evidence: [report](infra/evidence/reset-startup-20261102-1-report.json),
   [interpretation](infra/evidence/reset-startup-20261102-1-analysis.md).
-- [ ] A16 — **PENDING / PREPARED:** full corrected-broker validation, three teams
-  × two source-reset cycles, HTTP starter restored and per-team data retained.
-  Organizer approved one three-minute test / ten-minute shutdown session on
-  2 November; runtime result remains pending.
+- [x] A16 — Full corrected-broker validation passed, 2 November: three teams ×
+  two reset cycles through authenticated SSH/gVisor; 13 checkpoints, no operation
+  or cleanup errors, ten original containers preserved. Organizer downloaded the
+  report and confirmed EC2 Stopped. One approved session completed; no repeat
+  or timer extension is authorized by that approval.
 
 ## 7. Final challenges, storage and event-scale rehearsal
 
@@ -367,3 +366,9 @@ The operator is not authoring the real challenges under the current agreement.
 - 2 November, repository checkpoint: seven implementation stages pushed individually;
   local/remote baseline verified. Twenty-two local tests passed in the clean checkout.
   Private operational workspace and backups retained separately; no cloud test run.
+
+- 2 November, corrected validation completed: inspected
+  `infra/evidence/reset-validation-20261102-1-report.json`; all 13 checkpoints and
+  six resets passed, with no operation/cleanup errors and ten originals preserved.
+  Organizer confirms AWS Stopped. A08/A09/A16 closed within the fixture scope;
+  persistent storage, remaining isolation and real event capacity stay open.

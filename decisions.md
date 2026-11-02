@@ -2,9 +2,10 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Current work state:** EC2 is stopped. The helper PID ceiling is corrected locally
-to 64 after measured startup pressure; the approved three-team/two-cycle runtime
-verification is next (three-minute test, ten-minute shutdown, organizer-operated).
+**Current work state:** organizer confirms EC2 Stopped after the completed
+corrected three-team validation. All six resets and 13 checkpoints passed with
+no operation/cleanup errors; ten original containers were preserved. The finite
+64-PID helper ceiling is verified in this neutral, RAM-backed fixture.
 Twenty-two local tests pass. Deployment uses Compose per host; no Kubernetes/EKS
 cluster is planned. Real challenges, final isolation/storage/networking and the
 full event rehearsal remain pending. Ask before further resource-heavy sessions,
@@ -21,6 +22,16 @@ This is the current decision record. Read [tech.md](tech.md) for components, fil
 The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
 
 ## How to maintain this record
+
+**Corrected validation completed, 2 November:**
+[report](infra/evidence/reset-validation-20261102-1-report.json) records all six
+resets across three teams/two cycles passing, starter restored, edits removed,
+data retained and logs accessible. All 13 checkpoints passed; no operation/cleanup
+errors, ten original containers preserved. Organizer saved the report and confirms
+Stopped. A08/A09/A16 are closed within this scope; prior failures remain history.
+Next: bounded durable storage and remaining isolation/access gates. No new AWS
+session, runtime extension or repeat is authorized by the completed approval.
+
 
 **AWS envelope refreshed, 2 November:** public AWS Sydney Linux rates confirm
 m7i-flex.large USD 0.1197/hour and m7i.xlarge USD 0.252/hour. Proposed four-host
@@ -92,8 +103,8 @@ keep the original failure/report and do not treat diagnostics as a reset fix.
 
 Maintain [checked_test.md](checked_test.md), requested by the organizer, as the
 living test checklist. Update results/evidence after each run; distinguish local
-checks, historical failures and live readiness gates. Current next test is the
-failed three-team source reset with full error capture; AWS remains stopped.
+checks, historical failures and live readiness gates. Current next work is durable
+storage and remaining isolation/access tests; AWS remains stopped.
 
 When a new decision is made, record its status, reason, tradeoffs and what would make us reconsider it. Update an existing entry when refining the same choice. Preserve superseded choices as history instead of silently rewriting them as though they never happened. Update tech.md in the same work session when files, components, commands or validation change. Never copy passwords, private keys, flag secrets or live flag values into either document.
 

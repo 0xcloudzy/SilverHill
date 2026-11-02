@@ -9,8 +9,8 @@ The event is planned for approximately **70 teams and 144 participants**.
 
 **Status: under development.** A short 50-team synthetic rehearsal passed; final
 challenge capacity and a complete five-hour event have not been validated.
-The reset helper's PID ceiling has been corrected locally after measured startup
-pressure, and the complete three-team validation remains pending.
+The corrected reset helper passed all six resets across three teams and two
+cycles. Durable storage, remaining isolation and real-service validation are open.
 
 ## Components
 
@@ -33,7 +33,8 @@ by challenge authors. The bundled Practice Store and HTTP fixture are diagnostic
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
-| Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; full corrected access test pending |
+| Corrected source reset | Six of six resets passed; data and logs retained | Three teams × two cycles; RAM storage, neutral fixture |
+| Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; earlier failures retained |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
 See [test results](docs/test_results.md), the living [checklist](checked_test.md)

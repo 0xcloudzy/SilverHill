@@ -1,6 +1,6 @@
 # Team-container preparation
 
-Local implementation only. No AWS instance, Docker daemon, SSH account, runtime or public endpoint has been changed by this phase. The author still supplies real challenges/checkers; `pilot/` is a neutral static-file fixture using the already-saved app image.
+Local generators prepare the event deployment; a disposable three-team SSH/gVisor pilot has now passed. Temporary pilot accounts, keys, containers and RAM storage were cleaned up; the organizer confirms EC2 Stopped. Final participant enrollment and production deployment remain open. The author still supplies real challenges/checkers; `pilot/` is a neutral static-file fixture using the already-saved app image.
 
 ## Enrollment
 
@@ -47,30 +47,27 @@ ssh silverhill-team070@ACCESS_HOST reset-source notes
 
 Generated policies start with `participant_access_enabled: false`. Do not enable them or distribute keys until the pilot and remaining isolation/storage/network gates pass. Files in `templates/sshd-team-access.conf` and `sudoers-team-access` are review templates, not installed configuration. The production paths `/opt/silverhill` and `/etc/ssh/silverhill` must be root-owned/non-writable by teams. Validate effective SSH configuration and sudoers before use. Individual members can have separate public keys authorized to their team account; the keys and accounts have not been created or enrolled here.
 
-## Approved pilot needed next
+## Completed private pilot and remaining gates
 
-**First live result, 2 November:** organizer-run pilot failed during team 2 source
-reset after seven successful checkpoints. Cleanup reported no errors and preserved
-ten original containers. gVisor was installed successfully. Source reset remains
-an open gate; the underlying error was truncated in the first runner report.
-Local diagnostic reporting is corrected, but no retry is authorized or completed.
+The [corrected reset validation](pilot/RESET_VALIDATION.md) passed 13 checkpoints
+and all six resets on 2 November: three authenticated teams, two cycles, real
+SSH/gVisor, starter restored, source edits removed, data retained and logs working.
+[Report](evidence/reset-validation-20261102-1-report.json): no operation/cleanup
+errors; ten original containers preserved. Organizer copied the report and
+confirmed EC2 Stopped. Earlier failed diagnostics and the PID comparison remain
+recorded in the root checklist; they led to the finite helper ceiling of 64.
 
-**Follow-up preparation:** organizer subsequently agreed to proceed with the
-[focused reset diagnostic](pilot/RESET_DIAGNOSTIC.md). The fresh package preserves
-old evidence, requires installed runsc without Docker changes, and records each
-team/cycle plus full bounded errors. Nineteen offline tests pass. It has not yet
-been executed remotely; the organizer will start/run/stop the existing host with
-a 15-minute shutdown deadline and six-minute command limit.
+The fixture used 64 MiB temporary RAM storage and a loopback-only SSH listener.
+This verifies retention across container restart/reset, not persistent disk quotas,
+host-reboot recovery or real challenge/checker compatibility. Final accounts and
+keys have not been enrolled. Remaining gates include durable bounded storage,
+actual SSH forwarding/terminal tests, fail-closed unsafe-container tests,
+interrupted helper cleanup, final routing and compromised-service egress limits.
 
-The organizer has chosen to operate AWS and run commands themselves. Follow the
-[manual pilot steps](pilot/MANUAL_PILOT.md); the new runner and source-only bundle
-are local preparation, not evidence of an executed deployment. No live pilot has
-been completed. The runner uses 64 MiB temporary RAM storage to check retention
-across container restart/reset; persistent disk/reboot behaviour remains pending.
-
-The prepared three-team fixture is under `pilot/`. Its test would cover real gVisor startup, authenticated SSH-to-container routing, attempted cross-team access, shell UID, source editing, own-service restart, persistent-data retention, reset-source, and cleanup. It must not be treated as a real challenge/checker test.
-
-This requires permission to use/start the existing EC2 instance, install the official gVisor runtime (Docker may need a restart), provision bounded test storage and temporary test accounts, and run a short private pilot. Use a dedicated loopback-only SSH listener; no public port or cloud ingress rule is required. Stop test resources afterward; if the instance was initially stopped, return it to that state. No extra EC2 instance or billing upgrade is part of this pilot.
+The organizer operates AWS and runs remote commands. A further resource-consuming
+session needs separate scoped approval; the completed session does not authorize
+repeats, timer extensions, new instances or billing changes. Keep AWS stopped
+while preparing the next reviewable test.
 
 ## Local validation
 

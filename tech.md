@@ -10,6 +10,18 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Corrected validation completed, 2 November:**
+`infra/evidence/reset-validation-20261102-1-report.json` passes 13 checkpoints and
+all six resets (three teams × two cycles) through authenticated SSH/gVisor.
+Starter restored, edits removed, each data marker retained, logs accessible.
+No operation/cleanup errors; ten original containers preserved. Organizer copied
+the report and confirms EC2 Stopped. A08/A09/A16 are closed for the neutral fixture.
+The 64-PID helper correction is now exercised end to end. Temporary 64 MiB RAM
+storage does not prove disk quotas or host-reboot persistence; durable storage,
+remaining isolation and final challenge capacity are next gates. The completed
+approval does not authorize another AWS session.
+
+
 **Public price/budget check, 2 November:** selected AWS rate codes are saved in
 `infra/evidence/aws-price-check-20261102.json`; model assumptions/results are in
 `docs/aws_budget.md`. Illustrative fleet compute+four IPv4 addresses USD 0.8957/h;
@@ -26,10 +38,11 @@ no Kubernetes implementation or new cloud activity occurred.
 Kubernetes/EKS/Swarm are outside the current plan. Fixed placement, team access,
 backup and monitoring use the repository tools. Cross-host routing, storage
 durability and host-loss recovery remain open gates, not automatic Compose features.
-The next cloud action is the already-approved corrected reset validation;
-no new cloud run has occurred while preparing repository/docs updates.
+The corrected reset validation is complete; its result above supersedes the
+historical preparation and failed-run snapshots below. Another cloud session
+requires a separate scoped approval.
 
-**Latest actual result and local correction, 2 November:** saved
+**Earlier startup comparison and local correction, 2 November:** saved
 `infra/evidence/reset-startup-20261102-1-report.json` records a helper failure at
 32 PID slots with 20 limit events; both 64-slot cases restore source successfully,
 one observing 34 slots. Final 32-slot case passes. This identifies an insufficient
@@ -42,7 +55,7 @@ Fresh `--reset-validation` state/bundle/report names support two reset cycles fo
 three teams. Not yet deployed/run. Organizer confirms EC2 Stopped after successful
 probe cleanup/report download; ten original containers preserved.
 
-**Latest actual result, 2 November:** local second-diagnostic report
+**Earlier second diagnostic, 2 November:** local second-diagnostic report
 `infra/evidence/reset-diagnostic-20261102-1-report.json` shows seven prerequisites
 passed, all three reset attempts failed in cycle 1, second cycle skipped. Helper
 exit codes: team 1 = 2; teams 2/3 = 125 with gVisor StartRoot EOF. Application-state

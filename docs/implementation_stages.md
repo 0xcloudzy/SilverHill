@@ -13,8 +13,10 @@ stage 7 applies the actual one-line PID-limit correction.
 6. Access-pilot failures and the controlled helper-startup comparison.
 7. Reset-helper PID correction, regression suite and current project/test records.
 
-The full three-team validation of the correction remains pending. No cloud
-resources were started by the repository import.
+At the initial import, full three-team validation was pending. No cloud
+resources were started by the repository import. A later organizer-run validation
+passed all six resets and 13 checkpoints; see the
+[report](../infra/evidence/reset-validation-20261102-1-report.json).
 
 A following documentation checkpoint records verification of the published
 seven-stage import. It does not add runtime validation or change application code.

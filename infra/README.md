@@ -2,7 +2,7 @@
 
 This directory continues the AWS/FAUST work. Challenge authoring is intentionally outside this implementation; see [handover.md](../handover.md).
 
-**New local preparation:** [team-container setup and access](WORKSPACES.md) covers the 70-team registration update. Diagnostic generators now accept up to 80 teams; VPN enrollment supports actual per-team counts of 1..6 devices. Real three-team access diagnostics passed login/edit/restart boundaries but failed source reset. A measured helper PID-limit correction is local and awaits full validation; see the root checklist.
+**New local preparation:** [team-container setup and access](WORKSPACES.md) covers the 70-team registration update. Diagnostic generators now accept up to 80 teams; VPN enrollment supports actual per-team counts of 1..6 devices. After the earlier failed diagnostics and measured helper PID-limit correction, the corrected three-team SSH/gVisor pilot passed all six source resets and 13 checkpoints. Durable storage and remaining isolation gates stay open; see the root checklist.
 
 The generated deployment is an **isolated diagnostic rehearsal**, not the final multi-host event. It uses the already-tested, pinned FAUST image and its upstream Practice Store example. No cloud fleet is purchased by these tools. It never resets `silverhill-dev`.
 

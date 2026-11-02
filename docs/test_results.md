@@ -34,8 +34,14 @@ A successful 64-slot helper used 34 slots. The raw automated finding is mixed;
 the observed limit pressure supports correcting the helper ceiling locally to 64.
 See the [interpretation](../infra/evidence/reset-startup-20261102-1-analysis.md).
 
-The local broker has that correction. The authenticated three-team/two-cycle
-validation is prepared but has not run. Keep the corresponding checklist gates open.
+The [corrected validation](../infra/evidence/reset-validation-20261102-1-report.json)
+passed all 13 checkpoints and all six resets: three authenticated teams, two cycles,
+real SSH and gVisor. Each restored the HTTP starter, removed source edits, retained
+its data marker and allowed logs. No operation or cleanup errors were recorded;
+all ten original running containers were preserved. The organizer copied the
+report and confirmed EC2 Stopped. This completes checklist A08/A09/A16 within the
+neutral fixture scope. Its 64 MiB RAM storage does not establish host-reboot
+persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
