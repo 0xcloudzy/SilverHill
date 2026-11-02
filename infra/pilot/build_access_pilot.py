@@ -1,0 +1,52 @@
+"""Build a source-only manual pilot bundle. No networking, keys, Docker or AWS calls."""
+import hashlib
+import io
+import json
+import tarfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def build(reset_diagnostic=False, reset_validation=False):
+    if reset_diagnostic and reset_validation:
+        raise ValueError('Choose only one pilot mode')
+    sources = {name: HERE/'prepared'/name for name in
+               ['compose.yaml', 'access-policy.json', 'team_access.py', 'ssh_gate.py', 'reset_source.py']}
+    sources.update({'run_access_pilot.py': HERE/'run_access_pilot.py',
+                    'index.html': HERE/'release/index.html',
+                    'sshd-team-access.conf': HERE.parent/'templates/sshd-team-access.conf',
+                    'sudoers-team-access': HERE.parent/'templates/sudoers-team-access'})
+    # Always package current reviewed scripts, not potentially stale prepared copies.
+    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py']:
+        sources[name] = HERE.parent/name
+    files = {}
+    for name, path in sources.items():
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f'Invalid bundle input: {name}')
+        files[name] = path.read_text(encoding='utf-8-sig').replace('\r\n', '\n').encode()
+    manifest = {name: hashlib.sha256(content).hexdigest() for name, content in files.items()}
+    files['manifest.json'] = (json.dumps(manifest, indent=2)+'\n').encode()
+    prefix = ('silverhill-reset-validation-20261102-1' if reset_validation else
+              'silverhill-reset-diagnostic-20261102-1' if reset_diagnostic else 'silverhill-access-pilot')
+    output = HERE/(prefix+'.tar.gz')
+    if (reset_diagnostic or reset_validation) and output.exists():
+        raise FileExistsError('Preserve the prepared diagnostic; use a reviewed fresh run rather than overwriting it')
+    with tarfile.open(output, 'w:gz', format=tarfile.USTAR_FORMAT) as archive:
+        for name, content in files.items():
+            member = tarfile.TarInfo(prefix+'/'+name)
+            member.size = len(content)
+            member.mode = 0o644
+            archive.addfile(member, io.BytesIO(content))
+    print(json.dumps({'bundle': str(output), 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
+                      'files': len(files), 'started': False}))
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--reset-diagnostic', action='store_true')
+    mode.add_argument('--reset-validation', action='store_true')
+    args = parser.parse_args()
+    build(reset_diagnostic=args.reset_diagnostic,reset_validation=args.reset_validation)

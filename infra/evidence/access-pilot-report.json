@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "checks": [
+    "gVisor registered on the host",
+    "three bounded non-root containers started with runsc",
+    "all three authenticated team accounts reach only their assigned broker target at UID 1000",
+    "cross-team target, command injection, team override and SFTP requests rejected",
+    "team source/data writes work; host path, Docker socket and root filesystem are unavailable",
+    "each team retains its own source and data after restart",
+    "repeated restart is rate-limited"
+  ],
+  "failures": [
+    "RuntimeError: SSH operation had unexpected result: team 2, reset-source probe: '--security-opt', 'no-new-privileges:true', '--memory', '128m', '--cpus', '0.25', '--pids-limit', '32', '--mount', 'type=volume,src=silverhill-team002-probe-source,dst=/workspace', '--mount', 'type=bind,src=/opt/silverhill/releases/probe,dst=/seed,readonly', '--mount', 'type=bind,src=/opt/silverhill/reset_source.py,dst=/reset_source.py,readonly', 'sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4', 'python', '-I', '-B', '/reset_source.py']' returned non-zero exit status 2.\n"
+  ],
+  "cleanup_errors": [],
+  "storage": "64 MiB RAM; container restart/reset only, not server-reboot persistence",
+  "original_running_containers": 10,
+  "started_unix": 1793610364.55051,
+  "runsc_version": "runsc version release-20261026.0\nspec: 1.2.1",
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793610418.7942197
+}
