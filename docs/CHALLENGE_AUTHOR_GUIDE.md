@@ -315,4 +315,3 @@ This guide was checked against SilverHill's workspace generator, access broker, 
 - Pinned flag-ID publication: https://github.com/fausecteam/ctf-gameserver/blob/4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39/src/ctf_gameserver/web/scoring/views.py
 - gVisor application compatibility: https://gvisor.dev/docs/user_guide/compatibility/
 - Docker volume/mount behaviour: https://docs.docker.com/engine/storage/volumes/
-

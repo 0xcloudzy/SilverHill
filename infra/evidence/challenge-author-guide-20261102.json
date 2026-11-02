@@ -3,7 +3,7 @@
   "guide_version": "1.0",
   "pages": 9,
   "pdf_sha256": "c577d6de01ebd972448245aeda7cc26bd9efd93f6d09b9096a95b85847d2babe",
-  "source_sha256": "2e3cab49c67e254240901d0daf69263131b1d1f4ec7b515a34bc42e2eb656a8f",
+  "source_sha256": "67a57de03c940156970527271421523dabbb5959c360c9b0f02805ec388faabb",
   "faust_revision": "4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39",
   "checks": [
     "Current workspace/access/reset/storage contract inspected",
