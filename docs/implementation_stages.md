@@ -15,3 +15,6 @@ stage 7 applies the actual one-line PID-limit correction.
 
 The full three-team validation of the correction remains pending. No cloud
 resources were started by the repository import.
+
+A following documentation checkpoint records verification of the published
+seven-stage import. It does not add runtime validation or change application code.

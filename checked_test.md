@@ -324,8 +324,11 @@ The operator is not authoring the real challenges under the current agreement.
 - [x] G02 — Configured author/committer and initial staged commits use `0xcloudzy`.
 - [x] G03 — All 22 local tests pass from the clean repository checkout.
 - [x] G04 — Relative documentation links resolve; staged import passes whitespace checks.
-- [ ] G05 — Publish the staged import and verify the remote branch, final author/
-  committer metadata, exclusions and clean working tree.
+- [x] G05 — Initial seven-stage import published to `0xcloudzy/SilverHill`;
+  remote `main` matched `0d34f68c0738b0ffdaaea5e0d12bb1638567f77e`. Author and
+  committer verified as `0xcloudzy`; 75 historical text blobs reviewed with no
+  credential/reference pattern findings; excluded-path checks and clean tree passed.
+  This checkpoint records that verified import before its documentation commit.
 
 ## Evidence and update log
 
@@ -352,3 +355,7 @@ The operator is not authoring the real challenges under the current agreement.
 - Local correction: trusted reset-helper PID limit 32 → 64. Twenty-two offline
   tests pass. Fresh full-access validation package prepared, not run or approved.
   A08/A09/A16 remain open; no further cloud action performed.
+
+- 2 November, repository checkpoint: seven implementation stages pushed individually;
+  local/remote baseline verified. Twenty-two local tests passed in the clean checkout.
+  Private operational workspace and backups retained separately; no cloud test run.
