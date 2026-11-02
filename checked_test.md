@@ -12,7 +12,7 @@ full team-access validation is still pending. Organizer approved one corrected
 three-team verification on 2 November: three-minute test / ten-minute shutdown,
 manual execution on the existing host. It has not yet run.
 
-**Next:** after approval, run the prepared [corrected reset validation](infra/pilot/RESET_VALIDATION.md):
+**Next:** run the already-approved [corrected reset validation](infra/pilot/RESET_VALIDATION.md):
 two reset cycles for all three teams through real SSH/gVisor, preserving data.
 Keep AWS stopped during preparation and review; standalone helper passes alone
 do not close the full access/reset gate.

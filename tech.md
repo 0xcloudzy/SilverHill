@@ -10,6 +10,13 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Orchestration, 2 November:** Docker Compose manages containers on each host;
+Kubernetes/EKS/Swarm are outside the current plan. Fixed placement, team access,
+backup and monitoring use the repository tools. Cross-host routing, storage
+durability and host-loss recovery remain open gates, not automatic Compose features.
+The next cloud action is the already-approved corrected reset validation;
+no new cloud run has occurred while preparing repository/docs updates.
+
 **Latest actual result and local correction, 2 November:** saved
 `infra/evidence/reset-startup-20261102-1-report.json` records a helper failure at
 32 PID slots with 20 limit events; both 64-slot cases restore source successfully,

@@ -1,4 +1,4 @@
-# Corrected reset validation — prepared, awaiting resource approval
+# Corrected reset validation — approved, execution pending
 
 The startup probe captured PID ceiling pressure: a failed 32-slot helper recorded
 20 limit events. Both 64-slot cases passed; one used 34 slots. Another 32-slot
@@ -20,9 +20,10 @@ It does not overwrite any prior experiment. It uses the already-installed runtim
 with no package changes, Docker restart, public listener, new instance or billing
 upgrade. Temporary storage is 64 MiB RAM; it does not prove disk/reboot durability.
 
-Proposed bound: **three-minute command, ten-minute shutdown timer**. The organizer
+Approved bound: **three-minute command, ten-minute shutdown timer**. The organizer
 starts/runs/stops the existing Sydney server and copies the report before shutdown.
-Approval is required before this next AWS session. Prior probe approval is spent.
+The organizer approved this single session on 2 November. No repeat or timer
+extension is authorized. No runtime result has been recorded yet.
 
 Local preparation:
 

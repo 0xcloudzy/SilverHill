@@ -30,6 +30,19 @@ two-host challenge layout and separate control/VPN roles remain unprovisioned.
 
 ## Current boundaries
 
+Container orchestration uses **Docker Compose per host**. Kubernetes/EKS and
+Swarm are not part of the current deployment plan. Organizer tools handle fixed
+team placement, restricted operations, monitoring and backups. Compose restart
+policies can restart a container on its current host; they do not provide automatic
+cross-host scheduling or data failover. Multi-host routing and host-loss recovery
+remain explicit implementation/test gates.
+
+Revisit a cluster orchestrator only for a demonstrated requirement such as
+automatic placement/recovery across a larger fleet, with an approved operational
+and resource budget. Team count alone does not establish that requirement.
+
+Reference: [Compose deployment model](https://docs.docker.com/compose/how-tos/production/).
+
 Completed tests include small private WireGuard integration and synthetic engine
 rehearsals. Public VPN onboarding, final multi-host routing, hostile-service
 egress restrictions, persistent per-team disk quotas and a five-hour rehearsal

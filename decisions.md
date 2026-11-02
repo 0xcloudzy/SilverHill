@@ -2,7 +2,13 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Current work state:** the approved 12-minute diagnostic completed: 300/300 successful checks across 50 teams, zero missing results, zero checker restart/OOM. Temporary test containers are stopped; original demo and shutdown timer preserved. Ask before further resource-heavy tests, new paid resources, runtime extensions or billing changes. Real challenges, defensive access, external/venue connectivity and the full rehearsal remain pending.
+**Current work state:** EC2 is stopped. The helper PID ceiling is corrected locally
+to 64 after measured startup pressure; the approved three-team/two-cycle runtime
+verification is next (three-minute test, ten-minute shutdown, organizer-operated).
+Twenty-two local tests pass. Deployment uses Compose per host; no Kubernetes/EKS
+cluster is planned. Real challenges, final isolation/storage/networking and the
+full event rehearsal remain pending. Ask before further resource-heavy sessions,
+new paid resources, runtime extensions or billing changes.
 
 **Overnight pause, requested 2 November:** continue tomorrow. AWS console showed `silverhill-dev` stopped at the pause check; do not start it for cleanup. Local 80-team/variable-device/container-access preparation is saved and its 13 offline tests passed. The proposed up-to-20-minute gVisor/SSH pilot has NOT been approved or executed. Request approval before that resource-consuming step; retain the disk, source and private backups.
 
@@ -15,6 +21,13 @@ This is the current decision record. Read [tech.md](tech.md) for components, fil
 The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
 
 ## How to maintain this record
+
+**Orchestration clarification, 2 November:** use Docker Compose per host with
+fixed team/service placement and existing organizer tools. No Kubernetes/EKS or
+Swarm rollout. Compose provides local container lifecycle, not automatic cross-host
+failover; final routing, storage limits and host recovery must be implemented and
+tested explicitly. Reconsider orchestration only for a demonstrated requirement
+and an approved operational/resource budget.
 
 **Corrected-broker validation approved, 2 November:** organizer agreed to one
 three-team/two-reset-cycle verification using the existing instance, with a
