@@ -28,8 +28,8 @@ have passed; final isolation, real-service storage/recovery and scale remain ope
 FAUST supplies the game engine; real event services/checkers are provided separately
 by challenge authors. The bundled Practice Store and HTTP fixture are diagnostics.
 
-Authors: start with the self-contained [Challenge Author Guide](docs/CHALLENGE_AUTHOR_GUIDE.md)
-or its [shareable PDF](output/pdf/SilverHill_Challenge_Author_Guide.pdf) for the runtime,
+Authors: start with the self-contained [Challenge Author Guide](challenges/CHALLENGE_AUTHOR_GUIDE.md)
+or its [shareable PDF](challenges/SilverHill_Challenge_Author_Guide.pdf) for the runtime,
 network/storage contract, checker API, packaging examples and acceptance checklist.
 
 ## What has been verified

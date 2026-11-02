@@ -13,8 +13,8 @@ from reportlab.platypus import (Flowable, KeepTogether, Paragraph, Preformatted,
                                SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'docs/CHALLENGE_AUTHOR_GUIDE.md'
-OUTPUT = ROOT / 'output/pdf/SilverHill_Challenge_Author_Guide.pdf'
+SOURCE = ROOT / 'challenges/CHALLENGE_AUTHOR_GUIDE.md'
+OUTPUT = ROOT / 'challenges/SilverHill_Challenge_Author_Guide.pdf'
 INK = colors.HexColor('#183049')
 TEAL = colors.HexColor('#087f8c')
 MUTED = colors.HexColor('#526274')

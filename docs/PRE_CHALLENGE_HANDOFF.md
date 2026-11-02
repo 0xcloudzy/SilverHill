@@ -22,7 +22,7 @@ integration. The final event deployment is not certified yet.
 
 ## Challenge authors can start with
 
-The [author guide](CHALLENGE_AUTHOR_GUIDE.md) remains the packaging contract:
+The [author guide](../challenges/CHALLENGE_AUTHOR_GUIDE.md) remains the packaging contract:
 one self-contained non-root TCP service, editable `/workspace`, durable `/data`,
 read-only image root and an offline patching path. Supply a real legitimate API,
 repairable flaw, intended exploit/reference patch, checker and measured resources.

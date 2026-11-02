@@ -1,5 +1,9 @@
 # SilverHill decision log
 
+**Author guide location, 3 November 2026:** moved the Markdown guide and its
+shareable PDF into `challenges/`. Updated referring links and PDF builder paths;
+file contents are unchanged. No infrastructure runtime changes.
+
 Last updated: 2 November 2026 (IST).
 
 **Latest pre-challenge checkpoint, 2 November:** 85 local tests pass. Explicit
@@ -102,7 +106,7 @@ the author guide has been forwarded; actual challenge deliveries remain pending.
 
 **Author-facing compatibility contract, 2 November:** organizer requested a file
 to forward to challenge authors before further infrastructure work. Added
-`docs/CHALLENGE_AUTHOR_GUIDE.md` and a nine-page PDF with target connections,
+`challenges/CHALLENGE_AUTHOR_GUIDE.md` and a nine-page PDF with target connections,
 current one-container/one-port model, application UID 1000, separate editable source
 and persistent data, gVisor/limits, fair repair/checker requirements, pinned FAUST
 API, release packaging and measured-resource/acceptance handoff. Exact ports and

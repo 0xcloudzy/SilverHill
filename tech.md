@@ -1,5 +1,9 @@
 # SilverHill technical reference
 
+**Author guide location, 3 November 2026:** moved the Markdown guide and its
+shareable PDF into `challenges/`. Updated referring links and PDF builder paths;
+file contents are unchanged. No infrastructure runtime changes.
+
 Last updated: 2 November 2026 (IST). Current decision rationale: [decisions.md](decisions.md).
 
 **Latest pre-challenge checkpoint, 2 November:** 85 local tests pass. Explicit
@@ -118,8 +122,8 @@ S14 closes within the neutral loopback fixture; actual reboot and full event
 integration remain open. Local suite now passes 43 tests. The organizer confirms
 the author guide has been forwarded; actual challenge deliveries remain pending.
 
-**Author contract prepared, 2 November:** `docs/CHALLENGE_AUTHOR_GUIDE.md` and
-`output/pdf/SilverHill_Challenge_Author_Guide.pdf` describe the source/data/runtime,
+**Author contract prepared, 2 November:** `challenges/CHALLENGE_AUTHOR_GUIDE.md` and
+`challenges/SilverHill_Challenge_Author_Guide.pdf` describe the source/data/runtime,
 network, checker and delivery interfaces. `docs/build_challenge_author_guide.py`
 renders the same Markdown into a nine-page PDF with a vector connection diagram.
 Checked current generator schemas and FAUST revision

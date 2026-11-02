@@ -49,7 +49,7 @@ EC2 Stopped independently verified. Reports and checksums are retained in
 [boot/DNS analysis](infra/evidence/guarded-boot-dns-20261102-analysis.md) and
 [protocol analysis](infra/evidence/prechallenge-batch-20261102-analysis.md).
 
-**Next:** start real challenge work under the [author contract](docs/CHALLENGE_AUTHOR_GUIDE.md)
+**Next:** start real challenge work under the [author contract](challenges/CHALLENGE_AUTHOR_GUIDE.md)
 and [current integration handoff](docs/PRE_CHALLENGE_HANDOFF.md). Actual participant
 devices/roster, final checker/multi-host routes, real-service compatibility and
 recovery, final scale/full duration, venue and billing remain open.
@@ -497,8 +497,8 @@ The operator is not authoring the real challenges under the current agreement.
   checksums verified locally. Account estimate refreshed privately; final billed
   usage and institution invoice details remain pending. Author integration next.
 
-- 2 November, author handoff: [author guide](docs/CHALLENGE_AUTHOR_GUIDE.md) and
-  [PDF](output/pdf/SilverHill_Challenge_Author_Guide.pdf) prepared against the current
+- 2 November, author handoff: [author guide](challenges/CHALLENGE_AUTHOR_GUIDE.md) and
+  [PDF](challenges/SilverHill_Challenge_Author_Guide.pdf) prepared against the current
   generator/access/storage code and pinned FAUST source. All nine PDF pages rendered
   and visually reviewed; text bounds, JSON/Python snippets and manifest-parser
   compatibility checked. Examples are illustrations, not deployed challenges.
