@@ -1,0 +1,354 @@
+# SilverHill test checklist
+
+Last updated: **2 November 2026, IST**.
+
+**Current state:** development server `silverhill-dev` is **Stopped**, confirmed
+by the organizer after the completed startup comparison on 2 November. All three
+live reports are saved locally. A failed 32-slot helper recorded 20 PID limit
+events; both 64-slot helpers passed, one using 34 slots. Another 32-slot attempt
+passed, so the old limit fails intermittently. No cleanup errors; ten original
+containers preserved. The broker's helper ceiling is corrected to 64 locally;
+full team-access validation is still pending. Organizer approved one corrected
+three-team verification on 2 November: three-minute test / ten-minute shutdown,
+manual execution on the existing host. It has not yet run.
+
+**Next:** after approval, run the prepared [corrected reset validation](infra/pilot/RESET_VALIDATION.md):
+two reset cycles for all three teams through real SSH/gVisor, preserving data.
+Keep AWS stopped during preparation and review; standalone helper passes alone
+do not close the full access/reset gate.
+
+## How this file is maintained
+
+- `[x]` means the stated test passed **within the scope written beside it**.
+- `[ ]` means failed, partial or not yet verified. Labels distinguish these cases.
+- Local/mocked checks, source inspection and real server tests are separate.
+  A checked diagnostic does not certify the final event.
+- After each run, update its checkbox, date, result, scope and evidence. Keep the
+  failure history even after a later fix passes. Update `decisions.md` and `tech.md`
+  alongside meaningful changes. Do not tick an item merely because code exists.
+- Prefer evidence already saved over repeating a test. Obtain permission before
+  using cloud resources, heavy tests or extending runtime. The organizer currently
+  runs AWS actions and remote commands themselves.
+- Keep keys, passwords, flags and private configuration out of this file. Link
+  redacted reports; retain sensitive backups outside the shared workspace.
+- This is a manual project checklist, not an automatic/background test service.
+
+## 1. Original deployment and game flow
+
+Evidence: [technical validation record](tech.md), earlier organizer-supplied
+execution/browser results, October to 2 November. These are historical passes;
+they must be repeated where required against the final event deployment.
+
+- [x] E01 — Docker installation and `hello-world` on AWS.
+- [x] E02 — Verify the original backup's six checksums locally and after upload.
+- [x] E03 — Restore the original database to AWS: 3 teams, 1 capture, 30 flags,
+  30 checks; homepage, scoreboard and admin CSS return HTTP 200.
+- [x] E04 — Organizer admin login through the private SSH website tunnel.
+- [x] E05 — All three original team services healthy after permission repair.
+- [x] E06 — Original demo DB/web/team containers resume across host stop/start.
+  Scope: original demo; not the temporary access pilot's RAM storage.
+- [x] E07 — Historical practice reset starts at round -1, keeps three teams and
+  clears old practice results. This does not authorize resets during a live game.
+- [x] E08 — Controller, checker and submission components start; fresh checks for
+  teams 11/12/13 report up in rounds 5, 6 and 7.
+- [x] E09 — Practice Store `SET`/`GET` works within one team and another team's
+  store returns `NODATA` for that key.
+- [x] E10 — Retrieve a synthetic opponent flag, submit a fresh flag (`OK`), reject
+  an expired flag (`OLD`), and observe the scoreboard update.
+- [x] E11 — Review demonstrates Practice Store is unsuitable for fair patching:
+  attacker and checker share the unauthenticated GET path. Keep it diagnostic-only.
+- [ ] E12 — **PENDING:** live submission tests for duplicate, own-team, malformed
+  and invalid-signature flags. Documented response codes alone are not a pass.
+
+## 2. Isolated diagnostics, load, timing and scoring
+
+Evidence: [technical run history](tech.md), [50d final report](infra/evidence/50d-final-report.json).
+
+- [x] D01 — Fresh isolated three-team rehearsal: 3/3 checks OK, separate project
+  and data, consistent backup and isolated exact-count restore (1–2 November).
+- [x] D02 — Completed `silverhill-rehearsal-50d`: 50 teams, one synthetic service,
+  six complete 120-second rounds / 12 minutes, **300/300 checks OK**, no missing
+  statuses, checker restarts or OOM events/kills (2 November, 00:56–01:08 IST).
+  Peak checker memory about 1.07 GiB; max/p95 duration 10.415/10.262 seconds.
+  No attack captures were submitted in this particular run.
+- [x] D03 — Round-duration guard rejects durations that end halfway through a tick.
+- [x] D04 — Existing-clock reset and output-directory reuse are rejected while
+  preserving clock, configuration and secrets.
+- [x] D05 — Deliberate synthetic team-50 outage reports DOWN in tick 2; after
+  restart it reports RECOVERING in tick 3. This detects lost in-memory history;
+  it does not prove old flags/data were retained.
+- [x] D06 — Actual pinned flag generation/verification accepts before and exactly
+  at expiry, rejects after expiry, and changes regenerated flags when valid_ticks
+  changes. Synthetic clock/database inputs; no live game modification.
+- [x] D07 — Source review identifies flag IDs at `/competition/teams.json`, for
+  completed ticks with a 60-second cache; not a separate flag-ID endpoint.
+- [x] D08 — Synthetic late-game scoring uses the actual migrated FAUST schema:
+  50 teams, one service, 150 ticks, 7,500 flags, 367,500 captures; 50 correct
+  aggregate rows in about 0.479 seconds, app peak about 143 MiB. This is accumulated
+  five-hour **data volume**, not five hours of elapsed gameplay.
+- [x] D09 — Diagnostic monitoring/reporting records task totals, per-tick results,
+  checker durations, memory and restart/OOM evidence without printing live flags.
+- [ ] D10 — **PENDING:** verify flag-ID publication/cache behaviour live for final
+  challenges; source review in D07 is insufficient.
+
+### Failed and incomplete run history — preserve these results
+
+| Run | Recorded result | Follow-up / meaning |
+| --- | --- | --- |
+| `silverhill-rehearsal-50` | **FAILED:** checker OOM at 768 MiB; saved snapshot has 100 tasks/flags and 0 completed checks | Fresh diagnostics used a 3-GiB checker cap; D02 later passed. Old failure remains recorded. |
+| `silverhill-rehearsal-50b` | **PARTIAL:** 390/400 checks; 10 missing at a partial final round | Whole-round guard added and tested; D02 later passed with an aligned duration. |
+| `silverhill-rehearsal-50c` | **INTERRUPTED:** user-requested stop during tick 5; snapshot has 300 tasks/flags and 268 checks | Saved and stopped; not called a completed rehearsal. |
+| First access pilot, 2 November | **FAILED:** seven checkpoints passed; team 2 reset helper exited 2 | Cause truncated from stderr. A08 below remains unchecked; no successful retry. |
+| Reset diagnostic `20261102-1` | **FAILED:** seven checkpoints passed; all three resets failed in cycle 1 (exit 2, then two startup EOF / exit 125 errors) | Full SSH errors saved; second cycle skipped. Helpers' own resource state still needed. |
+
+Historical failure records are not requests to rerun obsolete projects.
+
+## 3. Backup, recovery and lifecycle
+
+Evidence: [technical backup/recovery record](tech.md). Older operational reports
+are recorded there and/or retained on the stopped host; not all are downloaded.
+
+- [x] R01 — Export a consistent PostgreSQL snapshot and matching row counts;
+  restore to an isolated no-network database and compare exact counts.
+- [x] R02 — Fresh `recovered50b` DB/web/static restore: 50 teams, 350 flags/tasks,
+  346 checks match the snapshot; homepage, scoreboard and admin CSS HTTP 200.
+  Engine workers and real challenge data were outside this restore trial.
+- [x] R03 — Copy current DB/config/VPN backup privately off-host; local verification
+  records three matching manifest checksums, 200 VPN records and one revoked peer.
+  Private archive is outside OneDrive in the restricted Downloads backup folder.
+- [x] R04 — Preserve the existing pinned image export/source bundle for recovery.
+  This covers unchanged diagnostic images, not future author-supplied images.
+- [x] R05 — Completed 50d diagnostic stops its temporary containers; independent
+  inspection then shows only the original ten demo containers running.
+- [x] R06 — First access pilot cleanup reports no errors and preserves all ten
+  original running containers; its JSON report is downloaded and inspected.
+- [x] R07 — Organizer's successful report transfer and AWS screenshot confirm
+  `silverhill-dev` Stopped after the access pilot, about 14:46 IST on 2 November.
+  After the second diagnostic, its report was also copied successfully and the
+  organizer again confirmed Stopped; cleanup reported no errors.
+  Startup-comparison report is also downloaded; ten originals preserved, no
+  cleanup errors, and organizer confirms Stopped after that session.
+- [ ] R08 — **PENDING:** restore the complete final deployment onto a fresh host,
+  including final images, challenge data, game state and participant routing.
+- [ ] R09 — **PENDING:** final-deployment recovery/failover with measured downtime,
+  retained flags and verified post-recovery checks/submissions.
+
+## 4. VPN, identity and participant website
+
+Evidence: [network test record](tech.md), diagnostic tools under `infra/`.
+All completed VPN tests used private local/namespace transport, not venue Internet.
+
+- [x] N01 — Isolated WireGuard policy lab: ten checks cover real authenticated
+  handshakes, exact peer identity, per-team source translation, allowed game ports,
+  blocked laptop/management/backend/unlisted destinations, spoof rejection and cleanup.
+- [x] N02 — Real gateway integration: seven checks, including team-1/team-2 peers
+  reaching actual diagnostic services/submission and correct FAUST team metrics.
+- [x] N03 — All 200 generated test device identities pass **sequential** service
+  and submission-connectivity tests. Not a simultaneous/WAN capacity result.
+- [x] N04 — Revoke team 50/device 4 in persistent and live configuration; after
+  gateway restart, revoked identity remains rejected and active identities still pass.
+- [x] N05 — Eleven participant-proxy route checks: public home/scoreboard/status/
+  team-ID/static reads allowed; organizer/auth/internal routes and writes blocked;
+  response cookies stripped.
+- [x] N06 — Real WireGuard participant-web test verifies public access and blocked
+  organizer/admin access through the gateway.
+- [x] N07 — Stop rehearsal gateway/remove owned namespaces without leaving its
+  temporary namespace routing/firewall state; no public VPN ingress was configured.
+- [ ] N08 — **PENDING:** real Windows/macOS/Linux participant devices connect over
+  the approved public VPN endpoint and reach intended game services only.
+- [ ] N09 — **PENDING:** concurrent external clients, reconnects, MTU behaviour
+  and venue throughput/latency at the actual enrolled device count.
+- [ ] N10 — **PENDING:** final multi-host routes preserve FAUST team identity across
+  both challenge hosts, submissions, participant website and management access.
+- [ ] N11 — **PENDING:** final compromised-service egress cannot reach host
+  management, Docker, cloud metadata, database/backend or participant laptops;
+  intended attacks on opponent challenge services must still work.
+- [ ] N12 — **PENDING:** real enrollment/distribution/revocation with the actual
+  roster, reconnect after final gateway restart, and lost-device replacement.
+
+## 5. Local automated tests — 22 passing, latest run 2 November
+
+Sources: [local preparation suite](infra/tests/test_local_preparation.py),
+[pilot preparation/reporting suite](infra/tests/test_access_pilot_preparation.py).
+Resource-probe checks: [startup probe suite](infra/tests/test_reset_startup_probe.py).
+These tests use temporary local files and mocked Docker/key/privileged operations.
+
+- [x] L01 — Synthetic enrollment totals 70 teams / 144 devices with variable sizes.
+- [x] L02 — Reject duplicate/gapped team numbers, boolean counts, seven devices and
+  81 teams.
+- [x] L03 — Generate the 80-team diagnostic plan and correct submission identity
+  bounds; reject team 81.
+- [x] L04 — Gateway namespace validation accepts team limit 80; rejects invalid,
+  out-of-range and noncanonical names.
+- [x] L05 — Generate only actual device counts, including six-device teams, and
+  refuse output-directory reuse. Keys here are mocked, not real enrollment.
+- [x] L06 — Plan 70 teams × two services: 140 containers / 280 separate external
+  source/data volumes with resource and runtime restrictions.
+- [x] L07 — Reject placeholder/mutable image references before writing a plan.
+- [x] L08 — Reject host-shell injection, extra arguments and participant-supplied
+  team overrides; validate enrolled caller identity.
+- [x] L09 — Broker rejects unsafe runtime/privilege settings, another team's labels/
+  volume, host bind mounts, backend attachment and missing resource ceilings.
+- [x] L10 — Shell command uses UID/GID 1000 inside the assigned container.
+- [x] L11 — Disabled-by-default access policy refuses Docker access.
+- [x] L12 — Local source reset restores starter files without modifying sibling
+  application data. Does not prove the Docker/gVisor reset helper works.
+- [x] L13 — Restart/reset cooldown refuses an immediate repeat before Docker runs.
+- [x] L14 — Pilot can enable only its three-team neutral fixture and separate subnet.
+- [x] L15 — Effective SSH configuration validation rejects missing access restrictions.
+- [x] L16 — Error-reporting regression preserves the causal beginning and command
+  tail of long failures; records team/request/exit code and bounded stdout/stderr.
+- [x] L17 — A failed reset attempt is recorded, the remaining teams are checked,
+  and a failed cycle is not retried automatically.
+- [x] L18 — A passing reset diagnostic requires two complete cycles for all three
+  teams, with data retained and the cooldown respected.
+- [x] L19 — A timeout interrupt stops further reset attempts and propagates to
+  the outer cleanup instead of continuing through more teams.
+- [x] L20 — Probe samples preserve peak PID/memory pressure evidence when later
+  counters/usage drop; missing samples are not counted as a clean result.
+- [x] L21 — Only a complete, consistent comparison supports the PID-limit
+  hypothesis; incomplete/mixed results do not claim a fix or preserved data.
+- [x] L22 — Corrected reset helper has finite 64-slot headroom, keeps app data
+  unmounted, retains gVisor/no-network/memory restrictions and attempts to restart
+  the application even when the helper fails (mocked Docker regression).
+
+Run when code changes justify it:
+
+```text
+python -B -m unittest discover -s infra/tests -v
+```
+
+## 6. Actual three-team gVisor/SSH access pilot
+
+Evidence: [first access report](infra/evidence/access-pilot-report.json), organizer-run
+2 November. Installed runtime: `release-20261026.0`, OCI spec 1.2.1. Temporary
+storage was 64 MiB RAM. Production accounts/keys have not been distributed.
+
+- [x] A01 — Host registers gVisor; three restricted non-root fixture containers
+  start with runtime `runsc` and serve the starter over HTTP.
+- [x] A02 — All three real SSH key identities reach their own broker target and
+  enter the application shell as UID 1000.
+- [x] A03 — Reject attempted cross-team management target, malformed/injected
+  command, team override and SFTP request.
+- [x] A04 — Source/data writes work and each source edit is served by its own app.
+- [x] A05 — Shell checks cannot find host/Docker-socket mounts and cannot write
+  `/etc` in the app root. This is a narrow functional check, not escape certification.
+- [x] A06 — All three teams retain distinct source/data markers after own-service restart.
+- [x] A07 — Immediate repeat restart is refused by the cooldown.
+- [ ] A08 — **FAILED / NEXT:** source reset restores starter, removes edits,
+  retains application data and permits logs for **all three teams**. First run
+  stopped at team 2: reset helper exit 2. Root cause is unknown because the runner
+  kept only the final 500 stderr characters. The local reporting fix is not a reset fix.
+  Second run: all three failed in cycle 1; team 1 helper exit 2, teams 2/3 gVisor
+  startup EOF / exit 125. Full cause is still unconfirmed.
+- [ ] A09 — **PENDING:** capture the complete reset failure in a fresh approved
+  diagnostic, fix the confirmed cause, then pass A08 without weakening isolation.
+  PID exhaustion is now observed in a failing standalone helper; correction to
+  64 is local only. Full access/data validation is still pending.
+- [ ] A10 — **PENDING:** end-to-end SSH forwarding/tunnel rejection and allowed
+  interactive terminal behaviour; effective config checking alone is insufficient.
+- [ ] A11 — **PENDING:** runtime/ownership/mount/policy refusal tests against actual
+  disposable containers, including fail-closed behaviour if gVisor is absent.
+- [ ] A12 — **PENDING:** interrupted/failed reset-helper cleanup, operation locking
+  and restart recovery; verify no helper/listener/account is left active.
+- [ ] A13 — **PENDING:** per-member real-device SSH keys, revocation and access to
+  only the assigned team account across final access hosts.
+- [x] A14 — Second diagnostic preserves per-team SSH stdout/stderr and app/helper
+  file metadata for all three failed resets; failed cycle is not retried, reports
+  copied and cleanup successful. This passes diagnostic reporting, not source reset.
+- [x] A15 — Four-case startup comparison completed and retained helper state/logs/
+  counters: 32-slot cases fail/pass; both 64-slot cases pass. Failed case records
+  20 PID limit events; successful 64-slot case reaches 34 slots. This checks the
+  diagnostic experiment, not all four reset outcomes or the full team workflow.
+  Evidence: [report](infra/evidence/reset-startup-20261102-1-report.json),
+  [interpretation](infra/evidence/reset-startup-20261102-1-analysis.md).
+- [ ] A16 — **PENDING / PREPARED:** full corrected-broker validation, three teams
+  × two source-reset cycles, HTTP starter restored and per-team data retained.
+  Organizer approved one three-minute test / ten-minute shutdown session on
+  2 November; runtime result remains pending.
+
+## 7. Final challenges, storage and event-scale rehearsal
+
+These depend on the author's actual services/checkers and approved resources.
+The operator is not authoring the real challenges under the current agreement.
+
+- [ ] F01 — Receive and inspect pinned challenge images/source, checker, intended
+  exploit/patch, ports, runtime dependencies and persistence contract.
+- [ ] F02 — Intended exploit succeeds against an unpatched opponent copy; intended
+  patch blocks it while legitimate application behaviour and checker remain OK.
+- [ ] F03 — Real services run under gVisor/non-root/read-only-root restrictions;
+  editing and restart/reset do not need host privileges or a Docker socket.
+- [ ] F04 — Real flags and user data survive allowed patch deployment, restart and
+  source reset for the required retention window.
+- [ ] F05 — Bounded persistent source/data storage: ownership, enforced per-team
+  limits, disk-full behaviour, host reboot and service recovery. RAM-pilot retention
+  and Docker CPU/memory limits do not establish disk quotas.
+- [ ] F06 — Measure representative per-service CPU/RAM/storage and checker latency
+  before choosing/purchasing the final host allocation.
+- [ ] F07 — Final 70-team / roughly 144-device deployment works with the actual
+  roster and chosen service count. Test 80-team headroom if adopted for the event.
+- [ ] F08 — Concurrent checkers, submissions, legitimate use, intended attacks and
+  team edits/restarts stay within timing/resource targets; include one noisy team.
+- [ ] F09 — Late-game scoring/submission throughput with final team/service counts,
+  duplicate/replay traffic and expired/invalid flags; retain correct score totals.
+- [ ] F10 — Full **five-hour elapsed** rehearsal with final challenges, VPN and
+  defensive access; record per-round checks, missing results, resource growth and faults.
+- [ ] F11 — Final outage/backup/restore/failover drill preserves expected data and
+  source-team mapping and completes within the agreed recovery target.
+- [ ] F12 — Real venue connectivity, backup Internet and participant onboarding
+  rehearsal; test instructions on at least one real participant machine.
+- [ ] F13 — Final participant website exposes intended views only; organizer/admin,
+  authentication and management boundaries remain protected in the final topology.
+- [ ] F14 — Freeze images/runtime/rules/flag lifetime/roster; final smoke test,
+  organizer runbook, rollback and shutdown/cleanup verification.
+
+## 8. Resource and reimbursement checks
+
+- [x] C01 — Historical 2 November console check showed Free plan, $120 displayed
+  remaining credits and applied Sydney Standard On-Demand quota of 32 vCPUs.
+  These are dated observations, not a fresh balance or actual usage calculation.
+- [x] C02 — Guided access-pilot session schedules shutdown first, downloads the
+  result, and confirms EC2 Stopped afterward; gVisor package/repository remain installed.
+- [ ] C03 — **PENDING:** reconcile actual EC2/storage/network usage and credit
+  deductions once billing reports populate; $0 displays did not establish zero usage.
+- [ ] C04 — **PENDING:** finance confirms IIITD invoice name/address/GST details,
+  account billing setup and reimbursement documentation acceptable after credits.
+- [ ] C05 — **PENDING:** recheck credits, quota, eligibility and measured fleet cost
+  before event launch; stay within the agreed ₹5,000 ceiling.
+
+## 9. Repository checks
+
+- [x] G01 — Export only reviewed source/templates/tests/redacted evidence; exclude
+  keys, VPN configurations, backup archives, generated bundles and research clones.
+  High-confidence credential/reference patterns found no matches in selected files.
+- [x] G02 — Configured author/committer and initial staged commits use `0xcloudzy`.
+- [x] G03 — All 22 local tests pass from the clean repository checkout.
+- [x] G04 — Relative documentation links resolve; staged import passes whitespace checks.
+- [ ] G05 — Publish the staged import and verify the remote branch, final author/
+  committer metadata, exclusions and clean working tree.
+
+## Evidence and update log
+
+- 2 November: checklist created from existing project records, actual local JSON
+  reports, local test source/results, private-backup verification summary and
+  organizer screenshots. No cloud resources started to create this file.
+- Current local reports: `infra/evidence/50d-final-report.json` and
+  `infra/evidence/access-pilot-report.json`.
+- Older tests without a downloaded report are explicitly backed by `tech.md` /
+  historical supplied execution records. Do not claim they were rerun today.
+- 2 November, follow-up preparation: organizer agreed to proceed; prepared a fresh
+  three-team diagnostic (at most six resets, six-minute command / 15-minute shutdown,
+  existing installed runtime). Nineteen offline tests pass. No cloud execution yet.
+- 2 November, second live result: inspected
+  `infra/evidence/reset-diagnostic-20261102-1-report.json`; three failures captured,
+  seven prerequisites passed, cleanup reported no errors, ten original containers
+  preserved. Organizer copied report, issued shutdown and confirmed Stopped.
+- Local follow-up: prepared a smaller PID-limit comparison; 21 offline tests pass.
+  No new AWS execution. Keep A08/A09/A15 open until their actual requirements pass.
+- 2 November, startup comparison completed: local report inspected; PID pressure
+  captured, 64-slot helpers passed twice, one 32-slot helper also passed. Preserve
+  the raw report's conservative mixed-result finding; see interpretation above.
+  Cleanup successful, report saved, organizer confirms EC2 Stopped.
+- Local correction: trusted reset-helper PID limit 32 → 64. Twenty-two offline
+  tests pass. Fresh full-access validation package prepared, not run or approved.
+  A08/A09/A16 remain open; no further cloud action performed.

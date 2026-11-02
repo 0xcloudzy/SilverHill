@@ -1,0 +1,393 @@
+# SilverHill technical reference
+
+Last updated: 2 November 2026 (IST). Current decision rationale: [decisions.md](decisions.md).
+
+## Scope and maintenance
+
+Document new files, components, interfaces, operations and validation as they are introduced. Update existing entries rather than duplicate them. Mark proposed work explicitly. Record exact tested versions and evidence limitations; never include passwords, private keys, `.env` contents or captured flag tokens.
+
+This reference describes the AWS development deployment. The October architecture handoff (private historical notes) is historical. Commands below assume the current AWS paths and are not final event automation.
+
+## Current deployment
+
+**Latest actual result and local correction, 2 November:** saved
+`infra/evidence/reset-startup-20261102-1-report.json` records a helper failure at
+32 PID slots with 20 limit events; both 64-slot cases restore source successfully,
+one observing 34 slots. Final 32-slot case passes. This identifies an insufficient
+startup ceiling with variable demand, while leaving the broader reset gate open.
+Preserve the raw report's conservative mixed-result finding; interpretation is
+in `infra/evidence/reset-startup-20261102-1-analysis.md`. Broker helper limit is
+now 64 locally; no source/data/network/capability/memory changes. Twenty-two
+offline tests pass, including failed-helper app-restart/data-boundary regression.
+Fresh `--reset-validation` state/bundle/report names support two reset cycles for
+three teams. Not yet deployed/run. Organizer confirms EC2 Stopped after successful
+probe cleanup/report download; ten original containers preserved.
+
+**Latest actual result, 2 November:** local second-diagnostic report
+`infra/evidence/reset-diagnostic-20261102-1-report.json` shows seven prerequisites
+passed, all three reset attempts failed in cycle 1, second cycle skipped. Helper
+exit codes: team 1 = 2; teams 2/3 = 125 with gVisor StartRoot EOF. Application-state
+OOMKilled=false is not helper OOM evidence. No cleanup errors; ten originals
+preserved. Organizer confirms EC2 Stopped after report copy/shutdown. Root cause
+remains unresolved. `probe_reset_startup.py` prepares a smaller four-case PID
+comparison (32/64/64/32), keeping helper state/logs before removal and sampling
+resource counters. Runtime/production broker are unchanged. Twenty-one offline
+tests pass; probe is local-only and another AWS session is not approved.
+
+**Focused reset diagnostic prepared, 2 November:** after organizer agreement,
+`run_access_pilot.py --reset-diagnostic` uses a fresh fixed state directory and
+report filename, requires existing runsc, and avoids package or Docker changes.
+At most two reset cycles test three teams separately. A failure captures stdout/
+stderr and app/helper metadata, checks remaining independent teams, and skips
+the second cycle; timeout propagates into cleanup. Nineteen offline tests pass.
+The original reset broker/helper and security restrictions are unchanged. No
+remote follow-up execution yet. Instructions: `infra/pilot/RESET_DIAGNOSTIC.md`.
+
+**First live access pilot, organizer-run, 2 November:** supplied console report
+shows `status: failed`, seven passed checkpoints and no cleanup errors. Real
+gVisor `release-20261026.0` (OCI spec 1.2.1), three app containers, authenticated
+SSH/UID 1000, rejected malformed/cross-team management requests, editing and
+restart/data retention ran successfully. Team 2's `reset-source probe` failed
+because the helper exited 2; the actual error was lost by the runner's 500-character
+stderr tail. Do not infer a specific runtime/filesystem cause or claim the reset
+gate passed. All ten original running containers were preserved according to the
+report. Host shutdown and local report download are awaiting organizer confirmation.
+Local reporting now retains bounded stderr/stdout with both beginning and end,
+plus per-team reset results. That reporting fix has not been tested remotely.
+The downloaded `infra/evidence/access-pilot-report.json` was subsequently inspected
+locally and matches those results. Sixteen offline tests pass, including a new
+regression that preserves an error preceding a long Docker command. Instance
+Stopped confirmation was subsequently supplied by organizer screenshots at about
+14:46 IST on 2 November, also showing the successful report transfer and shutdown
+command. No repeat test has been run. Keep the instance stopped.
+
+**Resumed local preparation, 2 November:** organizer will perform AWS actions and
+run guided commands. `infra/pilot/run_access_pilot.py` and `build_access_pilot.py`
+prepare a manual three-team gVisor/SSH test; instructions are in
+`infra/pilot/MANUAL_PILOT.md`. The builder packages current access scripts and a
+checksum manifest without networking or keys. Fifteen offline checks pass. No
+live run or remote changes occurred. The runner requires a pre-existing shutdown
+schedule, uses temporary 64 MiB RAM storage and loopback SSH, checks functional
+team access/restart/reset, and attempts scoped cleanup with a report. gVisor's
+signed package/repository are intentionally retained; durable storage, hostile
+network egress and full event validation remain pending.
+
+**Overnight checkpoint, 2 November:** user requested continuing tomorrow. AWS console displayed `silverhill-dev` as Stopped; SSH to the former public address timed out. Do not restart it for housekeeping. Earlier temporary workloads/VPN were stopped before the host stopped. Local source, the final 50-team report and verified private backup remain saved. Next work is the still-unapproved bounded gVisor/SSH pilot in `infra/WORKSPACES.md`; no runtime/SSH/account installation occurred in the local preparation phase.
+
+**Registration update, 2 November:** organizer reports about 70 teams / 144 people with variable team sizes. New local code supports 2..80 teams and 1..6 devices per team, including roster-based enrollment. These changes have not been uploaded/deployed. The completed 50-team synthetic test and 200 sequential VPN identities do not establish 70-team real-service capacity.
+
+| Item | Current value / meaning |
+| --- | --- |
+| Provider / region | AWS EC2, Sydney `ap-southeast-2` |
+| Instance | `silverhill-dev`, `m7i-flex.large`, 2 vCPUs / 8 GiB |
+| Host OS / disk | Canonical Ubuntu Server 24.04 LTS x86-64; 30 GiB gp3 |
+| Host login | `ubuntu`, SSH with a locally held `.pem` key |
+| Project directory | `/home/ubuntu/ad-ctf/silverhill-dev` |
+| Compose project name | `silverhill-dev`; must be passed explicitly because the archived YAML declares `faust-demo` |
+| Game image | `ad-faust-demo:4d14451` |
+| Source revision | `4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39` |
+| Website | Server-loopback `127.0.0.1:9090`; laptop tunnel `localhost:19090` |
+| Latest observed public DNS | `ec2-PUBLIC-IP.ap-southeast-2.compute.amazonaws.com`; changes after stop/start are possible |
+| Current teams / service | Practice11, Practice12, Practice13; Practice Store (`practice-store`) |
+
+The original college paths used `/home/iiitd/ad-ctf/faust-demo`. They are not current AWS paths. No college resources are part of the new design.
+
+## Technology stack
+
+| Technology | How we use it | Status / constraints |
+| --- | --- | --- |
+| EC2 On-Demand | Runs the Linux host | One development instance launched; event fleet unprovisioned |
+| EBS gp3 | Persistent OS, configuration, Docker images and database volume | Persists across stop/start; remains billable while compute is stopped |
+| AWS security group | Host network access, intended SSH from organizer's current IP | Recheck after client IP changes; no participant rules/VPN yet |
+| Docker Engine 29.9.2 | Runs components in containers | Installed from Docker's official Ubuntu apt repository; hello-world passed |
+| Docker Compose 5.6.1 | Combines YAML definitions into one project | Version reported by user output; use `sudo docker compose` |
+| Python 3.13 | FAUST runtime, example service, checker and diagnostics | Inside saved image; participant REPL reported 3.13.17 |
+| FAUST Gameserver | Controller, checking framework, submission and scoring | Three-team integration verified on AWS |
+| Django 5.2 | Web app, admin UI, models and ORM diagnostics | Restored admin login verified |
+| Gunicorn | Runs the Django WSGI app, two workers on port 8000 | Internal only |
+| PostgreSQL 17 | Shared engine and web state; `postgres:17-bookworm` | Restored from custom-format dump |
+| Nginx | Proxies web requests, serves collected static files | Saved `nginx:stable-alpine` image; host-loopback publish only |
+| graypy / GELF | Checker diagnostic transport to a small UDP receiver | Not a full logging platform; chunked GELF omitted |
+| Prometheus client | Private per-component metrics on port 9100 | No Prometheus or Grafana deployment |
+| OpenSSH / PowerShell | Remote organizer shell, SCP transfer and local website tunnel | Windows laptop does not run Docker for this workflow |
+| SHA-256 / tar / gzip | Integrity checks and archive packaging | Local and AWS checksum validation passed |
+| WireGuard | Per-device keys, gateway namespace, per-team source translation | Implemented for isolated rehearsal; public/venue connectivity pending |
+| SilverNotes | Proposed first real authenticated challenge | Not implemented |
+
+No Redis queue, Kubernetes, managed RDS, AWS load balancer or managed AWS Client VPN is used by this development deployment. The protocol is direct TCP for Practice Store and submissions; the website uses HTTP inside the encrypted SSH tunnel.
+
+## Current connections
+
+```mermaid
+flowchart TB
+    L[Organizer laptop] -->|SSH and local forwarding| H[AWS Ubuntu host]
+    H -->|127.0.0.1:9090| N[Nginx proxy]
+    N -->|web:8000| W[Django / Gunicorn]
+    W <--> D[(PostgreSQL)]
+    CT[Controller] <--> D
+    CK[Checker master] <--> D
+    SU[Submission] <--> D
+    CK -->|9999: SET / GET| T[Team11 / Team12 / Team13 services]
+    CK -->|UDP 12201| LG[Private checker logs]
+    T -->|Manual simulated participant submission| SU
+```
+
+The last arrow describes requests made from the participant Python session inside a team container; the toy service itself does not automatically submit flags.
+
+| Network | Members / role |
+| --- | --- |
+| `silverhill-dev_backend` | Internal database, web and engine communication |
+| `silverhill-dev_frontend` | Proxy-facing network; host port remains loopback-only |
+| `silverhill-dev_game` | Internal `10.77.0.0/16`; toy targets, checker and submission |
+
+| Address / port | Purpose |
+| --- | --- |
+| `10.77.11.2:9999` | Team 11 Practice Store |
+| `10.77.12.2:9999` | Team 12 Practice Store |
+| `10.77.13.2:9999` | Team 13 Practice Store |
+| `10.77.0.10:6666` | Submission listener |
+| `db:5432` | PostgreSQL; not host-published |
+| Per-component `:9100` | Internal controller/checker/submission metrics |
+
+## Deployment files on AWS
+
+These files exist in the restored AWS project and in the backup archive; they are not all standalone files in this local workspace.
+
+| File / path | Function and operational notes |
+| --- | --- |
+| `.env` | Database password, Django key and flag secret; keep mode 600, do not print or commit |
+| `Dockerfile` | Builds from Python 3.13 slim-trixie, installs make/curl/unzip/ping/sudo, copies FAUST into `/opt/faust`, installs the Python package plus psycopg2-binary/Gunicorn/graypy, runs `make build`, records dependencies |
+| `compose.yaml` | Base db/init/web/proxy, backend/frontend networks, pgdata/staticfiles volumes; declares `name: faust-demo`, overridden by CLI project name |
+| `compose.override.yaml` | Adds team11/12/13 and fixed game addresses; non-root UID/GID 65534, read-only filesystem, dropped capabilities, no-new-privileges, 128 MiB / 64 PID limits |
+| `compose.engine.yaml` | Defines controller, checker, submission and checkerlogs; private credentials, networking, limits, health checks and rotating logs |
+| `config/demo_settings.py` | Django settings, database connection, `Asia/Kolkata`, allowed hosts localhost/127.0.0.1, static/data locations, dummy cache and console email |
+| `config/initialize.py` | Sets practice site name/registration/landing page. Its old success text says rounds have not started without checking the counter; do not use that text as evidence. Avoid rerunning it over a restored DB unnecessarily |
+| `config/nginx.conf` | Serves `/static/` from `/srv/static`; forwards other requests to `web:8000` and preserves Host/protocol headers |
+| `config/practice_service.py` | Loads upstream example handler using runpy, adds a five-second connection timeout and threaded listener on `0.0.0.0:9999` |
+| `config/checkerlogs.py` | Non-root UDP receiver on 12201; accepts plain/compressed GELF JSON, skips chunked messages; output can contain flags, so keep it private |
+| `config/checker.sudoers` | Enables the checkermaster's required descriptor handling before running service-facing checker subprocesses as nobody; not participant sudo access |
+| `config/watch_availability.py` | Historical diagnostic helper for detecting fresh DOWN / recovery status after a deliberate outage; inspect before reuse |
+| `source/` | Pinned FAUST source copied into the built image; archived backup excludes `.git`, so `git` commands may not work in the restored tree |
+| `source/AGENTS.md`, `source/project tooling.md` | Upstream AI-operator development guidance; project tooling.md references AGENTS.md. Plain text, not running agents |
+| `/opt/build-requirements.txt` (inside image) | Python dependency inventory captured when image was built |
+
+The `init` one-off service normally runs migrations, collectstatic and initialize.py. During AWS restore we overrode it to run **collectstatic only**, preserving restored content and game state.
+
+### Important FAUST source files inside `/opt/faust`
+
+| File / directory | Function |
+| --- | --- |
+| `examples/checker/example_service.py` | In-memory key/value target; handles one newline-terminated command per connection |
+| `examples/checker/example_checker.py` | Places flags with `SET tick flag`, tests invalid command handling and retrieves flags with `GET tick` |
+| `src/ctf_gameserver/web/scoring/models.py` | Service, task, flag, check, capture, scoreboard, checker state and singleton GameControl models |
+| `src/ctf_gameserver/web/registration/models.py` | Team records associated with users and network numbers |
+| `src/ctf_gameserver/controller/controller.py` | Clock-driven orchestration of rounds and score calculations |
+| `src/ctf_gameserver/controller/database.py` | Controller SQL for advancing rounds, creating tasks/flags and managing checking state |
+| `src/ctf_gameserver/controller/scoring.py` | Score computation; accumulated records/late-game performance need representative testing |
+| `src/ctf_gameserver/checker/master.py` | Schedules service-specific checker subprocesses; `--checkercount 1` is a master partition/count setting, not a guarantee of one subprocess at a time |
+| `src/ctf_gameserver/checkerlib/lib.py` | Checker lifecycle, IPC and flag helpers; currently hardcodes five-tick historical lookback |
+| `src/ctf_gameserver/submission/submission.py` | TCP submission protocol and response handling |
+| `src/ctf_gameserver/lib/flag.py` | Flag encoding, MAC validation and embedded expiration timestamp verification |
+
+## How a round and capture work
+
+1. Controller advances the tick and creates database task/flag records.
+2. Checker master launches the service's checker for a team.
+3. Checker obtains its team's signed flag and places it through the application protocol; checks functionality and previous flags.
+4. Status records are written to PostgreSQL.
+5. A participant retrieves an opponent's flag through a vulnerability and submits it from their identified team network.
+6. Submission verifies encoding, signature, expiry, ownership and duplicate rules; accepted captures are recorded.
+7. Controller calculates the completed tick's scores; the website displays them.
+
+`up` means the example checker's checks passed; its functional coverage is minimal. Healthy Docker status is process/endpoint readiness, not proof that flags were placed. `RECOVERING` after an in-memory restart can indicate missing historical flags even though the process is running.
+
+### Flag-lifetime correction
+
+The pinned model's **Currently unused** help text is stale. Current source inspection confirms that `checker/database.py` reads `valid_ticks`, `checker/master.py` assigns it to `flag_valid_ticks`, and flag generation uses `contest_start + (flag_valid_ticks + tick) * tick_duration`. With `valid_ticks=5` and 120-second rounds, expiration is the start of tick+5. `lib/flag.py` rejects expiration strictly earlier than the current UTC instant, so the exact expiration instant itself is accepted. A local boundary test of the pinned implementation verifies before/equal/after behaviour. Actual submission OLD rejection was also demonstrated previously. Freeze this value before play: changing it affects regenerated flag contents. Checker history remains separately hardcoded to current plus five prior ticks.
+
+Flag IDs are published at `/competition/teams.json`, grouped under `flag_ids`, for completed ticks only. `teams_json` uses a 60-second page cache. There is no separate flag-ID URL in this pinned checkout.
+
+## Manual participant exercise
+
+For the current demo, an organizer enters Team 11's container as UID 65534 using `docker exec`. This provides source-network identity while VPN onboarding is unfinished; real participants must not receive host Docker privileges.
+
+The user manually verified:
+
+- `SET mytest hello` on Team 11 returned `OK`; `GET mytest` returned `hello`.
+- The same GET on Team 12 returned `NODATA`, showing separate data stores.
+- The checker source uses the tick number as the key, not the word `flag`.
+- A GET for a Team 12 tick retrieved its flag without authentication.
+- Submission of an expired flag returned `OLD`; a fresh round-10 flag returned `OK`.
+- The scoreboard updated after scoring.
+
+Submission response lines include the submitted token plus a status, so a real response need not equal the bare string `OK`. Relevant codes: OK accepted, OLD expired, DUP already submitted by that team, OWN own-team flag, INV invalid format/signature. Keep target and submission sockets separate, consume the submission welcome banner through its blank line, and close sockets/streams afterwards.
+
+This establishes offense and engine integration. Defense is pending a real patchable challenge: authentication and ownership must exist so legitimate checker reads can survive the intended patch.
+
+## Operations
+
+### Compose selection
+
+Use the explicit project name consistently. For engine operations combine all three files:
+
+```bash
+cd ~/ad-ctf/silverhill-dev
+sudo docker compose --project-name silverhill-dev \
+  -f compose.yaml -f compose.override.yaml -f compose.engine.yaml ps
+```
+
+`ps` only inspects state. `up` creates/starts the services selected after it and their dependencies; it does not automatically start every service in the file when explicit service names are supplied. Avoid `down -v`, prune or database resets during normal operation.
+
+### SSH and website tunnel
+
+In Windows PowerShell, replace `CURRENT_PUBLIC_DNS` with the AWS console value:
+
+```powershell
+ssh -i "$env:USERPROFILE\Downloads\silverhill-dev-key.pem" -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -L 127.0.0.1:19090:127.0.0.1:9090 ubuntu@CURRENT_PUBLIC_DNS
+```
+
+Keep the terminal open; browse `http://localhost:19090/` and `/admin/`. Admin username is `admin`; password is not documented here. A new public address after stop/start does not imply a new host key; verify unexpected changes. A dropped SSH session did not stop the containers in the observed incident.
+
+The private key originally failed Windows OpenSSH checks because another local group had access. Its file ACL was restricted to the user's account; no key contents were printed. Never share the key as a website-preview mechanism.
+
+### Stop/start and session timer
+
+Use EC2 **Stop**, not Terminate, with graceful OS shutdown. Compute stops billing when stopped; retained EBS storage remains billable. The auto-assigned public IP is released; an independently allocated Elastic IP would remain billable. No Elastic IP was allocated in this workflow.
+
+On restart: get the current public DNS, reconnect, inspect `sudo docker ps`, and schedule a new timer if appropriate:
+
+```bash
+sudo shutdown -P +180 "SilverHill development session time limit"
+sudo shutdown --show
+```
+
+Confirm EC2's OS-initiated shutdown behaviour is Stop before using this. Timer state does not substitute for inspecting AWS's actual Stopped state or billing. Commands to change/cancel a timer should be intentional and discussed, rather than silently extending runtime.
+
+### Permissions and stdin lessons
+
+- Restoring under `umask 077` made `config/practice_service.py` mode 600. Non-root team containers exited with Permission denied.
+- Fixed that one non-secret script to 644, then explicitly restarted the containers to clear restart backoff/unhealthy state. All three became healthy.
+- `config` was set to 755 and `config/checkerlogs.py` to 644 for non-root log access. `.env` remains 600 and the project directory restricted.
+- Do not recursively make all files world-readable. Check mounted scripts and directory traversal rights according to the container's user.
+- In pasted Bash heredocs, commands not meant to read script input use `</dev/null` and, where applicable, Compose `--interactive=false`. Python heredocs and dump restores intentionally retain bounded input.
+
+## Backups and restoration
+
+Local verified backup: `C:\Users\ORGANIZER\Downloads\silverhill-20261023T184146Z-egkZD9`.
+
+AWS uploaded copy: `/home/ubuntu/silverhill-20261023T184146Z-egkZD9`.
+
+| Backup file | Contents |
+| --- | --- |
+| `database.dump` | PostgreSQL custom-format snapshot |
+| `config-and-source.tar.gz` | `.env`, Dockerfile, three Compose files, config and source |
+| `images.tar.gz` | Exported FAUST app, PostgreSQL and Nginx images; approximately 281 MiB |
+| `source-commit.txt` | Source revision record |
+| `build-requirements.txt` | Python dependency versions |
+| `image-ids.txt` | Saved image identifiers |
+| `SHA256SUMS` | Integrity manifest for six other files |
+
+All six checksums passed on the laptop and after SCP upload to AWS. The operator inspected archive configuration/source without printing `.env` contents. Backups contain credentials and require private handling.
+
+AWS restore sequence used: fresh project directory; load exported images; start PostgreSQL; pg_restore into fresh database; check counts; collect static assets; start web/proxy; HTTP checks and browser login. Restored counts were teams=3, captures=1, flags=30, checks=30.
+
+Pre-reset checkpoint: `/home/ubuntu/ad-ctf/backups/before-rehearsal-oLXTvSNm.dump`. Its archive listing was readable; it was not independently restored. The original October snapshot did pass an isolated database restore test. Current AWS game data has changed since these snapshots; a new backup is required to preserve the latest rehearsal.
+
+## Local workspace file index
+
+| Path | Purpose / status |
+| --- | --- |
+| `decisions.md` | Current choices, rationale, tradeoffs and pending decisions |
+| `checked_test.md` | Living performed/planned test checklist, scope, evidence and failure history; update after each run |
+| `tech.md` | This live technical/file/operations reference |
+| `handover.md` | Author-facing event context, real-service/checker contract, persistence, deployment and acceptance evidence |
+| `infra/README.md` | Infrastructure tool usage and validation limits |
+| `infra/READINESS.md` | Current readiness gates and final inputs |
+| `infra/generate.py` | Creates fresh isolated diagnostic projects, new secrets, pinned images, 2..50 teams and loopback proxy; refuses output reuse |
+| `infra/templates/` | Non-secret settings, proxy, initialization, status/clock helpers, checker sudoers and upstream diagnostic wrapper |
+| `infra/operate.py` | Restricted diagnostic status/stop, exported-snapshot backup, no-network exact-count restore verification |
+| `infra/recover.py` | Private verified archive recovery into a fresh DB/web/static project; engine/targets remain stopped |
+| `infra/monitor.py` | Bounded host/container/checker evidence, excluding raw application logs and flags |
+| `infra/peers.py` | Private WireGuard /32 device configurations, preshared keys and public-key roster; no keys printed |
+| `infra/gateway.py` | Gateway namespace, game bridge attachment, per-team NAT and namespace firewall; owns/checks its teardown record |
+| `infra/vpn_lab.py` | Disposable real-WireGuard namespace authentication/isolation/spoofing test with cleanup |
+| `infra/vpn_integration.py` | Two local generated peers exercise real Docker services and FAUST identity metrics |
+| `infra/fault_test.py` | Bounded intentional outage/restart of the final synthetic team with guaranteed restart cleanup |
+| `infra/expiry_check.py` | Installed FAUST master/expiry boundary test with synthetic inputs and mocked DB/clock |
+| `infra/scoring_benchmark.py` | Actual migrated PostgreSQL schema and scoring over synthetic late-game capture data; removes scratch containers |
+| `SilverHill_Architecture_and_Progress.md` | Detailed historical October prototype handoff; hosting status superseded |
+| `research/README.md` | Original research index; contains historical no-cloud/no-live-test statements that are no longer current |
+| `research/server_preflight.sh` | Read-only inventory helper originally for the college host |
+| `research/next-step-services.sh` | Historical script creating the toy services/network and connectivity checks |
+| `research/next-step-engine.sh` | Historical engine/log/sudoers provisioning and game-start script |
+| `research/next-step-availability.sh` | Historical deliberate outage and recovery observation procedure |
+| `research/next-step-backup.sh` | Historical source/database/images backup and isolated restore-check procedure |
+| `research/cost_model.py` | Earlier DigitalOcean model; not the current AWS estimate |
+| `research/sources/faust/` | Local upstream source used to inspect the pinned implementation; not a local running deployment |
+| Other `research/sources/` repositories | Earlier ForcAD, FAUST deployment automation, saarCTF and EnoEngine comparison material; not deployed stack |
+
+Historical scripts hardcode the old directory/project assumptions. Inspect and adapt them before reuse; do not run them blindly on AWS. References to missing old research artifacts are not proof those files currently exist.
+
+## Validation and current session checkpoint
+
+The October/earlier-November prototype evidence below was user-supplied. In the 1–2 November continuation, the operator independently connected to the AWS host and executed the isolated infrastructure tests documented below. Original `silverhill-dev` was inspected and preserved.
+
+| Check | Result / scope |
+| --- | --- |
+| Docker installation / hello-world | Passed on AWS |
+| Backup integrity locally and after upload | Six checksums passed |
+| AWS database + website restoration | Counts verified; homepage, scoreboard and admin CSS HTTP 200 |
+| Admin browser login through SSH | Passed |
+| Team services after permission repair | All three healthy |
+| Host stop/start persistence | DB/web and team containers resumed; actual EC2 Stopped state observed during break |
+| Fresh practice reset | Round=-1; teams preserved=3; old practice results cleared |
+| New controller/checker/submission startup | Healthy readiness reported |
+| Fresh checker results | Teams 11/12/13 up in rounds 5, 6, 7 |
+| Manual capture and expiry | OLD for an expired flag; OK for fresh opponent flag; scoreboard change confirmed |
+| AWS deliberate outage/recovery retest | New isolated 50-team diagnostic: team 50 DOWN in tick 2, RECOVERING after restart in tick 3 |
+| Real defensive patch / persistent challenge data | Pending |
+| VPN local integration | Real generated peers reached Docker services and FAUST with distinct team identities; Internet/venue pending |
+| Participant patch management / real-service full-scale load | Pending |
+
+Latest scheduled rehearsal: 1 November 2026, 22:37:06–23:37:06 IST, 120-second rounds. Latest scheduled host shutdown: 2 November 2026, 01:23:28 IST. These are historical session timestamps, not a guarantee of current runtime state. Inspect host clock, GameControl and `shutdown --show` before resuming. Starting an engine with an expired schedule is not a fresh rehearsal.
+
+### Independent infrastructure continuation, 1–2 November
+
+**Paused by user on 2 November to limit usage.** Temporary test containers and the rehearsal VPN gateway were stopped; the original `silverhill-dev` was preserved. Fresh aligned project `silverhill-rehearsal-50c` was interrupted during tick 5: its saved snapshot contains 50 teams, 300 tasks/flags and 268 completed checks, so do not call this a completed aligned run. Snapshot: `/home/ubuntu/ad-ctf/silverhill-rehearsal-50c/backups/20261101T190552243735Z`. The earlier failed/partial runs and completed VPN, recovery and scoring evidence remain on the host. No public ingress, billing-plan change or new EC2 instance was made. Continue in small agreed steps; do not resume broad testing automatically.
+
+Tool sources were uploaded to `/home/ubuntu/ad-ctf/silverhill-infra-20261101/infra`. New generated projects are separate from the original `silverhill-dev`, with private backend/database volumes and game subnet `10.78.0.0/16`. Website port 19091 is bound only to server loopback. The generator's image IDs match the already-loaded app/PostgreSQL/Nginx images, not mutable tags.
+
+- `silverhill-rehearsal-3`: initialized fresh; 3/3 checks OK; transaction-consistent backup and isolated exact-count restore passed. Containers/networks removed after backup; named volumes retained.
+- `silverhill-rehearsal-50`: first scaling attempt hit a checker OOM at the 768-MiB ceiling. Docker emitted an OOM event. Saved failed-state snapshot: 50 teams, 100 tasks/flags, zero completed status checks. Stopped/removed its containers and networks; backup/volumes retained.
+- `silverhill-rehearsal-50b`: fresh 3-GiB checker allowance; scheduled 2 November **00:05:17–00:20:17 IST**, two-minute ticks. Initial 50/50 OK, no checker restart/OOM. Deliberate team-50 outage in tick 2 was detected; tick 3 showed RECOVERING. Final monitored totals and shutdown state are recorded with the local evidence.
+- WireGuard isolated lab: ten checks passed, including authenticated handshakes, distinct per-team translation, allowed service traffic, blocked laptop/management/backend/unlisted-port traffic, spoof rejection and namespace cleanup.
+- Actual gateway integration: seven checks passed; generated peers for teams 1 and 2 reached the real services and submission endpoint, and FAUST connection metrics incremented under the correct team numbers.
+- Private peer directory: `/home/ubuntu/ad-ctf/silverhill-vpn-private-20261102`, 200 device configurations. Permissions restrict private contents; no bundles have been distributed. Kernel namespace `sh-gateway-50` is a rehearsal attachment, not a reboot-persistent public service. No cloud ingress, host firewall rule or host route was changed by this continuation.
+- Expiration test: actual installed master generation path and verification accepted before/equal expiration, rejected after, and changed output when `valid_ticks` changed. Inputs/database/clock were synthetic; live game state was untouched.
+- Synthetic end-game scoring benchmark: actual FAUST migrations/schema, 50 teams, one service, 150 ticks, 7,500 flags and **367,500 captures**. Scoring produced 50 correct aggregate rows in **0.479 seconds**, with about **143 MiB app peak RSS**. Seeding took 6.97 seconds. Temporary database/app containers were removed. This measures accumulated data volume only, not five hours of elapsed gameplay or real challenge capacity.
+
+Current AWS console check: **Free plan**, **$120 remaining credits**, **32 applied Standard On-Demand vCPUs in Sydney**, 5 default and 2 utilized. Estimates can lag; no plan upgrade, quota change or new EC2 instance was made. The scheduled development shutdown remains 2 November 01:23:28 IST.
+
+### Approved completed rehearsal, 2 November
+
+After the earlier pause, the user approved one fresh bounded run. `silverhill-rehearsal-50d` ran **00:56:11–01:08:11 IST**: six 120-second rounds, 50 teams, one synthetic service. **All 300 tasks/flags/checks completed; every round had 50 OK results; zero missing checks, restarts or OOM events/kills.** Maximum/p95 checker duration: 10.415/10.262 seconds. Peak checker memory: 1,144,057,856 bytes (about 1.07 GiB). No captures were submitted in this checker/scheduling run.
+
+Local redacted evidence: `infra/evidence/50d-final-report.json`. Remote snapshot: `/home/ubuntu/ad-ctf/silverhill-rehearsal-50d/backups/20261101T193853524403Z`. A private archive was saved under `C:\Users\ORGANIZER\Downloads\silverhill-infra-private-20261102`; all three backup manifest checksums passed locally. It includes the existing 200-device VPN bundle, with team 50/device 4 intentionally revoked.
+
+`infra/run_bounded_rehearsal.sh` uses a cleanup trap. Direct inspection confirmed its temporary containers stopped and only the original `silverhill-dev` containers remained running. No new instance, billing change or shutdown extension occurred. Host shutdown remains **01:23:28 IST**. This passes the short synthetic diagnostic, not real-service capacity or the full five-hour rehearsal. Ask before another resource-heavy run.
+
+## Sources and precision
+
+Local container/access preparation is documented in `infra/WORKSPACES.md`. New files: `roster.py` (shared limits/validated actual device counts), `workspaces.py` (file-only container/policy preparation), `team_access.py` (root-owned per-team broker), `ssh_gate.py` (strict SSH command parser), `reset_source.py` (restore starter source without mounting app data), SSH/sudoers review templates, roster/service examples, and a neutral three-team fixture under `infra/pilot/`. `pilot/prepared/` contains the generated three-container plan, with access disabled and external storage/network prerequisites. It is not deployed.
+
+Validation: `python -B -m unittest discover -s infra/tests -v` passed 13 tests. They check synthetic 70-team/144-device enrollment, 80-team bounds, six-device support, separate storage, identity/input/runtime/mount guards, disabled access, app-user shell command construction, source reset/data separation and restart rate limiting. Docker/key generation and privileged operations are mocked. Actual SSH/sudo/gVisor, disk limits, initial volume ownership, multi-host routing and host/metadata/backend isolation remain pending. No AWS call, deployment, real key creation or heavy test was performed in this local phase.
+
+- The restored/pinned FAUST source and archived Compose/config files are the implementation reference.
+- [FAUST documentation](https://ctf-gameserver.org/) explains the engine and networking assumptions.
+- [Docker security](https://docs.docker.com/engine/security/) explains why shared daemon access is privileged.
+- [AWS stop/start behaviour](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html) explains persistence and remaining costs.
+- [AWS project spend limits](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html) are different from ordinary notification-only budgets.
+- [AWS credit terms](https://aws.amazon.com/awscredits/) and [India tax information](https://aws.amazon.com/tax-help/india/) govern billing; do not infer zero payable tax from a positive credit balance.
+- [AWS Sydney Linux compute feed](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Sydney)/Linux/index.json) supported the dated compute estimate; prices must be refreshed before a materially different deployment.
+
+Public-source links are references, not evidence that the current account has a particular quota, credit balance or payment status.

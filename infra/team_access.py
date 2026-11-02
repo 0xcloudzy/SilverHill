@@ -127,7 +127,7 @@ def mutate(policy, selected, name, action, lock, fcntl):
             subprocess.run(DOCKER+['run','--rm','--pull','never','--runtime','runsc','--network','none',
                 '--read-only','--cap-drop','ALL','--cap-add','CHOWN','--cap-add','DAC_OVERRIDE',
                 '--cap-add','FOWNER','--security-opt','no-new-privileges:true',
-                '--memory','128m','--cpus','0.25','--pids-limit','32',
+                '--memory','128m','--cpus','0.25','--pids-limit','64',
                 '--mount',f'type=volume,src={selected["source_volume"]},dst=/workspace',
                 '--mount',f'type=bind,src={release},dst=/seed,readonly',
                 '--mount',f'type=bind,src={helper},dst=/reset_source.py,readonly',

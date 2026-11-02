@@ -1,16 +1,81 @@
 # SilverHill
 
-Infrastructure tooling for an attack–defence CTF built around the
+Attack–defence CTF infrastructure built around the
 [FAUST Gameserver](https://github.com/fausecteam/ctf-gameserver).
 
-The project covers isolated diagnostic deployments, backup/recovery, WireGuard
-team identities, restricted application access and measured resource limits.
-The final event is planned for approximately 70 teams and 144 participants.
+SilverHill provides isolated diagnostic deployments, WireGuard team identities,
+restricted application access, backup/recovery and measured rehearsal tooling.
+The event is planned for approximately **70 teams and 144 participants**.
 
-Development is ongoing. The initial repository import is organized into logical
-stages using current commit dates; it is not a reconstruction of every historical
-working tree. A saved earlier broker file preserves the actual reset-limit fix.
+**Status: under development.** A short 50-team synthetic rehearsal passed; final
+challenge capacity and a complete five-hour event have not been validated.
+The reset helper's PID ceiling has been corrected locally after measured startup
+pressure, and the complete three-team validation remains pending.
 
-See [architecture](docs/architecture.md) and [upstream notices](THIRD_PARTY_NOTICES.md).
-No private keys, VPN credentials, database dumps or private image exports belong
-in this repository. Runtime cloud tests require an organizer-approved session.
+## Components
+
+- Docker Compose diagnostics using pinned, already-loaded images and private backends.
+- Per-device WireGuard enrollment with per-team source mapping and revocation tests.
+- Restricted participant website routes, separate from organizer administration.
+- gVisor team workspaces: application-user source editing, logs, restart and source reset.
+- Separate source/data storage plans with resource limits and disabled-by-default access.
+- Consistent database snapshots, isolated restore checks and private off-host backup tools.
+- Monitoring, complete-round guards, expiry checks and synthetic scoring benchmarks.
+
+FAUST supplies the game engine; real event services/checkers are provided separately
+by challenge authors. The bundled Practice Store and HTTP fixture are diagnostics.
+
+## What has been verified
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Local automated suite | 22 passing tests | Files, mocked Docker/key generation and access guards |
+| Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
+| VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
+| Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
+| Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; full corrected access test pending |
+| Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
+
+See [test results](docs/test_results.md), the living [checklist](checked_test.md)
+and [remaining readiness gates](infra/READINESS.md). Failed/partial runs are retained.
+
+## Run the local checks
+
+Use Python 3.11 or newer from the repository root:
+
+```text
+python -B -m unittest discover -s infra/tests -v
+```
+
+The local suite does not start Docker, connect to AWS or generate real VPN keys.
+Linux/root runtime tests are separate organizer-run operations with explicit
+approval, bounded runtime, cleanup and a host shutdown deadline.
+
+## Runtime prerequisites
+
+Operational tools target Linux with Docker/Compose, Python, OpenSSH/sudo and,
+where applicable, WireGuard and an installed gVisor runtime. Some engine-specific
+diagnostics run inside the pinned FAUST image rather than on the laptop.
+
+The recorded image IDs identify tested local artifacts. Images and private backups
+are not distributed by this repository; operators must supply compatible approved
+images and review the deployment settings. Do not assume a fresh clone is a ready
+event deployment. Example paths/hostnames in documentation require local adjustment.
+
+Keep generated secrets/configuration and backup archives outside this checkout.
+Do not add host credentials, participant VPN keys, live flags or private dumps.
+No cloud provisioning or paid test workflow runs automatically from this repository.
+
+## Project records
+
+- [Architecture](docs/architecture.md)
+- [Implementation/import stages](docs/implementation_stages.md)
+- [Infrastructure operations](infra/README.md)
+- [Team workspaces](infra/WORKSPACES.md)
+- [Challenge-author contract](handover.md)
+- [Decisions](decisions.md) and [technical reference](tech.md)
+- [Third-party attribution and licenses](THIRD_PARTY_NOTICES.md)
+
+The initial import uses seven logical commits with current timestamps, rather
+than invented historical dates. The earlier broker comes from the saved first
+pilot artifact so the actual one-line PID-limit correction remains reviewable.

@@ -1,0 +1,234 @@
+# SilverHill decision log
+
+Last updated: 2 November 2026 (IST).
+
+**Current work state:** the approved 12-minute diagnostic completed: 300/300 successful checks across 50 teams, zero missing results, zero checker restart/OOM. Temporary test containers are stopped; original demo and shutdown timer preserved. Ask before further resource-heavy tests, new paid resources, runtime extensions or billing changes. Real challenges, defensive access, external/venue connectivity and the full rehearsal remain pending.
+
+**Overnight pause, requested 2 November:** continue tomorrow. AWS console showed `silverhill-dev` stopped at the pause check; do not start it for cleanup. Local 80-team/variable-device/container-access preparation is saved and its 13 offline tests passed. The proposed up-to-20-minute gVisor/SSH pilot has NOT been approved or executed. Request approval before that resource-consuming step; retain the disk, source and private backups.
+
+**Resumed, 2 November:** organizer wants progress explanations and will operate AWS/run the guided commands themselves. operator has not started compute or installed anything remotely. A source-only manual three-team pilot runner and guide are prepared locally; 15 offline tests pass. A future guided run schedules shutdown first and uses bounded RAM storage, a loopback-only test SSH listener, and the official signed gVisor package. Runtime/repository installation remains after the disposable test; test accounts/keys/containers are cleaned up. Live execution and its result remain pending. See `infra/pilot/MANUAL_PILOT.md`.
+
+**First live access pilot, 2 November (supersedes pending status above):** organizer started the existing instance and ran the guided test with a 15-minute shutdown timer. Supplied console output reports seven successful checkpoints: gVisor registration, three containers, real SSH/UID 1000 access, rejected management requests, source/data writes, restart retention and rate limiting. Overall status is **failed**: team 2's reset helper exited 2. The runner retained only the final 500 characters of SSH stderr, so the underlying cause is unknown. Cleanup reported no errors and all ten originally running containers remained running. gVisor `release-20261026.0` stays installed. Preserve the report and stop the instance; shutdown confirmation is pending. Fix error reporting locally before considering a separately approved retry. No runtime extension or repeat test is authorized.
+
+This is the current decision record. Read [tech.md](tech.md) for components, files, operations and validation. The older architecture handoff (private historical notes) describes the October college-server prototype; its hosting status has been superseded.
+
+The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
+
+## How to maintain this record
+
+**Corrected-broker validation approved, 2 November:** organizer agreed to one
+three-team/two-reset-cycle verification using the existing instance, with a
+three-minute command limit and ten-minute shutdown timer. Organizer operates
+AWS/commands; no new instance, runtime install or Docker restart. Actual result
+pending; no retries/extensions authorized by this approval.
+
+**Startup comparison result and local correction, 2 November:** downloaded report
+records one 32-slot failure with `pids.events max 20`, followed by two 64-slot
+successes (one reaching 34 slots), then a 32-slot success. This confirms pressure
+at the old ceiling during a failure, not deterministic failure at 32 or proof all
+earlier EOFs share a cause. Preserve the automated mixed-result finding. Corrected
+the trusted reset helper's local PID ceiling to 64; other isolation/resource
+settings stay unchanged. Twenty-two offline tests pass. Ten original containers
+were preserved, no cleanup errors, organizer confirms Stopped. Fresh three-team/
+two-cycle access validation is prepared; another AWS run needs approval.
+
+**Startup comparison approved, 2 November:** organizer agreed to the prepared
+four-case 32/64 PID experiment on the existing instance: three-minute test command,
+ten-minute shutdown timer, manual organizer execution and shutdown afterward.
+No packages, Docker reconfiguration or production-limit changes. Results pending;
+approval does not authorize retries or timer extensions.
+
+**Second live reset diagnostic, 2 November:** organizer ran the fresh fixture and
+saved `infra/evidence/reset-diagnostic-20261102-1-report.json`. Seven prerequisite
+checkpoints passed; all three resets failed in cycle 1. Team 1 helper exited 2;
+teams 2/3 failed during gVisor StartRoot with EOF (Docker exit 125). No second cycle
+was attempted. Apps were running afterward; no cleanup errors; ten originals
+preserved. Organizer issued shutdown and confirmed Stopped. Missing `/var/empty`
+and deprecated `--time` warnings also appear; neither establishes the reset cause.
+A 32-PID helper ceiling versus 64 for working app containers is a hypothesis only.
+Prepared a separate four-case startup comparison with retained helper state/logs,
+fixed memory/CPU and no production changes. Twenty-one offline checks pass.
+Another AWS run needs explicit approval; no further cloud activity performed.
+
+**Guided follow-up agreed, 2 November:** after the checklist update, organizer said
+to proceed. Prepared a fresh reset diagnostic: three teams, at most two reset
+cycles, six-minute test command, 15-minute shutdown timer on the same instance.
+It requires the installed runtime and makes no package/Docker reconfiguration.
+Full bounded error capture and per-team outcomes are ready; 19 offline tests pass.
+Organizer still operates AWS and runs commands. No repeat remote execution yet;
+keep the original failure/report and do not treat diagnostics as a reset fix.
+
+Maintain [checked_test.md](checked_test.md), requested by the organizer, as the
+living test checklist. Update results/evidence after each run; distinguish local
+checks, historical failures and live readiness gates. Current next test is the
+failed three-team source reset with full error capture; AWS remains stopped.
+
+When a new decision is made, record its status, reason, tradeoffs and what would make us reconsider it. Update an existing entry when refining the same choice. Preserve superseded choices as history instead of silently rewriting them as though they never happened. Update tech.md in the same work session when files, components, commands or validation change. Never copy passwords, private keys, flag secrets or live flag values into either document.
+
+Status meanings: **adopted** = current direction; **verified** = supported by supplied execution output or inspection; **proposed** = not yet implemented or accepted as final; **pending** = unresolved. A successful prototype is not event-capacity evidence.
+
+## D01 — Event scope and budget: adopted
+
+- SilverHill is an in-person, five-hour attack–defence CTF. Latest organizer registration update, 2 November: about **70 teams and 144 people**, with variable team sizes including solo teams and larger groups. This supersedes the original 40–50 teams of four assumption. Team count drives separate service copies/checker work; registered device count drives VPN enrollment.
+- The event date, venue connectivity, final service count and participant access details still need confirmation.
+- The user reports college reimbursement up to ₹5,000 and intends to handle payment. Minimise cash expenditure and use eligible AWS credits first. ₹5,000 is a ceiling, not a target or an AWS-enforced account limit.
+- Earlier ₹15,000 infrastructure approval drafts and 72-hour hosting estimates were superseded by a ₹5,000 proposal based on limited runtime, credits and contingency. Do not confuse an older event proposal's overall budget with this infrastructure budget.
+
+## D02 — AWS replaces college hosting: adopted and deployed for development
+
+The college has prohibited use of its servers for the event. The previous college server is therefore excluded from development and production dependencies. DigitalOcean remains an earlier evaluated alternative, not an active provider.
+
+AWS was chosen because an account and promotional credit offer are available, and Linux/Docker/PostgreSQL permit a portable deployment. A local backup was found, so migration did not require further college-server access.
+
+**Limit:** the AWS development instance is not the final event topology. Payment activation, approved quotas, regional availability and measured workload capacity are separate questions.
+
+## D03 — FAUST Gameserver: adopted, small-scale flow verified
+
+Use FAUST CTF Gameserver at revision `4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39`, packaged as `ad-faust-demo:4d14451`.
+
+Reason: it provides the controller, checker framework, source-network-based submissions, team models and scoreboards, and we demonstrated integration. ForcAD was an earlier candidate; its college checkout and virtual environment were removed during the original switch. No current ForcAD deployment is part of SilverHill.
+
+Reconsider only for a concrete unmet requirement or demonstrated failure. Avoid changing engines merely because a different README appears attractive.
+
+## D04 — Containers and exported images: adopted
+
+Run Docker on the AWS Ubuntu server. The organizer's Windows laptop supplies SSH, browser access and local files; it does not need a Docker daemon for the current workflow.
+
+Restore exported images instead of resolving dependencies and rebuilding unnecessarily. One image is reused for web, game components and the toy services. This simplifies the demo but does not define the final challenge image strategy.
+
+The source revision is pinned; upstream image tags and an unpinned rebuild can change. Preserve image IDs and freeze dependency/image versions before the event.
+
+## D05 — One small AWS development host first: adopted and verified
+
+Current instance: `silverhill-dev`, Ubuntu Server 24.04 LTS x86-64, `m7i-flex.large` (2 vCPUs / 8 GiB), Sydney `ap-southeast-2`, 30 GiB gp3 root disk. Docker Engine 29.9.2 and Compose 5.6.1 were installed according to supplied output.
+
+Reason: sufficient for the observed three-team prototype, low hourly cost, and within the last observed five-vCPU Standard On-Demand quota. No conclusion about 50-team performance follows from this.
+
+M7i-flex has a baseline/burst performance model. Do not treat its allocated vCPUs as proof of sustained event throughput.
+
+## D06 — Event allocation: proposed; quota verified, representative load pending
+
+Budget illustration: one 4-vCPU/16-GiB game-control host, two 4-vCPU/16-GiB challenge hosts, and one 2-vCPU/8-GiB VPN gateway. This totals 14 simultaneous vCPUs; a 16-vCPU quota was proposed to leave limited headroom. Stop the separate development host during that deployment where possible.
+
+Reason: separate game control from attacker-facing applications, distribute team copies and budget predictable short-term On-Demand usage. These machines have NOT been provisioned and this capacity has NOT been proven.
+
+On 2 November, the live Sydney Service Quotas console showed **32 applied Standard On-Demand vCPUs**, 5 default and 2 utilized. This supersedes the previously observed five-vCPU applied-quota assumption. No further quota increase or paid-plan upgrade was performed. The proposed 14-vCPU fleet fits that quota numerically; availability, Free-plan service eligibility and actual workload capacity remain separate checks.
+
+The previous four-vCPU/two-host layout is a constrained fallback candidate for lightweight services, not the selected production guarantee. Final topology follows real challenge CPU/RAM/storage, checker latency, submission/scoring load and venue tests. Unrestricted team VMs need their own measured allocation and budget.
+
+## D07 — Runtime and cost controls: adopted
+
+Use On-Demand resources, stop idle compute, and use a timed OS shutdown for development sessions. Confirm EC2 instance-initiated shutdown behaviour is **Stop**, not Terminate. A shutdown timer must be re-established after restart; it is not a durable billing cap.
+
+Current estimates checked 1 November 2026: Sydney Linux `m7i-flex.large` $0.1197/hour; `m7i.xlarge` $0.252/hour. Proposed full allocation is $0.8757/hour; 20 hours is about $17.51 compute, plus separate development time and non-compute charges.
+
+Latest approval email used rounded allowances: $20 compute, $10 storage/network/backups, $10 contingency = $40 before credits/tax. ₹100/USD is a conservative planning conversion, not a live exchange-rate quote. Adding an 18% tax reserve gives ₹4,720, rounded to a ₹5,000 ceiling. Extra development or rehearsal must remain within the total envelope. Hours are accumulated active runtime, not a promise that all development takes 20 hours.
+
+Credit balance, expiry and eligibility must be rechecked before the event. The initial signup balance was $100; the 2 November live check in D08 confirms an additional $20 award. Completion/award of all remaining activities is unverified. Credits cannot be assumed to cover applicable taxes or transfer to an institutional account.
+
+## D08 — Billing safeguards: adopted; plan/payment state pending reconfirmation
+
+The live AWS Billing page on 2 November confirms **Free plan**, 177 days remaining through 26 April 2027, $0 amount due and **$120 credits remaining**. Credits comprise the $100 signup credit plus a verified $20 budget-activity award. The page warns that usage estimates can lag roughly 24 hours. No upgrade or billing-setting change was performed. The remaining activity awards are unverified. Paid access does not guarantee quota increases.
+
+The user configured a $5 monthly actual-cost email budget excluding Credit, with 50%, 80% and 100% thresholds and no budget actions. Configuration was inspected; the creation confirmation should be rechecked. Alerts are not automatic shutdowns and can lag.
+
+If upgrading, review the new-experience project spend limit and payment settings before launching a larger deployment. Spend limits apply monthly to pre-tax costs before credits, with a minimum of at least $20; they are not a lifetime credit-balance cap. Cancelling UPI AutoPay is not a safe cost control: incurred invoices remain payable.
+
+User authorises inexpensive development and reports a ₹5,000 reimbursement ceiling; materially larger/new spending or a billing-plan change still needs explanation and agreement. Do not activate Advanced features casually: it affects eligibility to earn further activity credits.
+
+## D09 — Private website access first: adopted and verified
+
+Bind Nginx to server `127.0.0.1:9090`; access via an SSH tunnel to laptop `127.0.0.1:19090`. Allow host SSH only from the organizer's current public IP. No public website, domain or HTTPS endpoint has been configured.
+
+Reason: development access without exposing the admin site or challenge infrastructure. Friend preview was deferred. A future public participant site needs HTTPS and restricted organizer administration.
+
+## D10 — WireGuard participant network: adopted for rehearsal, public rollout pending
+
+Plan an encrypted private competition network with one peer identity per participant device, grouped by team. Use split routing for game traffic. Enforce destination permissions and anti-spoofing separately from VPN authentication. Participant laptops, organizer management and database access are outside the attack scope.
+
+FAUST submission maps the connection source to a team. Rehearsal assigns device addresses `10.79.<team>.<device>/32` and translates each team's traffic to its own `10.78.<team>.254`; the gateway enforces the authenticated peer's exact /32 before translation. Real WireGuard tests against Docker services and FAUST confirmed distinct identities for test teams 1 and 2. An isolated policy lab verified blocked laptop, management, backend and spoofed-source access. 200 private device configurations were generated for 50 teams of four; they have not been distributed. The Internet endpoint, cloud/host ingress and venue connectivity remain unconfigured/untested. Checker traffic must not be exempted from application functionality through an IP allowlist.
+
+## D11 — Team containers and application-user access: adopted direction; local implementation, deployment pending
+
+The user accepted the container direction and asked to implement it: organizer-hosted team service containers, application-user access to own source/logs and bounded restart/source-reset operations, equal per-team resource allowances. Plan for 70 active teams with headroom toward 80 and enroll actual devices. Runtime isolation and real-service compatibility remain unverified; this is not a provisioned fleet.
+
+The local preparation adds 80-team/six-device bounds, variable roster enrollment, gVisor-required per-team container plans and a forced-command SSH broker. Identity comes from the authenticated team account through sudo; participants cannot select a different team/container/path. Policies start disabled, volumes/networks require explicit organizer setup, and no images are pulled automatically. Thirteen local tests pass using mocked Docker/key generation and a synthetic 70-team/144-device distribution. No new real keys, cloud resources or server accounts were created by this phase. Real SSH/sudo/gVisor, bounded persistent storage and network isolation still require an approved pilot. The actual registration distribution is not yet available.
+
+Evaluate organizer-hosted team containers with restricted own-service patch/restart/log/rollback access. Each team gets separate service data and the same initial vulnerable release. Participants receive no AWS project membership, shared-host administrator account, Docker socket or game-engine credentials.
+
+Reason: a possible fit for the resource envelope. Limit: containers share the host kernel and need a tested isolation design; resource limits alone are insufficient. A patching interface is additional engineering and is not supplied by the current demo. Even source patches are executable untrusted code.
+
+If unrestricted Linux root is required, reevaluate isolated VMs and their quota/cost requirements. Do not present that format as already available. gVisor or nested virtualization were researched options, not deployed components.
+
+## D12 — Practice Store remains a diagnostic: adopted
+
+The example accepts unauthenticated `SET key value` and `GET key`, stores data in memory, and uses tick numbers as flag keys. It proves flag/checker/submission integration and supports introductory manual learning.
+
+There is no fair ownership/authentication repair under its existing checker protocol: the checker and attacker issue the same unauthenticated GET for the same key. Blocking GET, deleting data or allowlisting the checker is not the intended defensive exercise.
+
+The user's defense question is part of planned validation, not a diversion. It correctly exposed that a working capture demo is not yet a patchable challenge.
+
+## D13 — First real challenge direction: proposed
+
+SilverNotes was proposed: authenticated users, private notes, an intentional missing ownership check, and a checker using its own account to store/retrieve flags. It has not been implemented or frozen as a final challenge.
+
+Acceptance: exploit works on another team's unpatched copy; an ownership patch blocks it; own-note operations and checker access still work; restart/deploy retains existing data and required flags. Deliver source, intended exploit, intended patch and checker. The checker tests legitimate behaviour without depending on the vulnerable implementation detail.
+
+## D14 — Recovery and clean rehearsals: adopted, partially verified
+
+Keep checksummed source/config, database and image backups. The October isolated database restore passed; the November AWS restore recovered three teams, one capture, 30 flags and 30 checks, with website HTTP checks and manual admin login passing. A local copy is present in Downloads.
+
+Before resetting the AWS practice results, a new database checkpoint was taken. The reset removed captures, computed scores, checker state, tasks and cascading flags/checks while preserving users, teams and services. Set current_tick=-1 and clear start/end only while engine processes are stopped.
+
+The current AWS rehearsal successfully generated fresh checks, accepted a manual capture and updated the scoreboard. Do not rerun restore/reset scripts during a live game. Later work still includes a repeatable full recovery procedure for final topology and persistent real challenge data.
+
+## D15 — Teach the workflow and maintain evidence: adopted
+
+Explain each command's purpose, execution location and success signal. The user wants to perform participant requests and submissions manually rather than receive an automatic solve. Distinguish organizer setup from participant permissions: `docker exec` is the current simulated workstation entry, not the final participant onboarding method.
+
+Earlier runtime claims came from user-supplied output/screenshots. The 1–2 November continuation independently inspected the AWS host and administered only new, isolated rehearsal projects and test networking. Do not store private keys, `.env` contents, raw flag values or passwords in docs.
+
+## D16 — Challenge authorship: adopted
+
+The latest turns in **Research CTF game server stack** asked to leave challenge implementation to the organizer/another author and continue infrastructure. That takes precedence over the earlier plan to build SilverNotes in this chat. `handover.md` now supplies the requested author context and checker/deployment acceptance contract. No real vulnerable challenge was created in this continuation.
+
+## D17 — Reproducible isolated diagnostics: implemented; bounded runtime evidence
+
+`infra/` generates fresh FAUST deployments with new secrets, image IDs pinned to the running development host, separate project/database/volumes/network and server-loopback website port 19091. It refuses output-directory reuse and game-clock resets. It uses the existing upstream example as a synthetic diagnostic, not an event challenge. The original three-team AWS practice project is preserved.
+
+The first 50-team attempt exhausted a 768-MiB checker container when FAUST launched its early-tick batches together. It was stopped and backed up, not relabelled successful. A fresh run uses a 3-GiB checker ceiling; its first measured batch completed 50/50 OK checks, no restart/OOM kill and approximately 1-GiB peak checker memory. This is evidence about the diagnostic only; do not extrapolate to real challenges or a five-hour event. Monitoring and fault/recovery evidence belong in `tech.md` as results complete.
+
+## D18 — Recovery snapshots and network lifecycle: implemented for rehearsal
+
+The new backup tool exports a PostgreSQL transaction snapshot, records row counts from that same snapshot and dumps against it. Isolated restores use a no-network PostgreSQL container and compare exact counts. Configuration archives include private credentials and require private off-host storage. The image IDs are recorded; a current exported image bundle is still required for recovery onto a fresh machine.
+
+The existing private October image bundle supplies the unchanged pinned IDs. A new current-state database/config/VPN backup was copied into an access-restricted Downloads folder outside OneDrive, and its three manifest entries were reverified locally. A separate new project restored the actual database, webpage and static assets with exact row counts and HTTP 200; engine workers and challenge data were deliberately outside that restore trial.
+
+Gateway routing/NAT/firewall live in a dedicated namespace, following WireGuard's original-namespace UDP-socket design. No host firewall or route was changed by the gateway tests. Namespace creation is not boot persistence: stop the gateway before removing its game network, and explicitly recreate it after a reboot/network recreation. Do not announce participant access until real-device ingress, revocation, restart and venue tests pass.
+
+All 200 generated device identities passed a sequential service/submission test. One unused test device (team 50/device 4) was revoked persistently; it remained rejected after restarting the gateway, while active test devices still passed. This does not prove concurrent external-device load.
+
+## D19 — Complete rounds and participant website boundary: adopted and tested
+
+A 15-minute diagnostic with 120-second ticks ended halfway through the eighth tick, leaving ten scheduled tasks without results. Its 390/400 result is preserved as a partial-final-round test, not a fully successful run. The scheduling helper now rejects durations that are not exact multiples of the tick length. Reset/reuse guards were executed and confirmed to leave clock/configuration/secrets unchanged. A fresh round-aligned run is recorded in `tech.md`.
+
+The generated deployment now has a private participant proxy at `10.78.0.20:8080`, permitting only public scoreboard/status/team-ID/home/static reads, stripping cookies and rejecting organizer/auth/internal paths and writes. Eleven route checks and a real WireGuard test passed. The organizer website remains separately loopback-bound. This is the existing FAUST participant view; the final SilverHill presentation and actual participant management workflow remain pending.
+
+## Next steps and readiness gates
+
+1. Receive and test real patchable services/checkers from the challenge author using `handover.md`.
+2. Verify restart/deployment preserves flags and legitimate data.
+3. Implement and test team management isolation and VPN/source-team mapping.
+4. Keep the verified Free-plan/$120-credit/32-vCPU checkpoint current and measure the final fleet against the cost envelope.
+5. Rehearse representative 40–50-team load, including late-game scoring and submissions, for a full event-length run.
+6. Verify final-environment failure detection, recovery, off-host backups, venue connectivity and participant instructions.
+7. Freeze release versions and rules; add the original SilverHill participant design after core behaviour is stable.
+
+## Decision history
+
+- 23–24 October: replaced the initial ForcAD experiment with the pinned FAUST prototype; demonstrated small-scale flow, failure detection and backup/restore.
+- 1 November: college hosting ruled out; AWS-only direction adopted, local backup recovered and restored on AWS.
+- 1 November: shortened runtime/cost proposal to a ₹5,000 ceiling; stop/start and manual participant exercise demonstrated.
+- 1 November: defense discussion established Practice Store's protocol limitation; proposed a real authenticated service with an ownership flaw.
+- 1 November: decisions.md and tech.md established as living project records.
+- 1–2 November: retrieved the latest research-chat instructions; created the author handover and continued infrastructure independently on AWS. Added isolated deployment/recovery tooling, WireGuard peer generation/policy tests, real FAUST VPN identity tests and a synthetic late-game scoring benchmark. Preserved the first failed 50-team run and corrected its checker memory allowance in a fresh run.
