@@ -10,6 +10,12 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Public price/budget check, 2 November:** selected AWS rate codes are saved in
+`infra/evidence/aws-price-check-20261102.json`; model assumptions/results are in
+`docs/aws_budget.md`. Illustrative fleet compute+four IPv4 addresses USD 0.8957/h;
+bounded USD 40.408 envelope includes stated development, ancillary and contingency
+allowances. No live balance reconciliation or final capacity test occurred.
+
 **Event context, 2 November:** organizer confirms 14 November 2026 and solo
 infrastructure operation. `docs/orchestration_comparison.md` explains desired-state
 scheduling, differences from fixed Compose placement, migration work, EKS cluster

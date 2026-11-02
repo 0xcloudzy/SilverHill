@@ -1,0 +1,15 @@
+{
+  "checked_date": "2026-11-02",
+  "region": "ap-southeast-2",
+  "currency": "USD",
+  "operating_system": "Linux",
+  "purchase_model": "On-Demand",
+  "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Sydney)/Linux/index.json",
+  "selected_rates": [
+    {"instance_type": "m7i-flex.large", "vcpu": 2, "memory_gib": 8, "usd_per_hour": "0.1197", "rate_code": "YZS4YR3ZPHD427K5.JRTCKXETXF.6YS6EN2CT7"},
+    {"instance_type": "m7i.xlarge", "vcpu": 4, "memory_gib": 16, "usd_per_hour": "0.2520", "rate_code": "PJPU75GQ3S4UDAF7.JRTCKXETXF.6YS6EN2CT7"},
+    {"instance_type": "m7i.2xlarge", "vcpu": 8, "memory_gib": 32, "usd_per_hour": "0.5040", "rate_code": "ABKRRY2DH89AXY86.JRTCKXETXF.6YS6EN2CT7"}
+  ],
+  "public_ipv4": {"usd_per_address_hour": "0.005", "source": "https://aws.amazon.com/vpc/pricing/"},
+  "scope": "Public list-price check only; not actual account usage, remaining credit, tax treatment or instance capacity validation"
+}

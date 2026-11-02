@@ -22,6 +22,16 @@ The first access-pilot report has now been downloaded to `infra/evidence/access-
 
 ## How to maintain this record
 
+**AWS envelope refreshed, 2 November:** public AWS Sydney Linux rates confirm
+m7i-flex.large USD 0.1197/hour and m7i.xlarge USD 0.252/hour. Proposed four-host
+illustration totals USD 0.8757/hour compute, or 0.8957 with four public IPv4
+addresses. Twenty fleet-hours + twenty small development-host hours + USD 10
+ancillary allowance + USD 10 contingency total USD 40.408 before actual credits/
+tax treatment. This is within nominal USD 120, conditional on remaining credit,
+eligibility and real-service sizing. Do not interpret it as measured capacity or
+spend authorization. Full 12-day continuous fleet exceeds USD 120. See
+`docs/aws_budget.md`; no account/cloud changes were made.
+
 **Event date and operator capacity, 2 November:** organizer confirms event on
 14 November 2026 and no teammate available to operate Kubernetes. Retain Compose
 for the event based on the remaining 12-day preparation/rehearsal window, not an

@@ -319,6 +319,10 @@ The operator is not authoring the real challenges under the current agreement.
   account billing setup and reimbursement documentation acceptable after credits.
 - [ ] C05 — **PENDING:** recheck credits, quota, eligibility and measured fleet cost
   before event launch; stay within the agreed ₹5,000 ceiling.
+- [x] C06 — Public AWS Sydney instance/IPv4 rates refreshed on 2 November and
+  bounded budget arithmetic cross-checked: USD 40.408 illustrative envelope.
+  [Rate evidence](infra/evidence/aws-price-check-20261102.json),
+  [assumptions](docs/aws_budget.md). Does not close C03/C04/C05 or validate capacity.
 
 ## 9. Repository checks
 

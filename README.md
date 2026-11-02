@@ -69,6 +69,7 @@ No cloud provisioning or paid test workflow runs automatically from this reposit
 ## Project records
 
 - [Architecture](docs/architecture.md)
+- [AWS credit/runtime budget](docs/aws_budget.md)
 - [Implementation/import stages](docs/implementation_stages.md)
 - [Infrastructure operations](infra/README.md)
 - [Team workspaces](infra/WORKSPACES.md)
