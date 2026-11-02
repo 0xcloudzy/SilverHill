@@ -1,10 +1,17 @@
 # SilverHill test checklist
 
-Last updated: **2 November 2026, IST**.
+Last updated: **3 November 2026, IST**.
 
 Event: **14 November 2026**; one infrastructure operator. Compose remains the
 current event plan after comparing Kubernetes benefits, costs and migration work.
 No Kubernetes cluster or related cloud spend was initiated.
+
+**Latest, 3 November:** EC2 Stopped independently verified after two bounded
+real-service sessions. Seven core gVisor/broker/storage/guard checkpoints and 15
+checker CLI runs passed; raw overall status stays FAILED at a disk-pressure probe.
+One disposable app stopped; root cause unconfirmed because cleanup masked the
+original error. Cleanup errors empty, ten originals/filter/module state preserved.
+No third cloud session. [Evidence](infra/evidence/real-service-gvisor-20261103-analysis.md).
 
 **Current state:** EC2 `silverhill-dev` is **Stopped**, independently verified
 in the console after the latest private access/submission batch, as after each prior
@@ -12,7 +19,7 @@ disk-backed SSH, reboot and fault attempt.
 Disk-backed SSH passed 19 checks and six resets; reboot passed seven checks,
 including automatic storage-first startup and retained source/data for all three
 fixture teams. Both cleanups report no errors; all ten original development
-containers were preserved/recovered. Local suite: **85 passing tests**.
+containers were preserved/recovered. Local suite: **89 passing tests**.
 
 Latest network work: the corrected two-team/one-sentinel gVisor run passed
 **19 checkpoints in 15.14 seconds**. Intended opponent TCP and host checker
@@ -240,7 +247,7 @@ All completed VPN tests used private local/namespace transport, not venue Intern
   neither upstream nor host forwarding; all four escape counters zero. No reboot
   repeated; host filter/module state restored and original ten preserved.
 
-## 5. Local automated tests - 85 passing, latest run 2 November
+## 5. Local automated tests - 89 passing, latest run 2 November
 
 Sources: [local preparation suite](infra/tests/test_local_preparation.py),
 [pilot preparation/reporting suite](infra/tests/test_access_pilot_preparation.py).
@@ -294,6 +301,10 @@ These tests use temporary local files and mocked Docker/key/privileged operation
   preserves already-loaded global settings and precedes guard/Compose startup.
   Synthetic DNS framing/EOF and exact submission response framing are covered.
   Twelve new tests bring the suite from 73 to 85; privileged calls remain mocked.
+
+- [x] L25 -- Cross-store image identity regression: classic/config and OCI/index
+  IDs accepted only with expected layers/platform/user/volumes; foreign identities,
+  changed layers and unsafe config refused. Four tests; infrastructure suite 89.
 
 Run when code changes justify it:
 
@@ -416,21 +427,25 @@ filesystems, run Docker or establish host-reboot persistence.
 ## 7. Final challenges, storage and event-scale rehearsal
 
 These depend on the author's actual services/checkers and approved resources.
-The operator is not authoring the real challenges under the current agreement.
+The organizer supplied the first real service and authorized completion/integration.
+Unreleased source, checker, reference exploit/patch and image remain private.
 
-- [ ] F01 — Receive and inspect pinned challenge images/source, checker, intended
-  exploit/patch, ports, runtime dependencies and persistence contract.
-- [ ] F02 — Intended exploit succeeds against an unpatched opponent copy; intended
-  patch blocks it while legitimate application behaviour and checker remain OK.
-- [ ] F03 — Real services run under gVisor/non-root/read-only-root restrictions;
-  editing and restart/reset do not need host privileges or a Docker socket.
-- [ ] F04 — Real flags and user data survive allowed patch deployment, restart and
-  source reset for the required retention window.
-- [ ] F05 — Bounded persistent source/data storage: ownership, enforced per-team
-  limits, disk-full behaviour, host reboot and service recovery. RAM-pilot retention
-  and Docker CPU/memory limits do not establish disk quotas.
-- [ ] F06 — Measure representative per-service CPU/RAM/storage and checker latency
-  before choosing/purchasing the final host allocation.
+- [ ] F01 -- **PARTIAL:** first real source/image/checker/reference material received
+  privately and source/image checksums verified; additional services and final
+  release/resource acceptance remain open.
+- [ ] F02 -- **PARTIAL:** first service reference patch and legitimate checker/history
+  passed in local and real gVisor SSH workflows; final exploit/engine integration
+  and all final services remain gates.
+- [ ] F03 -- **PARTIAL:** first service passes actual gVisor/non-root/read-only-root,
+  SSH editing and broker restart/reset; stress failure and final services remain.
+- [ ] F04 -- **PARTIAL:** first service accounts, data and local-FAUST dummy flags
+  survive patch/restart/source reset; engine-issued flags/final retention remain.
+- [ ] F05 -- **FAILED/PARTIAL:** actual first-service disks are bounded and verified,
+  but pressure probing stopped a disposable app; cause/recovery unconfirmed.
+  Real-service reboot and final service recovery still open.
+- [ ] F06 -- **PARTIAL:** first gVisor profile: sampled maxima 89.82 MiB/42 PID slots,
+  15 successful checker containers and 2.451-second nearest-rank p95 wall time.
+  Not guaranteed peaks, idle measurements, final load or capacity acceptance.
 - [ ] F07 — Final 70-team / roughly 144-device deployment works with the actual
   roster and chosen service count. Test 80-team headroom if adopted for the event.
 - [ ] F08 — Concurrent checkers, submissions, legitimate use, intended attacks and

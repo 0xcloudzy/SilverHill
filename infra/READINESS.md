@@ -1,12 +1,12 @@
 # SilverHill readiness and remaining inputs
 
-Updated 2 November 2026 IST. The original three-team demo remains separate from the new diagnostic deployments. Treat each evidence item according to its scope.
+Updated 3 November 2026 IST. The original three-team demo remains separate from the new diagnostic deployments. Treat each evidence item according to its scope.
 
 Event date confirmed: **14 November 2026**. Organizer will operate infrastructure
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 85 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 89 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |
@@ -19,8 +19,8 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Controlled gVisor egress guard passed 19 checks; guarded reboot and six focused DNS checks now exercised; final checker/device routes and real-service isolation remain |
 | Public endpoint | Private bundles generated; no Internet ingress configured | Review endpoint and ingress rule, then real-device test |
 | Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; actual agent/X11/Unix-socket/TUN and missing requested-runtime cases also passed; real participant devices and real-service compatibility remain |
-| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 85 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
-| Challenges | Author handover complete; diagnostic example retained | Author supplies real services/checkers and restart-safe persistent data |
+| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 89 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
+| Challenges | First real service received privately; seven core gVisor/SSH/storage/guard checks and 15 checker runs pass | Pressure probe failed with stopped disposable app; cause/recovery, engine runner, further services and final acceptance remain |
 | AWS quota | Earlier Sydney console check: applied quota 32 Standard On-Demand vCPUs, 2 then utilized | Instance eligibility/availability and final measured allocation |
 | Billing | Refreshed credit estimate inspected privately on 2 November; estimated amounts lag usage | Reconcile final usage/service charges and institution invoice details before launch; keep INR 5,000 total envelope |
 | Venue/runbook | Procedures and open gates recorded | Venue network, backup connectivity, solo-operator procedures and final rehearsal |
@@ -54,3 +54,9 @@ empty, original ten preserved. All raw statuses retained. See the
 Keep compute stopped during author/local preparation. Routine bounded existing-host
 sessions are delegated; ask before significant/unexpected spend, expanded resources
 or billing changes. Use finite independent shutdown/test deadlines and verify stop.
+
+Latest real-service session ended with EC2 Stopped independently verified. Both
+12-minute independent deadlines and seven-minute test limits stayed finite; no
+third run or allowance reset. [Sanitized evidence](evidence/real-service-gvisor-20261103-analysis.md)
+retains the failed raw status and pending pressure diagnosis. Current code/core
+compatibility evidence does not certify final limits or event capacity.

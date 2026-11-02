@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "mode": "private-real-service-gvisor-integration",
+  "checks": [
+    "Immutable private image verified across OCI/classic image-store identity formats",
+    "Two actual service copies start with gVisor, bounded source/data disks and production guarded startup",
+    "Both private authenticated SSH accounts reach own application as UID1000; separate state verified",
+    "Pinned FAUST checker CLI completes ticks 0 through 5 for both copies with historical flags",
+    "Intended opponent service HTTP works while listening host SSH is blocked",
+    "Real team SSH deploys reference patch and broker restart preserves legitimate access/history",
+    "Production broker source reset restores starter and retains accounts/history/data; logs available"
+  ],
+  "failure": {
+    "stage": "bounded disk-pressure probe",
+    "observed": "one disposable application was no longer running; subsequent filler-cleanup exec failed",
+    "root_cause": "unconfirmed; initial probe exception was masked by the cleanup exec",
+    "next_action": "capture original probe error, final container state/OOM/cgroup evidence before removal; clean owned filler via verified host mount"
+  },
+  "cleanup_errors": [],
+  "original_running_containers": 10,
+  "original_running_containers_preserved": true,
+  "host_filter_module_state_restored": true,
+  "allocation_mib": 384,
+  "host_reboot_tested": false,
+  "runtime": "runsc",
+  "completed_checker_containers": 15,
+  "maximum_sampled_memory_mib": 89.82,
+  "maximum_sampled_cpu_cores": 0.2628,
+  "maximum_sampled_pid_slots": 42,
+  "checker_container_wall_p95_nearest_rank_seconds": 2.4509491409999953,
+  "measurement_limits": "sampled values, not guaranteed peaks/RSS or fleet sizing; checker wall time includes container startup/exit inspection",
+  "raw_report_payload_sha256": "412e3e963bab703b060bb92087a85e4349d5473b445a9d41de40b67db053d287",
+  "raw_report_checksum_verified": true,
+  "bundle_sha256": "298fa464ed994b522f6c5363658e8d5e5143477e3a1752ff180b5e91fd2704de",
+  "ec2_stopped_independently_verified": true,
+  "scheduled_shutdown_minutes": 12,
+  "remote_test_limit_seconds": 420,
+  "started_unix": 1793658146.0480833,
+  "finished_unix": 1793658215.245784,
+  "scope": "sanitized summary; private raw report and unreleased source/checker/patch remain outside public repository; no final engine runner, public VPN, five-hour load or final reboot proof"
+}

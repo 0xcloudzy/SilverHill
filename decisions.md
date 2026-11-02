@@ -1,10 +1,23 @@
 # SilverHill decision log
 
+**Latest real-service checkpoint, 3 November:** seven gVisor integration
+checkpoints passed, including production storage/guard-first startup, two real
+SSH accounts, 15 pinned checker CLI runs, SSH patch/restart and broker source
+reset with retained data/history. The raw run remains FAILED: a disposable app
+stopped during disk-pressure probing and cleanup exec masked the initial error.
+Cause and pressure recovery remain unresolved. Both short AWS sessions cleaned
+up without errors, preserved the ten originals/filter/module state and ended
+with EC2 Stopped independently verified. No third cloud run, deadline extension,
+new server, public listener or billing change. All unreleased challenge material
+stays private. Local infrastructure suite: 89 passing tests. See
+[evidence and limits](infra/evidence/real-service-gvisor-20261103-analysis.md).
+
+
 **Author guide location, 3 November 2026:** moved the Markdown guide and its
 shareable PDF into `challenges/`. Updated referring links and PDF builder paths;
 file contents are unchanged. No infrastructure runtime changes.
 
-Last updated: 2 November 2026 (IST).
+Last updated: 3 November 2026 (IST).
 
 **Latest pre-challenge checkpoint, 2 November:** 85 local tests pass. Explicit
 owned-bridge boot preparation and guarded actual reboot/storage startup passed

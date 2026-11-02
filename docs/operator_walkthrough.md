@@ -139,3 +139,19 @@ event-scale load, remaining isolation and the full five-hour rehearsal remain op
 
 At the walkthrough, review the data path, the reset/PID investigation, storage
 limits, failure handling, remaining gates and the event-day operating sequence.
+
+## First real-service pilot
+
+The same mechanisms now worked with an actual service: root-owned startup
+verified separate source/data disks and network rules; real team SSH edited only
+its application source; broker restart and source reset retained accounts and
+checker history. Fifteen pinned checker CLI containers completed. These are local
+FAUST dummy flags rather than final engine transport/live scoreboard proof.
+
+The final disk-pressure probe stopped a disposable copy, so the raw run stays
+failed. Captured data does not establish the cause. Future diagnostics preserve
+the first error/container state and remove a filler through its verified host
+mount, avoiding an exec into a stopped app that hides the original error. That
+harness change is prepared only. AWS is stopped and the originals are preserved;
+review the [evidence](../infra/evidence/real-service-gvisor-20261103-analysis.md)
+before selecting final limits or a new focused cloud test.

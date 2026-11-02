@@ -174,3 +174,13 @@ independently verified in EC2. No final WAN/event-scale claim is made.
 New local coverage includes opt-in bridge preparation/refusal and startup order,
 synthetic DNS encoding/EOF handling and submission response framing. Suite: 85
 passing tests. [Current author integration handoff](PRE_CHALLENGE_HANDOFF.md).
+
+## First real service, 3 November
+
+Seven core integration checkpoints and 15 checker containers passed under gVisor,
+actual SSH/broker, bounded disks and the internal bridge guard. Raw overall status
+stays failed because a disposable app stopped during the pressure probe. The
+original probe error was masked by cleanup exec; OOM is not established. Both
+cleanups restored original state and ten containers; EC2 Stopped independently
+verified after each short session. Four image-store identity regressions bring
+the local infrastructure suite to 89. [Evidence and scope](../infra/evidence/real-service-gvisor-20261103-analysis.md).

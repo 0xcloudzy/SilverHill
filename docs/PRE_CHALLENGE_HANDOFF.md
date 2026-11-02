@@ -1,6 +1,6 @@
 # Ready to start challenge work
 
-Updated 2 November 2026. The infrastructure foundation is ready for author
+Updated 3 November 2026. The infrastructure foundation is ready for author
 integration. The final event deployment is not certified yet.
 
 ## Completed now
@@ -13,7 +13,7 @@ integration. The final event deployment is not certified yet.
   DNS containment, rule drift refusal and cleanup/restoration.
 - Actual flag-submission acceptance/rejection/duplicate handling in a disposable
   FAUST database; earlier engine, scoring, backup and short load evidence retained.
-- **85 local tests pass.** Latest private protocol batch passed 18 checks; focused
+- **89 local infrastructure tests pass.** Latest private protocol batch passed 18 checks; focused
   DNS passed six. The combined guarded-boot attempt retains its failed DNS-control
   status while recording its successful reboot checks.
 - Dev EC2 is stopped. No new servers, fleet, public VPN ingress or billing upgrade
@@ -51,3 +51,17 @@ Items 1–3 need author content. Items 4–6 need final measurements, real devic
 roster, venue/network window and any scoped resource approval. Starting more
 synthetic cloud tests now would not establish those missing facts. Keep the
 [checklist](../checked_test.md) and [readiness record](../infra/READINESS.md) current.
+
+## First service received and integrated
+
+The first real service is now held privately. Its gVisor startup, actual team
+SSH/broker access, bounded storage and network guard, historical checker CLI,
+patch/restart and production source reset passed seven checkpoints. Raw status
+remains failed at pressure probing; the app stopped and causal diagnostics need
+improvement before another bounded test. Both sessions cleaned up, preserved the
+originals and ended with independently verified EC2 Stopped. See
+[current evidence](../infra/evidence/real-service-gvisor-20261103-analysis.md).
+
+Next useful work is a focused pressure/cgroup diagnosis with preserved original
+errors, then actual engine-runner state transport/flag-ID/submission integration.
+No further cloud run is needed merely to repeat the already-passed checkpoints.
