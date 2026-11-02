@@ -10,6 +10,27 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Latest access/recovery checkpoint, 2 November:** 64 offline tests pass. Broker
+reset helpers use target-derived names, ownership/image labels, separate create
+and attached start, confirmed removal by ID before app restart, SIGTERM cleanup
+and next-operation recovery after SIGKILL. Duplicate/read-only app volume mappings
+are refused. The four actual unsafe-container cases, failed-helper/locking and
+signal recovery passed in attempt 2 (18 checkpoints; overall failed due to an
+overly exact timeout-message assertion). Focused attempt 3 passed 12 checkpoints,
+measured timeout 60.868 seconds, normal reset restored starter and all three data
+markers remained. All cleanup errors empty; ten originals preserved.
+EC2 Stopped independently verified after all attempts, including the final tail.
+
+`pilot/access_faults.py`, the runner's `--fault-access`/`--fault-tail` modes,
+local recovery/preparation tests and [pilot instructions](infra/pilot/ACCESS_FAULTS.md)
+record this scope. Each fresh archive is immutable; report framing/checksum and
+final shutdown use one SSH connection. Attempts 1/2 retain failure statuses;
+attempt 3 report and SSH exit pass. See the
+[analysis](infra/evidence/access-faults-20261102-analysis.md) and lifecycle records.
+No new server, runtime install, Docker reconfiguration or public ingress.
+Final network/real-device access, missing-runtime registration and compound
+reset-plus-host-reboot failure remain unverified.
+
 **Real host reboot and startup ordering, 2 November:**
 `startup.py` and generated systemd templates validate the fixed project/storage
 mapping, refuse unsafe automatic Docker restart/configuration and foreign volume

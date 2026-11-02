@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-02",
+  "local_tests": 64,
+  "result": "passed",
+  "privileged_calls": "mocked; real SSH/gVisor fault evidence is separate",
+  "command": "python -B -m unittest discover -s infra/tests -q",
+  "bundle_manifest_files": 12,
+  "bundles": {
+    "silverhill-access-faults-20261102-1.tar.gz": {
+      "sha256": "ba689264d2661342c0eca5018a8f74f10048234d6416f212de0693546238b096",
+      "frozen": true
+    },
+    "silverhill-access-faults-20261102-2.tar.gz": {
+      "sha256": "24f3d3f3c68db58eb61c3575fdcd030a6b37df19200e9216e19ec40c4932b652",
+      "frozen": true
+    },
+    "silverhill-access-faults-20261102-3.tar.gz": {
+      "sha256": "7d6c9d75f6af0b407863797001b9cc1bcd4ac71d9dee7388ce6aa82417761bd2",
+      "frozen": true
+    }
+  },
+  "broker_packaged_lf_sha256": "0e874b050b74fbc15924caf7a52a93e35325427f0fb61b3030ccee38c70d7d1e"
+}

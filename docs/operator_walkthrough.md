@@ -70,6 +70,27 @@ framed/checksummed JSON file over the already-open SSH channel before poweroff;
 that improvement is locally tested only. Local suite now passes 52 tests.
 
 
+## Reset interruptions and reporting now exercised
+
+The team app must stop while its starter files are replaced. A timeout used to
+kill only the local Docker command, which could leave the reset container working
+on source while the app restarted. Helpers now have a fixed team/service name and
+ownership/image labels. The broker confirms its own helper has been removed
+before restarting the app. If it cannot establish that, recovery stops for review.
+
+A catchable termination runs cleanup. A hard kill cannot: the app stays stopped,
+then the next locked restart/reset removes the leftover before recovery. Live
+tests exercised both paths, a failed helper, same-team/cross-team overlap refusal,
+four unsafe container refusals and the actual 60-second timeout. Afterward a
+normal reset restored the HTTP starter and all three teams retained their data.
+
+The first setup label and a later timeout-text assertion were defects in the
+test harness. Both failed reports are preserved. Attempt 2 contains 18 passing
+checkpoints before its assertion failure; a focused fresh attempt 3 passed 12.
+The local suite now passes 64. Checksummed JSON and final poweroff also worked
+over the same connection, so no fresh login near shutdown was needed. See the
+[full evidence and limits](../infra/evidence/access-faults-20261102-analysis.md).
+
 ## What remains unverified
 
 AWS is stopped again. Final real-service boot/recovery, venue devices, multi-host routing,

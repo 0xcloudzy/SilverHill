@@ -2,12 +2,17 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Current work state:** EC2 Stopped independently verified after disk-backed SSH
-and actual host-reboot tests. SSH passed 19 checks/six resets; reboot passed seven
-controlled-fixture checks, automatic storage-first startup and retained data.
-No cleanup errors; ten original containers preserved/recovered. Reporting/SCP
-limitation and captured-stdout provenance are recorded below. Local suite passes
-52 tests; real-service/final-scale, broader isolation and recovery remain open.
+**Current work state:** reset-failure recovery now uses identifiable helpers,
+verified removal before app restart and recovery on the next locked operation
+after a hard-killed broker. Actual unsafe-container refusals, failed-helper,
+locking and SIGTERM/SIGKILL checks passed within attempt 2's 18 checkpoints;
+that report remains failed at a timeout-text assertion. Focused attempt 3 passed
+12 checkpoints including measured timeout cleanup and normal reset afterward.
+All cleanups report no errors, ten originals preserved. Live framed/checksummed
+report capture and same-connection final poweroff worked. Local suite: 64 tests.
+See [fault analysis](infra/evidence/access-faults-20261102-analysis.md).
+EC2 Stopped independently verified after every attempt, including the final tail.
+Real-service/final-scale, broader isolation and recovery remain open.
 Deployment uses Compose per host; no Kubernetes/EKS
 cluster is planned. Real challenges, final isolation/storage/networking and the
 full event rehearsal remain pending. Ask before further resource-heavy sessions,
@@ -25,6 +30,18 @@ This is the current decision record. Read [tech.md](tech.md) for components, fil
 The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
 
 ## How to maintain this record
+
+**Reset recovery decision, 2 November:** create the stopped, named helper before
+starting its source writer; stop the app before starting the helper. Remove only
+the verified helper ID and confirm absence before app restart. Unknown ownership,
+daemon failure or uncertain cleanup refuses recovery. Handle SIGTERM through
+cleanup; retain SIGKILL leftovers for the next locked restart/reset. Keep global
+serialization, per-target cooldown and helper gVisor/PID/memory limits. A failed
+reset can leave partial source; retrying successfully restores the starter while
+data remains unmounted. Boot during an interrupted reset is not yet exercised.
+Do not change runtime registration or weaken restrictions just to test absence.
+The earlier reboot transfer limitation below is historical; S18 now passes live
+on the subsequent fault runs. Preserve all failed raw reports and their scope.
 
 **Real host reboot and startup ordering, 2 November:**
 `startup.py` and generated systemd templates validate the fixed project/storage

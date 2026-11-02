@@ -45,7 +45,7 @@ persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
-Fifty-two tests cover roster bounds, actual-device enrollment, separate storage
+Sixty-four tests cover roster bounds, actual-device enrollment, separate storage
 plans, disabled access, caller/command/runtime/mount guards, data/source separation,
 cooldown, error preservation, diagnostic cycle/timeout handling, resource-counter
 retention and safe app restart on reset-helper failure. New coverage adds storage
@@ -53,6 +53,11 @@ plan/allocation/reserve bounds, mount/image/UUID/volume refusal, in-use detach,
 storage-aware broker routing, isolated module loading and bounded pilot/shutdown
 handling. Docker and privileged
 operations are mocked. This does not certify a hostile production environment.
+
+Latest coverage includes owned-helper ID removal/absence, foreign helper refusal,
+daemon failure versus absence, timeout/termination cleanup ordering, blocked app
+restart when cleanup is uncertain, delayed-create safety, next-operation recovery,
+exact signal-target matching and fractional timeout assertions.
 
 ## Bounded disk storage — passed within fixture scope
 
@@ -100,11 +105,30 @@ from recorded authenticated SSH stdout. The separate SCP transfer and new SSH
 shutdown login failed after a short poweroff triggered PAM nologin. The wrapper
 therefore exited 1 although the test report passed. No byte-checksum comparison
 with the remote report file was completed. Stop used the EC2 console. Future
-existing-channel report framing/checksum handling is locally tested, not live-tested.
+existing-channel report framing/checksum handling was locally tested at this stage;
+the later fault runs below exercised it live without changing this earlier provenance.
 
 Local suite: 52 tests pass. This does not establish abrupt-power-loss, real-service
 migration/recovery, host replacement or final-scale performance.
 
+
+## Reset failure recovery and actual refusal checks
+
+[Analysis and all three raw reports](../infra/evidence/access-faults-20261102-analysis.md):
+attempt 1 refused an overlong fixture label before fault execution. Attempt 2
+passed 18 checkpoints, including four actual unsafe shell refusals, failed-helper
+recovery, global locking and SIGTERM/SIGKILL recovery. It remains failed because
+its timeout assertion expected an integer string; Python reported a fractional
+remaining deadline. Post-timeout health and normal-reset checks were skipped.
+
+Focused fresh attempt 3 passed all 12 checkpoints in 94.73 seconds. The real
+production-limit timeout operation took 60.868 seconds, helper absence/app
+recovery and data retention passed, then normal source reset restored the HTTP
+starter and all three data markers remained. Earlier completed unsafe/signal
+cases were skipped. All three runs report no cleanup errors and preserved ten
+original containers before shutdown. Report-frame SHA-256 and final poweroff
+worked in the same SSH connection; attempt 3 SSH exit was 0. Individual failure
+statuses are preserved. The current local suite passes 64 tests.
 
 ## Remaining event gates
 

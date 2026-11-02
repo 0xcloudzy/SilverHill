@@ -1,0 +1,82 @@
+{
+  "schema_version": 5,
+  "mode": "access-fault-tail",
+  "status": "passed",
+  "checks": [
+    "gVisor registered on the host",
+    "six bounded disk filesystems provisioned; broker storage checks required",
+    "three bounded non-root containers started with runsc",
+    "all three authenticated team accounts reach only their assigned broker target at UID 1000",
+    "forced SSH terminal reaches the application shell as UID 1000",
+    "real direct TCP and remote TCP forwarding requests rejected",
+    "cross-team target, command injection, team override and SFTP requests rejected",
+    "team source/data writes work; host path, Docker socket and root filesystem are unavailable",
+    "each team retains its own source and data after restart",
+    "repeated restart is rate-limited",
+    "actual 60-second reset timeout removes helper before restarting app; data retained",
+    "normal source reset still restores starter after faults; other teams retain data"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "operation_errors": [],
+  "storage": "384 MiB bounded ext4 disk; host reboot not tested",
+  "original_running_containers": 10,
+  "started_unix": 1793629054.3746762,
+  "runsc_version": "runsc version release-20261026.0\nspec: 1.2.1",
+  "filesystems": [
+    {
+      "name": "silverhill-team001-probe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team001-probe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team002-probe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team002-probe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team003-probe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team003-probe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    }
+  ],
+  "host_reboot_tested": false,
+  "observed_timeout_seconds": 60.868,
+  "fault_scope": {
+    "signals": [],
+    "helper_timeout_seconds": 60,
+    "overlapping_mutations": [],
+    "unsafe_container_variants": [],
+    "missing_runtime_registration_tested": false,
+    "abrupt_host_power_loss_tested": false
+  },
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793629149.1078258
+}

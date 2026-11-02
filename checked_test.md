@@ -7,11 +7,20 @@ current event plan after comparing Kubernetes benefits, costs and migration work
 No Kubernetes cluster or related cloud spend was initiated.
 
 **Current state:** EC2 `silverhill-dev` is **Stopped**, independently verified
-in the console after the completed disk-backed SSH and real-host-reboot tests.
+in the console after the latest focused fault-recovery run, as after each prior
+disk-backed SSH, reboot and fault attempt.
 Disk-backed SSH passed 19 checks and six resets; reboot passed seven checks,
 including automatic storage-first startup and retained source/data for all three
 fixture teams. Both cleanups report no errors; all ten original development
-containers were preserved/recovered. Local suite: **52 passing tests**.
+containers were preserved/recovered. Local suite: **64 passing tests**.
+
+Latest reset-fault work: attempt 2 passed 18 checkpoints (four unsafe container
+refusals, failed helper, global locking, SIGTERM and SIGKILL recovery) before an
+overly exact timeout-text assertion failed. Its raw status stays failed. A focused
+fresh attempt 3 passed all 12 checkpoints, including measured 60.868-second
+timeout cleanup, data retention and normal source reset afterward. No cleanup
+errors in any attempt; ten originals preserved. See the
+[analysis and individual reports](infra/evidence/access-faults-20261102-analysis.md).
 
 Evidence: [SSH report](infra/evidence/disk-access-20261102-1-report.json),
 [reboot stdout report](infra/evidence/reboot-20261102-1-stdout-report.json),
@@ -20,11 +29,12 @@ The reboot JSON was extracted from the complete recorded SSH output; a separate
 SCP download failed because the short poweroff timer blocked new PAM logins.
 Its remote file-byte checksum is not verified. Stop was completed through EC2.
 
-**Next:** interrupted-helper cleanup, broader unsafe-runtime/mount/forwarding
-refusal checks, and final network isolation. S14 and the controlled reboot fixture
-pass; S15/F05 remain partial for real services, final scale and broader recovery.
-Use the existing SSH channel for future report capture before final shutdown;
-framed/checksummed capture passes local tests but has not run live yet.
+**Next:** missing-runtime and remaining forwarding cases, compromised-service
+network isolation, actual participant devices and final real-service integration.
+Reset interruption/timeout and operation locking now pass the controlled fixture;
+S15/F05 remain partial for real services, final scale and broader recovery.
+Framed/checksummed report capture plus final poweroff in the same SSH connection
+worked live, including when the test report itself was failed.
 
 **Operating scope:** organizer delegates routine bounded implementation/testing,
 docs/GitHub and small AWS sessions. Ask before significant or unexpected spending,
@@ -42,9 +52,11 @@ retain finite test/shutdown deadlines; no automatic repeat of completed fixtures
 - After each run, update its checkbox, date, result, scope and evidence. Keep the
   failure history even after a later fix passes. Update `decisions.md` and `tech.md`
   alongside meaningful changes. Do not tick an item merely because code exists.
-- Prefer evidence already saved over repeating a test. Obtain permission before
-  using cloud resources, heavy tests or extending runtime. The organizer currently
-  runs AWS actions and remote commands themselves.
+- Prefer evidence already saved over repeating a test. Routine bounded existing-
+  host work is delegated; ask before significant/unexpected spend, expanded
+  resources or billing changes. Prepare locally, set finite shutdown/test bounds
+  and independently verify stop. Do not extend runtime or repeat completed cases
+  automatically. A reviewed fresh focused test may address an unresolved failure.
 - Keep keys, passwords, flags and private configuration out of this file. Link
   redacted reports; retain sensitive backups outside the shared workspace.
 - This is a manual project checklist, not an automatic/background test service.
@@ -265,10 +277,19 @@ storage was 64 MiB RAM. Production accounts/keys have not been distributed.
   interactive terminal behaviour. Disk-access pilot now verifies actual forced
   PTY access and direct/remote TCP rejection; agent/X11/tunnel mechanisms remain
   unexercised. Preserve this broader gate as partial.
-- [ ] A11 — **PENDING:** runtime/ownership/mount/policy refusal tests against actual
+- [ ] A11 — **PARTIAL:** runtime/ownership/mount/policy refusal tests against actual
   disposable containers, including fail-closed behaviour if gVisor is absent.
-- [ ] A12 — **PENDING:** interrupted/failed reset-helper cleanup, operation locking
-  and restart recovery; verify no helper/listener/account is left active.
+  Actual ordinary-runtime, wrong-owner, read-only-source and extra-bind
+  shell refusals passed in attempt 2; changed-image refusal passed earlier.
+  Missing runtime registration remains untested; no daemon changes were made.
+- [x] A12 — **PASSED within three-team fixture:** failed helper, SIGTERM cleanup,
+  SIGKILL leftover recovery through the next locked restart, global refusal of
+  same-team/cross-team overlapping mutations, production 60-second timeout and a
+  successful normal reset afterward. Recovered apps running with helpers confirmed
+  absent; data retained. Scoped account/listener/container/storage cleanup
+  completed without errors and originals preserved. Evidence is combined from
+  attempt 2's 18 checkpoints and attempt 3's 12; do not relabel attempt 2 as passed.
+  Abrupt host loss or reboot during a reset remains separate recovery work.
 - [ ] A13 — **PENDING:** per-member real-device SSH keys, revocation and access to
   only the assigned team account across final access hosts.
 - [x] A14 — Second diagnostic preserves per-team SSH stdout/stderr and app/helper
@@ -334,8 +355,10 @@ filesystems, run Docker or establish host-reboot persistence.
   complete captured SSH JSON, not a successful separate-file download.
 - [x] S17 — Checksum-framed report capture accepts exact payload/CRLF transport
   and refuses corrupt, truncated, duplicate or oversized streams in local tests.
-- [ ] S18 — **PENDING:** exercise framed/checksummed report streaming and final
-  poweroff in one existing SSH connection during a future planned live test.
+- [x] S18 — **PASSED live:** exact JSON frames and SHA-256 captured from the same
+  SSH connection that requested final poweroff; no separate SCP/login needed.
+  Test failure statuses remained nonzero in attempts 1/2; attempt 3 passed with
+  SSH exit 0. All lifecycle records distinguish report, transport and EC2 state.
 
 ## 7. Final challenges, storage and event-scale rehearsal
 

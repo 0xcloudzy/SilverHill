@@ -1,0 +1,88 @@
+{
+  "schema_version": 5,
+  "mode": "access-faults",
+  "status": "failed",
+  "checks": [
+    "gVisor registered on the host",
+    "six bounded disk filesystems provisioned; broker storage checks required",
+    "three bounded non-root containers started with runsc",
+    "all three authenticated team accounts reach only their assigned broker target at UID 1000",
+    "forced SSH terminal reaches the application shell as UID 1000",
+    "real direct TCP and remote TCP forwarding requests rejected",
+    "cross-team target, command injection, team override and SFTP requests rejected",
+    "team source/data writes work; host path, Docker socket and root filesystem are unavailable",
+    "each team retains its own source and data after restart",
+    "repeated restart is rate-limited",
+    "actual broker refuses ordinary runtime before granting shell access",
+    "actual broker refuses wrong ownership label before granting shell access",
+    "actual broker refuses read-only source volume before granting shell access",
+    "actual broker refuses extra organizer bind mount before granting shell access",
+    "failed reset helper removed before app recovery; persistent data retained",
+    "same-team and cross-team overlapping mutations refused by the global operation lock",
+    "SIGTERM cleanup: helper absent before app is running; data retained",
+    "SIGKILL leftover recovery on next locked restart: helper absent before app is running; data retained"
+  ],
+  "failures": [
+    "RuntimeError: Expected explicit refusal for helper timeout; see operation_errors"
+  ],
+  "cleanup_errors": [],
+  "operation_errors": [
+    {
+      "request": "helper timeout",
+      "exit_code": 1,
+      "stdout": "Flag --time has been deprecated, use --timeout instead\nsilverhill-team003-probe\n0ac952433e58b7d6be58d73b5ab180167f0ec7f2e56be3beb55e04991245924f\nsilverhill-team003-probe\n",
+      "stderr": "Could not chdir to home directory /var/empty: No such file or directory\nAccess refused or operation failed: Command '['/usr/bin/docker', '--host', 'unix:///var/run/docker.sock', '--config', '/etc/silverhill/docker-client', 'start', '--attach', 'silverhill-team003-probe-reset-helper']' timed out after 59.99998301299999 seconds\n"
+    }
+  ],
+  "storage": "384 MiB bounded ext4 disk; host reboot not tested",
+  "original_running_containers": 10,
+  "started_unix": 1793628748.5366976,
+  "runsc_version": "runsc version release-20261026.0\nspec: 1.2.1",
+  "filesystems": [
+    {
+      "name": "silverhill-team001-probe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team001-probe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team002-probe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team002-probe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team003-probe-data",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    },
+    {
+      "name": "silverhill-team003-probe-source",
+      "size_bytes": 62738432,
+      "available_bytes": 61374464,
+      "inodes": 512,
+      "available_inodes": 501
+    }
+  ],
+  "host_reboot_tested": false,
+  "original_running_containers_preserved": true,
+  "finished_unix": 1793628868.4567063
+}

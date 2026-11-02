@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "test": "access-faults-20261102-2",
+  "started_unix": 1793628728.1267805,
+  "finished_unix": 1793628865.9481404,
+  "bundle_sha256": "24f3d3f3c68db58eb61c3575fdcd030a6b37df19200e9216e19ec40c4932b652",
+  "ssh_exit_code": 1,
+  "report_status": "failed",
+  "report_payload_sha256": "e8c5acb3121a60a7332cd5f554c4a9ab048a68ada2bdb30fb39ad60e79a2b585",
+  "capture": "exact framed payload from the same SSH connection that requested final poweroff",
+  "report_frame_checksum_verified": true,
+  "separate_scp_required": false,
+  "scheduled_shutdown_minutes": 10,
+  "remote_test_limit_seconds": 240,
+  "final_poweroff_requested_in_same_connection": true,
+  "ec2_stopped_independently_verified": true,
+  "result": "18 checkpoints passed; stopped at overly exact timeout-text assertion; subsequent post-timeout health and normal reset checks not executed"
+}

@@ -78,15 +78,35 @@ recorded in the root checklist; they led to the finite helper ceiling of 64.
 The fixture used 64 MiB temporary RAM storage and a loopback-only SSH listener.
 This verifies retention across container restart/reset, not persistent disk quotas,
 host-reboot recovery or real challenge/checker compatibility. Final accounts and
-keys have not been enrolled. Remaining gates include final storage/reboot recovery,
-actual SSH forwarding/terminal tests, fail-closed unsafe-container tests,
-interrupted helper cleanup, final routing and compromised-service egress limits.
+keys have not been enrolled. Subsequent disk-backed SSH, controlled reboot and
+reset-fault runs are recorded in the checklist. Actual PTY/direct/remote TCP,
+four unsafe-container refusals and interrupted/timeout helper recovery now pass
+within that fixture scope. Remaining gates include real-service storage/recovery,
+other forwarding mechanisms, missing-runtime registration, final routing and
+compromised-service egress limits.
 
 The organizer delegates routine bounded work, including instance start via the
 existing signed-in console and remote commands using the existing key. Ask before
 significant spending, expanding the setup or billing changes. Keep AWS stopped
 during preparation; the completed disk pilot had a five-minute command and
 ten-minute poweroff deadline, with no automatic retry or extension.
+
+## Reset failure handling
+
+The broker creates a named, labelled reset helper before starting it. The helper
+receives only the team's source volume, the read-only starter and the read-only
+reset script; application data stays unmounted. The application stops before the
+helper starts. Completion, helper failure, timeout and catchable interruption all
+remove the verified helper and confirm absence before application restart.
+
+A hard-killed broker cannot run cleanup: the application remains stopped and the
+next locked restart/reset recovers its target's leftover helper. The global lock
+prevents overlapping mutations; the existing per-target cooldown remains active.
+Removal checks helper name, immutable ID, pinned image and target ownership.
+Unknown ownership or Docker/cleanup errors refuse recovery instead of starting
+an app alongside an uncertain source writer. A failed reset may leave partial
+source; a later successful reset restores the starter. See the focused
+[fault pilot](pilot/ACCESS_FAULTS.md) and checklist A11/A12 for executed scope.
 
 ## Local validation
 

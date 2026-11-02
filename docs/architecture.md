@@ -53,3 +53,11 @@ that attaches/verifies disks before app startup; final-host installation and
 real-challenge validation remain required. Real services/checkers come from authors.
 
 The bundled Practice Store and HTTP probe are diagnostics, not event challenges.
+
+Reset recovery is serialized at the broker. A target-labelled helper is created
+stopped, the app is stopped, then the helper starts with source alone writable.
+The broker removes the verified helper ID and confirms absence before app restart.
+SIGTERM cleanup and next-operation SIGKILL recovery passed controlled live tests;
+unknown ownership or uncertain cleanup refuses app recovery. An interrupted reset
+may leave partial source until a successful reset. This does not establish
+reboot-during-reset or malicious-service network isolation.

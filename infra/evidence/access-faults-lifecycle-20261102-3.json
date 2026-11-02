@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "test": "access-faults-20261102-3",
+  "started_unix": 1793629033.9114387,
+  "finished_unix": 1793629146.6023848,
+  "bundle_sha256": "7d6c9d75f6af0b407863797001b9cc1bcd4ac71d9dee7388ce6aa82417761bd2",
+  "ssh_exit_code": 0,
+  "report_status": "passed",
+  "report_payload_sha256": "effe17d2b9be14097c88add4e37fcfcf50eb4e791809c6868cda4c56eaadf6dc",
+  "capture": "exact framed payload from the same SSH connection that requested final poweroff",
+  "report_frame_checksum_verified": true,
+  "separate_scp_required": false,
+  "scheduled_shutdown_minutes": 10,
+  "remote_test_limit_seconds": 240,
+  "final_poweroff_requested_in_same_connection": true,
+  "ec2_stopped_independently_verified": true,
+  "result": "focused timeout/data recovery and normal reset passed; original containers preserved; no cleanup errors"
+}

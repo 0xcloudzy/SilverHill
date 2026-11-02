@@ -10,7 +10,8 @@ The event is planned for approximately **70 teams and 144 participants**.
 **Status: under development.** A short 50-team synthetic rehearsal passed; final
 challenge capacity and a complete five-hour event have not been validated.
 The corrected reset helper passed all six resets across three teams and two
-cycles. Durable storage, remaining isolation and real-service validation are open.
+cycles. Three-team bounded disk, storage-aware SSH and controlled host reboot
+have passed; final isolation, real-service storage/recovery and scale remain open.
 
 ## Components
 
@@ -18,8 +19,8 @@ cycles. Durable storage, remaining isolation and real-service validation are ope
 - Per-device WireGuard enrollment with per-team source mapping and revocation tests.
 - Restricted participant website routes, separate from organizer administration.
 - gVisor team workspaces: application-user source editing, logs, restart and source reset.
-- Bounded source/data storage tooling with allocation/mount guards; Linux validation pending.
-- Disabled-by-default participant access and manual app startup until boot recovery is verified.
+- Bounded source/data storage with measured disk/inode limits and mount identity guards.
+- Disabled-by-default participant access and reviewed storage-first startup templates.
 - Consistent database snapshots, isolated restore checks and private off-host backup tools.
 - Monitoring, complete-round guards, expiry checks and synthetic scoring benchmarks.
 
@@ -34,20 +35,23 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 52 passing tests | Files, mocked Docker/key generation, storage and access guards |
+| Local automated suite | 64 passing tests | Files, mocked Docker/key generation, storage, access and reset-fault guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
 | Corrected source reset | Six of six resets passed; data and logs retained | Three teams × two cycles; RAM storage, neutral fixture |
 | Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; earlier failures retained |
-| Bounded disk pilot | Eight checks passed; block/inode limits and restart/reset/remount retention | Three neutral teams, 384 MiB; host reboot and storage-aware SSH pending |
-| Disk-backed SSH | 19 checkpoints and six resets passed; forwarding/storage/identity refusals verified | Three loopback teams; actual reboot/WAN still open |
+| Bounded disk pilot | Eight checks passed; block/inode limits and restart/reset/remount retention | Three neutral teams, 384 MiB; later SSH/reboot results below |
+| Disk-backed SSH | 19 checkpoints and six resets passed; forwarding/storage/identity refusals verified | Three loopback teams; final WAN access still open |
 | Real host reboot | Seven fixture checks passed; disks attached before automatic app startup; data retained | Three teams; report preserved from SSH stdout; SCP transfer issue recorded |
+| Reset fault recovery | Four unsafe refusals, locking and SIGTERM/SIGKILL recovery passed; focused timeout/normal-reset tail passed | Attempt 2 retains failed assertion status; attempt 3 passed 12 checks; [scope](infra/evidence/access-faults-20261102-analysis.md) |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
 The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) passed all eight
 checks. Disk-backed SSH passed 19 checks and a real three-team reboot passed seven.
 Real-challenge recovery, final network isolation and event volume scale remain open.
+Live reset-fault checks also verify existing-channel report checksums and final
+poweroff, closing the later transport gate without changing earlier provenance.
 See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.
 
 See [test results](docs/test_results.md), the living [checklist](checked_test.md)
