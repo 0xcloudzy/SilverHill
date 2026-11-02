@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-02",
+  "local_tests_passed": 50,
+  "bundle_sha256": "dd46a67d8296055b9f13c3645c5dedb036860e91396fbfc55aeb3ce271604dbd",
+  "bundle_files": 8,
+  "allocation_mib": 384,
+  "planned_reboots": 1,
+  "absolute_deadline_survives_reboot": true,
+  "runtime_test": "seven checks passed; report extracted from recorded SSH stdout",
+  "report_file_scp_succeeded": false,
+  "post_run_local_suite_passed": 52,
+  "framed_capture_live_tested": false
+}

@@ -10,6 +10,26 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Real host reboot and startup ordering, 2 November:**
+`startup.py` and generated systemd templates validate the fixed project/storage
+mapping, refuse unsafe automatic Docker restart/configuration and foreign volume
+consumers, attach existing images before app startup, and retain running apps
+when storage is valid. A fresh three-team actual reboot passed seven checkpoints
+in 47.91 seconds; all source/data markers persisted and ten original containers
+returned running. Owned test units/network/images cleaned up without errors.
+EC2 Stopped independently verified. No new paid resource, runtime install or
+Docker configuration change; the absolute poweroff deadline survived reboot.
+
+Reporting limitation: short ordinary poweroff created PAM nologin; new SCP and
+final SSH connections were rejected. The complete JSON was extracted from the
+recorded verification stdout; separate file download/checksum verification did
+not succeed. Provenance and lifecycle record this explicitly. EC2 Stop was used
+without bypassing PAM. New checksum-framed existing-channel report capture passes
+local tests but is not yet live-verified. Local suite now passes 52 tests.
+Evidence: `infra/evidence/reboot-20261102-1-stdout-report.json` and
+`infra/evidence/reboot-lifecycle-20261102.json`. Real-service/final-scale, abrupt
+power-loss and full host-replacement recovery remain open.
+
 **Disk-backed SSH completed, 2 November:** `infra/evidence/disk-access-20261102-1-report.json`
 passes 19 checks and all six resets in 72.72 seconds with real bounded disk and
 required broker verification. PTY access, direct/remote TCP rejection, changed

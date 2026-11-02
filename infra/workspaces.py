@@ -10,6 +10,7 @@ from pathlib import Path
 from roster import load
 from generate import APP
 from storage import make_plan
+from startup import unit_text
 
 SLUG = re.compile(r'[a-z][a-z0-9-]{0,29}')
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
@@ -93,7 +94,11 @@ def prepare(roster, specifications, out, host, first, last):
         teams=list(range(first,last+1)), actual_devices=sum(counts[n] for n in range(first,last+1)),
         service_containers=len(definitions), runtime='runsc', network_preconfigured=False,
         source_and_data_initialized=False), indent=2)+'\n')
-    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py']:
+    # Template only: explicitly install/review it on the target Linux host.
+    from pathlib import PurePosixPath
+    (out/'silverhill-workspaces.service').write_text(unit_text(
+        PurePosixPath('/opt/silverhill/startup.py'), PurePosixPath('/opt/silverhill'), host))
+    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py']:
         shutil.copyfile(Path(__file__).parent/name, out/name)
     print(json.dumps({'prepared':str(out), 'service_containers':len(definitions), 'started':False}))
 

@@ -45,7 +45,7 @@ persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
-Forty-three tests cover roster bounds, actual-device enrollment, separate storage
+Fifty-two tests cover roster bounds, actual-device enrollment, separate storage
 plans, disabled access, caller/command/runtime/mount guards, data/source separation,
 cooldown, error preservation, diagnostic cycle/timeout handling, resource-counter
 retention and safe app restart on reset-helper failure. New coverage adds storage
@@ -69,8 +69,9 @@ verified EC2 Stopped in the authenticated console.
 
 This uses direct gVisor fixture operations and the trusted source-only helper.
 Full storage-aware SSH/broker integration, actual host reboot/automatic boot
-recovery and final volume scale remain unverified. S08–S13 pass; S14/S15/F05 stay
-open. The report explicitly records both reboot-related fields as false.
+recovery and final volume scale were unverified at that stage. S08–S13 passed;
+subsequent SSH and actual reboot results follow below. This earlier disk report
+correctly retains both reboot-related fields as false.
 
 ## Disk-backed SSH — passed
 
@@ -80,14 +81,34 @@ preserved. Three authenticated loopback accounts used the real storage-aware
 broker for UID 1000 shell/edit/log/status/restart/reset. Forced PTY, actual direct/
 remote TCP refusal, changed-image policy refusal and missing-storage refusal passed.
 After reattachment/recreation, all three SSH workflows and data remained correct.
-Report saved and EC2 Stopped independently verified. Local suite: 43 passing tests.
-Actual reboot, other forwarding mechanisms, interrupted helpers and final WAN
-participant access remain separate gates.
+Report saved and EC2 Stopped independently verified. Local suite at that stage:
+43 passing tests. Later reboot results follow below; other forwarding mechanisms,
+interrupted helpers and final WAN participant access remain separate gates.
+
+
+## Real reboot and storage-first startup
+
+The [captured report](../infra/evidence/reboot-20261102-1-stdout-report.json)
+passes seven checks in 47.91 seconds: persistent absolute stop guard, initial
+startup, changed boot ID, automatic disk attachment before three-container
+startup, all source/data retained, ten original containers recovered, and owned
+fixture cleanup. New workspace output includes `startup.py` and a systemd template.
+No extra cloud resource or Docker reconfiguration. EC2 Stopped was verified.
+
+[Provenance](../infra/evidence/reboot-lifecycle-20261102.json): complete JSON came
+from recorded authenticated SSH stdout. The separate SCP transfer and new SSH
+shutdown login failed after a short poweroff triggered PAM nologin. The wrapper
+therefore exited 1 although the test report passed. No byte-checksum comparison
+with the remote report file was completed. Stop used the EC2 console. Future
+existing-channel report framing/checksum handling is locally tested, not live-tested.
+
+Local suite: 52 tests pass. This does not establish abrupt-power-loss, real-service
+migration/recovery, host replacement or final-scale performance.
 
 
 ## Remaining event gates
 
-Real challenge patch/checker compatibility, final storage scale and reboot persistence,
+Real challenge patch/checker compatibility, final storage scale and real-service reboot recovery,
 compromised-service egress restrictions, final multi-host routing, real participant
 devices over venue Internet, measured 70-team load, complete final recovery and a
 five-hour elapsed rehearsal all remain open.

@@ -6,25 +6,25 @@ Event: **14 November 2026**; one infrastructure operator. Compose remains the
 current event plan after comparing Kubernetes benefits, costs and migration work.
 No Kubernetes cluster or related cloud spend was initiated.
 
-**Current state:** EC2 `silverhill-dev` is **Stopped**, verified directly in the
-AWS console after the completed disk pilot on 2 November. The operator started the
-existing instance, scheduled ten-minute poweroff, ran the five-minute-bounded test,
-downloaded the report and requested immediate shutdown. No user command was needed.
-[Report](infra/evidence/storage-pilot-20261102-1-report.json): all eight checks
-passed in 14.07 seconds, no operation/cleanup errors, ten original containers
-preserved. Six 64-MiB filesystems enforced block/inode limits; source/data survived
-restart, source reset and remount. The prior RAM-backed access pilot also remains
-passed. Thirty-nine local tests pass.
+**Current state:** EC2 `silverhill-dev` is **Stopped**, independently verified
+in the console after the completed disk-backed SSH and real-host-reboot tests.
+Disk-backed SSH passed 19 checks and six resets; reboot passed seven checks,
+including automatic storage-first startup and retained source/data for all three
+fixture teams. Both cleanups report no errors; all ten original development
+containers were preserved/recovered. Local suite: **52 passing tests**.
 
-**Latest result:** [disk-backed SSH report](infra/evidence/disk-access-20261102-1-report.json)
-passes all 19 checkpoints and six resets in 72.72 seconds. Terminal access, real
-TCP forwarding rejection, changed-image refusal, missing-storage refusal and
-reattachment recovery passed. No operation/cleanup errors; ten originals preserved.
-Report downloaded and EC2 Stopped independently verified. All 43 local tests pass.
+Evidence: [SSH report](infra/evidence/disk-access-20261102-1-report.json),
+[reboot stdout report](infra/evidence/reboot-20261102-1-stdout-report.json),
+[reboot provenance/lifecycle](infra/evidence/reboot-lifecycle-20261102.json).
+The reboot JSON was extracted from the complete recorded SSH output; a separate
+SCP download failed because the short poweroff timer blocked new PAM logins.
+Its remote file-byte checksum is not verified. Stop was completed through EC2.
 
-**Next:** actual host reboot/boot ordering/recovery. S14 is closed within the
-loopback three-team fixture; S15/F05 remain open. A remount is not a host reboot
-or final participant-device/event-scale test.
+**Next:** interrupted-helper cleanup, broader unsafe-runtime/mount/forwarding
+refusal checks, and final network isolation. S14 and the controlled reboot fixture
+pass; S15/F05 remain partial for real services, final scale and broader recovery.
+Use the existing SSH channel for future report capture before final shutdown;
+framed/checksummed capture passes local tests but has not run live yet.
 
 **Operating scope:** organizer delegates routine bounded implementation/testing,
 docs/GitHub and small AWS sessions. Ask before significant or unexpected spending,
@@ -324,8 +324,18 @@ filesystems, run Docker or establish host-reboot persistence.
   [Report](infra/evidence/disk-access-20261102-1-report.json): 19 checks, no errors,
   ten originals preserved, downloaded report and console-confirmed Stopped.
   This is loopback-only; final real-device/WAN access remains unverified.
-- [ ] S15 — **PENDING:** actual host reboot, filesystem checking/boot ordering,
-  recovery and real-service storage sizing/backup at final volume scale.
+- [ ] S15 — **PARTIAL:** actual host reboot and automatic storage-before-container
+  activation now pass for three neutral teams. Real-service migrations/recovery,
+  filesystem fault handling, storage sizing/backup and final volume scale remain.
+- [x] S16 — **PASSED, 2 November:** one real host reboot changed boot ID; owned
+  systemd service attached/verified existing disks before automatic app startup;
+  all six source/data markers survived; ten original containers recovered. Seven
+  checks passed, cleanup errors empty; EC2 Stopped verified. Evidence is the
+  complete captured SSH JSON, not a successful separate-file download.
+- [x] S17 — Checksum-framed report capture accepts exact payload/CRLF transport
+  and refuses corrupt, truncated, duplicate or oversized streams in local tests.
+- [ ] S18 — **PENDING:** exercise framed/checksummed report streaming and final
+  poweroff in one existing SSH connection during a future planned live test.
 
 ## 7. Final challenges, storage and event-scale rehearsal
 
@@ -450,3 +460,13 @@ The operator is not authoring the real challenges under the current agreement.
   remaining. Restart/reset/remount retained markers. No operation/cleanup errors;
   ten originals preserved. Report downloaded; operator independently confirms EC2
   Stopped in the authenticated console. S08–S13 closed; S14/S15/F05 stay open.
+
+- 2 November, real host reboot: seven controlled-fixture checks passed in 47.91
+  seconds. Generic `startup.py` and a generated systemd template mount/verify disks
+  before starting team containers. An absolute persistent guard retained the
+  original poweroff deadline through reboot. Short post-reboot shutdown triggered
+  PAM nologin, so subsequent SCP/final SSH logins failed; complete report extracted
+  from recorded existing-channel stdout, provenance retained, EC2 console Stop
+  used and Stopped verified. No security/PAM bypass or housekeeping restart.
+  Added framed/checksummed existing-channel capture; 52 local tests pass, live
+  framing untested. Author guide was forwarded; challenge deliveries still pending.

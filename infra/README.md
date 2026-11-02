@@ -6,9 +6,11 @@ This directory continues the AWS/FAUST work. Challenge authoring is intentionall
 
 [Bounded team storage](STORAGE.md) is implemented, with a completed
 [384-MiB disk pilot](pilot/STORAGE_PILOT.md), now passed on Linux/gVisor with all
-eight checks. All 39 local tests pass; actual host reboot, full SSH/disk integration
-and event-scale storage remain unverified. New workspace
-plans require storage verification and keep automatic app startup disabled.
+eight checks. Disk-backed SSH passed 19 checks and a real storage-first reboot
+passed seven controlled-fixture checks. All 52 local tests pass. Final real-service
+recovery, isolation and event-scale storage remain unverified. New workspace plans
+require storage verification, Docker restart stays `no`, and a reviewed systemd
+startup template attaches/verifies storage before starting declared team services.
 
 The generated deployment is an **isolated diagnostic rehearsal**, not the final multi-host event. It uses the already-tested, pinned FAUST image and its upstream Practice Store example. No cloud fleet is purchased by these tools. It never resets `silverhill-dev`.
 

@@ -54,10 +54,25 @@ operation/cleanup errors; ten original containers preserved. EC2 Stopped was
 verified in the authenticated console. The test used 384 MiB on the existing disk;
 no new cloud resources were created.
 
+## Reboot recovery added and exercised
+
+Disk-backed SSH passed 19 checks and six resets. Then an actual host reboot
+passed seven checks: the new startup service attached/verified the existing disks
+before starting its three containers automatically; all source/data survived and
+ten original development containers returned running. Test units/network/images
+were removed without cleanup errors; EC2 Stopped was independently verified.
+
+A short poweroff timer blocked new SSH logins before SCP could download the final
+reboot file. The full JSON already printed in the verification connection was
+extracted from recorded output, with this provenance retained. No remote-file byte
+checksum is claimed. EC2 Stop completed shutdown. Future report capture streams a
+framed/checksummed JSON file over the already-open SSH channel before poweroff;
+that improvement is locally tested only. Local suite now passes 52 tests.
+
+
 ## What remains unverified
 
-AWS is stopped again. Full storage-aware SSH integration and actual host reboot/
-boot ordering still need tests. Final challenges, venue devices, multi-host routing,
+AWS is stopped again. Final real-service boot/recovery, venue devices, multi-host routing,
 event-scale load, remaining isolation and the full five-hour rehearsal remain open.
 
 At the walkthrough, review the data path, the reset/PID investigation, storage

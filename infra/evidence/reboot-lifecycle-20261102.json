@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-02",
+  "report_source": "Complete structured JSON extracted from recorded verification SSH stdout",
+  "downloaded_remote_file": false,
+  "remote_file_byte_checksum_verified": false,
+  "test_report_status": "passed",
+  "wrapper_exit_code": 1,
+  "transfer_failure": "Two-minute scheduled shutdown created PAM nologin; subsequent SCP and SSH login were rejected",
+  "final_stop_method": "Graceful EC2 console Stop action; OS shutdown was not skipped",
+  "final_ec2_state_verified": "Stopped",
+  "console_stop_time_utc": "2026-11-02T13:40:01Z",
+  "poweroff_original_deadline_utc": "2026-11-02T13:46:06Z",
+  "post_reboot_poweroff_utc": "2026-11-02T13:40:11Z",
+  "private_terminal_transcript_saved": true,
+  "private_screenshot_saved": true,
+  "new_cloud_resources": false
+}

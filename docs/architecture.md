@@ -46,7 +46,10 @@ Reference: [Compose deployment model](https://docs.docker.com/compose/how-tos/pr
 
 Completed tests include small private WireGuard integration and synthetic engine
 rehearsals. Public VPN onboarding, final multi-host routing, hostile-service
-egress restrictions, persistent per-team disk quotas and a five-hour rehearsal
-remain open. Real challenge services/checkers must be supplied by the authors.
+egress restrictions, real-service storage scale/recovery and a five-hour rehearsal
+remain open. Three-team bounded disks, disk-backed SSH and storage-first actual
+reboot have passed controlled fixtures. New plans include a systemd startup template
+that attaches/verifies disks before app startup; final-host installation and
+real-challenge validation remain required. Real services/checkers come from authors.
 
 The bundled Practice Store and HTTP probe are diagnostics, not event challenges.

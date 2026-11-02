@@ -2,13 +2,12 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Current work state:** operator independently verifies EC2 Stopped after the
-completed disk pilot: eight checks passed in 14.07 seconds, no operation/cleanup
-errors, ten original containers preserved. Disk/inode bounds and restart/reset/
-remount retention passed for three neutral teams. Actual reboot, full storage-aware
-SSH and final event scale remain open. Earlier RAM-backed access/reset evidence
-remains passed and retained.
-Thirty-nine local tests pass after the bounded-storage implementation below.
+**Current work state:** EC2 Stopped independently verified after disk-backed SSH
+and actual host-reboot tests. SSH passed 19 checks/six resets; reboot passed seven
+controlled-fixture checks, automatic storage-first startup and retained data.
+No cleanup errors; ten original containers preserved/recovered. Reporting/SCP
+limitation and captured-stdout provenance are recorded below. Local suite passes
+52 tests; real-service/final-scale, broader isolation and recovery remain open.
 Deployment uses Compose per host; no Kubernetes/EKS
 cluster is planned. Real challenges, final isolation/storage/networking and the
 full event rehearsal remain pending. Ask before further resource-heavy sessions,
@@ -26,6 +25,26 @@ This is the current decision record. Read [tech.md](tech.md) for components, fil
 The first access-pilot report has now been downloaded to `infra/evidence/access-pilot-report.json` and inspected locally: failed, seven checkpoints passed, zero reported cleanup errors, original containers preserved. Organizer screenshots subsequently confirm the report transfer and `silverhill-dev` **Stopped**, about 14:46 IST on 2 November. Error-reporting regression coverage brings the offline suite to 16 passing tests; the reset failure itself is unresolved. Keep the instance stopped until a separately approved test is ready.
 
 ## How to maintain this record
+
+**Real host reboot and startup ordering, 2 November:**
+`startup.py` and generated systemd templates validate the fixed project/storage
+mapping, refuse unsafe automatic Docker restart/configuration and foreign volume
+consumers, attach existing images before app startup, and retain running apps
+when storage is valid. A fresh three-team actual reboot passed seven checkpoints
+in 47.91 seconds; all source/data markers persisted and ten original containers
+returned running. Owned test units/network/images cleaned up without errors.
+EC2 Stopped independently verified. No new paid resource, runtime install or
+Docker configuration change; the absolute poweroff deadline survived reboot.
+
+Reporting limitation: short ordinary poweroff created PAM nologin; new SCP and
+final SSH connections were rejected. The complete JSON was extracted from the
+recorded verification stdout; separate file download/checksum verification did
+not succeed. Provenance and lifecycle record this explicitly. EC2 Stop was used
+without bypassing PAM. New checksum-framed existing-channel report capture passes
+local tests but is not yet live-verified. Local suite now passes 52 tests.
+Evidence: `infra/evidence/reboot-20261102-1-stdout-report.json` and
+`infra/evidence/reboot-lifecycle-20261102.json`. Real-service/final-scale, abrupt
+power-loss and full host-replacement recovery remain open.
 
 **Disk-backed SSH completed, 2 November:** [report](infra/evidence/disk-access-20261102-1-report.json)
 passes 19 checks and all six resets in 72.72 seconds with real bounded disk and

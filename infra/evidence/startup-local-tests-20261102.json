@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-02",
+  "command": "python -B -m unittest discover -s infra/tests -q",
+  "tests_run": 52,
+  "result": "passed",
+  "privileged_operations_mocked": true,
+  "scope": "Storage-first startup schema, ownership/refusal, foreign volume consumers, attach-before-start ordering, unit rendering, persistent guard and report framing/checksum refusal.",
+  "live_framed_report_capture_tested": false
+}

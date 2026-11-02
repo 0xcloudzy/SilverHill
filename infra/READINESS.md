@@ -6,7 +6,7 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 43 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 52 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |
@@ -18,12 +18,12 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Team mapping | All 200 identities passed sequentially; revocation persisted after restart; active test peers still passed | Real external-device concurrency and WAN reconnect tests |
 | Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Final isolation including compromised-service egress, host/metadata protection and untrusted patch execution |
 | Public endpoint | Private bundles generated; no Internet ingress configured | Review endpoint and ingress rule, then real-device test |
-| Defensive access | Corrected SSH/gVisor pilot passes 13 checkpoints and six resets across three teams/two cycles; no cleanup errors, originals preserved | Persistent bounded storage, remaining access/isolation tests and real-service compatibility |
-| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 43 local tests pass | Disk-backed SSH passed 19 checks; remaining: actual host reboot/boot ordering and final-scale validation |
+| Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Broader access/isolation refusal cases, interrupted helpers, real participant devices and real-service compatibility |
+| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 52 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
 | Challenges | Author handover complete; diagnostic example retained | Author supplies real services/checkers and restart-safe persistent data |
-| AWS quota | Live Sydney applied quota 32 Standard On-Demand vCPUs, 2 utilized | Instance eligibility/availability and final measured allocation |
-| Billing | Live Free plan; $120 credits; current amount due $0, estimates delayed | Recheck before launch; retain total ₹5,000 envelope |
-| Venue/runbook | Procedures and open gates recorded | Event date, venue network, backup connectivity, staffing and final rehearsal |
+| AWS quota | Earlier Sydney console check: applied quota 32 Standard On-Demand vCPUs, 2 then utilized | Instance eligibility/availability and final measured allocation |
+| Billing | Earlier console observation: Free plan, $120 displayed credits and $0 amount due; actual usage/balance not reconciled | Recheck before launch; retain total ₹5,000 envelope |
+| Venue/runbook | Procedures and open gates recorded | Venue network, backup connectivity, solo-operator procedures and final rehearsal |
 
 ## Inputs that determine the final deployment
 

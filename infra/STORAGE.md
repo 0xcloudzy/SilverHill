@@ -2,8 +2,8 @@
 
 **Three-team Linux/gVisor disk pilot passed on 2 November 2026:** all eight
 checks passed; block/inode limits and restart/reset/remount retention verified.
-[Report](evidence/storage-pilot-20261102-1-report.json). Actual host reboot and
-final participant/WAN access remain unverified. The subsequent disk-backed SSH
+[Report](evidence/storage-pilot-20261102-1-report.json). A controlled three-team host reboot and ordered automatic startup subsequently
+passed seven checks; real-service/final-scale and participant/WAN gates remain. The subsequent disk-backed SSH
 pilot passed all 19 loopback checkpoints; see [report](evidence/disk-access-20261102-1-report.json). The older access pilot used RAM.
 See the living [checklist](../checked_test.md) and [storage pilot](pilot/STORAGE_PILOT.md).
 
@@ -91,27 +91,32 @@ manual review. There is no general-purpose delete command.
 
 ## Boot and recovery gate
 
-**Automatic boot activation is not implemented.** Team containers in newly generated
-plans have Docker restart disabled. On a reviewed reboot, storage must be attached
-and verified before an organizer starts the project. Root-owned empty mountpoint
-directories have mode 000; an application cannot use them as writable fallback
+`startup.py` and a generated systemd template now support reviewed automatic
+activation after Docker: validate project identities, attach/verify existing disks,
+then start only declared team containers. The controlled three-team reboot passed;
+install/review the generated unit explicitly on each final host before relying on
+it. Docker restart stays disabled so it cannot bypass the storage-first service.
+Root-owned empty mountpoint directories have mode 000; an application cannot use them as writable fallback
 storage. Broker verification also refuses operations until the correct mounts exist.
 
-Do not change restart policy to `unless-stopped` without installing and testing
-the storage-before-application boot dependencies. Do not treat a remount as a host
-reboot test. Abrupt power loss, filesystem checking, host-reboot recovery, boot
-ordering, final volume scale and off-host challenge-data recovery remain open.
+Keep restart policy `no` with the storage-first service; do not bypass startup
+verification with Docker automatic restart. The actual reboot report is separate
+from the earlier remount test. Abrupt power loss, filesystem fault handling,
+real-service boot recovery, final volume scale and off-host challenge-data recovery
+remain open. See [reboot pilot](pilot/REBOOT_PILOT.md).
 
 ## Validation and references
 
-The local suite passes 43 tests, including allocation/reserve bounds, identity
+The local suite passes 52 tests, including allocation/reserve bounds, identity
 checks, missing-mount refusal, foreign volume refusal, in-use detach refusal,
 storage-aware broker routing, isolated-module loading and pilot bounds. Privileged
 operations are mocked. Separately, the real three-team disk pilot passed all
 eight checks with no operation/cleanup errors and ten original containers preserved.
 The operator downloaded its report, requested shutdown and verified EC2 Stopped.
-Actual reboot and final participant/WAN results remain pending; disk-backed
-loopback SSH passed 19 checks separately.
+A real three-team reboot subsequently passed seven checks; see the
+[captured report](evidence/reboot-20261102-1-stdout-report.json) and its
+[provenance](evidence/reboot-lifecycle-20261102.json). Disk-backed loopback SSH
+passed 19 checks. Final real-service/participant/WAN/scale recovery remains open.
 
 Implementation follows the documented primitives:
 [file allocation](https://man7.org/linux/man-pages/man3/posix_fallocate.3.html),

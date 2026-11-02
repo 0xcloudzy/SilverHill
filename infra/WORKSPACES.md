@@ -38,10 +38,13 @@ authors must supply measured requirements. See [storage](STORAGE.md).
 New access policies set `storage_required: true`; broker operations verify the
 selected mounted source/data pair before application access. Docker restart is
 `no` so a host reboot cannot automatically start these new containers before the
-organizer attaches/verifies their storage. Boot automation remains unimplemented.
+organizer attaches/verifies their storage. A generated systemd template now runs `startup.py` after Docker, attaches/verifies
+existing storage, then starts only declared team containers. Its three-team real
+reboot passed; final-host installation and real-service validation remain required.
 The [disk pilot](pilot/STORAGE_PILOT.md) passed all eight Linux/gVisor checks.
-Disk-backed SSH subsequently passed 19 checkpoints and six resets; actual reboot,
-final participant/WAN access and event volume scale remain pending.
+Disk-backed SSH passed 19 checkpoints/six resets and real three-team reboot
+activation passed seven checks. Final participant/WAN access, real-service recovery
+and event volume scale remain pending.
 The old frozen RAM fixture and its evidence are unchanged.
 
 ## Team access

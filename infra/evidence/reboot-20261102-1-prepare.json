@@ -1,0 +1,15 @@
+{
+  "mode": "host-reboot",
+  "status": "ready-for-reboot",
+  "checks": [
+    "absolute poweroff deadline persists across reboot",
+    "storage-first service starts all three bounded gVisor fixtures with distinct source/data"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "host_reboot_tested": false,
+  "allocation_mib": 384,
+  "started_unix": 1793626646.1105008,
+  "original_running_containers": 10,
+  "poweroff_deadline_unix": 1793627166.766481
+}
