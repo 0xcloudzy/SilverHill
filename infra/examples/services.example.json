@@ -1,0 +1,12 @@
+{
+  "services": [
+    {
+      "slug": "service-a",
+      "image": "REPLACE_WITH_APPROVED_SHA256_IMAGE_ID",
+      "command": ["python", "/workspace/server.py"],
+      "port": 8080,
+      "memory_mib": 128,
+      "cpus": 0.25
+    }
+  ]
+}

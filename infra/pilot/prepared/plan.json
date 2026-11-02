@@ -1,0 +1,14 @@
+{
+  "status": "prepared-not-deployed",
+  "host": "pilot",
+  "teams": [
+    1,
+    2,
+    3
+  ],
+  "actual_devices": 10,
+  "service_containers": 3,
+  "runtime": "runsc",
+  "network_preconfigured": false,
+  "source_and_data_initialized": false
+}

@@ -1,0 +1,40 @@
+{
+  "participant_access_enabled": false,
+  "network": "silverhill-pilot-game",
+  "reset_image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+  "teams": {
+    "1": {
+      "probe": {
+        "container": "silverhill-team001-probe",
+        "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+        "source_volume": "silverhill-team001-probe-source",
+        "data_volume": "silverhill-team001-probe-data",
+        "release": "/opt/silverhill/releases/probe",
+        "game_address": "10.78.1.2",
+        "port": 8080
+      }
+    },
+    "2": {
+      "probe": {
+        "container": "silverhill-team002-probe",
+        "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+        "source_volume": "silverhill-team002-probe-source",
+        "data_volume": "silverhill-team002-probe-data",
+        "release": "/opt/silverhill/releases/probe",
+        "game_address": "10.78.2.2",
+        "port": 8080
+      }
+    },
+    "3": {
+      "probe": {
+        "container": "silverhill-team003-probe",
+        "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+        "source_volume": "silverhill-team003-probe-source",
+        "data_volume": "silverhill-team003-probe-data",
+        "release": "/opt/silverhill/releases/probe",
+        "game_address": "10.78.3.2",
+        "port": 8080
+      }
+    }
+  }
+}

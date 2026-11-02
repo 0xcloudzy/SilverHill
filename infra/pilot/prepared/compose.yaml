@@ -1,0 +1,208 @@
+{
+  "name": "silverhill-workspaces-pilot",
+  "services": {
+    "silverhill-team001-probe": {
+      "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+      "pull_policy": "never",
+      "container_name": "silverhill-team001-probe",
+      "runtime": "runsc",
+      "user": "1000:1000",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "working_dir": "/workspace",
+      "command": [
+        "python",
+        "-m",
+        "http.server",
+        "8080",
+        "--bind",
+        "0.0.0.0",
+        "--directory",
+        "/workspace"
+      ],
+      "restart": "unless-stopped",
+      "mem_limit": "64m",
+      "cpus": 0.25,
+      "pids_limit": 64,
+      "volumes": [
+        "silverhill-team001-probe-source:/workspace",
+        "silverhill-team001-probe-data:/data"
+      ],
+      "tmpfs": [
+        "/tmp:rw,nosuid,noexec,size=16m,uid=1000,gid=1000,mode=0700"
+      ],
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "labels": {
+        "silverhill.kind": "team-service",
+        "silverhill.team": "1",
+        "silverhill.service": "probe"
+      },
+      "networks": {
+        "game": {
+          "ipv4_address": "10.78.1.2"
+        }
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    },
+    "silverhill-team002-probe": {
+      "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+      "pull_policy": "never",
+      "container_name": "silverhill-team002-probe",
+      "runtime": "runsc",
+      "user": "1000:1000",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "working_dir": "/workspace",
+      "command": [
+        "python",
+        "-m",
+        "http.server",
+        "8080",
+        "--bind",
+        "0.0.0.0",
+        "--directory",
+        "/workspace"
+      ],
+      "restart": "unless-stopped",
+      "mem_limit": "64m",
+      "cpus": 0.25,
+      "pids_limit": 64,
+      "volumes": [
+        "silverhill-team002-probe-source:/workspace",
+        "silverhill-team002-probe-data:/data"
+      ],
+      "tmpfs": [
+        "/tmp:rw,nosuid,noexec,size=16m,uid=1000,gid=1000,mode=0700"
+      ],
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "labels": {
+        "silverhill.kind": "team-service",
+        "silverhill.team": "2",
+        "silverhill.service": "probe"
+      },
+      "networks": {
+        "game": {
+          "ipv4_address": "10.78.2.2"
+        }
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    },
+    "silverhill-team003-probe": {
+      "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+      "pull_policy": "never",
+      "container_name": "silverhill-team003-probe",
+      "runtime": "runsc",
+      "user": "1000:1000",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "working_dir": "/workspace",
+      "command": [
+        "python",
+        "-m",
+        "http.server",
+        "8080",
+        "--bind",
+        "0.0.0.0",
+        "--directory",
+        "/workspace"
+      ],
+      "restart": "unless-stopped",
+      "mem_limit": "64m",
+      "cpus": 0.25,
+      "pids_limit": 64,
+      "volumes": [
+        "silverhill-team003-probe-source:/workspace",
+        "silverhill-team003-probe-data:/data"
+      ],
+      "tmpfs": [
+        "/tmp:rw,nosuid,noexec,size=16m,uid=1000,gid=1000,mode=0700"
+      ],
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "labels": {
+        "silverhill.kind": "team-service",
+        "silverhill.team": "3",
+        "silverhill.service": "probe"
+      },
+      "networks": {
+        "game": {
+          "ipv4_address": "10.78.3.2"
+        }
+      },
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      }
+    }
+  },
+  "volumes": {
+    "silverhill-team001-probe-source": {
+      "name": "silverhill-team001-probe-source",
+      "external": true
+    },
+    "silverhill-team001-probe-data": {
+      "name": "silverhill-team001-probe-data",
+      "external": true
+    },
+    "silverhill-team002-probe-source": {
+      "name": "silverhill-team002-probe-source",
+      "external": true
+    },
+    "silverhill-team002-probe-data": {
+      "name": "silverhill-team002-probe-data",
+      "external": true
+    },
+    "silverhill-team003-probe-source": {
+      "name": "silverhill-team003-probe-source",
+      "external": true
+    },
+    "silverhill-team003-probe-data": {
+      "name": "silverhill-team003-probe-data",
+      "external": true
+    }
+  },
+  "networks": {
+    "game": {
+      "external": true,
+      "name": "silverhill-pilot-game"
+    }
+  }
+}

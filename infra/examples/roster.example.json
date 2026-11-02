@@ -1,0 +1,7 @@
+{
+  "teams": [
+    {"team": 1, "devices": 1},
+    {"team": 2, "devices": 3},
+    {"team": 3, "devices": 6}
+  ]
+}

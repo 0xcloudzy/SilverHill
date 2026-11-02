@@ -1,0 +1,12 @@
+{
+  "services": [
+    {
+      "slug": "probe",
+      "image": "sha256:4cace38ab0e92b410dd30b9842d689b0474a77c4427f63d4e1ae507ed75b33d4",
+      "command": ["python", "-m", "http.server", "8080", "--bind", "0.0.0.0", "--directory", "/workspace"],
+      "port": 8080,
+      "memory_mib": 64,
+      "cpus": 0.25
+    }
+  ]
+}

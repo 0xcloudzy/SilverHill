@@ -1,0 +1,159 @@
+#!/usr/bin/python3 -I
+"""Root-owned team access broker. Identity comes from sudo's caller UID, never CLI team input."""
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+POLICY = Path('/opt/silverhill/access-policy.json')
+DOCKER = ['/usr/bin/docker','--host','unix:///var/run/docker.sock','--config','/etc/silverhill/docker-client']
+ACTIONS = {'shell', 'status', 'logs', 'restart', 'reset-source'}
+
+
+def trusted(path, directory=False):
+    if not path.is_absolute():
+        raise ValueError('Organizer path must be absolute')
+    for item in [path, *path.parents]:
+        info = item.lstat()
+        if stat.S_ISLNK(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+            raise ValueError('Organizer configuration/code must be root-owned and not writable by teams')
+    if directory and not path.is_dir():
+        raise ValueError('Expected an organizer release directory')
+
+
+def caller_team(uid, username):
+    match = re.fullmatch(r'silverhill-team([0-9]{3})', username)
+    if type(uid) is not int or uid <= 0 or not match or not 1 <= int(match[1]) <= 80:
+        raise ValueError('Not an enrolled team account')
+    return str(int(match[1]))
+
+
+def target(policy, team, service):
+    if not re.fullmatch(r'[a-z][a-z0-9-]{0,29}', service):
+        raise ValueError('Invalid service')
+    try:
+        selected = policy['teams'][team][service]
+    except KeyError:
+        raise ValueError('That service is not assigned to your team on this host') from None
+    expected = f'silverhill-team{int(team):03}-{service}'
+    if selected['container'] != expected or selected['source_volume'] != expected+'-source' \
+            or selected['data_volume'] != expected+'-data':
+        raise ValueError('Invalid organizer mapping')
+    if not re.fullmatch(r'sha256:[0-9a-f]{64}', selected['image']):
+        raise ValueError('Organizer image must be pinned')
+    return selected
+
+
+def validate_container(info, selected, policy, team, service):
+    host = info['HostConfig']
+    config = info['Config']
+    labels = config.get('Labels') or {}
+    if info['Name'] != '/'+selected['container'] or info['Image'] != selected['image']:
+        raise ValueError('Container identity/image changed')
+    if labels.get('silverhill.kind') != 'team-service' or labels.get('silverhill.team') != team \
+            or labels.get('silverhill.service') != service:
+        raise ValueError('Container ownership does not match')
+    if host.get('Runtime') != 'runsc' or host.get('Privileged') or not host.get('ReadonlyRootfs') \
+            or config.get('User') != '1000:1000' or host.get('CapAdd') \
+            or 'ALL' not in (host.get('CapDrop') or []) \
+            or not any(x in (host.get('SecurityOpt') or []) for x in ['no-new-privileges', 'no-new-privileges:true']):
+        raise ValueError('Required non-root/gVisor restrictions are missing; refusing access')
+    if set(info['NetworkSettings']['Networks']) != {policy['network']}:
+        raise ValueError('Unexpected network attachment')
+    mounts = info['Mounts']
+    expected = {'/workspace': selected['source_volume'], '/data': selected['data_volume']}
+    actual = {x['Destination']: x.get('Name') for x in mounts if x['Type'] == 'volume'}
+    if actual != expected or any(x['Type'] != 'volume' and not (x['Type']=='tmpfs' and x['Destination']=='/tmp') for x in mounts):
+        raise ValueError('Unexpected source/data/host mount')
+    if host.get('NetworkMode') == 'host' or host.get('PidMode') or host.get('IpcMode') == 'host' \
+            or host.get('Devices') or host.get('DeviceRequests') or host.get('PortBindings'):
+        raise ValueError('Host/device access is forbidden')
+    if host.get('Memory', 0) <= 0 or host.get('PidsLimit', 0) <= 0 or host.get('NanoCpus', 0) <= 0:
+        raise ValueError('Resource ceilings must be configured')
+
+
+def execute(policy, selected, team, service, action):
+    if policy.get('participant_access_enabled') is not True:
+        raise ValueError('Participant access is disabled pending organizer validation')
+    if action not in ACTIONS:
+        raise ValueError('Unsupported team operation')
+    name = selected['container']
+    info = json.loads(subprocess.check_output(DOCKER+['inspect',name], timeout=10))[0]
+    validate_container(info, selected, policy, team, service)
+    if action == 'status':
+        print(json.dumps({'service':service,'running':info['State']['Running']}))
+    elif action == 'logs':
+        subprocess.run(DOCKER+['logs','--tail','100','--since','10m',name], check=True, timeout=15)
+    elif action == 'shell':
+        args = DOCKER+['exec','-i'] + (['-t'] if sys.stdin.isatty() else [])
+        subprocess.run(args+['--user','1000:1000','--workdir','/workspace',name,'/bin/sh'], check=True)
+    else:
+        import fcntl
+        lockdir = Path('/run/silverhill-access')
+        lockdir.mkdir(mode=0o700, exist_ok=True)
+        trusted(lockdir, directory=True)
+        global_fd = os.open(lockdir/'operations.lock', os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
+        with os.fdopen(global_fd,'r+') as global_lock:
+            fcntl.flock(global_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            descriptor = os.open(lockdir/f'{team}-{service}.lock', os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
+            lock = os.fdopen(descriptor,'r+')
+            try:
+                mutate(policy, selected, name, action, lock, fcntl)
+            finally:
+                lock.close()
+
+
+def mutate(policy, selected, name, action, lock, fcntl):
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    raw = lock.read()
+    if raw and time.time()-float(raw)<15:
+        raise ValueError('Please wait 15 seconds between restart/reset operations')
+    lock.seek(0); lock.truncate(); lock.write(str(time.time())); lock.flush()
+    if action == 'restart':
+        subprocess.run(DOCKER+['restart','--time','5',name],check=True,timeout=30)
+    else:
+        release = Path(selected['release'])
+        trusted(release,directory=True)
+        helper = Path('/opt/silverhill/reset_source.py')
+        trusted(helper)
+        if not re.fullmatch(r'sha256:[0-9a-f]{64}', policy['reset_image']):
+            raise ValueError('Reset helper image must be pinned')
+        subprocess.run(DOCKER+['stop','--time','5',name],check=True,timeout=30)
+        try:
+            subprocess.run(DOCKER+['run','--rm','--pull','never','--runtime','runsc','--network','none',
+                '--read-only','--cap-drop','ALL','--cap-add','CHOWN','--cap-add','DAC_OVERRIDE',
+                '--cap-add','FOWNER','--security-opt','no-new-privileges:true',
+                '--memory','128m','--cpus','0.25','--pids-limit','32',
+                '--mount',f'type=volume,src={selected["source_volume"]},dst=/workspace',
+                '--mount',f'type=bind,src={release},dst=/seed,readonly',
+                '--mount',f'type=bind,src={helper},dst=/reset_source.py,readonly',
+                policy['reset_image'],'python','-I','-B','/reset_source.py'],check=True,timeout=60)
+        finally:
+            subprocess.run(DOCKER+['start',name],check=True,timeout=30)
+
+
+def main():
+    import pwd
+    if os.geteuid()!=0 or 'SUDO_UID' not in os.environ:
+        raise ValueError('Use the organizer-configured SSH/sudo entry point')
+    trusted(Path(__file__).resolve())
+    trusted(POLICY)
+    uid = int(os.environ['SUDO_UID'])
+    account = pwd.getpwuid(uid)
+    team = caller_team(uid, account.pw_name)
+    if len(sys.argv)!=3 or sys.argv[1] not in ACTIONS:
+        raise ValueError('Use: shell|status|logs|restart|reset-source SERVICE')
+    policy = json.loads(POLICY.read_text())
+    execute(policy,target(policy,team,sys.argv[2]),team,sys.argv[2],sys.argv[1])
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError,KeyError,BlockingIOError,subprocess.SubprocessError) as error:
+        print(f'Access refused or operation failed: {error}',file=sys.stderr)
+        raise SystemExit(1)

@@ -1,0 +1,4 @@
+# Install only after visudo validation in the approved pilot.
+# The broker derives team identity from sudo's actual caller UID and validates every argument.
+Defaults:%silverhill-teams env_reset, !setenv
+%silverhill-teams ALL=(root) NOPASSWD: /opt/silverhill/team_access.py *
