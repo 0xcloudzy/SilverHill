@@ -27,6 +27,8 @@ SYSTEMD = Path('/etc/systemd/system')
 UNITS = [UNIT, GUARD+'.service', GUARD+'.timer']
 NAMES = [f'silverhill-team{team:03}-probe' for team in (1,2,3)]
 DOCKER = storage.DOCKER
+IP_PREFIX='10.181'
+SUBNET=IP_PREFIX+'.0.0/16'
 
 
 def save(path, value, mode=0o600):
@@ -60,7 +62,7 @@ def fixture():
         if set(policy['teams'][team]) != {'probe'}:
             raise ValueError('Unexpected fixture service')
         selected = policy['teams'][team]['probe']
-        selected['game_address'] = f'10.181.{team}.2'
+        selected['game_address'] = f'{IP_PREFIX}.{team}.2'
         spec = compose['services'][selected['container']]
         spec['networks']['game']['ipv4_address'] = selected['game_address']
         spec['restart'] = 'no'
@@ -79,7 +81,7 @@ def check_markers():
         deadline = time.monotonic()+15
         while True:
             try:
-                with opener.open(f'http://10.181.{team}.2:8080/index.html', timeout=2) as response:
+                with opener.open(f'http://{IP_PREFIX}.{team}.2:8080/index.html', timeout=2) as response:
                     if response.read(1024).decode() != f'boot-source-team{team}\n':
                         raise ValueError('Source marker changed across startup')
                 break
@@ -106,7 +108,7 @@ def publish(report, suffix):
     print('SILVERHILL_REPORT_SHA256='+hashlib.sha256(payload.encode()).hexdigest(),flush=True)
 
 
-def prepare():
+def prepare(hooks=None):
     expires = poweroff_deadline()
     for path in [ROOT, STATE, DISK, *[SYSTEMD/name for name in UNITS]]:
         if path.exists() or path.is_symlink():
@@ -157,8 +159,12 @@ def prepare():
         for key, filename, text in [('source_volume','index.html',f'boot-source-team{team}\n'),
                                     ('data_volume','keep.txt',f'boot-data-team{team}\n')]:
             path=DISK/'mounts'/selected[key]/filename;save(path,text,0o644);os.chown(path,1000,1000)
-    storage.command(DOCKER+['network','create','--internal','--subnet','10.181.0.0/16',
-                            '--label','silverhill.reboot='+store.state['id'],NETWORK])
+    extra=hooks.network_options if hooks else []
+    storage.command(DOCKER+['network','create','--internal','--subnet',SUBNET,
+                            '--label','silverhill.reboot='+store.state['id'],*extra,NETWORK])
+    if hooks:
+        hooks.after_network(private,report)
+        (STATE/'private.json').write_text(json.dumps(private))
     storage.command(['systemctl','enable','--now',UNIT],timeout=150)
     storage.command(['systemctl','is-active',UNIT])
     check_markers(); report['checks'].append('storage-first service starts all three bounded gVisor fixtures with distinct source/data')
@@ -167,7 +173,7 @@ def prepare():
     (STATE/'report.json').write_text(json.dumps(report,indent=2));publish(report,'prepare')
 
 
-def cleanup(private, report):
+def cleanup(private, report, hooks=None):
     # Before removing the reboot-persistent guard, require a nearer ordinary shutdown.
     scheduled = Path('/run/systemd/shutdown/scheduled')
     fields = dict(line.split('=',1) for line in scheduled.read_text().splitlines() if '=' in line)
@@ -186,7 +192,9 @@ def cleanup(private, report):
     existing = json.loads(storage.command(DOCKER+['network','inspect',NETWORK]).stdout)[0]
     if (existing.get('Labels') or {}).get('silverhill.reboot') != store.state['id']:
         raise ValueError('Unexpected network ownership')
+    if hooks:hooks.before_network_remove(private,report)
     storage.command(DOCKER+['network','rm',NETWORK])
+    if hooks:hooks.after_network_remove(private,report)
     run_storage_pilot.clean_store(store,expected_root=DISK)
     storage.command(['systemctl','disable','--now',GUARD+'.timer'])
     stamp=Path('/var/lib/systemd/timers')/('stamp-'+GUARD+'.timer')
@@ -205,7 +213,7 @@ def load_broker():
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
-def verify(abort=False):
+def verify(abort=False,hooks=None):
     storage.trusted(STATE,directory=True)
     private=json.loads((STATE/'private.json').read_text());report=json.loads((STATE/'report.json').read_text())
     try:
@@ -226,11 +234,14 @@ def verify(abort=False):
             raise ValueError('An original development container has not recovered')
         report['original_running_containers_preserved']=True
         report['checks'].append('all original development containers running again after reboot')
+        if hooks:
+            hooks.verify(private,report)
+            (STATE/'private.json').write_text(json.dumps(private))
         report['status']='passed'
     except Exception as error:
         report['status']='failed';report['failures'].append(f'{type(error).__name__}: {error}')
     finally:
-        try: cleanup(private,report)
+        try: cleanup(private,report,hooks=hooks)
         except Exception as error:
             report['cleanup_errors'].append(str(error));report['status']='failed-cleanup'
         report['finished_unix']=time.time();(STATE/'report.json').write_text(json.dumps(report,indent=2))

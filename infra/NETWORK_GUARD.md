@@ -24,13 +24,20 @@ addresses are accepted. An empty list permits host-origin checking, not arbitrar
 checkers on other bridges or hosts. Final checker/VPN routes remain an integration
 gate; this tool does not configure the public VPN or provision a fleet.
 
-The organizer must first prepare the internal bridge with
-`silverhill.kind=guarded-game`, its final subnet and effective IPv4/IPv6 bridge
-filtering. Linux `br_netfilter` must be available: either the corresponding global
-call flag or the owned bridge's per-bridge flag must be 1. The installer/verifier
-does not load modules or rewrite global sysctls. Review host preparation and boot
-ordering separately; per-bridge flags and module availability must be restored
-after a real reboot before applications can start.
+The organizer creates the internal bridge with `silverhill.kind=guarded-game`
+and its final subnet. Generated `network-spec.json` explicitly opts in to
+`prepare_owned_bridge: true`. Before attaching applications, installation and
+storage-first startup verify the exact empty owned network, load `br_netfilter`
+if absent, and enable only that bridge's IPv4/IPv6 filtering flags. When loading
+an absent module, other bridges must have all filtering flags zero; global flags
+are kept zero to preserve their previous effective behavior. If the module is
+already loaded, global settings are preserved. No persistent module/sysctl files
+are changed and Docker is not restarted. This preparation is repeated after boot.
+
+Legacy specs that omit the opt-in remain manual: their filtering prerequisites
+must already be prepared. Unknown/partial network state, foreign bridge filtering
+requests or changed identity refuse startup. A failed installation retains a
+non-ready journal for review rather than silently claiming protection.
 
 With trusted code/config under the installed project directory and **no attached
 containers**, run:
@@ -45,15 +52,24 @@ installation is non-ready and requires review. Generated policies require this
 state; startup checks/restores the guard before Compose starts apps, and the team
 broker verifies it before any access action. If all volatile chains are absent,
 startup can restore them only after removing stopped own containers and verifying
-an empty network with prerequisites already prepared. Existing/partial/changed
-chains are refused, not overwritten. This full-chain restoration is distinct from
-real host reboot/module/route recovery, which remains unverified for this guard.
+an empty network after the explicitly opted-in preparation above. Existing/partial/changed
+chains are refused, not overwritten. A real three-team host reboot now verifies module preparation, storage attachment
+and firewall restoration before automatic app startup. Final fleet/checker routes
+still require separate integration.
 
 Services also require `dns: [127.0.0.1]`; startup and broker checks reject another
-upstream. This prevents an external upstream configuration behind Docker's
-embedded resolver. Docker-local names may still resolve; public DNS forwarding
-has not yet been dynamically instrumented in the fixture. The images remain
-non-root, with all capabilities dropped and no host networking or extra mounts.
+upstream. Treat services as offline and use supplied IP addresses. Do not depend
+on Docker service-name resolution: gVisor's isolated network stack does not share
+the kernel-namespace embedded resolver at `127.0.0.11`. Do not weaken isolation
+to make such resolution work. See the [gVisor DNS FAQ](https://gvisor.dev/docs/user_guide/faq/#dns-doesnt-work-on-a-docker-user-defined-bridge-network-including-docker-compose).
+
+The focused DNS test instruments both the actual gVisor application and a separate
+kernel-namespace resolver reference. Controlled upstream UDP/TCP queries must work
+before negative queries count; an exact synthetic-query detector must also show a
+positive count. All guarded upstream logs and host-forwarding detector counts
+remained empty/zero. This is bounded `.invalid` DNS containment evidence, not a
+claim that every possible protocol or future Docker release has been tested.
+Images stay non-root, capability-free, without host networking or extra mounts.
 
 ## Bounded runtime test and limits
 
@@ -79,8 +95,8 @@ and normalized filter-rule snapshots must match afterward. No persistent module
 or sysctl file is written; uncertain cleanup is retained and reported.
 
 This is not a continuous firewall watchdog. It does not prove venue clients,
-final host routing, actual checker source mapping, a network-guarded real reboot,
-dynamic embedded-DNS containment, arbitrary service compatibility or event scale.
+final host routing, actual checker source mapping, arbitrary service compatibility
+or event scale. Controlled reboot/DNS results are recorded separately below.
 Checklist N11 remains partial until those final boundaries are exercised.
 
 The corrected run passed all 19 checkpoints in 15.14 seconds, with no cleanup
@@ -92,3 +108,20 @@ guarded game bridge per host is currently supported by strict hook-priority chec
 References: [Docker firewall ordering](https://docs.docker.com/engine/network/firewall-iptables/),
 [bridge network behavior](https://docs.docker.com/engine/network/drivers/bridge/),
 [kernel bridge filtering flags](https://github.com/torvalds/linux/blob/master/net/bridge/br_netfilter_hooks.c).
+
+## Protected reboot and focused DNS follow-up
+
+The [guarded reboot report](evidence/guarded-boot-20261102-1-report.json) remains
+**failed** overall: its DNS positive control used the wrong network namespace.
+Thirteen recorded checkpoints include actual boot-ID change, automatic bridge
+preparation/guarded startup, retained source/data for all three teams, usable game
+traffic, blocked listening host management and actual startup refusal for missing
+state/incomplete rules. Cleanup had no errors and restored original host state.
+
+The fresh [focused DNS run](evidence/dns-containment-20261102-1-report.json) passed
+all six checks without repeating the reboot. It uses a `runc` reference solely to
+exercise Docker's kernel-namespace resolver and gVisor direct-DNS positive
+controls; actual team fixtures continue using `runsc`. All four controlled UDP/TCP
+queries reached the responder; guarded queries reached neither it nor host DNS
+forwarding. Both sessions preserved the ten original containers and ended with
+independently verified EC2 Stopped. See [analysis and provenance](evidence/guarded-boot-dns-20261102-analysis.md).

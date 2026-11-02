@@ -1,0 +1,17 @@
+{
+  "mode": "guarded-host-reboot",
+  "status": "ready-for-reboot",
+  "checks": [
+    "absolute poweroff deadline persists across reboot",
+    "explicit owned-bridge preparation installs firewall before initial application startup",
+    "storage-first service starts all three bounded gVisor fixtures with distinct source/data"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "host_reboot_tested": false,
+  "allocation_mib": 384,
+  "started_unix": 1793638026.4865801,
+  "initial_boot_id": "163cbb2b-9a00-43a1-9fec-e5534a910d3e",
+  "original_running_containers": 10,
+  "poweroff_deadline_unix": 1793638611.563776
+}

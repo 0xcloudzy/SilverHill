@@ -1,0 +1,38 @@
+{
+  "mode": "guarded-host-reboot",
+  "status": "failed",
+  "checks": [
+    "absolute poweroff deadline persists across reboot",
+    "explicit owned-bridge preparation installs firewall before initial application startup",
+    "storage-first service starts all three bounded gVisor fixtures with distinct source/data",
+    "real host boot ID changed",
+    "boot-time storage attachment and automatic three-container startup succeeded",
+    "all three source/data markers retained through real host reboot",
+    "all original development containers running again after reboot",
+    "real new boot automatically loads bridge support and verifies firewall before app startup",
+    "after reboot intended opponent requests work while listening host management is blocked",
+    "actual startup command refuses missing guard state and incomplete rules",
+    "owned DNS responder, control container/network, output rules and temporary detector modules removed",
+    "owned firewall artifacts removed and initial module/per-bridge settings restored",
+    "owned startup/guard units, containers, network and disk images cleaned up"
+  ],
+  "failures": [
+    "ValueError: Embedded DNS forwarding positive control failed: udp"
+  ],
+  "cleanup_errors": [],
+  "host_reboot_tested": true,
+  "allocation_mib": 384,
+  "started_unix": 1793638026.4865801,
+  "initial_boot_id": "163cbb2b-9a00-43a1-9fec-e5534a910d3e",
+  "original_running_containers": 10,
+  "poweroff_deadline_unix": 1793638611.563776,
+  "original_running_containers_preserved": true,
+  "boot_network_preparation": {
+    "managed": true,
+    "module_loaded_by_startup": true,
+    "bridge": "sh-gboot1",
+    "boot_id": "812ebeb7-0c67-46eb-a207-fee81387ee6a"
+  },
+  "bridge_module_state_restored": true,
+  "finished_unix": 1793638070.8118103
+}

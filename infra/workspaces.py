@@ -91,7 +91,7 @@ def prepare(roster, specifications, out, host, first, last):
         services=definitions, volumes=volumes,
         networks={'game': {'external': True, 'name': network}}), indent=2)+'\n')
     (out/'access-policy.json').write_text(json.dumps(policy, indent=2)+'\n')
-    (out/'network-spec.json').write_text(json.dumps({'checker_sources':[]},indent=2)+'\n')
+    (out/'network-spec.json').write_text(json.dumps({'checker_sources':[], 'prepare_owned_bridge':True},indent=2)+'\n')
     (out/'storage-plan.json').write_text(json.dumps(make_plan(policy, host), indent=2)+'\n')
     (out/'plan.json').write_text(json.dumps(dict(status='prepared-not-deployed', host=host,
         teams=list(range(first,last+1)), actual_devices=sum(counts[n] for n in range(first,last+1)),

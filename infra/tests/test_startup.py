@@ -86,6 +86,21 @@ class StorageFirstStartup(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'incomplete'):project.start()
         self.assertFalse(any('compose' in call.args[0] for call in project.storage.command.call_args_list))
 
+    def test_protected_boot_prepares_and_verifies_network_before_compose(self):
+        project=self.project();events=[]
+        project.policy.update(network_guard_required=True,network_state=str(project.path/'network-state.json'))
+        guard=Mock()
+        guard.prepare.side_effect=lambda *a:events.append('prepare') or {'managed':True}
+        guard.ensure.side_effect=lambda *a:events.append('guard')
+        project.broker=Mock(load_network_guard=Mock(return_value=guard))
+        project.store.attach.side_effect=lambda:events.append('attach')
+        project.storage.command.side_effect=lambda args,**kw: (events.append('compose') if 'compose' in args else None) or SimpleNamespace(stdout='')
+        current={name:{'Id':name,'State':{'Running':True}} for name in project.expected}
+        with patch.object(project,'inspect',side_effect=[{},current]),patch.object(Path,'read_text',return_value='boot-current'):
+            result=project.start()
+        self.assertEqual(events,['attach','prepare','guard','compose'])
+        self.assertTrue(result['network_guard_verified'])
+
     def test_persistent_guard_uses_fixed_absolute_deadline_not_a_new_relative_timeout(self):
         texts=reboot.guard_units(1793626000)
         timer=texts[reboot.GUARD+'.timer']

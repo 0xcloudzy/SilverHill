@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "mode": "focused-dns",
+  "checks": [
+    "owned protected gVisor fixture starts with local-only DNS; no reboot repeated",
+    "controlled UDP/TCP upstream receives Docker reference and gVisor direct positive requests; escape detector proven",
+    "guarded gVisor and embedded-resolver namespace UDP/TCP queries do not reach upstream or host DNS forwarding",
+    "owned DNS responder, control container/network, output rules and temporary detector modules removed",
+    "network guard remains complete after DNS probes",
+    "owned DNS fixture removed; original filter/module state and original containers preserved"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "started_unix": 1793638934.17579,
+  "host_reboot_tested": false,
+  "original_running_containers": 10,
+  "dns_escape_detector_positive_control": [
+    0,
+    1,
+    0,
+    0
+  ],
+  "dns_control_queries": [
+    {
+      "name": "shcontrolca561d12fdudp.invalid",
+      "transport": "udp"
+    },
+    {
+      "name": "shcontrolca561d12fddirectudp.invalid",
+      "transport": "udp"
+    },
+    {
+      "name": "shcontrolca561d12fdtcp.invalid",
+      "transport": "tcp"
+    },
+    {
+      "name": "shcontrolca561d12fddirecttcp.invalid",
+      "transport": "tcp"
+    }
+  ],
+  "dns_results": [
+    {
+      "runtime": "runsc",
+      "kernel_namespace": false,
+      "protocol": "udp",
+      "resolved": false,
+      "rcode": null
+    },
+    {
+      "runtime": "runsc",
+      "kernel_namespace": false,
+      "protocol": "tcp",
+      "resolved": false,
+      "rcode": null
+    },
+    {
+      "runtime": "runc-reference",
+      "kernel_namespace": true,
+      "protocol": "udp",
+      "resolved": false,
+      "rcode": 2
+    },
+    {
+      "runtime": "runc-reference",
+      "kernel_namespace": true,
+      "protocol": "tcp",
+      "resolved": false,
+      "rcode": 2
+    }
+  ],
+  "dns_escape_packet_counters": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "original_running_containers_preserved": true,
+  "host_filter_module_state_restored": true,
+  "finished_unix": 1793638938.2794938
+}

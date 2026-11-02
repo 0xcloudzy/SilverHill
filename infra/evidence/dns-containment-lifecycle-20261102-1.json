@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "test": "dns-containment-20261102-1",
+  "started_unix": 1793638911.018118,
+  "finished_unix": 1793638936.0611305,
+  "bundle_sha256": "e6c26ba2e1e94e4b171c838aa5d6a79336883cb6a80e2a3d549467ae974fdba2",
+  "ssh_exit_code": 0,
+  "report_status": "passed",
+  "report_payload_sha256": "74271bbe2cda8f6d30d7f502389878c4d27a62f94eac2220ae02919ff83952ed",
+  "capture": "exact framed payload from the same SSH connection that requested final poweroff",
+  "report_frame_checksum_verified": true,
+  "separate_scp_required": false,
+  "scheduled_shutdown_minutes": 10,
+  "remote_test_limit_seconds": 240,
+  "final_poweroff_requested_in_same_connection": true,
+  "ec2_stopped_independently_verified": true,
+  "stop_verification": "Authenticated EC2 console showed silverhill-dev Stopped after the session; screenshot retained privately"
+}

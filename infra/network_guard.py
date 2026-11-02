@@ -121,12 +121,38 @@ class Guard:
         if state.get('phase')!='ready':raise ValueError('Network guard is not ready')
         return cls(state)
 
-    def topology(self,policy,empty=False):
+    def identity(self,policy,empty=False):
         network=json.loads(command(DOCKER+['network','inspect',self.state['network']]).stdout)[0]
         expected=configuration(policy,network,self.state['checker_sources'])
         if {key:self.state.get(key) for key in expected}!=expected:
             raise ValueError('Network identity or game endpoint mapping changed')
         if empty and network.get('Containers'):raise ValueError('Stop/remove game containers before changing guard')
+
+    def prepare(self,policy):
+        """Explicitly opted-in host preparation, before any app is attached."""
+        self.identity(policy,empty=True)
+        if self.state.get('prepare_owned_bridge') is not True:
+            bridge_filtering(self.state['bridge'])
+            return {'managed':False}
+        module=Path('/sys/module/br_netfilter')
+        loaded=False
+        if not module.exists():
+            for path in Path('/sys/class/net').glob('*/bridge/nf_call_*'):
+                if path.parts[-3]!=self.state['bridge'] and path.read_text().strip()!='0':
+                    raise ValueError('Other bridge requests filtering; refusing automatic module activation')
+            command(['/usr/sbin/modprobe','br_netfilter']);loaded=True
+            # A previously absent module means other bridges were not filtering.
+            # Keep that effective behavior and enable only the owned bridge.
+            for protocol in ['iptables','ip6tables','arptables']:
+                Path('/proc/sys/net/bridge',f'bridge-nf-call-{protocol}').write_text('0\n')
+        command(['/usr/sbin/ip','link','set','dev',self.state['bridge'],'type','bridge',
+                 'nf_call_iptables','1','nf_call_ip6tables','1'])
+        bridge_filtering(self.state['bridge'])
+        return {'managed':True,'module_loaded_by_startup':loaded,'bridge':self.state['bridge'],
+                'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()}
+
+    def topology(self,policy,empty=False):
+        self.identity(policy,empty=empty)
         bridge_filtering(self.state['bridge'])
         firewall('iptables','-S','DOCKER-USER')
         forwarding=[shlex.split(line) for line in firewall('iptables','-S','FORWARD').stdout.splitlines()
@@ -199,12 +225,17 @@ def main():
         if args.action=='install':
             trusted(args.project/'network-spec.json')
             spec=json.loads((args.project/'network-spec.json').read_text())
-            if set(spec)!={'checker_sources'}:raise ValueError('Unexpected network spec fields')
+            if not {'checker_sources'}<=set(spec)<= {'checker_sources','prepare_owned_bridge'} \
+                    or type(spec.get('prepare_owned_bridge',False)) is not bool:
+                raise ValueError('Unexpected network spec fields')
             network=json.loads(command(DOCKER+['network','inspect',policy['network']]).stdout)[0]
             state=configuration(policy,network,spec['checker_sources']);state['phase']='installing'
-            Guard(state).preflight(policy)
+            state['prepare_owned_bridge']=spec.get('prepare_owned_bridge',False)
+            if not state['prepare_owned_bridge']:Guard(state).preflight(policy)
             with path.open('x') as output:
                 os.chmod(path,0o600);json.dump(state,output)
+            if state['prepare_owned_bridge']:
+                state['initial_preparation']=Guard(state).prepare(policy)
             result=Guard(state).install(policy)
             state['phase']='ready';path.write_text(json.dumps(state,indent=2)+'\n')
         else:

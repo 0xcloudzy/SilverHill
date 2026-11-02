@@ -101,7 +101,7 @@ class Project:
     def start(self):
         existing = self.inspect()
         running = [info for info in existing.values() if info['State']['Running']]
-        guard=None
+        guard=None;network_preparation=None
         if self.policy.get('network_guard_required') is True:
             if self.policy.get('network_state')!=str(self.path/'network-state.json'):
                 raise ValueError('Unexpected network guard state path')
@@ -121,6 +121,7 @@ class Project:
                 self.storage.command(self.storage.DOCKER + ['rm', info['Id']])
             # This attaches existing images; it never formats or allocates new ones.
             self.store.attach()
+            if guard:network_preparation=guard.prepare(self.policy)
         if guard:guard.ensure(self.policy)
         self.storage.command(self.storage.DOCKER + ['compose', '-f', self.path/'compose.yaml',
                              'up', '-d', '--wait', '--wait-timeout', '45'], timeout=90)
@@ -128,8 +129,10 @@ class Project:
         if set(current) != set(self.expected) or any(not info['State']['Running'] for info in current.values()):
             raise ValueError('Expected team services did not all start')
         self.store.verify()
-        return {'status':'started','containers':len(current),
+        result={'status':'started','containers':len(current),
                 'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()}
+        if guard:result.update(network_guard_verified=True,network_preparation=network_preparation)
+        return result
 
     def stop(self):
         existing = self.inspect()

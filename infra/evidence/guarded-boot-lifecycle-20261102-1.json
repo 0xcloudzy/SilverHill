@@ -1,0 +1,19 @@
+{
+  "test": "guarded-boot-20261102-1",
+  "started_unix": 1793638003.9430683,
+  "finished_unix": 1793638068.4864464,
+  "bundle_sha256": "8b4a03946e2341c173248f6e31fd1b5b92583a48c02436e5525ff431694413df",
+  "prepare_payload_sha256": "27104a1b937ce0451ca756e99ad6f7913a5a0abdfe1bb54b22b252d52bd82dc6",
+  "report_payload_sha256": "7cf64596a01bdadb3998682093aa7853a9361533d25d6d15ad21044d1d1ec767",
+  "report_frame_checksums_verified": true,
+  "planned_reboots": 1,
+  "new_boot_confirmed": true,
+  "original_absolute_poweroff_deadline_unix": 1793638611.563776,
+  "post_boot_shutdown_minutes": 3,
+  "verify_command_limit_seconds": 120,
+  "final_poweroff_requested_in_same_connection": true,
+  "ssh_exit_code": 1,
+  "report_status": "failed",
+  "ec2_stopped_independently_verified": true,
+  "result": "protected real boot and refusal checks passed; DNS positive control failed; raw overall status remains failed; cleanup successful"
+}
