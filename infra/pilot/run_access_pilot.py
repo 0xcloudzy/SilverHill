@@ -153,13 +153,16 @@ def must_refuse(report, request, result, reason):
         raise RuntimeError(f'Expected explicit refusal for {request}; see operation_errors')
 
 
-def main(reset_only=False, validate_reset=False, disk_access=False, fault_access=False, fault_tail=False):
+def main(reset_only=False, validate_reset=False, disk_access=False, fault_access=False, fault_tail=False, edge_only=False):
     global STATE, DISK_ROOT
     if fault_tail:fault_access=True
     if fault_access:
         disk_access = True
         DISK_ROOT = Path('/var/lib/silverhill-storage')/FAULT_HOST
-    if disk_access:
+    if edge_only:
+        STATE = Path('/var/lib/silverhill-access-edges-20261102-1')
+        reset_only = True
+    elif disk_access:
         STATE = Path('/var/lib')/FAULT_PREFIX if fault_access else DISK_STATE
         reset_only = True
     elif validate_reset:
@@ -222,7 +225,7 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
     original = run(DOCKER+['ps', '-q']).stdout.split()
     STATE.mkdir(mode=0o700)
     report = {'schema_version': 5 if fault_access else 4 if disk_access else 3,
-              'mode': 'access-fault-tail' if fault_tail else 'access-faults' if fault_access else 'disk-access' if disk_access else 'reset-validation' if validate_reset else 'reset-diagnostic' if reset_only else 'access-pilot',
+              'mode': 'access-edges' if edge_only else 'access-fault-tail' if fault_tail else 'access-faults' if fault_access else 'disk-access' if disk_access else 'reset-validation' if validate_reset else 'reset-diagnostic' if reset_only else 'access-pilot',
               'status': 'running', 'checks': [], 'failures': [], 'cleanup_errors': [],
               'operation_errors': [],
               'storage': '384 MiB bounded ext4 disk; host reboot not tested' if disk_access else '64 MiB RAM; container restart/reset only, not server-reboot persistence',
@@ -379,7 +382,8 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
         effective_ssh(run(['/usr/sbin/sshd', '-T', '-f', STATE/'sshd.conf', '-C',
                            f'user={users[0]},host=localhost,addr=127.0.0.1']).stdout)
         (Path('/run/sshd')).mkdir(mode=0o755, exist_ok=True)
-        sshd = subprocess.Popen(['/usr/sbin/sshd', '-D', '-e', '-f', str(STATE/'sshd.conf')],
+        diagnostic = ['-E', str(STATE/'sshd-debug.log'), '-o', 'LogLevel=DEBUG3'] if edge_only else ['-e']
+        sshd = subprocess.Popen(['/usr/sbin/sshd', '-D', *diagnostic, '-f', str(STATE/'sshd.conf')],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(.5)
         for team in (1, 2, 3):
@@ -389,82 +393,86 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
             if output.strip() != '1000':
                 raise RuntimeError('Container shell is not UID 1000')
         passed('all three authenticated team accounts reach only their assigned broker target at UID 1000')
-        if disk_access:
-            terminal = ssh(1, 'shell probe', "printf '\\nSILVERHILL_TTY_UID='; id -u\nexit\n", tty=True)
-            if 'SILVERHILL_TTY_UID=1000' not in terminal:
-                raise RuntimeError('Allowed terminal did not reach application UID 1000')
-            passed('forced SSH terminal reaches the application shell as UID 1000')
-            for options, reason in [(['-W', '127.0.0.1:22222'], 'administratively prohibited'),
-                (['-N', '-o', 'ExitOnForwardFailure=yes', '-R', '127.0.0.1:0:127.0.0.1:22222'], 'remote port forwarding failed')]:
-                result = run(ssh_options(1)+options+['silverhill-team001@127.0.0.1'], timeout=10, check=False)
-                must_refuse(report, 'SSH forwarding '+options[0], result, reason)
-            passed('real direct TCP and remote TCP forwarding requests rejected')
-        for request in ['shell silverhill-team002-probe', 'shell probe;id', 'sh -c id',
-                        'shell probe --team 2', 'internal-sftp']:
-            ssh(1, request, allowed=False)
-        passed('cross-team target, command injection, team override and SFTP requests rejected')
-        for team in (1, 2, 3):
-            ssh(team, 'shell probe', f'printf team{team} > marker.txt\nprintf data{team} > /data/keep.txt\nexit\n')
-            if fetch(team, 'marker.txt') != f'team{team}':
-                raise RuntimeError('Source edit not served by the assigned team application')
-            output = ssh(team, 'shell probe', 'test ! -e /var/run/docker.sock && '
-                         'test ! -e /host && test ! -w /etc && echo restricted\nexit\n')
-            if output.strip() != 'restricted':
-                raise RuntimeError('Container host/socket/root restriction failed')
-        passed('team source/data writes work; host path, Docker socket and root filesystem are unavailable')
-        for team in (1, 2, 3):
-            ssh(team, 'restart probe')
-            ssh(team, 'restart probe', allowed=False)
-            output = ssh(team, 'shell probe', 'cat marker.txt\ncat /data/keep.txt\nexit\n')
-            if output != f'team{team}data{team}':
-                raise RuntimeError('Source or data lost on container restart')
-        passed('each team retains its own source and data after restart')
-        passed('repeated restart is rate-limited')
-        time.sleep(16)
-        if fault_access:
-            from access_faults import exercise
-            exercise(sys.modules[__name__], policy, compose, report, passed, ssh, fetch,tail_only=fault_tail)
-        elif reset_only:
-            reset_diagnostic(report, ssh, fetch, (HERE/'index.html').read_text(), passed, inspect_reset_failure)
+        if edge_only:
+            from access_edges import exercise
+            exercise(sys.modules[__name__], report, passed)
         else:
+            if disk_access:
+                terminal = ssh(1, 'shell probe', "printf '\\nSILVERHILL_TTY_UID='; id -u\nexit\n", tty=True)
+                if 'SILVERHILL_TTY_UID=1000' not in terminal:
+                    raise RuntimeError('Allowed terminal did not reach application UID 1000')
+                passed('forced SSH terminal reaches the application shell as UID 1000')
+                for options, reason in [(['-W', '127.0.0.1:22222'], 'administratively prohibited'),
+                    (['-N', '-o', 'ExitOnForwardFailure=yes', '-R', '127.0.0.1:0:127.0.0.1:22222'], 'remote port forwarding failed')]:
+                    result = run(ssh_options(1)+options+['silverhill-team001@127.0.0.1'], timeout=10, check=False)
+                    must_refuse(report, 'SSH forwarding '+options[0], result, reason)
+                passed('real direct TCP and remote TCP forwarding requests rejected')
+            for request in ['shell silverhill-team002-probe', 'shell probe;id', 'sh -c id',
+                            'shell probe --team 2', 'internal-sftp']:
+                ssh(1, request, allowed=False)
+            passed('cross-team target, command injection, team override and SFTP requests rejected')
             for team in (1, 2, 3):
-                ssh(team, 'reset-source probe')
-                output = ssh(team, 'shell probe', 'test ! -e marker.txt && test -s index.html && '
-                             'cat /data/keep.txt\nexit\n')
-                if output != f'data{team}':
-                    raise RuntimeError('Source reset failed or modified application data')
-                if fetch(team, 'index.html') != (HERE/'index.html').read_text():
-                    raise RuntimeError('Reset did not restore the original served source')
-                ssh(team, 'logs probe')
-                passed(f'team {team}: source reset restores starter, retains data and permits log access')
-        if disk_access and not fault_access:
-            saved_policy = json.dumps(policy)
-            try:
-                policy['teams']['1']['probe']['image'] = 'sha256:'+'0'*64
-                save(ROOT/'access-policy.json', json.dumps(policy))
+                ssh(team, 'shell probe', f'printf team{team} > marker.txt\nprintf data{team} > /data/keep.txt\nexit\n')
+                if fetch(team, 'marker.txt') != f'team{team}':
+                    raise RuntimeError('Source edit not served by the assigned team application')
+                output = ssh(team, 'shell probe', 'test ! -e /var/run/docker.sock && '
+                             'test ! -e /host && test ! -w /etc && echo restricted\nexit\n')
+                if output.strip() != 'restricted':
+                    raise RuntimeError('Container host/socket/root restriction failed')
+            passed('team source/data writes work; host path, Docker socket and root filesystem are unavailable')
+            for team in (1, 2, 3):
+                ssh(team, 'restart probe')
+                ssh(team, 'restart probe', allowed=False)
+                output = ssh(team, 'shell probe', 'cat marker.txt\ncat /data/keep.txt\nexit\n')
+                if output != f'team{team}data{team}':
+                    raise RuntimeError('Source or data lost on container restart')
+            passed('each team retains its own source and data after restart')
+            passed('repeated restart is rate-limited')
+            time.sleep(16)
+            if fault_access:
+                from access_faults import exercise
+                exercise(sys.modules[__name__], policy, compose, report, passed, ssh, fetch,tail_only=fault_tail)
+            elif reset_only:
+                reset_diagnostic(report, ssh, fetch, (HERE/'index.html').read_text(), passed, inspect_reset_failure)
+            else:
+                for team in (1, 2, 3):
+                    ssh(team, 'reset-source probe')
+                    output = ssh(team, 'shell probe', 'test ! -e marker.txt && test -s index.html && '
+                                 'cat /data/keep.txt\nexit\n')
+                    if output != f'data{team}':
+                        raise RuntimeError('Source reset failed or modified application data')
+                    if fetch(team, 'index.html') != (HERE/'index.html').read_text():
+                        raise RuntimeError('Reset did not restore the original served source')
+                    ssh(team, 'logs probe')
+                    passed(f'team {team}: source reset restores starter, retains data and permits log access')
+            if disk_access and not fault_access:
+                saved_policy = json.dumps(policy)
+                try:
+                    policy['teams']['1']['probe']['image'] = 'sha256:'+'0'*64
+                    save(ROOT/'access-policy.json', json.dumps(policy))
+                    result = run(ssh_options(1)+['silverhill-team001@127.0.0.1', 'status probe'], check=False)
+                    must_refuse(report, 'changed image policy', result, 'Container identity/image changed')
+                finally:
+                    policy = json.loads(saved_policy)
+                    save(ROOT/'access-policy.json', saved_policy)
+                passed('real broker refuses changed image identity without touching application data')
+                for name in owned_containers:
+                    run(DOCKER+['rm', '-f', name])
+                disk_store.detach()
                 result = run(ssh_options(1)+['silverhill-team001@127.0.0.1', 'status probe'], check=False)
-                must_refuse(report, 'changed image policy', result, 'Container identity/image changed')
-            finally:
-                policy = json.loads(saved_policy)
-                save(ROOT/'access-policy.json', saved_policy)
-            passed('real broker refuses changed image identity without touching application data')
-            for name in owned_containers:
-                run(DOCKER+['rm', '-f', name])
-            disk_store.detach()
-            result = run(ssh_options(1)+['silverhill-team001@127.0.0.1', 'status probe'], check=False)
-            must_refuse(report, 'unmounted disk storage', result, 'refusing an ordinary directory')
-            passed('real SSH broker refuses unmounted storage before container access')
-            disk_store.attach()
-            run(DOCKER+['compose', '-f', STATE/'compose.yaml', 'up', '-d', '--wait', '--wait-timeout', '30'], timeout=90)
-            for team in (1, 2, 3):
-                if json.loads(ssh(team, 'status probe')) != {'service': 'probe', 'running': True}:
-                    raise RuntimeError('Application status changed after disk reattachment')
-                if ssh(team, 'shell probe', 'cat /data/keep.txt\nexit\n') != f'data{team}':
-                    raise RuntimeError('Data changed after disk reattachment')
-                if fetch(team, 'index.html') != (HERE/'index.html').read_text():
-                    raise RuntimeError('Starter changed after disk reattachment')
-                ssh(team, 'logs probe')
-            passed('all three SSH workflows recover after verified disk reattachment and container recreation')
+                must_refuse(report, 'unmounted disk storage', result, 'refusing an ordinary directory')
+                passed('real SSH broker refuses unmounted storage before container access')
+                disk_store.attach()
+                run(DOCKER+['compose', '-f', STATE/'compose.yaml', 'up', '-d', '--wait', '--wait-timeout', '30'], timeout=90)
+                for team in (1, 2, 3):
+                    if json.loads(ssh(team, 'status probe')) != {'service': 'probe', 'running': True}:
+                        raise RuntimeError('Application status changed after disk reattachment')
+                    if ssh(team, 'shell probe', 'cat /data/keep.txt\nexit\n') != f'data{team}':
+                        raise RuntimeError('Data changed after disk reattachment')
+                    if fetch(team, 'index.html') != (HERE/'index.html').read_text():
+                        raise RuntimeError('Starter changed after disk reattachment')
+                    ssh(team, 'logs probe')
+                passed('all three SSH workflows recover after verified disk reattachment and container recreation')
         report['status'] = 'passed'
     except BaseException as error:
         report['status'] = 'failed'
@@ -543,7 +551,7 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
             report['status'] = 'failed-cleanup'
         save(STATE/'report.json', json.dumps(report, indent=2)+'\n')
         owner = pwd.getpwnam('ubuntu')
-        report_name = (FAULT_PREFIX+'-report.json' if fault_access else
+        report_name = ('silverhill-access-edges-20261102-1-report.json' if edge_only else FAULT_PREFIX+'-report.json' if fault_access else
                        'silverhill-disk-access-20261102-1-report.json' if disk_access else
                        'silverhill-reset-validation-20261102-1-report.json' if validate_reset else
                        'silverhill-reset-diagnostic-20261102-1-report.json' if reset_only else
@@ -574,6 +582,7 @@ if __name__ == '__main__':
                       help='Fresh disk-backed refusal, interrupted reset and locking tests; no host reconfiguration')
     mode.add_argument('--fault-tail', action='store_true',
                       help='Focused remaining timeout/recovery checks; skip already-completed fault cases')
+    mode.add_argument('--edge-access', action='store_true', help='Private remaining SSH forwarding and missing-runtime cases')
     args = parser.parse_args()
     def interrupted(signum, frame):
         raise InterruptedError(f'Pilot interrupted by signal {signum}')
@@ -581,7 +590,7 @@ if __name__ == '__main__':
     signal.signal(signal.SIGINT, interrupted)
     try:
         raise SystemExit(main(reset_only=args.reset_diagnostic,validate_reset=args.reset_validation,disk_access=args.disk_access,
-                              fault_access=args.fault_access,fault_tail=args.fault_tail))
+                              fault_access=args.fault_access,fault_tail=args.fault_tail,edge_only=args.edge_access))
     except Exception as error:
         print(f'Pilot refused: {error}', file=sys.stderr)
         raise SystemExit(1)

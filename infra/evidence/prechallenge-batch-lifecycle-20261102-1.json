@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "test": "prechallenge-batch-20261102-1",
+  "started_unix": 1793639715.287582,
+  "finished_unix": 1793639748.3323965,
+  "bundle_sha256": "79b76cf598c6add5765f1cda264d2d8fb2be335b900d2c84f459ef2777f3dcc3",
+  "ssh_exit_code": 0,
+  "report_status": "passed",
+  "report_payload_sha256": "2f80471682dd13c146f7fa19e94651e01fc79d5b8bddf3bf24d114cf2c3ca44c",
+  "capture": "exact framed payload from the same SSH connection that requested final poweroff",
+  "report_frame_checksum_verified": true,
+  "separate_scp_required": false,
+  "scheduled_shutdown_minutes": 10,
+  "remote_test_limit_seconds": 300,
+  "final_poweroff_requested_in_same_connection": true,
+  "ec2_stopped_independently_verified": true,
+  "stop_verification": "Authenticated EC2 console showed silverhill-dev Stopped after the session; screenshot retained privately"
+}

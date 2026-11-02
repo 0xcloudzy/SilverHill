@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "checks": [
+    "access: gVisor registered on the host",
+    "access: three bounded non-root containers started with runsc",
+    "access: all three authenticated team accounts reach only their assigned broker target at UID 1000",
+    "access: real agent-forwarding request rejected by server; normal broker status succeeds",
+    "access: real X11-forwarding request rejected; synthetic cookie only, no display connection",
+    "access: real remote Unix-socket forwarding rejected before socket creation",
+    "access: real TUN request explicitly rejected by server; no tunnel interface remains",
+    "access: Docker refuses an explicitly requested unavailable runtime; no fallback/container created",
+    "submission: malformed: INV",
+    "submission: invalid signature: INV",
+    "submission: own flag: OWN",
+    "submission: expired flag: OLD",
+    "submission: valid opponent flag: OK",
+    "submission: duplicate: DUP",
+    "submission: second team valid capture: OK",
+    "submission: second team own flag: OWN",
+    "submission: unmapped source rejected",
+    "submission: database contains exactly one legitimate capture per team"
+  ],
+  "cleanup_errors": [],
+  "stages": {
+    "access": {
+      "schema_version": 3,
+      "mode": "access-edges",
+      "status": "passed",
+      "checks": [
+        "gVisor registered on the host",
+        "three bounded non-root containers started with runsc",
+        "all three authenticated team accounts reach only their assigned broker target at UID 1000",
+        "real agent-forwarding request rejected by server; normal broker status succeeds",
+        "real X11-forwarding request rejected; synthetic cookie only, no display connection",
+        "real remote Unix-socket forwarding rejected before socket creation",
+        "real TUN request explicitly rejected by server; no tunnel interface remains",
+        "Docker refuses an explicitly requested unavailable runtime; no fallback/container created"
+      ],
+      "failures": [],
+      "cleanup_errors": [],
+      "operation_errors": [],
+      "storage": "64 MiB RAM; container restart/reset only, not server-reboot persistence",
+      "original_running_containers": 10,
+      "started_unix": 1793639740.6935894,
+      "runsc_version": "runsc version release-20261026.0\nspec: 1.2.1",
+      "original_running_containers_preserved": true,
+      "finished_unix": 1793639747.0671318
+    },
+    "submission": {
+      "status": "passed",
+      "checks": [
+        "malformed: INV",
+        "invalid signature: INV",
+        "own flag: OWN",
+        "expired flag: OLD",
+        "valid opponent flag: OK",
+        "duplicate: DUP",
+        "second team valid capture: OK",
+        "second team own flag: OWN",
+        "unmapped source rejected",
+        "database contains exactly one legitimate capture per team"
+      ],
+      "failures": [],
+      "cleanup_errors": [],
+      "started_unix": 1793639747.248311,
+      "original_running_containers": 10,
+      "cases": [
+        {
+          "case": "malformed",
+          "team": 1,
+          "expected": "INV",
+          "observed": "INV"
+        },
+        {
+          "case": "invalid signature",
+          "team": 1,
+          "expected": "INV",
+          "observed": "INV"
+        },
+        {
+          "case": "own flag",
+          "team": 1,
+          "expected": "OWN",
+          "observed": "OWN"
+        },
+        {
+          "case": "expired flag",
+          "team": 1,
+          "expected": "OLD",
+          "observed": "OLD"
+        },
+        {
+          "case": "valid opponent flag",
+          "team": 1,
+          "expected": "OK",
+          "observed": "OK"
+        },
+        {
+          "case": "duplicate",
+          "team": 1,
+          "expected": "DUP",
+          "observed": "DUP"
+        },
+        {
+          "case": "second team valid capture",
+          "team": 2,
+          "expected": "OK",
+          "observed": "OK"
+        },
+        {
+          "case": "second team own flag",
+          "team": 2,
+          "expected": "OWN",
+          "observed": "OWN"
+        }
+      ],
+      "captures_by_team": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "scope": "real FAUST serve/TCP and PostgreSQL; synthetic active window; no final-network or event-load proof",
+      "original_running_containers_preserved": true,
+      "finished_unix": 1793639750.5944724
+    }
+  },
+  "started_unix": 1793639740.0792243,
+  "finished_unix": 1793639750.6425142
+}
