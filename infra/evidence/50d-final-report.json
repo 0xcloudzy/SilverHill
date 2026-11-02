@@ -1,0 +1,67 @@
+{
+  "observed_at": "2026-11-01T19:38:52.798060+00:00",
+  "tick": 5,
+  "started": true,
+  "over": true,
+  "teams": 50,
+  "tasks": 300,
+  "flags": 300,
+  "checks": 300,
+  "captures": 0,
+  "scoreboard_rows": 100,
+  "latest_checked_tick": 5,
+  "latest_statuses": [
+    {
+      "status": 0,
+      "count": 50
+    }
+  ],
+  "completed_tasks": 300,
+  "checker_duration_max_seconds": 10.414774,
+  "checker_duration_p95_seconds": 10.262391,
+  "per_tick": [
+    {
+      "task__tick": 0,
+      "status": 0,
+      "count": 50
+    },
+    {
+      "task__tick": 1,
+      "status": 0,
+      "count": 50
+    },
+    {
+      "task__tick": 2,
+      "status": 0,
+      "count": 50
+    },
+    {
+      "task__tick": 3,
+      "status": 0,
+      "count": 50
+    },
+    {
+      "task__tick": 4,
+      "status": 0,
+      "count": 50
+    },
+    {
+      "task__tick": 5,
+      "status": 0,
+      "count": 50
+    }
+  ],
+  "tasks_without_status": 0,
+  "checker_restarts": 0,
+  "checker_memory_peak_bytes": 1144057856,
+  "checker_memory_events": {
+    "low": "0",
+    "high": "0",
+    "max": "0",
+    "oom": "0",
+    "oom_kill": "0",
+    "oom_group_kill": "0",
+    "sock_throttled": "0"
+  },
+  "scope": "bounded synthetic-service rehearsal; not final event readiness"
+}
