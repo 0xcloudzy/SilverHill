@@ -27,6 +27,16 @@ The first access-pilot report has now been downloaded to `infra/evidence/access-
 
 ## How to maintain this record
 
+**Disk-backed SSH completed, 2 November:** [report](infra/evidence/disk-access-20261102-1-report.json)
+passes 19 checks and all six resets in 72.72 seconds with real bounded disk and
+required broker verification. PTY access, direct/remote TCP rejection, changed
+image refusal, missing-mount refusal and reattachment recovery passed. No errors;
+ten original containers preserved; report copied and EC2 Stopped verified directly.
+No runtime/package/Docker reconfiguration, new paid resource or public ingress.
+S14 closes within the neutral loopback fixture; actual reboot and full event
+integration remain open. Local suite now passes 43 tests. The organizer confirms
+the author guide has been forwarded; actual challenge deliveries remain pending.
+
 **Author-facing compatibility contract, 2 November:** organizer requested a file
 to forward to challenge authors before further infrastructure work. Added
 `docs/CHALLENGE_AUTHOR_GUIDE.md` and a nine-page PDF with target connections,

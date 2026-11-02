@@ -3,7 +3,8 @@
 **Three-team Linux/gVisor disk pilot passed on 2 November 2026:** all eight
 checks passed; block/inode limits and restart/reset/remount retention verified.
 [Report](evidence/storage-pilot-20261102-1-report.json). Actual host reboot and
-full storage-aware SSH integration remain unverified. The older access pilot used RAM.
+final participant/WAN access remain unverified. The subsequent disk-backed SSH
+pilot passed all 19 loopback checkpoints; see [report](evidence/disk-access-20261102-1-report.json). The older access pilot used RAM.
 See the living [checklist](../checked_test.md) and [storage pilot](pilot/STORAGE_PILOT.md).
 
 ## Storage layout and limits
@@ -103,13 +104,14 @@ ordering, final volume scale and off-host challenge-data recovery remain open.
 
 ## Validation and references
 
-The local suite passes 39 tests, including allocation/reserve bounds, identity
+The local suite passes 43 tests, including allocation/reserve bounds, identity
 checks, missing-mount refusal, foreign volume refusal, in-use detach refusal,
 storage-aware broker routing, isolated-module loading and pilot bounds. Privileged
 operations are mocked. Separately, the real three-team disk pilot passed all
 eight checks with no operation/cleanup errors and ten original containers preserved.
 The operator downloaded its report, requested shutdown and verified EC2 Stopped.
-Actual reboot and storage-aware SSH results remain pending.
+Actual reboot and final participant/WAN results remain pending; disk-backed
+loopback SSH passed 19 checks separately.
 
 Implementation follows the documented primitives:
 [file allocation](https://man7.org/linux/man-pages/man3/posix_fallocate.3.html),

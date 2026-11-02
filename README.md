@@ -34,17 +34,18 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 39 passing tests | Files, mocked Docker/key generation, storage and access guards |
+| Local automated suite | 43 passing tests | Files, mocked Docker/key generation, storage and access guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
 | Corrected source reset | Six of six resets passed; data and logs retained | Three teams × two cycles; RAM storage, neutral fixture |
 | Reset startup comparison | PID pressure observed at 32; two passes at 64 | Standalone helper; earlier failures retained |
 | Bounded disk pilot | Eight checks passed; block/inode limits and restart/reset/remount retention | Three neutral teams, 384 MiB; host reboot and storage-aware SSH pending |
+| Disk-backed SSH | 19 checkpoints and six resets passed; forwarding/storage/identity refusals verified | Three loopback teams; actual reboot/WAN still open |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
 The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) passed all eight
-checks. Host reboot, live storage-aware SSH and final volume scale remain open.
+checks. Disk-backed SSH also passed 19 checks. Host reboot and final volume scale remain open.
 See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.
 
 See [test results](docs/test_results.md), the living [checklist](checked_test.md)

@@ -22,6 +22,8 @@ ROOT = Path('/opt/silverhill')
 STATE = Path('/var/lib/silverhill-access-pilot')
 RESET_STATE = Path('/var/lib/silverhill-reset-diagnostic-20261102-1')
 VALIDATION_STATE = Path('/var/lib/silverhill-reset-validation-20261102-1')
+DISK_STATE = Path('/var/lib/silverhill-disk-access-20261102-1')
+DISK_ROOT = Path('/var/lib/silverhill-storage/access-20261102-1')
 KEYS = Path('/etc/ssh/silverhill')
 CLIENT = Path('/etc/silverhill/docker-client')
 SUDOERS = Path('/etc/sudoers.d/silverhill-access-pilot')
@@ -126,9 +128,35 @@ def pilot_policy(policy, compose):
     return policy, compose
 
 
-def main(reset_only=False, validate_reset=False):
+def disk_policy(policy, compose):
+    policy, compose = pilot_policy(policy, compose)
+    policy['storage_required'] = True
+    policy['storage_state'] = str(DISK_ROOT/'state.json')
+    for service in compose['services'].values():
+        service['restart'] = 'no'
+    return policy, compose
+
+
+def ssh_options(team, tty=False):
+    return ['/usr/bin/ssh', '-F', '/dev/null', '-tt' if tty else '-T', '-p', str(PORT),
+            '-i', str(STATE/f'client{team}'), '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
+            '-o', 'StrictHostKeyChecking=yes', '-o', f'UserKnownHostsFile={STATE}/known_hosts',
+            '-o', 'ConnectTimeout=5']
+
+
+def must_refuse(report, request, result, reason):
+    if result.returncode == 0 or reason not in result.stderr:
+        report['operation_errors'].append(dict(request=request, exit_code=result.returncode,
+            stdout=diagnostic_text(result.stdout), stderr=diagnostic_text(result.stderr)))
+        raise RuntimeError(f'Expected explicit refusal for {request}; see operation_errors')
+
+
+def main(reset_only=False, validate_reset=False, disk_access=False):
     global STATE
-    if validate_reset:
+    if disk_access:
+        STATE = DISK_STATE
+        reset_only = True
+    elif validate_reset:
         STATE = VALIDATION_STATE
         reset_only = True
     elif reset_only:
@@ -147,6 +175,14 @@ def main(reset_only=False, validate_reset=False):
     for name, digest in manifest.items():
         if Path(name).name != name or hashlib.sha256((HERE/name).read_bytes()).hexdigest() != digest:
             raise RuntimeError('Pilot bundle verification failed')
+    if disk_access:
+        if not {'storage.py', 'run_storage_pilot.py'} <= set(manifest):
+            raise RuntimeError('Missing bounded-storage modules')
+        import storage as bounded_storage
+        from run_storage_pilot import clean_store, shutdown_window
+        shutdown_window(Path('/run/systemd/shutdown/scheduled').read_text(), time.time())
+        if DISK_ROOT.exists() or DISK_ROOT.is_symlink():
+            raise RuntimeError('Refusing to reuse an existing disk-access fixture')
     for path in [ROOT, STATE, KEYS, SUDOERS, Path('/run/silverhill-access'), Path('/etc/silverhill')]:
         if path.exists() or path.is_symlink():
             raise RuntimeError(f'Refusing to overwrite existing path: {path}')
@@ -165,7 +201,7 @@ def main(reset_only=False, validate_reset=False):
         raise RuntimeError('Pilot account already exists; refusing to reuse it')
     with socket.socket() as listener:
         listener.bind(('127.0.0.1', PORT))
-    policy, compose = pilot_policy(json.loads((HERE/'access-policy.json').read_text()),
+    policy, compose = (disk_policy if disk_access else pilot_policy)(json.loads((HERE/'access-policy.json').read_text()),
                                     json.loads((HERE/'compose.yaml').read_text()))
     for selected in [policy['teams'][str(n)]['probe'] for n in (1, 2, 3)]:
         run(DOCKER+['image', 'inspect', selected['image']])
@@ -179,24 +215,22 @@ def main(reset_only=False, validate_reset=False):
     # Existing demo and retained diagnostics are observed, never reset or deleted.
     original = run(DOCKER+['ps', '-q']).stdout.split()
     STATE.mkdir(mode=0o700)
-    report = {'schema_version': 3, 'mode': 'reset-validation' if validate_reset else 'reset-diagnostic' if reset_only else 'access-pilot',
+    report = {'schema_version': 4 if disk_access else 3, 'mode': 'disk-access' if disk_access else 'reset-validation' if validate_reset else 'reset-diagnostic' if reset_only else 'access-pilot',
               'status': 'running', 'checks': [], 'failures': [], 'cleanup_errors': [],
               'operation_errors': [],
-              'storage': '64 MiB RAM; container restart/reset only, not server-reboot persistence',
+              'storage': '384 MiB bounded ext4 disk; host reboot not tested' if disk_access else '64 MiB RAM; container restart/reset only, not server-reboot persistence',
               'original_running_containers': len(original), 'started_unix': time.time()}
     owned_users, owned_volumes, owned_containers = [], [], []
     mounted = network_created = group_created = False
     sshd = None
+    disk_store = None
 
     def passed(label):
         report['checks'].append(label)
         print('PASS:', label, flush=True)
 
-    def ssh(team, request, payload=None, allowed=True):
-        result = run(['/usr/bin/ssh', '-F', '/dev/null', '-T', '-p', str(PORT),
-                      '-i', STATE/f'client{team}', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
-                      '-o', 'StrictHostKeyChecking=yes', '-o', f'UserKnownHostsFile={STATE}/known_hosts',
-                      '-o', 'ConnectTimeout=5', f'silverhill-team{team:03}@127.0.0.1', request],
+    def ssh(team, request, payload=None, allowed=True, tty=False):
+        result = run(ssh_options(team, tty)+[f'silverhill-team{team:03}@127.0.0.1', request],
                      input=payload, timeout=90, check=False)
         check_ssh_result(report, team, request, result, allowed)
         return result.stdout
@@ -269,7 +303,7 @@ def main(reset_only=False, validate_reset=False):
             raise RuntimeError('runsc is not registered; refusing ordinary Docker fallback')
         passed('gVisor registered on the host')
         ROOT.mkdir(mode=0o755)
-        for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py']:
+        for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py'] + (['storage.py'] if disk_access else []):
             save(ROOT/name, (HERE/name).read_text(), 0o755)
         (ROOT/'releases/probe').mkdir(parents=True, mode=0o755)
         save(ROOT/'releases/probe/index.html', (HERE/'index.html').read_text(), 0o644)
@@ -277,23 +311,34 @@ def main(reset_only=False, validate_reset=False):
         KEYS.mkdir(mode=0o755)
         save(ROOT/'access-policy.json', json.dumps(policy))
         save(STATE/'compose.yaml', json.dumps(compose))
-        storage = STATE/'storage'
-        storage.mkdir()
-        run(['mount', '-t', 'tmpfs', '-o', 'size=64m,nosuid,nodev,mode=0755', 'tmpfs', storage])
-        mounted = True
-        for team in (1, 2, 3):
-            selected = policy['teams'][str(team)]['probe']
-            for key in ['source_volume', 'data_volume']:
-                folder = storage/selected[key]
-                folder.mkdir(mode=0o755)
-                os.chown(folder, 1000, 1000)
-                if key == 'source_volume':
-                    shutil.copyfile(HERE/'index.html', folder/'index.html')
-                    os.chown(folder/'index.html', 1000, 1000)
-                run(DOCKER+['volume', 'create', '--label', 'silverhill.kind=access-pilot',
-                            '--driver', 'local', '--opt', 'type=none', '--opt', f'device={folder}',
-                            '--opt', 'o=bind', selected[key]])
-                owned_volumes.append(selected[key])
+        if disk_access:
+            disk_store = bounded_storage.provision(
+                bounded_storage.make_plan(policy, 'access-20261102-1', 64, 64, 512), 384)
+            report['filesystems'] = disk_store.verify()
+            report['host_reboot_tested'] = False
+            for team in (1, 2, 3):
+                selected = policy['teams'][str(team)]['probe']
+                shutil.copyfile(HERE/'index.html', DISK_ROOT/'mounts'/selected['source_volume']/'index.html')
+                os.chown(DISK_ROOT/'mounts'/selected['source_volume']/'index.html', 1000, 1000)
+            passed('six bounded disk filesystems provisioned; broker storage checks required')
+        else:
+            storage = STATE/'storage'
+            storage.mkdir()
+            run(['mount', '-t', 'tmpfs', '-o', 'size=64m,nosuid,nodev,mode=0755', 'tmpfs', storage])
+            mounted = True
+            for team in (1, 2, 3):
+                selected = policy['teams'][str(team)]['probe']
+                for key in ['source_volume', 'data_volume']:
+                    folder = storage/selected[key]
+                    folder.mkdir(mode=0o755)
+                    os.chown(folder, 1000, 1000)
+                    if key == 'source_volume':
+                        shutil.copyfile(HERE/'index.html', folder/'index.html')
+                        os.chown(folder/'index.html', 1000, 1000)
+                    run(DOCKER+['volume', 'create', '--label', 'silverhill.kind=access-pilot',
+                                '--driver', 'local', '--opt', 'type=none', '--opt', f'device={folder}',
+                                '--opt', 'o=bind', selected[key]])
+                    owned_volumes.append(selected[key])
         run(DOCKER+['network', 'create', '--internal', '--subnet', '10.180.0.0/16',
                     '--label', 'silverhill.kind=access-pilot', NETWORK])
         network_created = True
@@ -337,6 +382,16 @@ def main(reset_only=False, validate_reset=False):
             if output.strip() != '1000':
                 raise RuntimeError('Container shell is not UID 1000')
         passed('all three authenticated team accounts reach only their assigned broker target at UID 1000')
+        if disk_access:
+            terminal = ssh(1, 'shell probe', "printf '\\nSILVERHILL_TTY_UID='; id -u\nexit\n", tty=True)
+            if 'SILVERHILL_TTY_UID=1000' not in terminal:
+                raise RuntimeError('Allowed terminal did not reach application UID 1000')
+            passed('forced SSH terminal reaches the application shell as UID 1000')
+            for options, reason in [(['-W', '127.0.0.1:22222'], 'administratively prohibited'),
+                (['-N', '-o', 'ExitOnForwardFailure=yes', '-R', '127.0.0.1:0:127.0.0.1:22222'], 'remote port forwarding failed')]:
+                result = run(ssh_options(1)+options+['silverhill-team001@127.0.0.1'], timeout=10, check=False)
+                must_refuse(report, 'SSH forwarding '+options[0], result, reason)
+            passed('real direct TCP and remote TCP forwarding requests rejected')
         for request in ['shell silverhill-team002-probe', 'shell probe;id', 'sh -c id',
                         'shell probe --team 2', 'internal-sftp']:
             ssh(1, request, allowed=False)
@@ -372,6 +427,34 @@ def main(reset_only=False, validate_reset=False):
                     raise RuntimeError('Reset did not restore the original served source')
                 ssh(team, 'logs probe')
                 passed(f'team {team}: source reset restores starter, retains data and permits log access')
+        if disk_access:
+            saved_policy = json.dumps(policy)
+            try:
+                policy['teams']['1']['probe']['image'] = 'sha256:'+'0'*64
+                save(ROOT/'access-policy.json', json.dumps(policy))
+                result = run(ssh_options(1)+['silverhill-team001@127.0.0.1', 'status probe'], check=False)
+                must_refuse(report, 'changed image policy', result, 'Container identity/image changed')
+            finally:
+                policy = json.loads(saved_policy)
+                save(ROOT/'access-policy.json', saved_policy)
+            passed('real broker refuses changed image identity without touching application data')
+            for name in owned_containers:
+                run(DOCKER+['rm', '-f', name])
+            disk_store.detach()
+            result = run(ssh_options(1)+['silverhill-team001@127.0.0.1', 'status probe'], check=False)
+            must_refuse(report, 'unmounted disk storage', result, 'refusing an ordinary directory')
+            passed('real SSH broker refuses unmounted storage before container access')
+            disk_store.attach()
+            run(DOCKER+['compose', '-f', STATE/'compose.yaml', 'up', '-d', '--wait', '--wait-timeout', '30'], timeout=90)
+            for team in (1, 2, 3):
+                if json.loads(ssh(team, 'status probe')) != {'service': 'probe', 'running': True}:
+                    raise RuntimeError('Application status changed after disk reattachment')
+                if ssh(team, 'shell probe', 'cat /data/keep.txt\nexit\n') != f'data{team}':
+                    raise RuntimeError('Data changed after disk reattachment')
+                if fetch(team, 'index.html') != (HERE/'index.html').read_text():
+                    raise RuntimeError('Starter changed after disk reattachment')
+                ssh(team, 'logs probe')
+            passed('all three SSH workflows recover after verified disk reattachment and container recreation')
         report['status'] = 'passed'
     except BaseException as error:
         report['status'] = 'failed'
@@ -382,7 +465,7 @@ def main(reset_only=False, validate_reset=False):
                 'stdout': diagnostic_text(error.stdout), 'stderr': diagnostic_text(error.stderr)})
         print('PILOT FAILED:', report['failures'][-1], flush=True)
     finally:
-        print('Removing this pilot accounts, listener, containers, volumes and RAM storage.', flush=True)
+        print('Removing only this pilot accounts, listener, containers, volumes and storage.', flush=True)
         def clean(args, timeout=45):
             try:
                 run(args, timeout=timeout)
@@ -409,6 +492,16 @@ def main(reset_only=False, validate_reset=False):
             clean(DOCKER+['network', 'rm', NETWORK])
         if mounted:
             clean(['umount', STATE/'storage'])
+        if disk_access:
+            try:
+                if disk_store is None and (DISK_ROOT/'state.json').is_file():
+                    disk_store = bounded_storage.Store.load(DISK_ROOT/'state.json')
+                if disk_store:
+                    clean_store(disk_store, expected_root=DISK_ROOT)
+                elif DISK_ROOT.exists():
+                    raise RuntimeError('Incomplete disk state retained for manual review')
+            except Exception as error:
+                report['cleanup_errors'].append(f'Disk storage retained: {error}')
         for path in [ROOT, KEYS, Path('/etc/silverhill'), Path('/run/silverhill-access')]:
             if path.exists():
                 try:
@@ -432,7 +525,8 @@ def main(reset_only=False, validate_reset=False):
             report['status'] = 'failed-cleanup'
         save(STATE/'report.json', json.dumps(report, indent=2)+'\n')
         owner = pwd.getpwnam('ubuntu')
-        report_name = ('silverhill-reset-validation-20261102-1-report.json' if validate_reset else
+        report_name = ('silverhill-disk-access-20261102-1-report.json' if disk_access else
+                       'silverhill-reset-validation-20261102-1-report.json' if validate_reset else
                        'silverhill-reset-diagnostic-20261102-1-report.json' if reset_only else
                        'silverhill-access-pilot-report.json')
         output = Path(owner.pw_dir)/report_name
@@ -451,13 +545,15 @@ if __name__ == '__main__':
                         help='Fresh bounded reset diagnostic; require existing runsc and do not restart Docker')
     mode.add_argument('--reset-validation', action='store_true',
                       help='Fresh two-cycle validation with corrected broker; no installation or Docker changes')
+    mode.add_argument('--disk-access', action='store_true',
+                      help='Fresh authenticated disk-backed pilot; existing runsc, no installation or Docker restart')
     args = parser.parse_args()
     def interrupted(signum, frame):
         raise InterruptedError(f'Pilot interrupted by signal {signum}')
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGINT, interrupted)
     try:
-        raise SystemExit(main(reset_only=args.reset_diagnostic,validate_reset=args.reset_validation))
+        raise SystemExit(main(reset_only=args.reset_diagnostic,validate_reset=args.reset_validation,disk_access=args.disk_access))
     except Exception as error:
         print(f'Pilot refused: {error}', file=sys.stderr)
         raise SystemExit(1)

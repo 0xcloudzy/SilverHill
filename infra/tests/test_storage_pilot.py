@@ -16,6 +16,12 @@ spec.loader.exec_module(pilot)
 
 
 class StoragePilotPreparation(unittest.TestCase):
+    def test_cleanup_refuses_a_root_other_than_the_explicit_fixture(self):
+        with patch.object(pilot.storage, 'command') as run:
+            with self.assertRaisesRegex(ValueError, 'cleanup target'):
+                pilot.clean_store(SimpleNamespace(root=Path('/unexpected')))
+        run.assert_not_called()
+
     def test_shutdown_timer_must_be_poweroff_and_within_the_finite_window(self):
         pilot.shutdown_window('MODE=poweroff\nUSEC=1600000000\n', 1000)
         for text in ('', 'MODE=reboot\nUSEC=1600000000\n',

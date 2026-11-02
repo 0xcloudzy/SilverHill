@@ -16,6 +16,35 @@ spec.loader.exec_module(pilot)
 
 
 class ManualPilotPreparation(unittest.TestCase):
+    def test_disk_policy_requires_exact_storage_state_and_prevents_automatic_restart(self):
+        policy = json.loads((INFRA/'pilot/prepared/access-policy.json').read_text())
+        compose = json.loads((INFRA/'pilot/prepared/compose.yaml').read_text())
+        updated, configuration = pilot.disk_policy(policy, compose)
+        self.assertTrue(updated['storage_required'])
+        self.assertEqual(updated['storage_state'], str(pilot.DISK_ROOT/'state.json'))
+        self.assertEqual({service['restart'] for service in configuration['services'].values()}, {'no'})
+        self.assertEqual(set(updated['teams']), {'1', '2', '3'})
+
+    def test_ssh_options_pin_loopback_host_identity_and_only_force_tty_when_requested(self):
+        normal = pilot.ssh_options(2)
+        terminal = pilot.ssh_options(2, tty=True)
+        self.assertIn('-T', normal); self.assertNotIn('-tt', normal)
+        self.assertIn('-tt', terminal); self.assertNotIn('-T', terminal)
+        self.assertIn('StrictHostKeyChecking=yes', normal)
+        self.assertIn('IdentitiesOnly=yes', normal)
+        self.assertEqual(normal[normal.index('-p')+1], '22222')
+
+    def test_expected_refusal_requires_the_actual_reason_not_a_broken_ssh_connection(self):
+        report = {'operation_errors': []}
+        pilot.must_refuse(report, 'forward', SimpleNamespace(returncode=255, stdout='',
+                            stderr='channel 0: open failed: administratively prohibited'), 'administratively prohibited')
+        self.assertEqual(report['operation_errors'], [])
+        for code, error in [(0, 'administratively prohibited'), (255, 'connection timed out')]:
+            with self.assertRaises(RuntimeError):
+                pilot.must_refuse(report, 'forward', SimpleNamespace(returncode=code, stdout='', stderr=error),
+                                 'administratively prohibited')
+        self.assertEqual(len(report['operation_errors']), 2)
+
     def test_reset_timeout_interrupt_exits_instead_of_trying_more_teams(self):
         calls = []
         def interrupted(team, request, payload=None):

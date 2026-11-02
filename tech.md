@@ -10,6 +10,16 @@ This reference describes the AWS development deployment. The October architectur
 
 ## Current deployment
 
+**Disk-backed SSH completed, 2 November:** `infra/evidence/disk-access-20261102-1-report.json`
+passes 19 checks and all six resets in 72.72 seconds with real bounded disk and
+required broker verification. PTY access, direct/remote TCP rejection, changed
+image refusal, missing-mount refusal and reattachment recovery passed. No errors;
+ten original containers preserved; report copied and EC2 Stopped verified directly.
+No runtime/package/Docker reconfiguration, new paid resource or public ingress.
+S14 closes within the neutral loopback fixture; actual reboot and full event
+integration remain open. Local suite now passes 43 tests. The organizer confirms
+the author guide has been forwarded; actual challenge deliveries remain pending.
+
 **Author contract prepared, 2 November:** `docs/CHALLENGE_AUTHOR_GUIDE.md` and
 `output/pdf/SilverHill_Challenge_Author_Guide.pdf` describe the source/data/runtime,
 network, checker and delivery interfaces. `docs/build_challenge_author_guide.py`

@@ -16,9 +16,15 @@ preserved. Six 64-MiB filesystems enforced block/inode limits; source/data survi
 restart, source reset and remount. The prior RAM-backed access pilot also remains
 passed. Thirty-nine local tests pass.
 
-**Next:** storage-aware SSH/broker integration, then actual host reboot/boot
-ordering/recovery. S08–S13 pass within the disposable fixture; S14/S15 and F05 remain
-open. A remount is not a host reboot or event-scale capacity test.
+**Latest result:** [disk-backed SSH report](infra/evidence/disk-access-20261102-1-report.json)
+passes all 19 checkpoints and six resets in 72.72 seconds. Terminal access, real
+TCP forwarding rejection, changed-image refusal, missing-storage refusal and
+reattachment recovery passed. No operation/cleanup errors; ten originals preserved.
+Report downloaded and EC2 Stopped independently verified. All 43 local tests pass.
+
+**Next:** actual host reboot/boot ordering/recovery. S14 is closed within the
+loopback three-team fixture; S15/F05 remain open. A remount is not a host reboot
+or final participant-device/event-scale test.
 
 **Operating scope:** organizer delegates routine bounded implementation/testing,
 docs/GitHub and small AWS sessions. Ask before significant or unexpected spending,
@@ -256,7 +262,9 @@ storage was 64 MiB RAM. Production accounts/keys have not been distributed.
   A08 with the same isolation settings. This does not prove every earlier EOF had
   that cause; prior failed reports and the mixed comparison finding are retained.
 - [ ] A10 — **PENDING:** end-to-end SSH forwarding/tunnel rejection and allowed
-  interactive terminal behaviour; effective config checking alone is insufficient.
+  interactive terminal behaviour. Disk-access pilot now verifies actual forced
+  PTY access and direct/remote TCP rejection; agent/X11/tunnel mechanisms remain
+  unexercised. Preserve this broader gate as partial.
 - [ ] A11 — **PENDING:** runtime/ownership/mount/policy refusal tests against actual
   disposable containers, including fail-closed behaviour if gVisor is absent.
 - [ ] A12 — **PENDING:** interrupted/failed reset-helper cleanup, operation locking
@@ -310,8 +318,12 @@ filesystems, run Docker or establish host-reboot persistence.
   remount and container recreation retain source/data. This is not a host reboot.
 - [x] S13 — **PASSED, 2 November:** ownership-checked cleanup, originals preserved, report
   downloaded and EC2 Stopped after the disk pilot.
-- [ ] S14 — **PENDING:** complete SSH/broker source-edit/restart/reset flow with the
-  new required storage guard against real mounted disk volumes.
+- [x] S14 — **PASSED, 2 November:** complete SSH/broker source-edit/logs/status/
+  restart/reset flow on real bounded disk volumes; three teams × two reset cycles.
+  Missing mounts and wrong image refused; SSH restored after disk reattachment.
+  [Report](infra/evidence/disk-access-20261102-1-report.json): 19 checks, no errors,
+  ten originals preserved, downloaded report and console-confirmed Stopped.
+  This is loopback-only; final real-device/WAN access remains unverified.
 - [ ] S15 — **PENDING:** actual host reboot, filesystem checking/boot ordering,
   recovery and real-service storage sizing/backup at final volume scale.
 

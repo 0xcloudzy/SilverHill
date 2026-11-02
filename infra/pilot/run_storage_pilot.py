@@ -106,11 +106,11 @@ def reset(team, storage_id):
         storage.command(DOCKER + ['start', name])
 
 
-def clean_store(store):
+def clean_store(store, expected_root=ROOT):
     """Delete this disposable fixture only, after identity checks and successful unmounts."""
-    if store.root != ROOT:
+    if store.root != expected_root or expected_root.parent != Path(str(storage.BASE)):
         raise ValueError('Unexpected cleanup target')
-    storage.trusted(ROOT, directory=True)
+    storage.trusted(expected_root, directory=True)
     for row in store.plan['volumes']:
         image, folder = store.paths(row)
         existing = storage.command(DOCKER + ['volume', 'inspect', row['name']], check=False)
@@ -126,7 +126,7 @@ def clean_store(store):
     images = {str(store.paths(row)[0]) for row in store.plan['volumes']}
     if any(loop['back-file'] in images for loop in loops):
         raise ValueError('Retaining pilot images: a loop attachment remains')
-    shutil.rmtree(ROOT)
+    shutil.rmtree(expected_root)
 
 
 def main():

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-02",
+  "existing_instance_started": true,
+  "launch_time_utc": "2026-11-02T13:11:10Z",
+  "poweroff_deadline_utc": "2026-11-02T13:26:41Z",
+  "test_timeout_minutes": 5,
+  "report_downloaded": true,
+  "immediate_shutdown_requested": true,
+  "final_ec2_state_verified": "Stopped",
+  "verification_source": "authenticated EC2 console",
+  "private_screenshot_saved": true,
+  "new_cloud_resources": false,
+  "actual_billing_reconciled": false
+}

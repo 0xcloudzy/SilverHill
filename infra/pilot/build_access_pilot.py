@@ -8,8 +8,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def build(reset_diagnostic=False, reset_validation=False):
-    if reset_diagnostic and reset_validation:
+def build(reset_diagnostic=False, reset_validation=False, disk_access=False):
+    if sum((reset_diagnostic, reset_validation, disk_access)) > 1:
         raise ValueError('Choose only one pilot mode')
     sources = {name: HERE/'prepared'/name for name in
                ['compose.yaml', 'access-policy.json', 'team_access.py', 'ssh_gate.py', 'reset_source.py']}
@@ -20,6 +20,9 @@ def build(reset_diagnostic=False, reset_validation=False):
     # Always package current reviewed scripts, not potentially stale prepared copies.
     for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py']:
         sources[name] = HERE.parent/name
+    if disk_access:
+        sources.update({'storage.py': HERE.parent/'storage.py',
+                        'run_storage_pilot.py': HERE/'run_storage_pilot.py'})
     files = {}
     for name, path in sources.items():
         if path.is_symlink() or not path.is_file():
@@ -27,10 +30,11 @@ def build(reset_diagnostic=False, reset_validation=False):
         files[name] = path.read_text(encoding='utf-8-sig').replace('\r\n', '\n').encode()
     manifest = {name: hashlib.sha256(content).hexdigest() for name, content in files.items()}
     files['manifest.json'] = (json.dumps(manifest, indent=2)+'\n').encode()
-    prefix = ('silverhill-reset-validation-20261102-1' if reset_validation else
+    prefix = ('silverhill-disk-access-20261102-1' if disk_access else
+              'silverhill-reset-validation-20261102-1' if reset_validation else
               'silverhill-reset-diagnostic-20261102-1' if reset_diagnostic else 'silverhill-access-pilot')
     output = HERE/(prefix+'.tar.gz')
-    if (reset_diagnostic or reset_validation) and output.exists():
+    if (reset_diagnostic or reset_validation or disk_access) and output.exists():
         raise FileExistsError('Preserve the prepared diagnostic; use a reviewed fresh run rather than overwriting it')
     with tarfile.open(output, 'w:gz', format=tarfile.USTAR_FORMAT) as archive:
         for name, content in files.items():
@@ -48,5 +52,6 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--reset-diagnostic', action='store_true')
     mode.add_argument('--reset-validation', action='store_true')
+    mode.add_argument('--disk-access', action='store_true')
     args = parser.parse_args()
-    build(reset_diagnostic=args.reset_diagnostic,reset_validation=args.reset_validation)
+    build(reset_diagnostic=args.reset_diagnostic,reset_validation=args.reset_validation,disk_access=args.disk_access)

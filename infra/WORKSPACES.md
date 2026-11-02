@@ -40,7 +40,8 @@ selected mounted source/data pair before application access. Docker restart is
 `no` so a host reboot cannot automatically start these new containers before the
 organizer attaches/verifies their storage. Boot automation remains unimplemented.
 The [disk pilot](pilot/STORAGE_PILOT.md) passed all eight Linux/gVisor checks.
-Actual reboot, full storage-aware SSH and final volume scale remain pending.
+Disk-backed SSH subsequently passed 19 checkpoints and six resets; actual reboot,
+final participant/WAN access and event volume scale remain pending.
 The old frozen RAM fixture and its evidence are unchanged.
 
 ## Team access

@@ -45,7 +45,7 @@ persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
-Thirty-nine tests cover roster bounds, actual-device enrollment, separate storage
+Forty-three tests cover roster bounds, actual-device enrollment, separate storage
 plans, disabled access, caller/command/runtime/mount guards, data/source separation,
 cooldown, error preservation, diagnostic cycle/timeout handling, resource-counter
 retention and safe app restart on reset-helper failure. New coverage adds storage
@@ -71,6 +71,19 @@ This uses direct gVisor fixture operations and the trusted source-only helper.
 Full storage-aware SSH/broker integration, actual host reboot/automatic boot
 recovery and final volume scale remain unverified. S08–S13 pass; S14/S15/F05 stay
 open. The report explicitly records both reboot-related fields as false.
+
+## Disk-backed SSH — passed
+
+[Report](../infra/evidence/disk-access-20261102-1-report.json): 19 checkpoints and
+six resets passed in 72.72 seconds, no operation/cleanup errors, ten originals
+preserved. Three authenticated loopback accounts used the real storage-aware
+broker for UID 1000 shell/edit/log/status/restart/reset. Forced PTY, actual direct/
+remote TCP refusal, changed-image policy refusal and missing-storage refusal passed.
+After reattachment/recreation, all three SSH workflows and data remained correct.
+Report saved and EC2 Stopped independently verified. Local suite: 43 passing tests.
+Actual reboot, other forwarding mechanisms, interrupted helpers and final WAN
+participant access remain separate gates.
+
 
 ## Remaining event gates
 

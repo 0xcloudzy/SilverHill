@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-02",
+  "mode": "disk-access",
+  "local_tests_passed": 43,
+  "bundle_sha256": "40808ea6f10053372523e37717b00873b1b26f3c9a59b5870cdeee3391ccf351",
+  "bundle_files": 12,
+  "allocation_mib": 384,
+  "runtime_test": "passed; see disk-access-20261102-1-report.json",
+  "host_reboot_included": false
+}
