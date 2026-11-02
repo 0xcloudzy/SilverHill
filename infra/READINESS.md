@@ -6,7 +6,7 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 73 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 85 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |
@@ -16,13 +16,13 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Scaling | Approved 12-minute run: 300/300 successful checks, zero missing results/restarts/OOM | Real service load and five-hour elapsed run |
 | VPN authentication | Real WireGuard handshakes, exact /32 peer identities | Real Windows/macOS/Linux devices and venue Internet |
 | Team mapping | All 200 identities passed sequentially; revocation persisted after restart; active test peers still passed | Real external-device concurrency and WAN reconnect tests |
-| Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Controlled gVisor egress guard passed 19 checks; final checker/device routes, guarded reboot, dynamic DNS and real-service isolation remain |
+| Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Controlled gVisor egress guard passed 19 checks; guarded reboot and six focused DNS checks now exercised; final checker/device routes and real-service isolation remain |
 | Public endpoint | Private bundles generated; no Internet ingress configured | Review endpoint and ingress rule, then real-device test |
-| Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; missing-runtime/remaining forwarding cases, real participant devices and real-service compatibility remain |
-| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 73 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
+| Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; actual agent/X11/Unix-socket/TUN and missing requested-runtime cases also passed; real participant devices and real-service compatibility remain |
+| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 85 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
 | Challenges | Author handover complete; diagnostic example retained | Author supplies real services/checkers and restart-safe persistent data |
 | AWS quota | Earlier Sydney console check: applied quota 32 Standard On-Demand vCPUs, 2 then utilized | Instance eligibility/availability and final measured allocation |
-| Billing | Earlier console observation: Free plan, $120 displayed credits and $0 amount due; actual usage/balance not reconciled | Recheck before launch; retain total Ã¢â€šÂ¹5,000 envelope |
+| Billing | Refreshed credit estimate inspected privately on 2 November; estimated amounts lag usage | Reconcile final usage/service charges and institution invoice details before launch; keep INR 5,000 total envelope |
 | Venue/runbook | Procedures and open gates recorded | Venue network, backup connectivity, solo-operator procedures and final rehearsal |
 
 ## Inputs that determine the final deployment
@@ -45,7 +45,12 @@ Do not launch the proposed fleet merely because its vCPU total fits quota. Choos
 7. Repeat with final challenge services, defensive access and participant networking before a full five-hour rehearsal.
 8. Freeze images, rules, peer assignments, recovery instructions and organizer contacts after the full rehearsal passes.
 
-Current checkpoint: organizer confirms EC2 **Stopped** after downloading the
-startup-comparison report on 2 November. Earlier shutdown
-timestamps are historical. Keep compute stopped during local preparation; request
-approval before another cloud test and establish a fresh shutdown deadline first.
+Current checkpoint: EC2 **Stopped** independently verified after the latest
+private access/submission batch. Protected real boot passed within a failed DNS-
+control report; focused DNS passed six, private protocols passed 18. Cleanup errors
+empty, original ten preserved. All raw statuses retained. See the
+[pre-challenge handoff](../docs/PRE_CHALLENGE_HANDOFF.md).
+
+Keep compute stopped during author/local preparation. Routine bounded existing-host
+sessions are delegated; ask before significant/unexpected spend, expanded resources
+or billing changes. Use finite independent shutdown/test deadlines and verify stop.

@@ -110,6 +110,28 @@ or team access, with local-only DNS upstream. The local suite now passes 73 test
 EC2 Stopped was independently verified. See the
 [evidence and remaining limits](../infra/evidence/network-isolation-20261102-analysis.md).
 
+## What the latest checks added
+
+After a real reboot, Linux loses volatile firewall/module state. Startup now
+explicitly prepares the owned bridge, attaches existing disks and verifies the
+network guard before starting team applications. The reboot test retained all
+three teams' source/data and blocked host management while game traffic worked.
+Its combined report still says failed because the DNS positive control was wrong.
+
+Docker's embedded resolver and gVisor's isolated network stack use different
+loopback contexts. A separate corrected test proved upstream UDP/TCP and the
+escape detector first, then found no guarded upstream or host-forwarded queries.
+We keep team apps on gVisor and require supplied IPs/offline dependencies.
+
+The last private batch sent real SSH agent, X11, Unix-socket and tunnel requests;
+all were refused, while normal team status worked. It then used the actual FAUST
+submission server and a fresh temporary database. Invalid/own/expired/duplicate
+flags were rejected, valid opponent flags were accepted and each team had exactly
+one legitimate capture. The 18 checks passed; the host is stopped again.
+
+The current local suite has 85 passing tests. Raw reports, including failed ones,
+and their separate lifecycle/checksum records are linked from the checklist.
+
 ## What remains unverified
 
 AWS is stopped again. Final real-service boot/recovery, venue devices, multi-host routing,

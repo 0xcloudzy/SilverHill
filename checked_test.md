@@ -7,12 +7,12 @@ current event plan after comparing Kubernetes benefits, costs and migration work
 No Kubernetes cluster or related cloud spend was initiated.
 
 **Current state:** EC2 `silverhill-dev` is **Stopped**, independently verified
-in the console after the latest network-isolation run, as after each prior
+in the console after the latest private access/submission batch, as after each prior
 disk-backed SSH, reboot and fault attempt.
 Disk-backed SSH passed 19 checks and six resets; reboot passed seven checks,
 including automatic storage-first startup and retained source/data for all three
 fixture teams. Both cleanups report no errors; all ten original development
-containers were preserved/recovered. Local suite: **73 passing tests**.
+containers were preserved/recovered. Local suite: **85 passing tests**.
 
 Latest network work: the corrected two-team/one-sentinel gVisor run passed
 **19 checkpoints in 15.14 seconds**. Intended opponent TCP and host checker
@@ -38,12 +38,21 @@ The reboot JSON was extracted from the complete recorded SSH output; a separate
 SCP download failed because the short poweroff timer blocked new PAM logins.
 Its remote file-byte checksum is not verified. Stop was completed through EC2.
 
-**Next:** missing-runtime/remaining forwarding cases, guarded-network real reboot,
-actual participant devices, final checker/multi-host routes and real services.
-Reset interruption/timeout and operation locking now pass the controlled fixture;
-S15/F05 remain partial for real services, final scale and broader recovery.
-Framed/checksummed report capture plus final poweroff in the same SSH connection
-worked live, including when the test report itself was failed.
+**Latest completed batch:** actual guarded reboot/storage/network startup checks
+passed within a raw failed report (13 recorded checks; DNS positive control used
+the wrong namespace). A fresh focused DNS run passed six checks; all controlled
+upstream requests worked and guarded requests did not escape. A final private
+access/submission batch passed **18 checks**: agent/X11/Unix-socket/TUN refusals,
+missing requested runtime refusal, actual FAUST INV/OWN/OLD/OK/DUP handling and
+exact legitimate capture counts. Cleanup errors empty, ten originals preserved,
+EC2 Stopped independently verified. Reports and checksums are retained in
+[boot/DNS analysis](infra/evidence/guarded-boot-dns-20261102-analysis.md) and
+[protocol analysis](infra/evidence/prechallenge-batch-20261102-analysis.md).
+
+**Next:** start real challenge work under the [author contract](docs/CHALLENGE_AUTHOR_GUIDE.md)
+and [current integration handoff](docs/PRE_CHALLENGE_HANDOFF.md). Actual participant
+devices/roster, final checker/multi-host routes, real-service compatibility and
+recovery, final scale/full duration, venue and billing remain open.
 
 **Operating scope:** organizer delegates routine bounded implementation/testing,
 docs/GitHub and small AWS sessions. Ask before significant or unexpected spending,
@@ -94,8 +103,11 @@ they must be repeated where required against the final event deployment.
   an expired flag (`OLD`), and observe the scoreboard update.
 - [x] E11 — Review demonstrates Practice Store is unsuitable for fair patching:
   attacker and checker share the unauthenticated GET path. Keep it diagnostic-only.
-- [ ] E12 — **PENDING:** live submission tests for duplicate, own-team, malformed
-  and invalid-signature flags. Documented response codes alone are not a pass.
+- [x] E12 -- **PASSED within private protocol fixture, 2 November:** actual FAUST
+  TCP/source matcher and fresh PostgreSQL accept legitimate captures and return
+  INV for malformed/invalid-signature, OWN, OLD and DUP as expected. Unmapped source
+  rejected; exactly one legitimate capture per team. Ten submission checks;
+  final VPN/source routing and throughput remain separate gates.
 
 ## 2. Isolated diagnostics, load, timing and scoring
 
@@ -203,7 +215,7 @@ All completed VPN tests used private local/namespace transport, not venue Intern
   management, Docker, cloud metadata, database/backend or participant laptops;
   intended attacks on opponent challenge services must still work.
   The owned single-host neutral gVisor fixture now passes 19 checks (N13);
-  actual laptop/backend routes, final hosts and dynamic DNS remain open.
+  actual laptop/backend routes and final hosts remain open; N16 records focused DNS.
 - [ ] N12 — **PENDING:** real enrollment/distribution/revocation with the actual
   roster, reconnect after final gateway restart, and lost-device replacement.
 - [x] N13 — **PASSED, 2 November:** before/after live sentinels establish six
@@ -216,11 +228,19 @@ All completed VPN tests used private local/namespace transport, not venue Intern
   owned chains restore on an empty prepared network, recreation retains allow/
   deny behavior, cleanup restores normalized IPv4/IPv6 filter and module/settings
   state. All ten originals preserved; streamed checksum and final shutdown pass.
-- [ ] N15 — **PENDING:** guarded startup after a real reboot with module/per-bridge
-  preparation and final checker source routes; dynamic embedded-DNS instrumentation,
-  final-service protocol coverage and all final host/metadata/backend/laptop paths.
+- [ ] N15 -- **PARTIAL:** actual guarded reboot proves automatic module/per-bridge
+  preparation, storage attachment and verified guard before three apps start;
+  data retained, intended game traffic allowed and listening host SSH blocked.
+  Startup refuses missing state/incomplete rules. Raw combined report stays failed
+  at DNS positive control; 13 checkpoints include cleanup. Final checker routes,
+  protocols and actual host/backend/laptop paths remain open.
+- [x] N16 -- **PASSED within controlled DNS fixture:** six checks; Docker reference
+  and gVisor direct UDP/TCP positive queries reach the synthetic responder; detector
+  positive control counts. Protected gVisor/kernel-resolver/direct queries reach
+  neither upstream nor host forwarding; all four escape counters zero. No reboot
+  repeated; host filter/module state restored and original ten preserved.
 
-## 5. Local automated tests — 73 passing, latest run 2 November
+## 5. Local automated tests - 85 passing, latest run 2 November
 
 Sources: [local preparation suite](infra/tests/test_local_preparation.py),
 [pilot preparation/reporting suite](infra/tests/test_access_pilot_preparation.py).
@@ -270,6 +290,11 @@ These tests use temporary local files and mocked Docker/key/privileged operation
   missing-guard broker/startup refusal and DNS configuration are covered locally.
   Privileged/Docker operations are mocked; the live scope is recorded separately.
 
+- [x] L24 -- Explicit bridge preparation refuses foreign flags/identity changes,
+  preserves already-loaded global settings and precedes guard/Compose startup.
+  Synthetic DNS framing/EOF and exact submission response framing are covered.
+  Twelve new tests bring the suite from 73 to 85; privileged calls remain mocked.
+
 Run when code changes justify it:
 
 ```text
@@ -301,15 +326,15 @@ storage was 64 MiB RAM. Production accounts/keys have not been distributed.
   observed PID pressure justified helper ceiling 32 → 64. Corrected broker passed
   A08 with the same isolation settings. This does not prove every earlier EOF had
   that cause; prior failed reports and the mixed comparison finding are retained.
-- [ ] A10 — **PENDING:** end-to-end SSH forwarding/tunnel rejection and allowed
-  interactive terminal behaviour. Disk-access pilot now verifies actual forced
-  PTY access and direct/remote TCP rejection; agent/X11/tunnel mechanisms remain
-  unexercised. Preserve this broader gate as partial.
-- [ ] A11 — **PARTIAL:** runtime/ownership/mount/policy refusal tests against actual
-  disposable containers, including fail-closed behaviour if gVisor is absent.
-  Actual ordinary-runtime, wrong-owner, read-only-source and extra-bind
-  shell refusals passed in attempt 2; changed-image refusal passed earlier.
-  Missing runtime registration remains untested; no daemon changes were made.
+- [x] A10 — **PASSED within private SSH fixtures:** earlier forced PTY succeeds
+  and direct/remote TCP forwarding is rejected; latest actual agent, synthetic X11,
+  remote Unix-socket and TUN requests receive explicit refusals. Normal status
+  works; no remote socket/tunnel interfaces retained. Final WAN devices separate.
+- [x] A11 — **PASSED within explicit fixture cases:** actual ordinary-runtime,
+  wrong-owner, read-only-source, extra-bind and changed-image broker refusals;
+  Docker rejects an explicitly requested unavailable runtime, creates no container
+  and does not fall back. Installed runsc was not unregistered and daemon settings
+  were not changed; a destructive real daemon-loss scenario is not certified.
 - [x] A12 — **PASSED within three-team fixture:** failed helper, SIGTERM cleanup,
   SIGKILL leftover recovery through the next locked restart, global refusal of
   same-team/cross-team overlapping mutations, production 60-second timeout and a
@@ -430,8 +455,10 @@ The operator is not authoring the real challenges under the current agreement.
   These are dated observations, not a fresh balance or actual usage calculation.
 - [x] C02 — Guided access-pilot session schedules shutdown first, downloads the
   result, and confirms EC2 Stopped afterward; gVisor package/repository remain installed.
-- [ ] C03 — **PENDING:** reconcile actual EC2/storage/network usage and credit
-  deductions once billing reports populate; $0 displays did not establish zero usage.
+- [ ] C03 -- **PARTIAL:** refreshed account credit estimate inspected privately
+  on 2 November; AWS states approximately 24-hour estimate updates. Final actual
+  EC2/storage/network charges and credit deduction reconciliation remain pending;
+  finalized totals and estimated totals are separate fields.
 - [ ] C04 — **PENDING:** finance confirms IIITD invoice name/address/GST details,
   account billing setup and reimbursement documentation acceptable after credits.
 - [ ] C05 — **PENDING:** recheck credits, quota, eligibility and measured fleet cost
@@ -455,7 +482,20 @@ The operator is not authoring the real challenges under the current agreement.
   credential/reference pattern findings; excluded-path checks and clean tree passed.
   This checkpoint records that verified import before its documentation commit.
 
+- [x] G06 -- Pre-challenge suite: 85 local tests; changed-document links and four
+  exact report payload hashes verified. Source/protocol commits `96f2666` and
+  `c08d712` use the configured organizer as author and committer. Private histories
+  and operational mirrors preserved; credentials/archives/private logs excluded.
+
 ## Evidence and update log
+
+- 2 November, pre-challenge completion: explicit guarded boot preparation added;
+  actual reboot/refusal checks recorded in a raw failed combined report, then
+  corrected focused DNS passed six checks without repeating reboot. Final private
+  access/submission batch passed 18 checks; cleanup errors empty, original ten
+  preserved and EC2 Stopped independently verified. Four exact streamed payload
+  checksums verified locally. Account estimate refreshed privately; final billed
+  usage and institution invoice details remain pending. Author integration next.
 
 - 2 November, author handoff: [author guide](docs/CHALLENGE_AUTHOR_GUIDE.md) and
   [PDF](output/pdf/SilverHill_Challenge_Author_Guide.pdf) prepared against the current
@@ -520,4 +560,4 @@ The operator is not authoring the real challenges under the current agreement.
   from recorded existing-channel stdout, provenance retained, EC2 console Stop
   used and Stopped verified. No security/PAM bypass or housekeeping restart.
   Added framed/checksummed existing-channel capture; 52 local tests pass, live
-  framing untested. Author guide was forwarded; challenge deliveries still pending.
+  framing verified in later focused runs. Author guide was forwarded; challenge deliveries still pending.

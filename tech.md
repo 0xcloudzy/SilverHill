@@ -2,21 +2,59 @@
 
 Last updated: 2 November 2026 (IST). Current decision rationale: [decisions.md](decisions.md).
 
+**Latest pre-challenge checkpoint, 2 November:** 85 local tests pass. Explicit
+owned-bridge boot preparation and guarded actual reboot/storage startup passed
+within a raw failed run (13 recorded checkpoints; wrong DNS positive-control
+namespace). A fresh focused DNS run passed six checks without repeating reboot.
+A final private access/submission batch passed 18: actual agent/X11/Unix-socket/TUN
+refusals, unavailable requested-runtime refusal, real FAUST flag response cases
+and exactly two legitimate captures. All cleanup error lists empty; original ten
+containers preserved/recovered and EC2 Stopped independently verified. No new
+server/public ingress/billing upgrade. Preserve all failed statuses and immutable
+bundle/report hashes. See [boot/DNS evidence](infra/evidence/guarded-boot-dns-20261102-analysis.md),
+[protocol evidence](infra/evidence/prechallenge-batch-20261102-analysis.md) and
+[current handoff](docs/PRE_CHALLENGE_HANDOFF.md). Start author integration next;
+real devices/roster, final routes/services, full scale/duration, venue and actual
+billing/invoice reconciliation remain gates.
+
 ## Scope and maintenance
 
 Document new files, components, interfaces, operations and validation as they are introduced. Update existing entries rather than duplicate them. Mark proposed work explicitly. Record exact tested versions and evidence limitations; never include passwords, private keys, `.env` contents or captured flag tokens.
 
 This reference describes the AWS development deployment. The October architecture handoff (private historical notes) is historical. Commands below assume the current AWS paths and are not final event automation.
 
+## Added in the pre-challenge batch
+
+- `network_guard.Guard.prepare()` validates empty owned network identity and
+  explicitly opted-in bridge preparation before guard restoration. New workspace
+  specs set `prepare_owned_bridge: true`; legacy manual mode stays available.
+- `startup.Project.start()` attaches storage, prepares/verifies the guard, then
+  starts apps; running apps are verified without changing preparation.
+- `pilot/run_guarded_reboot.py` extends the proven two-phase reboot runner via
+  optional hooks; immutable bundle protected by absolute shutdown deadline.
+- `pilot/dns_probe.py` and `dns_containment.py` provide bounded nonrecursive
+  `.invalid` controls, both network-stack references and exact-name escape counts.
+  `run_dns_pilot.py` is the separate focused test, not a reboot repeat.
+- `pilot/access_edges.py` and `run_access_pilot.py --edge-access` exercise actual
+  private SSH mechanisms without installing runtime or restarting Docker.
+- `pilot/run_submission_probe.py` exercises actual FAUST TCP handling with a fresh
+  isolated RAM PostgreSQL database; no original data/flags used.
+- `pilot/run_prechallenge_batch.py` checks cleanup/original containers before the
+  next stage, then publishes one checksummed report. Its source-only builder
+  freezes 15 files; finite child/outer/session deadlines remain independent.
+- `tests/test_guarded_boot.py`, protected startup ordering and submission framing
+  tests bring the local suite to 85. Live reports remain separate from mock tests.
+
 ## Current deployment
 
-**Latest network checkpoint:** `network_guard.py` adds owned bridge-only IPv4
+**Earlier network checkpoint:** `network_guard.py` adds owned bridge-only IPv4
 game/checker allowlists, host INPUT restriction and IPv6 drop hooks, with exact
 network/endpoint/rule/priority verification. New workspace output includes
 `network-spec.json` and guard-required policy/state. Startup verifies/restores
 fully absent chains on an empty prepared bridge before Compose; partial state
 refuses repair. Broker checks the guard before any access. App DNS upstream must
-be container loopback; dynamic resolver behavior remains uninstrumented.
+be container loopback. This earlier run did not instrument DNS; the latest
+checkpoint above records the focused follow-up.
 
 The first pilot refused missing `br_netfilter` before changing rules. Corrected
 fresh pilot temporarily loaded that module, kept globals off, enabled only its
@@ -26,9 +64,10 @@ ten originals preserved; checksum stream/SSH exit 0 and final poweroff succeeded
 EC2 Stopped verified. Local suite: 73 tests. See
 [network guard operations](infra/NETWORK_GUARD.md) and
 [reports/limitations](infra/evidence/network-isolation-20261102-analysis.md).
-Final checker routing, actual devices, guarded real reboot and dynamic DNS are open.
+At that stage guarded boot/DNS were open; their follow-up is above. Final checker
+routing, actual devices and real-service integration still remain open.
 
-**Latest access/recovery checkpoint, 2 November:** 64 offline tests pass. Broker
+**Earlier access/recovery checkpoint, 2 November:** 64 offline tests pass. Broker
 reset helpers use target-derived names, ownership/image labels, separate create
 and attached start, confirmed removal by ID before app restart, SIGTERM cleanup
 and next-operation recovery after SIGKILL. Duplicate/read-only app volume mappings

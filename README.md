@@ -36,7 +36,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 73 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
+| Local automated suite | 85 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
@@ -46,7 +46,10 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 | Disk-backed SSH | 19 checkpoints and six resets passed; forwarding/storage/identity refusals verified | Three loopback teams; final WAN access still open |
 | Real host reboot | Seven fixture checks passed; disks attached before automatic app startup; data retained | Three teams; report preserved from SSH stdout; SCP transfer issue recorded |
 | Reset fault recovery | Four unsafe refusals, locking and SIGTERM/SIGKILL recovery passed; focused timeout/normal-reset tail passed | Attempt 2 retains failed assertion status; attempt 3 passed 12 checks; [scope](infra/evidence/access-faults-20261102-analysis.md) |
-| Service egress guard | 19 live checks passed; intended attacks/checking work, live negative TCP/UDP sentinels blocked | Two neutral teams, one synthetic backend/laptop/API; final routes/devices, real reboot and dynamic DNS open |
+| Service egress guard | 19 live checks passed; intended attacks/checking work, live negative TCP/UDP sentinels blocked | Two neutral teams, one synthetic backend/laptop/API; final routes/devices and real-service integration open |
+| Guarded real reboot | Actual boot, automatic bridge/guard/storage-first startup, retained data and refusals passed | Raw combined report remains failed at DNS control; [separate follow-up](infra/evidence/guarded-boot-dns-20261102-analysis.md) passed |
+| DNS containment | Six focused checks passed; upstream/detector positive controls, zero guarded escapes | Synthetic single-host UDP/TCP DNS; all team apps stay gVisor |
+| SSH edge/submission protocols | 18 checks passed; actual forwarding refusals, INV/OWN/OLD/OK/DUP and exact captures | Loopback fixture and fresh database; [scope](infra/evidence/prechallenge-batch-20261102-analysis.md) |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
 The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) passed all eight
@@ -57,7 +60,8 @@ its [evidence](infra/evidence/network-isolation-20261102-analysis.md) distinguis
 that result from final event isolation.
 Live reset-fault checks also verify existing-channel report checksums and final
 poweroff, closing the later transport gate without changing earlier provenance.
-See the [operator walkthrough](docs/operator_walkthrough.md) for the data path.
+See the [operator walkthrough](docs/operator_walkthrough.md) for the data path and
+[pre-challenge handoff](docs/PRE_CHALLENGE_HANDOFF.md) for what is ready and what follows.
 
 See [test results](docs/test_results.md), the living [checklist](checked_test.md)
 and [remaining readiness gates](infra/READINESS.md). Failed/partial runs are retained.

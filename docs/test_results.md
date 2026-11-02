@@ -45,7 +45,7 @@ persistence, disk quotas, real-service compatibility or full event isolation.
 
 ## Local suite
 
-Seventy-three tests cover roster bounds, actual-device enrollment, separate storage
+Eighty-five tests cover roster bounds, actual-device enrollment, separate storage
 plans, disabled access, caller/command/runtime/mount guards, data/source separation,
 cooldown, error preservation, diagnostic cycle/timeout handling, resource-counter
 retention and safe app restart on reset-helper failure. New coverage adds storage
@@ -153,3 +153,24 @@ Real challenge patch/checker compatibility, final storage scale and real-service
 compromised-service egress restrictions, final multi-host routing, real participant
 devices over venue Internet, measured 70-team load, complete final recovery and a
 five-hour elapsed rehearsal all remain open.
+
+## Protected boot, DNS and final private protocol batch
+
+[Boot/DNS analysis](../infra/evidence/guarded-boot-dns-20261102-analysis.md): actual
+new boot, automatic module/guard/storage-first startup and retained data passed.
+The raw combined report remains failed at an invalid DNS positive control, with
+13 checkpoints including cleanup. The corrected independent DNS fixture passed
+six checks; no reboot was repeated, positive upstream/detector controls worked
+and guarded escape counts stayed zero.
+
+[Private protocol analysis](../infra/evidence/prechallenge-batch-20261102-analysis.md):
+18 checks passed in 10.56 seconds. Actual agent/X11/Unix-socket/TUN refusals and
+explicit unavailable-runtime rejection passed. Actual FAUST TCP/SQL cases produced
+INV/OWN/OLD/OK/DUP, rejected an unmapped source and retained exactly one legitimate
+capture per team. No cleanup errors; all ten originals preserved. Exact streamed
+checksums and final poweroff in the same SSH session worked; each stop was
+independently verified in EC2. No final WAN/event-scale claim is made.
+
+New local coverage includes opt-in bridge preparation/refusal and startup order,
+synthetic DNS encoding/EOF handling and submission response framing. Suite: 85
+passing tests. [Current author integration handoff](PRE_CHALLENGE_HANDOFF.md).

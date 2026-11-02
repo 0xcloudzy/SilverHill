@@ -2,7 +2,22 @@
 
 Last updated: 2 November 2026 (IST).
 
-**Latest network decision:** add a dedicated bridge guard before new team
+**Latest pre-challenge checkpoint, 2 November:** 85 local tests pass. Explicit
+owned-bridge boot preparation and guarded actual reboot/storage startup passed
+within a raw failed run (13 recorded checkpoints; wrong DNS positive-control
+namespace). A fresh focused DNS run passed six checks without repeating reboot.
+A final private access/submission batch passed 18: actual agent/X11/Unix-socket/TUN
+refusals, unavailable requested-runtime refusal, real FAUST flag response cases
+and exactly two legitimate captures. All cleanup error lists empty; original ten
+containers preserved/recovered and EC2 Stopped independently verified. No new
+server/public ingress/billing upgrade. Preserve all failed statuses and immutable
+bundle/report hashes. See [boot/DNS evidence](infra/evidence/guarded-boot-dns-20261102-analysis.md),
+[protocol evidence](infra/evidence/prechallenge-batch-20261102-analysis.md) and
+[current handoff](docs/PRE_CHALLENGE_HANDOFF.md). Start author integration next;
+real devices/roster, final routes/services, full scale/duration, venue and actual
+billing/invoice reconciliation remain gates.
+
+**Earlier network decision:** add a dedicated bridge guard before new team
 services start, retaining intended challenge TCP and host checking while dropping
 other service-origin destinations. Generated policies require verified rules and
 local-only DNS upstream; exact network/rule/hook drift refuses access/startup.
