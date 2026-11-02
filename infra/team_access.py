@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import signal
 import stat
 import subprocess
 import sys
@@ -67,7 +68,9 @@ def validate_container(info, selected, policy, team, service):
     mounts = info['Mounts']
     expected = {'/workspace': selected['source_volume'], '/data': selected['data_volume']}
     actual = {x['Destination']: x.get('Name') for x in mounts if x['Type'] == 'volume'}
-    if actual != expected or any(x['Type'] != 'volume' and not (x['Type']=='tmpfs' and x['Destination']=='/tmp') for x in mounts):
+    if actual != expected or len([x for x in mounts if x['Type']=='volume']) != 2 \
+            or any(x.get('RW') is not True for x in mounts if x['Type']=='volume') \
+            or any(x['Type'] != 'volume' and not (x['Type']=='tmpfs' and x['Destination']=='/tmp') for x in mounts):
         raise ValueError('Unexpected source/data/host mount')
     if host.get('NetworkMode') == 'host' or host.get('PidMode') or host.get('IpcMode') == 'host' \
             or host.get('Devices') or host.get('DeviceRequests') or host.get('PortBindings'):
@@ -124,12 +127,45 @@ def execute(policy, selected, team, service, action):
                 lock.close()
 
 
+def reset_helper_name(name):
+    if not re.fullmatch(r'silverhill-team[0-9]{3}-[a-z][a-z0-9-]{0,29}', name):
+        raise ValueError('Invalid reset target')
+    return name+'-reset-helper'
+
+
+def remove_reset_helper(policy, selected, name):
+    """Remove only this target's identifiable helper; uncertainty never starts an app."""
+    helper_name = reset_helper_name(name)
+    ids = subprocess.check_output(DOCKER+['ps','-aq','--no-trunc','--filter',
+        'name=^/'+helper_name+'$'], timeout=10).decode().split()
+    if not ids:
+        return
+    if len(ids) != 1 or not re.fullmatch(r'[0-9a-f]{64}', ids[0]):
+        raise ValueError('Ambiguous reset helper identity; organizer review required')
+    info = json.loads(subprocess.check_output(DOCKER+['inspect',ids[0]], timeout=10))[0]
+    labels = info['Config'].get('Labels') or {}
+    if info['Name'] != '/'+helper_name or info['Id'] != ids[0] \
+            or info['Image'] != policy['reset_image'] \
+            or labels.get('silverhill.kind') != 'reset-helper' \
+            or labels.get('silverhill.target') != name:
+        raise ValueError('Reset helper ownership changed; organizer review required')
+    # IDs, rather than reusable names, scope removal to the container just inspected.
+    subprocess.run(DOCKER+['rm','-f',ids[0]], check=True, timeout=25)
+    remaining = subprocess.check_output(DOCKER+['ps','-aq','--no-trunc','--filter',
+        'name=^/'+helper_name+'$'], timeout=10).decode().strip()
+    if remaining:
+        raise ValueError('Reset helper still present; refusing application restart')
+
+
 def mutate(policy, selected, name, action, lock, fcntl):
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     raw = lock.read()
     if raw and time.time()-float(raw)<15:
         raise ValueError('Please wait 15 seconds between restart/reset operations')
     lock.seek(0); lock.truncate(); lock.write(str(time.time())); lock.flush()
+    # Also recovers helpers left by a killed broker. Never start the app while a
+    # previous source writer might still be running, including after SIGKILL.
+    remove_reset_helper(policy, selected, name)
     if action == 'restart':
         subprocess.run(DOCKER+['restart','--time','5',name],check=True,timeout=30)
     else:
@@ -139,18 +175,33 @@ def mutate(policy, selected, name, action, lock, fcntl):
         trusted(helper)
         if not re.fullmatch(r'sha256:[0-9a-f]{64}', policy['reset_image']):
             raise ValueError('Reset helper image must be pinned')
-        subprocess.run(DOCKER+['stop','--time','5',name],check=True,timeout=30)
-        try:
-            subprocess.run(DOCKER+['run','--rm','--pull','never','--runtime','runsc','--network','none',
+        # Creation must finish before starting the source writer. If the create
+        # request times out, a delayed daemon response can only leave a stopped
+        # helper, never a writer racing an already-restarted application.
+        subprocess.run(DOCKER+['create','--name',reset_helper_name(name),
+                '--label','silverhill.kind=reset-helper','--label','silverhill.target='+name,
+                '--pull','never','--runtime','runsc','--network','none',
                 '--read-only','--cap-drop','ALL','--cap-add','CHOWN','--cap-add','DAC_OVERRIDE',
                 '--cap-add','FOWNER','--security-opt','no-new-privileges:true',
                 '--memory','128m','--cpus','0.25','--pids-limit','64',
                 '--mount',f'type=volume,src={selected["source_volume"]},dst=/workspace',
                 '--mount',f'type=bind,src={release},dst=/seed,readonly',
                 '--mount',f'type=bind,src={helper},dst=/reset_source.py,readonly',
-                policy['reset_image'],'python','-I','-B','/reset_source.py'],check=True,timeout=60)
+                policy['reset_image'],'python','-I','-B','/reset_source.py'],
+                check=True,stdout=subprocess.DEVNULL,timeout=15)
+        try:
+            subprocess.run(DOCKER+['stop','--time','5',name],check=True,timeout=30)
+            subprocess.run(DOCKER+['start','--attach',reset_helper_name(name)],check=True,timeout=60)
         finally:
+            remove_reset_helper(policy, selected, name)
             subprocess.run(DOCKER+['start',name],check=True,timeout=30)
+
+
+def interrupted(signum, frame):
+    # Give finally blocks one opportunity to finish; a hard kill can still leave
+    # an identifiable helper for the next locked restart/reset to recover.
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    raise InterruptedError('Operation interrupted; reset cleanup requested')
 
 
 def main():
@@ -165,12 +216,13 @@ def main():
     if len(sys.argv)!=3 or sys.argv[1] not in ACTIONS:
         raise ValueError('Use: shell|status|logs|restart|reset-source SERVICE')
     policy = json.loads(POLICY.read_text())
+    signal.signal(signal.SIGTERM, interrupted)
     execute(policy,target(policy,team,sys.argv[2]),team,sys.argv[2],sys.argv[1])
 
 
 if __name__ == '__main__':
     try:
         main()
-    except (ValueError,KeyError,BlockingIOError,subprocess.SubprocessError) as error:
+    except (ValueError,KeyError,OSError,KeyboardInterrupt,subprocess.SubprocessError) as error:
         print(f'Access refused or operation failed: {error}',file=sys.stderr)
         raise SystemExit(1)

@@ -24,6 +24,8 @@ RESET_STATE = Path('/var/lib/silverhill-reset-diagnostic-20261102-1')
 VALIDATION_STATE = Path('/var/lib/silverhill-reset-validation-20261102-1')
 DISK_STATE = Path('/var/lib/silverhill-disk-access-20261102-1')
 DISK_ROOT = Path('/var/lib/silverhill-storage/access-20261102-1')
+FAULT_HOST = 'faults-20261102-3'
+FAULT_PREFIX = 'silverhill-access-faults-20261102-3'
 KEYS = Path('/etc/ssh/silverhill')
 CLIENT = Path('/etc/silverhill/docker-client')
 SUDOERS = Path('/etc/sudoers.d/silverhill-access-pilot')
@@ -151,10 +153,14 @@ def must_refuse(report, request, result, reason):
         raise RuntimeError(f'Expected explicit refusal for {request}; see operation_errors')
 
 
-def main(reset_only=False, validate_reset=False, disk_access=False):
-    global STATE
+def main(reset_only=False, validate_reset=False, disk_access=False, fault_access=False, fault_tail=False):
+    global STATE, DISK_ROOT
+    if fault_tail:fault_access=True
+    if fault_access:
+        disk_access = True
+        DISK_ROOT = Path('/var/lib/silverhill-storage')/FAULT_HOST
     if disk_access:
-        STATE = DISK_STATE
+        STATE = Path('/var/lib')/FAULT_PREFIX if fault_access else DISK_STATE
         reset_only = True
     elif validate_reset:
         STATE = VALIDATION_STATE
@@ -215,7 +221,8 @@ def main(reset_only=False, validate_reset=False, disk_access=False):
     # Existing demo and retained diagnostics are observed, never reset or deleted.
     original = run(DOCKER+['ps', '-q']).stdout.split()
     STATE.mkdir(mode=0o700)
-    report = {'schema_version': 4 if disk_access else 3, 'mode': 'disk-access' if disk_access else 'reset-validation' if validate_reset else 'reset-diagnostic' if reset_only else 'access-pilot',
+    report = {'schema_version': 5 if fault_access else 4 if disk_access else 3,
+              'mode': 'access-fault-tail' if fault_tail else 'access-faults' if fault_access else 'disk-access' if disk_access else 'reset-validation' if validate_reset else 'reset-diagnostic' if reset_only else 'access-pilot',
               'status': 'running', 'checks': [], 'failures': [], 'cleanup_errors': [],
               'operation_errors': [],
               'storage': '384 MiB bounded ext4 disk; host reboot not tested' if disk_access else '64 MiB RAM; container restart/reset only, not server-reboot persistence',
@@ -313,7 +320,7 @@ def main(reset_only=False, validate_reset=False, disk_access=False):
         save(STATE/'compose.yaml', json.dumps(compose))
         if disk_access:
             disk_store = bounded_storage.provision(
-                bounded_storage.make_plan(policy, 'access-20261102-1', 64, 64, 512), 384)
+                bounded_storage.make_plan(policy, DISK_ROOT.name, 64, 64, 512), 384)
             report['filesystems'] = disk_store.verify()
             report['host_reboot_tested'] = False
             for team in (1, 2, 3):
@@ -414,7 +421,10 @@ def main(reset_only=False, validate_reset=False, disk_access=False):
         passed('each team retains its own source and data after restart')
         passed('repeated restart is rate-limited')
         time.sleep(16)
-        if reset_only:
+        if fault_access:
+            from access_faults import exercise
+            exercise(sys.modules[__name__], policy, compose, report, passed, ssh, fetch,tail_only=fault_tail)
+        elif reset_only:
             reset_diagnostic(report, ssh, fetch, (HERE/'index.html').read_text(), passed, inspect_reset_failure)
         else:
             for team in (1, 2, 3):
@@ -427,7 +437,7 @@ def main(reset_only=False, validate_reset=False, disk_access=False):
                     raise RuntimeError('Reset did not restore the original served source')
                 ssh(team, 'logs probe')
                 passed(f'team {team}: source reset restores starter, retains data and permits log access')
-        if disk_access:
+        if disk_access and not fault_access:
             saved_policy = json.dumps(policy)
             try:
                 policy['teams']['1']['probe']['image'] = 'sha256:'+'0'*64
@@ -484,6 +494,14 @@ def main(reset_only=False, validate_reset=False, disk_access=False):
         if group_created:
             clean(['groupdel', GROUP])
         for name in owned_containers:
+            if fault_access:
+                try:
+                    import team_access as broker
+                    broker.remove_reset_helper(policy,
+                        next(value['probe'] for value in policy['teams'].values()
+                             if value['probe']['container']==name),name)
+                except Exception as error:
+                    report['cleanup_errors'].append(f'Reset helper retained: {error}')
             # Remove only fixture names verified absent at preflight.
             clean(DOCKER+['rm', '-f', name])
         for name in owned_volumes:
@@ -525,14 +543,19 @@ def main(reset_only=False, validate_reset=False, disk_access=False):
             report['status'] = 'failed-cleanup'
         save(STATE/'report.json', json.dumps(report, indent=2)+'\n')
         owner = pwd.getpwnam('ubuntu')
-        report_name = ('silverhill-disk-access-20261102-1-report.json' if disk_access else
+        report_name = (FAULT_PREFIX+'-report.json' if fault_access else
+                       'silverhill-disk-access-20261102-1-report.json' if disk_access else
                        'silverhill-reset-validation-20261102-1-report.json' if validate_reset else
                        'silverhill-reset-diagnostic-20261102-1-report.json' if reset_only else
                        'silverhill-access-pilot-report.json')
         output = Path(owner.pw_dir)/report_name
         save(output, json.dumps(report, indent=2)+'\n')
         os.chown(output, owner.pw_uid, owner.pw_gid)
-        print(json.dumps(report, indent=2), flush=True)
+        payload = json.dumps(report, indent=2)+'\n'
+        print('SILVERHILL_REPORT_BEGIN', flush=True)
+        print(payload, end='', flush=True)
+        print('SILVERHILL_REPORT_END', flush=True)
+        print('SILVERHILL_REPORT_SHA256='+hashlib.sha256(payload.encode()).hexdigest(), flush=True)
         print(f'Report: ~/{report_name}; the scheduled shutdown remains active.', flush=True)
     return 0 if report['status'] == 'passed' else 1
 
@@ -547,13 +570,18 @@ if __name__ == '__main__':
                       help='Fresh two-cycle validation with corrected broker; no installation or Docker changes')
     mode.add_argument('--disk-access', action='store_true',
                       help='Fresh authenticated disk-backed pilot; existing runsc, no installation or Docker restart')
+    mode.add_argument('--fault-access', action='store_true',
+                      help='Fresh disk-backed refusal, interrupted reset and locking tests; no host reconfiguration')
+    mode.add_argument('--fault-tail', action='store_true',
+                      help='Focused remaining timeout/recovery checks; skip already-completed fault cases')
     args = parser.parse_args()
     def interrupted(signum, frame):
         raise InterruptedError(f'Pilot interrupted by signal {signum}')
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGINT, interrupted)
     try:
-        raise SystemExit(main(reset_only=args.reset_diagnostic,validate_reset=args.reset_validation,disk_access=args.disk_access))
+        raise SystemExit(main(reset_only=args.reset_diagnostic,validate_reset=args.reset_validation,disk_access=args.disk_access,
+                              fault_access=args.fault_access,fault_tail=args.fault_tail))
     except Exception as error:
         print(f'Pilot refused: {error}', file=sys.stderr)
         raise SystemExit(1)

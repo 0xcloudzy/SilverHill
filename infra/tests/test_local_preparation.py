@@ -58,7 +58,7 @@ class LocalPreparation(unittest.TestCase):
                 'CapAdd':None,'SecurityOpt':['no-new-privileges:true'],'Memory':128*1024*1024,
                 'PidsLimit':64,'NanoCpus':250000000},
             'NetworkSettings':{'Networks':{policy['network']:{}}},
-            'Mounts':[{'Type':'volume','Destination':dest,'Name':selected[key]} for dest,key in
+            'Mounts':[{'Type':'volume','Destination':dest,'Name':selected[key],'RW':True} for dest,key in
                       [('/workspace','source_volume'),('/data','data_volume')]]}
 
     def test_variable_roster_total(self):
@@ -141,6 +141,8 @@ class LocalPreparation(unittest.TestCase):
             item=copy.deepcopy(original); item['HostConfig'][field]=value; bad.append(item)
         item=copy.deepcopy(original); item['Config']['Labels']['silverhill.team']='1'; bad.append(item)
         item=copy.deepcopy(original); item['Mounts'][0]['Name']='silverhill-team001-notes-source'; bad.append(item)
+        item=copy.deepcopy(original); item['Mounts'][0]['RW']=False; bad.append(item)
+        item=copy.deepcopy(original); item['Mounts'].append(copy.deepcopy(item['Mounts'][0])); bad.append(item)
         item=copy.deepcopy(original); item['Mounts'].append({'Type':'bind','Destination':'/host','Source':'/'}); bad.append(item)
         item=copy.deepcopy(original); item['NetworkSettings']['Networks']['backend']={}; bad.append(item)
         for item in bad:
@@ -197,13 +199,14 @@ class LocalPreparation(unittest.TestCase):
         calls=[]
         def docker(args,**kwargs):
             calls.append(args)
-            if 'run' in args:
+            if '--attach' in args:
                 raise subprocess.CalledProcessError(2,args)
             return Mock(returncode=0)
-        with patch.object(team_access,'trusted'),patch.object(team_access.subprocess,'run',side_effect=docker):
+        with patch.object(team_access,'trusted'),patch.object(team_access,'remove_reset_helper') as cleanup, \
+             patch.object(team_access.subprocess,'run',side_effect=docker):
             with self.assertRaises(subprocess.CalledProcessError):
                 team_access.mutate(policy,selected,selected['container'],'reset-source',io.StringIO(),locking)
-        helper=next(args for args in calls if 'run' in args)
+        helper=next(args for args in calls if 'create' in args)
         # Real gVisor startup exceeded 32 host thread slots; retain a finite tested ceiling.
         self.assertEqual(helper[helper.index('--pids-limit')+1],'64')
         self.assertEqual(helper[helper.index('--runtime')+1],'runsc')
@@ -214,6 +217,7 @@ class LocalPreparation(unittest.TestCase):
                          [f'type=volume,src={selected["source_volume"]},dst=/workspace'])
         self.assertNotIn(selected['data_volume'],' '.join(helper))
         self.assertEqual(calls[-1],team_access.DOCKER+['start',selected['container']])
+        self.assertEqual(cleanup.call_count,2)
 
 
 if __name__=='__main__': unittest.main()
