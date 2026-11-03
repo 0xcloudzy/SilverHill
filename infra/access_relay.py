@@ -24,6 +24,10 @@ def relay(left, right, seconds=600):
     deadline = time.monotonic()+seconds
     try:
         for stream in peers:
+            # Interactive SSH emits small writes. Avoid Nagle batching on each
+            # TCP leg; the root-only Unix leg has no TCP socket options.
+            if stream.family in (socket.AF_INET, socket.AF_INET6):
+                stream.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             stream.setblocking(False)
         with selectors.DefaultSelector() as selector:
             while time.monotonic()<deadline:

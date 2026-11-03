@@ -57,3 +57,18 @@ The pilot does not establish final engine IPC, scoreboard/submission integration
 pressure recovery, fleet capacity, multi-device concurrency, venue connectivity,
 reboot recovery or event-duration readiness. Keep keys, configurations, unreleased
 service code and raw service-specific test bundles outside the public repository.
+
+
+## Interactive latency gate
+
+A participant reported typing/output lag in the first public-device pilot. The
+relay now disables TCP Nagle batching on each TCP leg with `TCP_NODELAY`; its
+Unix-socket leg is unchanged. A real local TCP test verifies single-byte traffic
+in both directions and the active socket option. Current local suite: 94 passes.
+The correction is not deployed or proven to resolve the WAN symptom.
+
+Keep performance acceptance open until a bounded run separates network RTT,
+jitter/loss, interactive echo, relay/Docker PTY overhead and cgroup throttling.
+The existing test host is in Sydney; a nearer-region comparison requires current
+credit/quota/availability review before any infrastructure change. Do not assume
+changing VPN protocol or increasing container limits fixes the measured cause.

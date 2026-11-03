@@ -1,5 +1,15 @@
 # SilverHill technical reference
 
+**Interactive latency follow-up, 3 November:** participant reports delayed
+keystrokes and command output after the shell opens. Successful connectivity
+does not certify terminal usability. The relay now enables `TCP_NODELAY` on both
+TCP legs while preserving the Unix-socket path. A local real-TCP byte-exchange
+regression passes; current suite: **94 tests**. This change has not been deployed
+or measured over the real VPN. Sydney distance, packet loss/jitter, relay/PTY
+handling and container throttling remain candidate contributors. Next bounded
+run must measure the network baseline and interactive echo/output separately.
+AWS was not started for this local change.
+
 **Real participant VPN checkpoint, 3 November:** one actual Windows device
 authenticated through public WireGuard and reached its own and opponent real
 challenge services. Host management was blocked against a listening positive

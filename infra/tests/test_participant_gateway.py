@@ -54,3 +54,23 @@ class ParticipantGatewayTests(unittest.TestCase):
             self.assertFalse(thread.is_alive())
             self.assertLess(time.monotonic()-start,1.5)
         finally:client.close();server.close()
+
+    def test_tcp_legs_disable_batching_and_deliver_interactive_bytes(self):
+        def pair():
+            with socket.socket() as listener:
+                listener.bind(('127.0.0.1',0));listener.listen(1)
+                outgoing=socket.create_connection(listener.getsockname(),timeout=2)
+                incoming,_=listener.accept()
+                return outgoing,incoming
+        client,left=pair();right,server=pair()
+        thread=threading.Thread(target=relay,args=(left,right,3));thread.start()
+        client.settimeout(2);server.settimeout(2)
+        try:
+            client.sendall(b'x')
+            self.assertEqual(server.recv(1),b'x')
+            server.sendall(b'y')
+            self.assertEqual(client.recv(1),b'y')
+            self.assertEqual(left.getsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY),1)
+            self.assertEqual(right.getsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY),1)
+        finally:client.close();server.close();thread.join(4)
+        self.assertFalse(thread.is_alive())
