@@ -9,6 +9,14 @@ The stack is portable; private service images, frozen bundles, source, evidence
 and verified backups already exist locally. Preserve the original development
 state until a destination restore and participant workflow have been accepted.
 
+## Timing decision
+
+Test the participant workflow with friends on **4 November 2026 IST**, using a
+bounded existing-host Sydney session. Defer account upgrade and advanced-feature
+activation until afterward and a fresh billing/credit review. Do not schedule or
+perform an automatic upgrade. The later Mumbai deployment still needs a measured
+latency and acceptance test.
+
 ## Account restriction confirmed before migration
 
 The authenticated Mumbai EC2 console reports that this project is assigned to

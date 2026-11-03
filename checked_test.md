@@ -1,5 +1,16 @@
 # SilverHill test checklist
 
+**Upgrade deferred, 3 November:** organizer wants to test the participant
+workflow with friends on 4 November 2026 IST before considering the Paid Plan /
+advanced-feature change. Keep the account and region unchanged until that test
+and the subsequent billing review. Use a fresh bounded Sydney session to check
+concurrent real-device VPN/SSH, relay latency and restart/source-reset evidence;
+Sydney results do not establish Mumbai latency. Before any later activation,
+verify remaining credit/expiry, eligible usage and current resources, and review
+billing exposure, independent shutdown and access/resource controls. Advanced
+activation removes project spend limits; delayed budget notifications are not
+an absolute spending cap. No upgrade, cloud launch or reminder was performed.
+
 **Mumbai access gate and team-only check-in, 3 November:** read-only console
 inspection confirms that this project is assigned to Sydney; Mumbai requires a
 Paid Plan upgrade and advanced-feature activation. Activation is irreversible
