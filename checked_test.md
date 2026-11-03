@@ -1,5 +1,15 @@
 # SilverHill test checklist
 
+**Participant test scope correction, 3 November:** the temporary two-team
+management session used an organiser SSH tunnel and was closed early when the
+user requested the actual attendee experience. It certifies setup/cleanup only;
+no manual participant actions or real-device VPN are marked passed. Two setup
+attempts safely refused an overlong timer and a mismatched temporary storage
+path; both ended stopped. The corrected session cleaned up without errors,
+restored filter/module state and preserved all ten originals; EC2 Stopped was
+independently verified. Public VPN ingress and the complete attendee path remain
+undeployed. [Sanitized session record](infra/evidence/manual-session-20261103-summary.json).
+
 Last updated: **3 November 2026, IST**.
 
 Event: **14 November 2026**; one infrastructure operator. Compose remains the

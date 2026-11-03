@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Organiser tunnel setup and cleanup only; no attendee VPN or user actions certified",
+  "session_closed_early": true,
+  "raw_report_status": "passed",
+  "raw_report_payload_sha256": "b046c4ddc72037a186d03aad4c9bc8a0dc4fb624c72e2892376a4bcfad888762",
+  "bundle_sha256": "2a96366089fd97544a99779027b5c3e511eec88b1c4bc3f16e15f6abef38f9a3",
+  "original_running_containers": 10,
+  "original_running_containers_preserved": true,
+  "host_filter_module_state_restored": true,
+  "cleanup_errors": [],
+  "ec2_stopped_independently_verified": true,
+  "setup_refusals": [
+    {
+      "reason": "Manual timer exceeded existing 15-minute safety ceiling",
+      "fixture_setup_reached": false,
+      "ec2_stopped_verified": true
+    },
+    {
+      "reason": "Temporary storage path differed from generated policy",
+      "cleanup_errors": [],
+      "ec2_stopped_verified": true
+    }
+  ],
+  "remaining": [
+    "Actual participant device WireGuard connection",
+    "Participant SSH through VPN",
+    "Actual challenge engine/scoreboard integration",
+    "Earlier unresolved data-volume pressure failure"
+  ]
+}
