@@ -1,5 +1,19 @@
 # SilverHill decision log
 
+**Real participant VPN checkpoint, 3 November:** one actual Windows device
+authenticated through public WireGuard and reached its own and opponent real
+challenge services. Host management was blocked against a listening positive
+control; assigned-team SSH, wrong-team key rejection and command-injection refusal
+passed. The user confirmed interactive UID 1000 access, source editing and
+source/data retention after restart. Manual source reset is **still pending**:
+the final read-only source check differed from the frozen starter and the
+participant reset invocation/output was not captured. No reset bug is established.
+Two bounded sessions cleaned up without errors, removed their VPN namespaces,
+restored filter/module state and preserved all ten originals. EC2 **Stopped**
+and removal of the temporary IP-scoped UDP rule were independently verified;
+original SSH ingress is preserved. Local suite: **93 passing tests**.
+[Evidence and limits](infra/evidence/participant-vpn-20261103-summary.json).
+
 **Participant test scope correction, 3 November:** the temporary two-team
 management session used an organiser SSH tunnel and was closed early when the
 user requested the actual attendee experience. It certifies setup/cleanup only;

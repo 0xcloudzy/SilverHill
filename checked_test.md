@@ -1,5 +1,30 @@
 # SilverHill test checklist
 
+**Real participant VPN checkpoint, 3 November:** one actual Windows device
+authenticated through public WireGuard and reached its own and opponent real
+challenge services. Host management was blocked against a listening positive
+control; assigned-team SSH, wrong-team key rejection and command-injection refusal
+passed. The user confirmed interactive UID 1000 access, source editing and
+source/data retention after restart. Manual source reset is **still pending**:
+the final read-only source check differed from the frozen starter and the
+participant reset invocation/output was not captured. No reset bug is established.
+Two bounded sessions cleaned up without errors, removed their VPN namespaces,
+restored filter/module state and preserved all ten originals. EC2 **Stopped**
+and removal of the temporary IP-scoped UDP rule were independently verified;
+original SSH ingress is preserved. Local suite: **93 passing tests**.
+[Evidence and limits](infra/evidence/participant-vpn-20261103-summary.json).
+
+### Real-device participant test, 3 November
+
+- [x] P01: One actual Windows WireGuard peer authenticates and reaches own/opponent services.
+- [x] P02: Host management is blocked with a listening positive control.
+- [x] P03: Own team SSH status succeeds; wrong-team key and injected host command fail.
+- [x] P04: Participant confirms interactive UID 1000 shell and editable source in `/workspace`.
+- [x] P05: Participant confirms source edit and data marker survive service restart.
+- [ ] P06: Capture participant `reset-source` invocation and verify exact starter source plus retained data. Current final source differs; leave pending.
+- [x] P07: Both sessions remove VPN namespaces, preserve originals and filter/module state, stop EC2 and remove temporary UDP ingress.
+- [ ] P08: Real-device reconnect/revocation, further operating systems, concurrent devices and venue connectivity.
+
 **Participant test scope correction, 3 November:** the temporary two-team
 management session used an organiser SSH tunnel and was closed early when the
 user requested the actual attendee experience. It certifies setup/cleanup only;

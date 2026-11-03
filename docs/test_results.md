@@ -184,3 +184,23 @@ original probe error was masked by cleanup exec; OOM is not established. Both
 cleanups restored original state and ten containers; EC2 Stopped independently
 verified after each short session. Four image-store identity regressions bring
 the local infrastructure suite to 89. [Evidence and scope](../infra/evidence/real-service-gvisor-20261103-analysis.md).
+
+
+## Actual Windows participant VPN, 3 November
+
+Two independently timed sessions used one real Windows WireGuard device and two
+actual gVisor service copies. Authenticated public UDP transport, own/opponent
+HTTP, listening host-management refusal, assigned-team SSH, wrong-team key
+refusal and host-command rejection passed. The participant confirmed an actual
+interactive UID 1000 shell and source/data retention after restart.
+
+Participant source-reset acceptance remains pending: final source differed from
+the frozen starter and the invocation/output was not captured. The persistent
+data marker and application ownership were independently confirmed. This does
+not establish a reset implementation failure or supersede earlier automated
+reset evidence.
+
+Both cleanup reports are empty, namespaces removed, original ten containers and
+filter/module state preserved. EC2 Stopped and temporary ingress removal were
+independently verified. No new server or billing change. The local suite has 93
+passes. See [sanitized reports and limits](../infra/evidence/participant-vpn-20261103-summary.json).

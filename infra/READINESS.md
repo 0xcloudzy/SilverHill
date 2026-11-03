@@ -6,7 +6,7 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 89 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 93 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |
@@ -14,12 +14,12 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Fresh deployment | New three-team project initialized with separate secrets/data | Fresh-host restore with final images |
 | Recovery | Consistent dump, isolated restore, fresh DB/web/static recovery and verified private off-host copy passed | Persistent real-service data restore and final-host rehearsal |
 | Scaling | Approved 12-minute run: 300/300 successful checks, zero missing results/restarts/OOM | Real service load and five-hour elapsed run |
-| VPN authentication | Real WireGuard handshakes, exact /32 peer identities | Real Windows/macOS/Linux devices and venue Internet |
+| VPN authentication | Private peer tests plus one actual Windows Internet connection authenticated and reached real services | macOS/Linux, venue Internet, concurrency and reconnect/revocation |
 | Team mapping | All 200 identities passed sequentially; revocation persisted after restart; active test peers still passed | Real external-device concurrency and WAN reconnect tests |
 | Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Controlled gVisor egress guard passed 19 checks; guarded reboot and six focused DNS checks now exercised; final checker/device routes and real-service isolation remain |
-| Public endpoint | Private bundles generated; no Internet ingress configured | Review endpoint and ingress rule, then real-device test |
-| Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; actual agent/X11/Unix-socket/TUN and missing requested-runtime cases also passed; real participant devices and real-service compatibility remain |
-| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 89 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
+| Public endpoint | Approved temporary IP-scoped UDP endpoint used by one Windows device; rule removed and EC2 stopped afterward | Final endpoint, venue and device-scale rehearsal |
+| Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; actual agent/X11/Unix-socket/TUN and missing requested-runtime cases also passed; interactive Windows access/restart now verified; manual reset, further devices and final compatibility remain |
+| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 93 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
 | Challenges | First real service received privately; seven core gVisor/SSH/storage/guard checks and 15 checker runs pass | Pressure probe failed with stopped disposable app; cause/recovery, engine runner, further services and final acceptance remain |
 | AWS quota | Earlier Sydney console check: applied quota 32 Standard On-Demand vCPUs, 2 then utilized | Instance eligibility/availability and final measured allocation |
 | Billing | Refreshed credit estimate inspected privately on 2 November; estimated amounts lag usage | Reconcile final usage/service charges and institution invoice details before launch; keep INR 5,000 total envelope |
@@ -30,7 +30,7 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 1. Venue/network availability for the confirmed 14 November event.
 2. Final number of services, their protocol/ports/images, persistence and resource measurements.
 3. Actual per-team device roster and SSH public keys for the accepted restricted application-user model.
-4. A real participant device and connectivity window for the VPN test.
+4. Further participant devices and a venue connectivity window; one Windows device now passed the first public VPN check.
 
 Do not launch the proposed fleet merely because its vCPU total fits quota. Choose placement after service profiles are available. The short diagnostic can establish engine plumbing and expose operational failures; it cannot certify arbitrary challenge services.
 

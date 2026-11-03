@@ -13,11 +13,12 @@ integration. The final event deployment is not certified yet.
   DNS containment, rule drift refusal and cleanup/restoration.
 - Actual flag-submission acceptance/rejection/duplicate handling in a disposable
   FAUST database; earlier engine, scoring, backup and short load evidence retained.
-- **89 local infrastructure tests pass.** Latest private protocol batch passed 18 checks; focused
+- **93 local infrastructure tests pass.** Latest private protocol batch passed 18 checks; focused
   DNS passed six. The combined guarded-boot attempt retains its failed DNS-control
   status while recording its successful reboot checks.
-- Dev EC2 is stopped. No new servers, fleet, public VPN ingress or billing upgrade
-  was created by this batch. Actual billed spend/remaining credit is a separate
+- Dev EC2 is stopped. A later approved IP-scoped UDP VPN test connected one Windows
+  device to real services and team SSH; its temporary ingress was removed. No new
+  server, fleet or billing upgrade was created. Actual billed spend/remaining credit is a separate
   accounting gate; stopped compute does not imply that retained storage is free.
 
 ## Challenge authors can start with

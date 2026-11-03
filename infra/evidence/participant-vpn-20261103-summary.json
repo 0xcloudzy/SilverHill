@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scope": "Two bounded sessions using one real Windows participant device and two real gVisor challenge copies; not full event acceptance",
+  "sessions": [
+    {
+      "attempt": 1,
+      "raw_report_status": "passed",
+      "raw_report_payload_sha256": "b8150b028a50542ba648d903218692c3286e52635f52c15f77ae4803c2348155",
+      "bundle_sha256": "a01b9a253437752d4f59f66458e462500bbddc055cd3ea558e940755739de5e0",
+      "setup_cleanup_checkpoints": 5,
+      "authenticated_real_device_handshake": true,
+      "cleanup_errors": [],
+      "vpn_namespace_removed": true,
+      "original_ten_containers_preserved": true,
+      "host_filter_module_state_restored": true,
+      "ec2_stopped_independently_verified": true
+    },
+    {
+      "attempt": 2,
+      "raw_report_status": "passed",
+      "raw_report_payload_sha256": "053234a674b8bd72a8061bc65073e27ce587907d5677e5b222a8f5431469b980",
+      "bundle_sha256": "f2989e9f5e63a88a11b77c2164323cb56bfc389ad1649aceb6f003dc41fda924",
+      "setup_cleanup_checkpoints": 5,
+      "authenticated_real_device_handshake": true,
+      "cleanup_errors": [],
+      "vpn_namespace_removed": true,
+      "original_ten_containers_preserved": true,
+      "host_filter_module_state_restored": true,
+      "ec2_stopped_independently_verified": true
+    }
+  ],
+  "windows_device_checks": {
+    "own_service_http": true,
+    "opponent_service_http": true,
+    "listening_host_management_blocked": true,
+    "assigned_team_ssh_status": true,
+    "cross_team_key_rejected": true,
+    "host_command_injection_rejected": true
+  },
+  "user_confirmed_checks": {
+    "interactive_ssh_uid_1000_and_workspace": true,
+    "source_comment_survived_restart": true,
+    "data_marker_survived_restart": true,
+    "ssh_exited_and_vpn_deactivated": true
+  },
+  "final_read_only_verification": {
+    "data_marker_retained": true,
+    "source_owned_by_application_uid": true,
+    "source_matches_frozen_starter": false
+  },
+  "manual_source_reset_accepted": false,
+  "manual_source_reset_note": "Final source differed from the frozen starter; the participant reset invocation/output was not captured. Keep acceptance pending without inferring a reset implementation failure.",
+  "temporary_udp_ingress_removed_verified": true,
+  "original_ssh_ingress_preserved": true,
+  "offline_infrastructure_tests_passed": 93,
+  "remaining": [
+    "Confirm participant source-reset invocation and exact source restoration",
+    "Diagnose earlier real-service disk-pressure failure",
+    "Integrate final checker engine/state IPC and live scoreboard/submission pipeline",
+    "Real-device reconnect/revocation and multi-device/venue tests",
+    "Final services, fleet placement, recovery, and full-duration load rehearsal"
+  ]
+}

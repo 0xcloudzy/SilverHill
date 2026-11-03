@@ -36,7 +36,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 89 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
+| Local automated suite | 93 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
@@ -51,6 +51,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 | DNS containment | Six focused checks passed; upstream/detector positive controls, zero guarded escapes | Synthetic single-host UDP/TCP DNS; all team apps stay gVisor |
 | SSH edge/submission protocols | 18 checks passed; actual forwarding refusals, INV/OWN/OLD/OK/DUP and exact captures | Loopback fixture and fresh database; [scope](infra/evidence/prechallenge-batch-20261102-analysis.md) |
 | First real-service integration | Seven core gVisor/SSH/storage/guard checks and 15 checker runs passed | Overall stress run failed; [pressure evidence and limitations](infra/evidence/real-service-gvisor-20261103-analysis.md); final acceptance open |
+| Actual Windows VPN and SSH | Authenticated real-device service access, team shell and restart retention; host-management/cross-team refusals passed | Two bounded sessions; manual reset pending; [evidence](infra/evidence/participant-vpn-20261103-summary.json) |
 | Backup/recovery | Consistent snapshots, exact-count restores and off-host checksums | Diagnostic DB/config; final service recovery pending |
 
 The [bounded disk-storage pilot](infra/pilot/STORAGE_PILOT.md) passed all eight
@@ -101,6 +102,7 @@ No cloud provisioning or paid test workflow runs automatically from this reposit
 - [Implementation/import stages](docs/implementation_stages.md)
 - [Infrastructure operations](infra/README.md)
 - [Team workspaces](infra/WORKSPACES.md)
+- [Participant VPN integration](infra/PARTICIPANT_VPN.md)
 - [Challenge-author contract](handover.md)
 - [Decisions](decisions.md) and [technical reference](tech.md)
 - [Third-party attribution and licenses](THIRD_PARTY_NOTICES.md)

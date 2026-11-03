@@ -1,0 +1,59 @@
+# Participant VPN integration
+
+Status: two bounded real-device sessions completed on 3 November. One Windows
+participant authenticated over WireGuard and reached both real services. Direct
+team SSH, cross-team key rejection and host-management isolation were exercised.
+The user verified interactive source editing and restart retention. Manual source
+reset remains pending because final source differed from the frozen starter.
+Both sessions cleaned up and ended with EC2 Stopped; temporary UDP ingress was
+removed and original SSH ingress preserved. Offline suite: 93 passes. See
+[evidence and limits](evidence/participant-vpn-20261103-summary.json).
+
+This is not full event acceptance or final scoreboard/checker integration.
+
+`participant_gateway.py` attaches a fresh WireGuard network namespace to the
+existing guarded game bridge. The encrypted UDP socket retains the host network
+namespace's Internet route. Forwarding, team source translation and the VPN
+firewall remain inside the fresh namespace; no host route, global firewall policy,
+Docker daemon restart or boot service is installed.
+
+The layout requires a private `10.x.0.0/16` game subnet separate from
+`10.79.0.0/16`. It permits only declared challenge TCP addresses/ports and the
+gateway's private team SSH listener on TCP 2222. Other new INPUT/FORWARD traffic
+is dropped. Device enrollment must assign one authenticated exact `/32` per
+WireGuard peer. Team source translation preserves distinct `.254` game identities.
+
+The original broker still runs in the host network context, where its storage
+and network guard verification belong. `access_relay.py` carries encrypted SSH
+bytes from the gateway listener through a root-only Unix socket to the existing
+loopback-only dedicated SSH daemon. It offers no destination selection, host
+shell, arbitrary forwarding or public TCP listener. Each relay has 16 connection
+slots, bounded buffers and a ten-minute connection deadline for the pilot.
+
+The normal participant receives a device VPN configuration, their own team SSH
+key, pinned SSH host identity/configuration and the challenge service README.
+They activate WireGuard, reach the real private challenge addresses and use
+ordinary SSH commands for shell/status/logs/restart/reset-source. The organizer
+AWS key, loopback tunnels and administrative helper scripts are not distributed.
+
+## Bounded first-device procedure
+
+1. Prepare and verify a private two-team bundle, source/data disk plan, loaded
+   immutable service image, server peer configuration and participant public keys.
+2. Review one temporary cloud rule: UDP 51820 from the tester's current public
+   IPv4 `/32`, on the existing development instance's security group. Obtain
+   approval before saving that new security-sensitive ingress.
+3. Start the existing instance, arm an independent 15-minute poweroff and keep the
+   remote command and cleanup inside that deadline. The manual window is eight
+   minutes. Never extend a deadline to debug a test.
+4. Supply a fresh endpoint only after the actual namespace, relay and broker path
+   are ready. The participant imports the profile and tests the real VPN route.
+   Record authenticated handshake/transfer counters separately from user actions.
+5. Close listeners before deleting the namespace. Verify its inode/key ownership,
+   restore the exact prior filtering/module state and preserve original containers.
+   Stop EC2 and independently verify Stopped; remove the temporary cloud rule.
+
+The pilot does not establish final engine IPC, scoreboard/submission integration,
+pressure recovery, fleet capacity, multi-device concurrency, venue connectivity,
+reboot recovery or event-duration readiness. Keep keys, configurations, unreleased
+service code and raw service-specific test bundles outside the public repository.
