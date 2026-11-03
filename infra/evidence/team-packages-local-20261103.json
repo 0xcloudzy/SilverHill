@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "Local preparation only; synthetic teams, no participant data or public deployment",
+  "local_infrastructure_tests_passed": 99,
+  "unit_package_fixture": {
+    "teams": 2,
+    "reserved_slots_per_team": 6,
+    "actual_assigned_devices": null
+  },
+  "real_tools_fixture": {
+    "teams": 2,
+    "reserved_slots_per_team": 2,
+    "wireguard_key_roundtrips_verified": 4,
+    "team_ssh_public_key_matches_verified": 2,
+    "token_authenticated_loopback_download_verified": true
+  },
+  "windows_extracted_key_setup": {
+    "initial_zip_permissions_rejected": true,
+    "final_helper_verified": true,
+    "extracted_key_matches_team_public_key": true,
+    "administrator_access_used": false,
+    "execution_policy_changed": false
+  },
+  "security_checks": {
+    "private_team_link_required": true,
+    "direct_other_team_archive_path_rejected": true,
+    "unsafe_index_path_rejected": true,
+    "tampered_archive_rejected": true,
+    "token_request_logging_disabled": true,
+    "backend_binds_loopback_only": true
+  },
+  "cloud_actions": false,
+  "public_https_or_venue_test_run": false,
+  "actual_unstop_roster_received": false,
+  "final_qr_cards_generated": false,
+  "remaining": [
+    "Final Unstop team export",
+    "Account decision for Mumbai restriction",
+    "Valid approved HTTPS origin and reverse proxy",
+    "Actual final packages/cards and on-site rehearsal",
+    "Real device/concurrency and event acceptance gates"
+  ]
+}

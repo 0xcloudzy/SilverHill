@@ -72,3 +72,15 @@ jitter/loss, interactive echo, relay/Docker PTY overhead and cgroup throttling.
 The existing test host is in Sydney; a nearer-region comparison requires current
 credit/quota/availability review before any infrastructure change. Do not assume
 changing VPN protocol or increasing container limits fixes the measured cause.
+
+
+## Team-only event enrollment
+
+The organizer cannot collect member keys or device details at check-in. The
+[event enrollment guide](../docs/PARTICIPANT_ONBOARDING.md) supersedes the
+earlier per-member public-key collection proposal: reserve distinct VPN profiles
+and issue one shared team SSH key in a private team package. Existing team IDs
+and names are sufficient. Keep reserved slots separate from actual device counts.
+The generator and loopback-only download backend have local validation; public
+HTTPS delivery, final roster cards and venue onboarding remain pending. See
+[local package evidence](evidence/team-packages-local-20261103.json).
