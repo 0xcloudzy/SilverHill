@@ -6,7 +6,7 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 93 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 99 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 | Network permissions | VPN namespace tests blocked laptops, gateway management, backend and source spoofing | Controlled gVisor egress guard passed 19 checks; guarded reboot and six focused DNS checks now exercised; final checker/device routes and real-service isolation remain |
 | Public endpoint | Approved temporary IP-scoped UDP endpoint used by one Windows device; rule removed and EC2 stopped afterward | Final endpoint, venue and device-scale rehearsal |
 | Defensive access | RAM-backed pilot passed 13 checks; disk-backed SSH passed 19/six resets; real reboot fixture passed seven | Four unsafe-container refusals and reset-fault recovery now exercised; actual agent/X11/Unix-socket/TUN and missing requested-runtime cases also passed; interactive Windows access/restart now verified; manual reset, further devices and final compatibility remain |
-| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 93 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
+| Bounded storage | Eight Linux/gVisor disk checks passed: limits, restart/reset/remount, no cleanup errors; 99 local tests pass | Disk-backed SSH passed 19 checks; actual three-team reboot/ordered activation passed seven; remaining: real-service and final-scale recovery |
 | Challenges | First real service received privately; seven core gVisor/SSH/storage/guard checks and 15 checker runs pass | Pressure probe failed with stopped disposable app; cause/recovery, engine runner, further services and final acceptance remain |
 | AWS quota | Earlier Sydney console check: applied quota 32 Standard On-Demand vCPUs, 2 then utilized | Instance eligibility/availability and final measured allocation |
 | Billing | Refreshed credit estimate inspected privately on 2 November; estimated amounts lag usage | Reconcile final usage/service charges and institution invoice details before launch; keep INR 5,000 total envelope |
@@ -29,7 +29,7 @@ Latest registration: **about 70 teams and 144 people**, variable team sizes. Pla
 
 1. Venue/network availability for the confirmed 14 November event.
 2. Final number of services, their protocol/ports/images, persistence and resource measurements.
-3. Actual per-team device roster and SSH public keys for the accepted restricted application-user model.
+3. Existing Unstop team ID/name export; reserve device slots and organizer-issued shared team SSH keys without collecting member details.
 4. Further participant devices and a venue connectivity window; one Windows device now passed the first public VPN check.
 
 Do not launch the proposed fleet merely because its vCPU total fits quota. Choose placement after service profiles are available. The short diagnostic can establish engine plumbing and expose operational failures; it cannot certify arbitrary challenge services.
@@ -60,3 +60,10 @@ Latest real-service session ended with EC2 Stopped independently verified. Both
 third run or allowance reset. [Sanitized evidence](evidence/real-service-gvisor-20261103-analysis.md)
 retains the failed raw status and pending pressure diagnosis. Current code/core
 compatibility evidence does not certify final limits or event capacity.
+
+
+Mumbai is the preferred migration target, but read-only account inspection found
+the new-sign-up project pinned to Sydney. The console requires a Paid Plan upgrade
+and irreversible advanced-feature activation for other Regions; activation also
+removes project spend limits. No account change or destination resource was made.
+See the [migration access gate](../docs/MUMBAI_MIGRATION.md) before any launch.

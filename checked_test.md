@@ -1,5 +1,16 @@
 # SilverHill test checklist
 
+**Mumbai access gate and team-only check-in, 3 November:** read-only console
+inspection confirms that this project is assigned to Sydney; Mumbai requires a
+Paid Plan upgrade and advanced-feature activation. Activation is irreversible
+and removes project spend limits. No upgrade, activation or destination resource
+was created. [Migration gate](docs/MUMBAI_MIGRATION.md). The on-site workflow now
+uses only Unstop team IDs/names: one private team download link, six reserved VPN
+slots and one shared SSH key per team; no member forms/key collection. Local
+package/download/Windows-key checks pass; current infrastructure suite: **99 tests**.
+Final roster packages, QR cards and HTTPS deployment remain pending.
+[Team-only onboarding](docs/PARTICIPANT_ONBOARDING.md).
+
 **Interactive latency follow-up, 3 November:** participant reports delayed
 keystrokes and command output after the shell opens. Successful connectivity
 does not certify terminal usability. The relay now enables `TCP_NODELAY` on both
@@ -23,6 +34,16 @@ restored filter/module state and preserved all ten originals. EC2 **Stopped**
 and removal of the temporary IP-scoped UDP rule were independently verified;
 original SSH ingress is preserved. Local suite: **93 passing tests**.
 [Evidence and limits](infra/evidence/participant-vpn-20261103-summary.json).
+
+### Team check-in preparation, 3 November
+
+- [x] O01: Import only team IDs/names; deduplicate repeated member rows.
+- [x] O02: Reserve distinct device profiles and shared team SSH keys without treating spare profiles as actual devices.
+- [x] O03: Private-link ZIP download, path/changed-file refusal and no token logging tested locally.
+- [x] O04: Real synthetic WireGuard/SSH keys and Windows extraction/key-permission setup verified locally.
+- [ ] O05: Final Unstop roster, check-in cards/QRs, trusted HTTPS hosting and venue onboarding/load.
+- [x] M01: Mumbai account access checked without changes; current project is restricted to Sydney.
+- [ ] M02: User-reviewed account decision, destination eligibility/cost, deployment, latency comparison and cutover.
 
 ### Real-device participant test, 3 November
 

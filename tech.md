@@ -1,5 +1,16 @@
 # SilverHill technical reference
 
+**Mumbai access gate and team-only check-in, 3 November:** read-only console
+inspection confirms that this project is assigned to Sydney; Mumbai requires a
+Paid Plan upgrade and advanced-feature activation. Activation is irreversible
+and removes project spend limits. No upgrade, activation or destination resource
+was created. [Migration gate](docs/MUMBAI_MIGRATION.md). The on-site workflow now
+uses only Unstop team IDs/names: one private team download link, six reserved VPN
+slots and one shared SSH key per team; no member forms/key collection. Local
+package/download/Windows-key checks pass; current infrastructure suite: **99 tests**.
+Final roster packages, QR cards and HTTPS deployment remain pending.
+[Team-only onboarding](docs/PARTICIPANT_ONBOARDING.md).
+
 **Interactive latency follow-up, 3 November:** participant reports delayed
 keystrokes and command output after the shell opens. Successful connectivity
 does not certify terminal usability. The relay now enables `TCP_NODELAY` on both

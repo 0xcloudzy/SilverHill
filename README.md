@@ -36,7 +36,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 94 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
+| Local automated suite | 99 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
@@ -99,6 +99,8 @@ No cloud provisioning or paid test workflow runs automatically from this reposit
 
 - [Architecture](docs/architecture.md)
 - [AWS credit/runtime budget](docs/aws_budget.md)
+- [Mumbai migration preparation](docs/MUMBAI_MIGRATION.md)
+- [Participant enrollment and private delivery](docs/PARTICIPANT_ONBOARDING.md)
 - [Implementation/import stages](docs/implementation_stages.md)
 - [Infrastructure operations](infra/README.md)
 - [Team workspaces](infra/WORKSPACES.md)

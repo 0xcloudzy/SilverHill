@@ -1,0 +1,17 @@
+{
+  "checked_date": "2026-11-03",
+  "target_region": "ap-south-1",
+  "observed_project_region": "ap-southeast-2",
+  "source": "Authenticated EC2 Mumbai console, read-only; private screenshot retained",
+  "observed_status": "Mumbai unavailable; project assigned to Sydney; console requires Paid Plan upgrade followed by advanced-feature activation",
+  "advanced_features_activation_reversible": false,
+  "advanced_activation_removes_project_spend_limits": true,
+  "documentation": [
+    "https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html",
+    "https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html"
+  ],
+  "upgrade_performed": false,
+  "advanced_features_activated": false,
+  "new_cloud_resources_created": false,
+  "mumbai_quota_or_instance_eligibility_verified": false
+}
