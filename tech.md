@@ -1,5 +1,15 @@
 # SilverHill technical reference
 
+**Participant practice, 4 November:** one Windows participant completed VPN,
+challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
+session. Independent final verification found the exact frozen starter source
+and retained data marker. The TCP_NODELAY relay fix was deployed, but no latency
+improvement was measured. Cleanup had no errors, removed the VPN namespace and
+two temporary access rules, preserved ten originals and host filter/module state,
+and ended with console-verified EC2 **Stopped**. This used locally delivered
+participant files; final HTTPS check-in, concurrent friends and final game
+acceptance remain open. [Practice evidence](infra/evidence/participant-practice-20261104-summary.json).
+
 **Upgrade deferred, 3 November:** organizer wants to test the participant
 workflow with friends on 4 November 2026 IST before considering the Paid Plan /
 advanced-feature change. Keep the account and region unchanged until that test

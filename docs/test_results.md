@@ -1,5 +1,15 @@
 # Test results and limits
 
+**Participant practice, 4 November:** one Windows participant completed VPN,
+challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
+session. Independent final verification found the exact frozen starter source
+and retained data marker. The TCP_NODELAY relay fix was deployed, but no latency
+improvement was measured. Cleanup had no errors, removed the VPN namespace and
+two temporary access rules, preserved ten originals and host filter/module state,
+and ended with console-verified EC2 **Stopped**. This used locally delivered
+participant files; final HTTPS check-in, concurrent friends and final game
+acceptance remain open. [Practice evidence](../infra/evidence/participant-practice-20261104-summary.json).
+
 Updated 2 November 2026. [checked_test.md](../checked_test.md) is the detailed
 performed/planned checklist. An implemented feature is not automatically a pass.
 

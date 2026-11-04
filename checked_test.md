@@ -1,5 +1,15 @@
 # SilverHill test checklist
 
+**Participant practice, 4 November:** one Windows participant completed VPN,
+challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
+session. Independent final verification found the exact frozen starter source
+and retained data marker. The TCP_NODELAY relay fix was deployed, but no latency
+improvement was measured. Cleanup had no errors, removed the VPN namespace and
+two temporary access rules, preserved ten originals and host filter/module state,
+and ended with console-verified EC2 **Stopped**. This used locally delivered
+participant files; final HTTPS check-in, concurrent friends and final game
+acceptance remain open. [Practice evidence](infra/evidence/participant-practice-20261104-summary.json).
+
 **Upgrade deferred, 3 November:** organizer wants to test the participant
 workflow with friends on 4 November 2026 IST before considering the Paid Plan /
 advanced-feature change. Keep the account and region unchanged until that test
@@ -63,10 +73,10 @@ original SSH ingress is preserved. Local suite: **93 passing tests**.
 - [x] P03: Own team SSH status succeeds; wrong-team key and injected host command fail.
 - [x] P04: Participant confirms interactive UID 1000 shell and editable source in `/workspace`.
 - [x] P05: Participant confirms source edit and data marker survive service restart.
-- [ ] P06: Capture participant `reset-source` invocation and verify exact starter source plus retained data. Current final source differs; leave pending.
+- [x] P06: 4 November participant confirms source-reset command and checks; independent final hash matches frozen starter and data marker remains. The 3 November contradictory observation remains historical; raw participant terminal output was not captured.
 - [x] P07: Both sessions remove VPN namespaces, preserve originals and filter/module state, stop EC2 and remove temporary UDP ingress.
 - [ ] P08: Real-device reconnect/revocation, further operating systems, concurrent devices and venue connectivity.
-- [ ] P09: Measure interactive typing/output latency, network RTT/jitter/loss and server throttling. Local TCP_NODELAY correction passes one-byte TCP regression; live improvement unverified.
+- [ ] P09: Measure interactive typing/output latency, network RTT/jitter/loss and server throttling. TCP_NODELAY correction passes one-byte TCP regression and was deployed 4 November; live improvement remains unmeasured.
 
 **Participant test scope correction, 3 November:** the temporary two-team
 management session used an organiser SSH tunnel and was closed early when the

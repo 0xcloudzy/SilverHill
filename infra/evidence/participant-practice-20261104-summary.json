@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-04",
+  "scope": "One Windows participant, two temporary real-service containers in Sydney; participant files provided locally rather than through final HTTPS check-in",
+  "report_status": "passed",
+  "raw_report_sha256": "002a78ad14293f3630540ffbd4d02434fca4a116e873e36c5c13a1843c99e0bc",
+  "bundle_sha256": "004502a46b22b41e96dcc4f1bebe4661a1e3be6551e3c1374104e25d6146a5d2",
+  "participant_confirmed": [
+    "VPN health response",
+    "interactive challenge shell and source files",
+    "source edit and data marker survive restart",
+    "source reset removes edit and retains data",
+    "SSH exited and VPN deactivated"
+  ],
+  "independent_final_verification": {
+    "source_matches_frozen_starter": true,
+    "data_marker_preserved": true
+  },
+  "relay_tcp_nodelay_deployed": true,
+  "latency_improvement_measured": false,
+  "cleanup_errors": [],
+  "vpn_namespace_removed": true,
+  "original_ten_containers_preserved": true,
+  "host_filter_module_state_restored": true,
+  "ec2_stopped_console_verified": true,
+  "two_temporary_ingress_rules_removed": true,
+  "original_ssh_rule_preserved": true,
+  "independent_shutdown_minutes": 15,
+  "windows_key_setup": "Existing generated key worked for participant SSH; helper rerun reported unauthorized ACL change and is not a passing helper test",
+  "remaining": [
+    "Concurrent friend and venue rehearsal",
+    "Measured interactive latency",
+    "Final roster and HTTPS download deployment",
+    "Final engine scoring integration, resource pressure and fleet/recovery gates"
+  ],
+  "requested_usability_followup": "Participant requested a main challenge-selection entry point; currently service is selected explicitly in SSH command; menu not implemented"
+}
