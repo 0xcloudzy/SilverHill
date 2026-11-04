@@ -1,5 +1,17 @@
 # SilverHill test checklist
 
+### Participant workspace and complete-game reminders, 5 November
+
+Agreed direction and pending tests: [workspace plan](docs/PARTICIPANT_WORKSPACE_PLAN.md).
+
+- [ ] W01: Common team SSH workspace exposes all and only own challenge sources.
+- [ ] W02: Workspace remains available while all application services are stopped.
+- [ ] W03: Controlled start/stop/status/logs/restart/reset preserve broker boundaries and persistence.
+- [ ] W04: Freeze initial service state, shared setup period and scoring start; test round-boundary SLA behavior.
+- [ ] W05: Real engine flags -> opponent capture -> accepted submission -> visible leaderboard change -> valid defensive patch.
+- [ ] W06: Publish and verify a tie-break policy; manual startup does not guarantee different SLA scores.
+- [ ] W07: Rehearse at intended event capacity before D-Day; choose CPU/RAM from load and agreed budget.
+
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
 session. Independent final verification found the exact frozen starter source

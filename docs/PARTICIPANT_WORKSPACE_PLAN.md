@@ -1,0 +1,98 @@
+# Participant workspace and service lifecycle plan
+
+Recorded 5 November 2026. This is an agreed direction and an implementation
+checklist, not a deployed feature or final competition rules.
+
+## Team entry point
+
+The organizer wants participants to SSH into one common workspace for their
+team, browse all of that team's challenge sources, and choose which service to
+work on. The current tested interface opens a specific service container using
+an explicit SSH command; it does not yet provide this common workspace.
+
+Proposed layout:
+
+```text
+/workspace/challenges/
+  secretbin/
+  another-service/
+```
+
+Use a restricted team workspace environment, with only the assigned team's
+source mounts. Each challenge application continues to run in its own isolated
+container. Starting or stopping a challenge must not remove workspace access.
+Do not expose the host shell, Docker socket, host filesystem, other teams'
+volumes, checker material, solutions or infrastructure credentials.
+
+## Participant-controlled services
+
+Teams should be able to start their own challenge services, view status/logs,
+restart after editing, and reset source without deleting persistent application
+data. Start/stop and the common-workspace interface are not implemented yet.
+
+Illustrative commands, not currently available commands:
+
+```sh
+silverhill start secretbin
+silverhill stop secretbin
+silverhill status secretbin
+silverhill logs secretbin
+silverhill restart secretbin
+silverhill reset-source secretbin
+```
+
+These must use the trusted access broker. Derive the team from the authenticated
+account, validate only its assigned targets, retain resource/network/storage
+checks, and bound concurrent actions and operation frequency. A participant
+must not acquire host Docker privileges to manage a service.
+
+## Startup and scoring
+
+Accepted direction: support team-controlled startup. Proposed competition flow:
+services begin stopped; everyone receives a common unscored setup period, then
+all teams enter scored rounds at the same announced time. Ten minutes was
+suggested for setup; its exact length and the stopped initial state still need
+to be frozen in the published rules before deployment.
+
+Our current engine awards SLA from periodic checker outcomes. It does not
+automatically rank teams by the number of seconds taken to start a service.
+Two teams starting at different times can earn equal SLA if they pass the same
+scored checks. Check legitimate application behavior and retained flags, not
+just whether the process or health endpoint responds.
+
+Equal SLA is normal. Do not manufacture differences through random startup
+delays, unequal access times or organizer-host performance differences. Attack
+captures and defense should contribute to competition results. A tie-break
+policy remains undecided and must be published and tested separately; do not
+silently change the scoring formula or pretend manual startup prevents ties.
+
+## What a complete rehearsal means
+
+The organizer clarified that playing a challenge means the complete sequence:
+game-engine flag placement, participant attack on an opponent's application,
+accepted flag submission, visible leaderboard change, and a defensive patch
+that preserves legitimate checks while blocking the intended attack.
+
+The 4 November VPN/SSH/edit/restart/reset practice passed within its recorded
+scope. It did not certify that complete scored game. Keep the two claims
+separate in updates and test records.
+
+## Implementation and acceptance reminders
+
+- [ ] Build the common team workspace and document its actual SSH entry command.
+- [ ] Show all and only the assigned team's editable challenge files.
+- [ ] Keep the workspace usable when every application service is stopped.
+- [ ] Add controlled start/stop with existing broker identity and safety checks.
+- [ ] Verify shared source edits reach only the matching team's application.
+- [ ] Verify restart retains source/data; source reset restores the exact starter and retains data.
+- [ ] Reject wrong-team targets, host commands, Docker access and extra mounts.
+- [ ] Freeze initial service state, setup duration, first scored round and reset semantics.
+- [ ] Verify startup before/after a check boundary produces the documented SLA result.
+- [ ] Test stopped services, broken legitimate behavior and historical flag loss.
+- [ ] Complete the real challenge-to-engine-to-submission-to-leaderboard rehearsal.
+- [ ] Agree, publish and test the tie-break policy, including genuinely equal scores.
+- [ ] Measure workspace overhead and full challenge load before choosing event VM size.
+
+Bring this plan back into discussion when implementing participant access,
+preparing friend rehearsals or finalizing event rules. Do not mark items complete
+from source review, screenshots of a shell, or a previous service-only pilot.

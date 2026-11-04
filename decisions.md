@@ -1,5 +1,16 @@
 # SilverHill decision log
 
+**Participant workspace direction, 5 November:** provide one restricted common
+SSH workspace for each team's challenge sources, retaining isolated application
+containers and controlled service startup. Current service-specific SSH does not
+yet implement this. Proposed initially stopped services and a common unscored
+setup period (suggested ten minutes) need final rules confirmation. SLA uses
+periodic checks; manual startup does not prevent ties. Tie-break policy remains
+open. The requested complete rehearsal includes real engine flags, opponent
+capture, accepted submission, leaderboard update and a valid defensive patch.
+Bring these details up during implementation and rehearsal planning. See the
+[workspace plan](docs/PARTICIPANT_WORKSPACE_PLAN.md).
+
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
 session. Independent final verification found the exact frozen starter source

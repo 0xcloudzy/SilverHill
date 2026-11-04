@@ -1,5 +1,14 @@
 # SilverHill technical reference
 
+**Participant workspace implementation pending, 5 November:** common team SSH
+workspace with only that team's editable challenge sources; application services
+remain separate containers. Workspace access must survive application stops.
+Add broker-mediated start/stop while retaining target identity, storage/network
+validation, resource limits and locks. Proposed startup grace and tie-break
+rules remain unfinalized. Existing access practice does not certify the complete
+scored challenge flow. See the [workspace plan](docs/PARTICIPANT_WORKSPACE_PLAN.md)
+for design, safety boundaries and acceptance checks.
+
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
 session. Independent final verification found the exact frozen starter source
