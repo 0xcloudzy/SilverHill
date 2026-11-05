@@ -12,6 +12,9 @@ isolation tests do not mark these event acceptance gates passed.
 - [ ] I04: Rehearse revocation, campus-device blocking, monitoring and targeted event isolation.
 - [ ] I05: Cloud owner and IT agree budget, provider scope, billing and incident responsibilities.
 - [ ] I06: Verify final load, recovery and existing-workload protection; obtain release approval.
+- [ ] I07: Institute reviews individual acknowledgement, registration/device mapping and privacy/retention process before issuing event credentials.
+- [ ] I08: Decide whether personal SSH credentials are required for individual attribution; verify evidence correlation rather than rely solely on shared keys or public IPs.
+
 
 ### Participant workspace and complete-game reminders, 5 November
 

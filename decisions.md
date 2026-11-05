@@ -1,5 +1,14 @@
 # SilverHill decision log
 
+**Participant accountability report, 5 November:** a two-page IT report was
+prepared locally, including a proposed individual acknowledgement linked to
+existing registration and assigned VPN identities. It has not been sent or
+approved. A shared team SSH key does not establish individual attribution;
+personal credentials remain an option if that level of evidence is required.
+Any indemnity, cost-recovery or liability allocation requires authorized
+institutional review; no automatic transfer of college liability is claimed.
+No new collection workflow, logging deployment or credentials were created.
+
 **IT network risk review, 5 November:** IT raised denial-of-service and billing
 responsibility concerns. Earlier isolation/resource pilots are not complete
 flood protection or final Azure acceptance. Per-team traffic limits and campus
