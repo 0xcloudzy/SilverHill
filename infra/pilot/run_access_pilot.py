@@ -1,8 +1,9 @@
 #!/usr/bin/python3
 """Organizer-run, disposable three-team access pilot. Linux/root only; never run on a laptop.
 
-Installs the official runsc Debian package if missing. Leaves that package/repository
-installed; removes only this run's accounts, keys, listener, containers and RAM storage.
+Historical amd64 fixture, not an ARM migration installer. Runtime installation or
+Docker reconfiguration requires a separate explicit --allow-runtime-changes flag.
+Removes only this run's accounts, keys, listener, containers and RAM storage.
 Requires an independently scheduled host shutdown BEFORE execution.
 """
 import json
@@ -153,7 +154,8 @@ def must_refuse(report, request, result, reason):
         raise RuntimeError(f'Expected explicit refusal for {request}; see operation_errors')
 
 
-def main(reset_only=False, validate_reset=False, disk_access=False, fault_access=False, fault_tail=False, edge_only=False):
+def main(reset_only=False, validate_reset=False, disk_access=False, fault_access=False, fault_tail=False, edge_only=False,
+         allow_runtime_changes=False):
     global STATE, DISK_ROOT
     if fault_tail:fault_access=True
     if fault_access:
@@ -172,6 +174,8 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
         STATE = RESET_STATE
     if sys.platform != 'linux' or os.geteuid() != 0:
         raise RuntimeError('Run only as root on the existing Ubuntu development server')
+    if run(['dpkg', '--print-architecture']).stdout.strip() != 'amd64':
+        raise RuntimeError('Historical amd64 pilot only; use the reviewed ARM migration workflow instead')
     import grp
     import pwd
     if not Path('/run/systemd/shutdown/scheduled').exists():
@@ -277,6 +281,8 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
         else:
             print('Installing/checking gVisor; existing Docker services may briefly restart.', flush=True)
         if not shutil.which('runsc'):
+            if not allow_runtime_changes:
+                raise RuntimeError('Runtime missing; no installation allowed without --allow-runtime-changes and host approval')
             for dependency in ['curl', 'gpg', 'apt-get']:
                 if not shutil.which(dependency):
                     raise RuntimeError(f'Missing installer prerequisite: {dependency}')
@@ -302,6 +308,8 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
         report['runsc_version'] = run(['runsc', '--version']).stdout.strip()
         runtimes = json.loads(run(DOCKER+['info', '--format', '{{json .Runtimes}}']).stdout)
         if 'runsc' not in runtimes:
+            if not allow_runtime_changes:
+                raise RuntimeError('Runtime unregistered; refusing Docker changes without --allow-runtime-changes and host approval')
             daemon = Path('/etc/docker/daemon.json')
             if daemon.exists():
                 shutil.copyfile(daemon, STATE/'daemon.before.json')
@@ -571,6 +579,8 @@ def main(reset_only=False, validate_reset=False, disk_access=False, fault_access
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--allow-runtime-changes', action='store_true',
+                        help='Historical amd64 host only: separately approve package/config changes and Docker restart')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--reset-diagnostic', action='store_true',
                         help='Fresh bounded reset diagnostic; require existing runsc and do not restart Docker')
@@ -590,7 +600,8 @@ if __name__ == '__main__':
     signal.signal(signal.SIGINT, interrupted)
     try:
         raise SystemExit(main(reset_only=args.reset_diagnostic,validate_reset=args.reset_validation,disk_access=args.disk_access,
-                              fault_access=args.fault_access,fault_tail=args.fault_tail,edge_only=args.edge_access))
+                              fault_access=args.fault_access,fault_tail=args.fault_tail,edge_only=args.edge_access,
+                              allow_runtime_changes=args.allow_runtime_changes))
     except Exception as error:
         print(f'Pilot refused: {error}', file=sys.stderr)
         raise SystemExit(1)

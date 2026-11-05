@@ -13,6 +13,11 @@ The corrected reset helper passed all six resets across three teams and two
 cycles. Three-team bounded disk, storage-aware SSH and controlled host reboot
 have passed; final isolation, real-service storage/recovery and scale remain open.
 
+Local AWS-to-Azure preparation now supports explicit amd64/arm64 image locks,
+native-platform startup refusal, read-only host checks and private stdlib-service
+builds. An ARM service image was built locally; native ARM/gVisor and final Azure
+deployment are not validated. See [portability and access gates](docs/CLOUD_PORTABILITY.md).
+
 ## Components
 
 - Docker Compose diagnostics using pinned, already-loaded images and private backends.
@@ -36,7 +41,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 99 passing tests | Files, mocked Docker/key generation, storage, access, reset and network guards |
+| Local automated suite | 116 passing tests | Offline files/mocks, storage/access/network guards, platform/build-input refusals and service-control boundaries |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

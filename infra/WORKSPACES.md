@@ -55,6 +55,8 @@ Intended participant commands, after enrollment and installation:
 ssh -t silverhill-team070@ACCESS_HOST shell notes
 ssh silverhill-team070@ACCESS_HOST logs notes
 ssh silverhill-team070@ACCESS_HOST status notes
+ssh silverhill-team070@ACCESS_HOST start notes
+ssh silverhill-team070@ACCESS_HOST stop notes
 ssh silverhill-team070@ACCESS_HOST restart notes
 ssh silverhill-team070@ACCESS_HOST reset-source notes
 ```
@@ -66,6 +68,16 @@ ssh silverhill-team070@ACCESS_HOST reset-source notes
 Generated policies start with `participant_access_enabled: false`. Do not enable them or distribute keys until the pilot and remaining isolation/storage/network gates pass. Files in `templates/sshd-team-access.conf` and `sudoers-team-access` are review templates, not installed configuration. The production paths `/opt/silverhill` and `/etc/ssh/silverhill` must be root-owned/non-writable by teams. Validate effective SSH configuration and sudoers before use. Individual members can have separate public keys authorized to their team account; the keys and accounts have not been created or enrolled here.
 
 ## Completed private pilot and remaining gates
+
+Start/stop were added on 5 November with offline boundary coverage. New policies
+set `service_control_enabled: false`; historical policies without that flag also
+refuse them. Enable only after an approved live validation. These operations use
+the same exact-team target, container restrictions, storage/network verification,
+host lock and 15-second cooldown. They do not create containers, pull images or
+mount new storage. Resetting an already-stopped service leaves it stopped.
+The shared all-services workspace and its in-shell command wrapper are still
+pending; the above remains the explicit service-specific SSH interface.
+See [platform migration preparation](../docs/CLOUD_PORTABILITY.md) before ARM use.
 
 The [corrected reset validation](pilot/RESET_VALIDATION.md) passed 13 checkpoints
 and all six resets on 2 November: three authenticated teams, two cycles, real

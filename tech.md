@@ -11,8 +11,9 @@ See the [risk matrix and Tor explanation](docs/IT_NETWORK_RISK_ASSESSMENT.md).
 **Participant workspace implementation pending, 5 November:** common team SSH
 workspace with only that team's editable challenge sources; application services
 remain separate containers. Workspace access must survive application stops.
-Add broker-mediated start/stop while retaining target identity, storage/network
-validation, resource limits and locks. Proposed startup grace and tie-break
+Broker-mediated start/stop now have disabled-by-default offline implementation;
+live validation is pending. Retain target identity, storage/network validation,
+resource limits and locks. Proposed startup grace and tie-break
 rules remain unfinalized. Existing access practice does not certify the complete
 scored challenge flow. See the [workspace plan](docs/PARTICIPANT_WORKSPACE_PLAN.md)
 for design, safety boundaries and acceptance checks.
@@ -677,3 +678,30 @@ Validation: `python -B -m unittest discover -s infra/tests -v` passed 13 tests. 
 - [AWS Sydney Linux compute feed](https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/Asia%20Pacific%20(Sydney)/Linux/index.json) supported the dated compute estimate; prices must be refreshed before a materially different deployment.
 
 Public-source links are references, not evidence that the current account has a particular quota, credit balance or payment status.
+## Local platform preparation, 5 November 2026
+
+116 offline tests pass. `platform_images.py` freezes explicit native image roles;
+`generate.py` and `workspaces.py` consume locks and refuse automatic pulls.
+Storage-first startup checks native host/image identities before mutations.
+`host_preflight.py` is read-only and does not contact cloud APIs. The old pilot
+cannot install/register gVisor or restart Docker without an explicit opt-in.
+
+`build_python_service.py` builds stdlib services from a bounded private release
+context and a pinned architecture-specific official Python base. Separate amd64
+and arm64 service images were built locally. The rebuilt amd64 image passed all
+six two-copy checker/patch/persistence/container checkpoints; the original image
+also passed six after Docker recovery. Both cleanup lists were empty and existing
+running containers were preserved. ARM has not been executed; its build requires
+no target execution and does not count as native gVisor evidence. ARM FAUST/control
+stack artifacts and end-to-end scored integration remain unvalidated.
+
+The broker now implements feature-gated start/stop with existing identity, guard,
+storage and lock checks. Source reset remembers whether the service was running.
+No deployed policy was changed. Common workspace remains unimplemented.
+
+Windows Docker failed on two inaccessible stale runtime sockets. Preserving the
+exact runtime directories under timestamped sibling names allowed Desktop to
+recreate them and start Engine 29.1.2. No factory reset, disk deletion or pruning.
+See [local recovery](docs/LOCAL_DOCKER_RECOVERY.md),
+[portability guide](docs/CLOUD_PORTABILITY.md) and
+[evidence](infra/evidence/platform-preparation-20261105.json).

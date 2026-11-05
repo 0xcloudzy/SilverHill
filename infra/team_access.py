@@ -12,7 +12,7 @@ from pathlib import Path
 
 POLICY = Path('/opt/silverhill/access-policy.json')
 DOCKER = ['/usr/bin/docker','--host','unix:///var/run/docker.sock','--config','/etc/silverhill/docker-client']
-ACTIONS = {'shell', 'status', 'logs', 'restart', 'reset-source'}
+ACTIONS = {'shell', 'status', 'logs', 'start', 'stop', 'restart', 'reset-source'}
 
 
 def trusted(path, directory=False):
@@ -106,6 +106,8 @@ def execute(policy, selected, team, service, action):
         raise ValueError('Participant access is disabled pending organizer validation')
     if action not in ACTIONS:
         raise ValueError('Unsupported team operation')
+    if action in {'start', 'stop'} and policy.get('service_control_enabled') is not True:
+        raise ValueError('Participant start/stop is disabled pending organizer validation')
     if policy.get('network_guard_required') is True:
         load_network_guard(Path(policy['network_state'])).verify(policy)
     if policy.get('storage_required') is True:
@@ -134,7 +136,11 @@ def execute(policy, selected, team, service, action):
             descriptor = os.open(lockdir/f'{team}-{service}.lock', os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
             lock = os.fdopen(descriptor,'r+')
             try:
-                mutate(policy, selected, name, action, lock, fcntl)
+                # Another serialized operation may have finished since the first
+                # inspection. Preserve the actual state at the mutation boundary.
+                info = json.loads(subprocess.check_output(DOCKER+['inspect',name], timeout=10))[0]
+                validate_container(info, selected, policy, team, service)
+                mutate(policy, selected, name, action, lock, fcntl, was_running=info['State']['Running'])
             finally:
                 lock.close()
 
@@ -169,17 +175,22 @@ def remove_reset_helper(policy, selected, name):
         raise ValueError('Reset helper still present; refusing application restart')
 
 
-def mutate(policy, selected, name, action, lock, fcntl):
+def mutate(policy, selected, name, action, lock, fcntl, was_running=True):
+    if action not in {'start', 'stop', 'restart', 'reset-source'}:
+        raise ValueError('Unsupported mutating operation')
+    if action in {'start', 'stop'} and policy.get('service_control_enabled') is not True:
+        raise ValueError('Participant start/stop is disabled pending organizer validation')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     raw = lock.read()
     if raw and time.time()-float(raw)<15:
-        raise ValueError('Please wait 15 seconds between restart/reset operations')
+        raise ValueError('Please wait 15 seconds between service-control operations')
     lock.seek(0); lock.truncate(); lock.write(str(time.time())); lock.flush()
     # Also recovers helpers left by a killed broker. Never start the app while a
     # previous source writer might still be running, including after SIGKILL.
     remove_reset_helper(policy, selected, name)
-    if action == 'restart':
-        subprocess.run(DOCKER+['restart','--time','5',name],check=True,timeout=30)
+    if action in {'start', 'stop', 'restart'}:
+        arguments = [action] + (['--timeout', '5'] if action != 'start' else []) + [name]
+        subprocess.run(DOCKER+arguments,check=True,timeout=30)
     else:
         release = Path(selected['release'])
         trusted(release,directory=True)
@@ -202,11 +213,12 @@ def mutate(policy, selected, name, action, lock, fcntl):
                 policy['reset_image'],'python','-I','-B','/reset_source.py'],
                 check=True,stdout=subprocess.DEVNULL,timeout=15)
         try:
-            subprocess.run(DOCKER+['stop','--time','5',name],check=True,timeout=30)
+            subprocess.run(DOCKER+['stop','--timeout','5',name],check=True,timeout=30)
             subprocess.run(DOCKER+['start','--attach',reset_helper_name(name)],check=True,timeout=60)
         finally:
             remove_reset_helper(policy, selected, name)
-            subprocess.run(DOCKER+['start',name],check=True,timeout=30)
+            if was_running:
+                subprocess.run(DOCKER+['start',name],check=True,timeout=30)
 
 
 def interrupted(signum, frame):
@@ -226,7 +238,7 @@ def main():
     account = pwd.getpwuid(uid)
     team = caller_team(uid, account.pw_name)
     if len(sys.argv)!=3 or sys.argv[1] not in ACTIONS:
-        raise ValueError('Use: shell|status|logs|restart|reset-source SERVICE')
+        raise ValueError('Use: shell|status|logs|start|stop|restart|reset-source SERVICE')
     policy = json.loads(POLICY.read_text())
     signal.signal(signal.SIGTERM, interrupted)
     execute(policy,target(policy,team,sys.argv[2]),team,sys.argv[2],sys.argv[1])

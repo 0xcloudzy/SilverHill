@@ -214,3 +214,13 @@ Both cleanup reports are empty, namespaces removed, original ten containers and
 filter/module state preserved. EC2 Stopped and temporary ingress removal were
 independently verified. No new server or billing change. The local suite has 93
 passes. See [sanitized reports and limits](../infra/evidence/participant-vpn-20261103-summary.json).
+## Local portability and Docker recovery, 5 November
+
+116 offline infrastructure tests pass on Windows and Ubuntu WSL; ARM engine Compose
+syntax validates without deployment. Both the original and newly rebuilt amd64
+private service image passed six local runc checkpoints with actual checker
+history, reference patch, separate data and source reseed; no cleanup errors and
+existing running containers preserved. A separate ARM64 service image was built
+but not executed. Native ARM/gVisor, the ARM control-stack artifact build, common
+workspace and complete scored game remain open. See
+[sanitized evidence](../infra/evidence/platform-preparation-20261105.json).

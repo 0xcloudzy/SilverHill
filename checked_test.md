@@ -1,5 +1,30 @@
 # SilverHill test checklist
 
+### Local portability preparation, 5 November
+
+Scope: [migration guide](docs/CLOUD_PORTABILITY.md),
+[sanitized evidence](infra/evidence/platform-preparation-20261105.json).
+No cloud access or new cloud spend in this phase.
+
+- [x] P01: Explicit native amd64/arm64 locks reject mixed/foreign architectures and mutable image IDs.
+- [x] P02: Generators select the frozen platform/images, retain isolation and disable participant access.
+- [x] P03: Offline startup tests reject platform/image changes before storage/network mutations.
+- [x] P04: Read-only preflight flags missing runtime/tools, disk reserve, path conflicts and existing workloads.
+- [x] P05: Private builder limits the build context and excludes caches/author material; rejects linked/obvious-secret inputs.
+- [x] P06: Build a separate ARM64 service image without target execution; preserve old release and hashes.
+- [x] P07: Rebuilt amd64 image passes six local container/checker/patch/history/persistence checks; cleanup empty.
+- [x] P08: Broker start/stop implementation passes offline command/feature-flag/identity/rate-limit tests; disabled pending live verification.
+- [x] P09: Offline reset of a stopped service preserves its stopped state and never mounts application data in the helper.
+- [x] P10: Restore local Docker startup without factory reset or deleting images/volumes; bounded execution succeeds.
+- [ ] P11: Build/freeze native ARM control-stack artifacts and verify a complete target-host platform lock.
+- [ ] P12: Native ARM/gVisor, SSH and start/stop/reset acceptance after explicit Azure permission.
+- [ ] P13: Diagnose pressure failure, then verify final limits and existing-workload preservation.
+- [ ] P14: Complete real engine-issued flag, opponent capture, accepted submission, scoreboard and defensive-patch rehearsal.
+
+Full offline suite: **116 passed on Windows and Ubuntu WSL**. ARM engine Compose
+syntax also validates without starting containers. Local runc trials establish protocol/container
+behavior; they do not establish native ARM/gVisor, final routing or event capacity.
+
 ### IT network and denial-of-service acceptance, 5 November
 
 Current evidence, remaining controls and residual risk are recorded in the

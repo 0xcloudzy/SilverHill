@@ -513,3 +513,18 @@ The generated deployment now has a private participant proxy at `10.78.0.20:8080
 - 1 November: defense discussion established Practice Store's protocol limitation; proposed a real authenticated service with an ownership flaw.
 - 1 November: decisions.md and tech.md established as living project records.
 - 1–2 November: retrieved the latest research-chat instructions; created the author handover and continued infrastructure independently on AWS. Added isolated deployment/recovery tooling, WireGuard peer generation/policy tests, real FAUST VPN identity tests and a synthetic late-game scoring benchmark. Preserved the first failed 50-team run and corrected its checker memory allowance in a fresh run.
+## 5 November — local AWS-to-Azure compatibility and access boundary
+
+The organizer corrected the migration direction to AWS -> Azure and requires
+permission before any further Azure access. Continue local preparation; do not
+reuse the earlier blanket AWS-session delegation for Azure. Preserve the alumnus's
+existing workloads and obtain separate approval before any service/network/paid
+change. No Azure or AWS account access occurred during this preparation.
+
+Support explicit amd64/arm64 image locks and same-platform generation/startup.
+Do not erase architecture checks or substitute emulation for native acceptance.
+Keep historical image IDs and failed reports; make separate artifacts for rebuilt
+services. Implement participant start/stop behind the trusted broker, disabled
+until approved validation. Resetting stopped services must leave them stopped.
+Common workspace, scored game, native ARM runtime and final capacity are still
+open. See [portability guide](docs/CLOUD_PORTABILITY.md).

@@ -28,9 +28,13 @@ volumes, checker material, solutions or infrastructure credentials.
 
 Teams should be able to start their own challenge services, view status/logs,
 restart after editing, and reset source without deleting persistent application
-data. Start/stop and the common-workspace interface are not implemented yet.
+data. Start/stop are implemented behind the broker with a disabled-by-default
+feature flag and offline boundary tests. Live SSH/gVisor validation is pending.
+The common-workspace interface is not implemented yet.
 
-Illustrative commands, not currently available commands:
+Intended in-workspace commands; this common-shell wrapper is not available yet.
+The broker now accepts exact two-word SSH `start SERVICE` and `stop SERVICE`
+requests only when the organizer separately enables and validates the feature:
 
 ```sh
 silverhill start secretbin

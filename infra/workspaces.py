@@ -11,6 +11,7 @@ from roster import load
 from generate import APP
 from storage import make_plan
 from startup import unit_text
+from platform_images import validate as validate_platform_lock, load as load_platform_lock
 
 SLUG = re.compile(r'[a-z][a-z0-9-]{0,29}')
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
@@ -45,15 +46,18 @@ def service_specs(path):
     return services
 
 
-def prepare(roster, specifications, out, host, first, last):
+def prepare(roster, specifications, out, host, first, last, platform_lock=None):
     counts = load(roster)
     specifications = service_specs(specifications)
+    lock = validate_platform_lock(platform_lock) if platform_lock is not None else None
     if not re.fullmatch(r'[a-z][a-z0-9-]{0,20}', host):
         raise ValueError('Use a simple organizer-assigned host label')
     if not 1 <= first <= last <= len(counts):
         raise ValueError('Invalid team range for this host')
     network = f'silverhill-{host}-game'
-    policy = {'participant_access_enabled': False, 'network': network, 'reset_image': APP,
+    policy = {'participant_access_enabled': False, 'service_control_enabled': False, 'network': network,
+              'architecture': lock['architecture'] if lock else 'amd64',
+              'reset_image': lock['images']['reset'] if lock else APP,
               'network_guard_required': True, 'network_state': '/opt/silverhill/network-state.json',
               'storage_required': True, 'storage_state': f'/var/lib/silverhill-storage/{host}/state.json',
               'teams': {}}
@@ -68,6 +72,7 @@ def prepare(roster, specifications, out, host, first, last):
             volumes[source] = {'name': source, 'external': True}
             volumes[data] = {'name': data, 'external': True}
             definitions[name] = dict(image=spec['image'], pull_policy='never', container_name=name, runtime='runsc',
+                platform='linux/'+policy['architecture'],
                 user='1000:1000', init=True, read_only=True, cap_drop=['ALL'],
                 security_opt=['no-new-privileges:true'], working_dir='/workspace',
                 dns=['127.0.0.1'],
@@ -87,6 +92,8 @@ def prepare(roster, specifications, out, host, first, last):
                 game_address=f'10.78.{team}.{index+2}', port=spec['port'])
         policy['teams'][str(team)] = team_services
     out.mkdir(parents=True, mode=0o700, exist_ok=False)
+    if lock:
+        (out/'platform-lock.json').write_text(json.dumps(lock, indent=2)+'\n', encoding='utf-8')
     (out/'compose.yaml').write_text(json.dumps(dict(name=f'silverhill-workspaces-{host}',
         services=definitions, volumes=volumes,
         networks={'game': {'external': True, 'name': network}}), indent=2)+'\n')
@@ -101,7 +108,8 @@ def prepare(roster, specifications, out, host, first, last):
     from pathlib import PurePosixPath
     (out/'silverhill-workspaces.service').write_text(unit_text(
         PurePosixPath('/opt/silverhill/startup.py'), PurePosixPath('/opt/silverhill'), host))
-    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py','network_guard.py']:
+    for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py','network_guard.py',
+                 'platform_images.py']:
         shutil.copyfile(Path(__file__).parent/name, out/name)
     print(json.dumps({'prepared':str(out), 'service_containers':len(definitions), 'started':False}))
 
@@ -114,5 +122,7 @@ if __name__ == '__main__':
     parser.add_argument('--host', required=True)
     parser.add_argument('--first-team', type=int, required=True)
     parser.add_argument('--last-team', type=int, required=True)
+    parser.add_argument('--platform-lock', type=Path)
     args = parser.parse_args()
-    prepare(args.roster, args.services, args.out.resolve(), args.host, args.first_team, args.last_team)
+    prepare(args.roster, args.services, args.out.resolve(), args.host, args.first_team, args.last_team,
+            load_platform_lock(args.platform_lock) if args.platform_lock else None)

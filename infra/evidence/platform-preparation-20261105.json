@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-05",
+  "status": "local-preparation-passed-native-arm-acceptance-open",
+  "cloud_access_during_preparation": false,
+  "cloud_resources_created_or_modified": false,
+  "offline_infrastructure_tests_passed": 116,
+  "offline_platforms_tested": ["Windows Python 3.13", "Ubuntu WSL Python 3.12"],
+  "arm_engine_compose_syntax_validated_without_starting_containers": true,
+  "local_docker_engine": {"version": "29.1.2", "os": "linux", "architecture": "amd64", "bounded_execution_passed": true},
+  "private_service_builds": {"amd64": "built-and-local-runc-tested", "arm64": "built-not-executed"},
+  "local_container_acceptance": {
+    "original_amd64_image_checkpoints": 6,
+    "rebuilt_amd64_image_checkpoints": 6,
+    "both_statuses": "passed",
+    "both_cleanup_error_counts": 0,
+    "existing_running_containers_preserved": true,
+    "scope": "two copies, actual checker history, reference patch and source/data retention; no game engine or native gVisor acceptance"
+  },
+  "implemented_offline": ["explicit amd64/arm64 image locks", "platform-specific generation and guarded startup", "read-only host preflight", "private stdlib service builder", "disabled-by-default broker start/stop", "stopped-state-preserving source reset"],
+  "remaining": ["native ARM runtime and gVisor measurements", "ARM FAUST/control-stack artifact build and runtime acceptance", "pressure-failure diagnosis", "common team workspace", "real scored challenge integration", "final network/rate controls", "venue and full-scale recovery rehearsal"],
+  "private_inputs_excluded": ["challenge source", "solution", "reference patch", "credentials", "raw runtime reports"]
+}

@@ -1,5 +1,18 @@
 # SilverHill readiness and remaining inputs
 
+**Local migration preparation, 5 November:** AWS to ARM64 Azure is the selected
+direction. Further Azure access requires explicit permission, including read-only
+inspection; older routine-session delegation does not authorize it. No cloud
+account was accessed during this preparation. Platform locks, generators, native
+startup refusal, read-only preflight and the private stdlib builder are implemented.
+116 offline tests and two six-check local amd64 container trials pass. The ARM
+service image is built only; native ARM/gVisor, the ARM control-stack artifacts,
+common workspace and complete scored game remain open. Participant start/stop is
+implemented locally but disabled by default and not live-validated. Do not apply
+an AWS shutdown timer or restart Docker on the shared Azure host without approval.
+See [migration guide](../docs/CLOUD_PORTABILITY.md) and
+[sanitized local evidence](evidence/platform-preparation-20261105.json).
+
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
 session. Independent final verification found the exact frozen starter source

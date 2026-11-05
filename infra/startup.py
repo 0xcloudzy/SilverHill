@@ -4,6 +4,7 @@ import argparse
 import importlib.util
 import json
 import os
+import platform
 import re
 import stat
 import subprocess
@@ -51,9 +52,12 @@ def validate_project(policy, compose, plan, storage, broker):
             raise ValueError('Implicit or changed volume definition')
     allowed = {'image','pull_policy','container_name','runtime','user','init','read_only','cap_drop',
                'security_opt','working_dir','command','restart','mem_limit','cpus','pids_limit',
-               'volumes','tmpfs','environment','labels','networks','logging','dns'}
+               'volumes','tmpfs','environment','labels','networks','logging','dns','platform'}
     for name, (team, service, selected) in expected.items():
         spec = compose['services'][name]
+        if 'architecture' in policy and (policy['architecture'] not in ('amd64', 'arm64') \
+                or spec.get('platform') != 'linux/'+policy['architecture']):
+            raise ValueError('Compose/policy native platform differs')
         if not set(spec) <= allowed or spec.get('container_name') != name or spec.get('image') != selected['image'] \
                 or spec.get('runtime') != 'runsc' or spec.get('user') != '1000:1000' \
                 or spec.get('restart') != 'no' or spec.get('read_only') is not True \
@@ -99,6 +103,8 @@ class Project:
         return result
 
     def start(self):
+        if self.policy.get('architecture'):
+            self.verify_platform()
         existing = self.inspect()
         running = [info for info in existing.values() if info['State']['Running']]
         guard=None;network_preparation=None
@@ -133,6 +139,33 @@ class Project:
                 'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()}
         if guard:result.update(network_guard_verified=True,network_preparation=network_preparation)
         return result
+
+    def verify_platform(self):
+        """Check local images natively before storage, network or container mutation."""
+        helper = Path(__file__).resolve().with_name('platform_images.py'); trusted(helper)
+        spec = importlib.util.spec_from_file_location('silverhill_startup_platform', helper)
+        pins = importlib.util.module_from_spec(spec); spec.loader.exec_module(pins)
+        arch = self.policy['architecture']
+        if pins.architecture(platform.machine()) != arch:
+            raise ValueError('Host architecture differs from the prepared project')
+        lock_path = self.path/'platform-lock.json'
+        if lock_path.exists():
+            trusted(lock_path)
+            lock = pins.load(lock_path)
+            if lock['architecture'] != arch or lock['images']['reset'] != self.policy['reset_image']:
+                raise ValueError('Installed platform lock differs from policy')
+        elif arch != 'amd64':
+            raise ValueError('ARM deployment requires an explicit frozen platform lock')
+        expected = {(self.policy['reset_image'], 'reset')}
+        expected.update((row['image'], 'service') for services in self.policy['teams'].values() for row in services.values())
+        for identity, role in sorted(expected):
+            info = json.loads(self.storage.command(self.storage.DOCKER+['image','inspect',identity]).stdout)[0]
+            user = info.get('Config', {}).get('User', '')
+            if info.get('Id') != identity or info.get('Os') != 'linux' or info.get('Architecture') != arch \
+                    or info.get('Config', {}).get('Volumes') \
+                    or (role == 'service' and user != '1000:1000') \
+                    or (role == 'reset' and user not in ('', '0', '0:0', 'root')):
+                raise ValueError('Loaded project image identity/platform/user/volumes differs')
 
     def stop(self):
         existing = self.inspect()
