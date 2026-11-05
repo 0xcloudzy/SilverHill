@@ -1,5 +1,14 @@
 # SilverHill decision log
 
+**IT network risk review, 5 November:** IT raised denial-of-service and billing
+responsibility concerns. Earlier isolation/resource pilots are not complete
+flood protection or final Azure acceptance. Per-team traffic limits and campus
+controls remain pending. Tor was suggested for discussion; it has not been
+selected or deployed and does not establish DoS immunity or remove liability.
+Agree campus restrictions, provider activity scope, billing ownership and
+incident authority before event release. See the
+[IT risk assessment](docs/IT_NETWORK_RISK_ASSESSMENT.md).
+
 **Participant workspace direction, 5 November:** provide one restricted common
 SSH workspace for each team's challenge sources, retaining isolated application
 containers and controlled service startup. Current service-specific SSH does not

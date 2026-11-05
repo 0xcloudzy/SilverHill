@@ -1,5 +1,13 @@
 # SilverHill technical reference
 
+**IT risk assessment, 5 November:** distinguish destination allowlists and
+container resource limits from network rate control. Final Azure migration,
+per-device/team and aggregate traffic limits, campus-path enforcement, incident
+response and provider/billing review remain acceptance gates. Tor carries TCP
+and is not a drop-in transport for UDP WireGuard; Browser installation does not
+route other applications. No Tor deployment or paid DDoS plan was authorized.
+See the [risk matrix and Tor explanation](docs/IT_NETWORK_RISK_ASSESSMENT.md).
+
 **Participant workspace implementation pending, 5 November:** common team SSH
 workspace with only that team's editable challenge sources; application services
 remain separate containers. Workspace access must survive application stops.

@@ -1,5 +1,18 @@
 # SilverHill test checklist
 
+### IT network and denial-of-service acceptance, 5 November
+
+Current evidence, remaining controls and residual risk are recorded in the
+[IT risk assessment](docs/IT_NETWORK_RISK_ASSESSMENT.md). Historical network
+isolation tests do not mark these event acceptance gates passed.
+
+- [ ] I01: IT approves final campus isolation, endpoint restrictions and IPv4/IPv6 handling.
+- [ ] I02: Configure and non-disruptively verify per-device/team and aggregate network limits.
+- [ ] I03: Re-verify final Azure workspace/container egress and management/metadata denial.
+- [ ] I04: Rehearse revocation, campus-device blocking, monitoring and targeted event isolation.
+- [ ] I05: Cloud owner and IT agree budget, provider scope, billing and incident responsibilities.
+- [ ] I06: Verify final load, recovery and existing-workload protection; obtain release approval.
+
 ### Participant workspace and complete-game reminders, 5 November
 
 Agreed direction and pending tests: [workspace plan](docs/PARTICIPANT_WORKSPACE_PLAN.md).
