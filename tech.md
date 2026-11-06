@@ -746,3 +746,15 @@ recreate them and start Engine 29.1.2. No factory reset, disk deletion or prunin
 See [local recovery](docs/LOCAL_DOCKER_RECOVERY.md),
 [portability guide](docs/CLOUD_PORTABILITY.md) and
 [evidence](infra/evidence/platform-preparation-20261105.json).
+
+## 6 November — user-run Azure host preflight
+
+The organizer supplied fresh SSH output: aarch64, two CPUs, 7.7 GiB RAM,
+6.9 GiB available RAM and 9.6 GiB free on the 29-GiB root filesystem. Docker
+server 27.5.1 responds to client 29.1.3 using negotiated API 1.47. Only runc
+runtimes are registered; runsc and wg were not found by the command-path checks.
+Five old containers remain active in that output: the RSA challenge, Nginx,
+CTFd, Redis and MariaDB. Stopping these is explicitly authorized; no stop result
+has yet been supplied. Preserve containers, images, volumes and existing files.
+The current small machine is a pilot target, not verified event capacity.
+No direct Azure access or host modification was performed by the local tooling.

@@ -1,5 +1,15 @@
 # SilverHill test checklist
 
+### User-run Azure preflight, 6 November
+
+Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
+
+- [x] A01: ARM64, two CPUs, 7.7 GiB RAM and 9.6 GiB free root storage observed.
+- [x] A02: Docker daemon responds (server 27.5.1; client 29.1.3 negotiates API 1.47).
+- [x] A03: Identified five active old containers: challenge, Nginx, CTFd, Redis and MariaDB.
+- [x] A04: No registered runsc runtime; runsc/wg not found in the supplied command-path check.
+- [ ] A05: Organizer stops the five named old containers and supplies final status; retain images/data.
+
 ### Common workspace and local game wiring, 6 November
 
 [Implementation](docs/COMMON_WORKSPACE.md) and
