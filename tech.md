@@ -796,3 +796,19 @@ container inventory comparison. Bash syntax validation passed locally; native
 execution is pending. Logs go under ~/silverhill/reports. See sanitized evidence
 infra/evidence/azure-arm-prerequisites-20261106.json. No direct cloud access was
 performed by the local tooling.
+
+## 6 November — native ARM64 gVisor basics passed
+
+Organizer-supplied native smoke output reports Runtime=runsc, Network=none,
+User=1000:1000, aarch64 execution, read-only root refusal and no Docker socket.
+The unique temporary fixture was removed, and the original container-ID inventory
+was preserved with all old containers stopped. Output is retained under the
+organizer home at silverhill/reports/native-arm-smoke-bh1zGje8/output.log.
+This passes basic native execution only, not real-service compatibility, shared
+workspace/control sockets, reset recovery, VPN, participant solving or capacity.
+Sanitized evidence: infra/evidence/azure-arm-smoke-20261106.json.
+
+The previously prepared private real-service ARM64 archive was rehashed locally
+and matches its frozen build report. Destination upload/load and image identity
+verification are the next organizer-run step; no native application success is
+claimed yet. No direct cloud access was performed by the local tooling.

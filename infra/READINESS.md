@@ -2,9 +2,11 @@
 
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
 20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old
-containers preserved/stopped with automatic restart suspended. The native smoke
-test is still pending. No VPN or game is deployed by this prerequisite step.
+containers preserved/stopped with automatic restart suspended. A subsequent native
+ARM64/runsc BusyBox smoke test passed and cleaned up its fixture. Real services,
+common workspaces and VPN deployment remain pending.
 [Evidence](evidence/azure-arm-prerequisites-20261106.json).
+[Native smoke evidence](evidence/azure-arm-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
 139 offline tests pass on Windows/Linux, including six installer refusal checks; two local runc runtime trials passed

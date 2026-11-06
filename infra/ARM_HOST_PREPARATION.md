@@ -6,7 +6,10 @@ on 6 November: runsc 20261102.0, WireGuard tools 1.0.20210914-1ubuntu4, default
 runc unchanged, and all 46 existing containers preserved and stopped.
 Six offline refusal tests pass; the complete suite now has 139 passing tests on
 Windows and Ubuntu WSL. These results do not prove installation or native gVisor
-execution. Native container execution is the next unverified step.
+execution. The subsequent organizer-run BusyBox smoke test also passed on native
+ARM64/runsc: UID1000, read-only root and no Docker socket, with its fixture removed
+and the original stopped-container inventory preserved. Actual service images,
+common workspaces, control sockets and reset recovery remain unverified there.
 
 The recorded settings backup is
 `/var/backups/silverhill/arm-prerequisites-20261106T143522429774Z`.

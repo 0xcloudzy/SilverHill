@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-06",
+  "source": "organizer-supplied SSH output; no direct cloud inspection by local tooling",
+  "status": "passed-native-basics-only",
+  "architecture": "arm64",
+  "runtime": "runsc",
+  "network": "none",
+  "uid": 1000,
+  "gid": 1000,
+  "image": "busybox:1.37@sha256:d82c2ab94640ded77cf76514ce6a84870761105058a4a9e51b05a8a79be97a6c",
+  "root_write_rejected": true,
+  "docker_socket_absent": true,
+  "fixture_removed": true,
+  "original_container_inventory_preserved": true,
+  "original_containers_still_stopped": true,
+  "report_relative_to_organizer_home": "silverhill/reports/native-arm-smoke-bh1zGje8/output.log",
+  "not_tested": ["SecretBin image", "common workspace image", "production broker", "host control socket", "reset recovery", "VPN", "participant game", "event capacity"]
+}
