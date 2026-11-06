@@ -114,7 +114,7 @@ services and requires its own approval and rollback plan.
 Native ARM/gVisor execution, persistent disks and pressure-failure diagnosis;
 real SSH/broker start-stop-reset; final VPN/egress/rate controls and existing
 workload preservation; the actual challenge flag/checker/submission/leaderboard
-flow; common team workspace implementation; final roster/rules, event-sized
+flow; common workspace native/SSH acceptance; final roster/rules, event-sized
 capacity and full recovery/venue rehearsal. The earlier local protocol tests do
 not close these gates. Current credit balance and Azure charges are unverified.
 

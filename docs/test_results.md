@@ -1,5 +1,16 @@
 # Test results and limits
 
+## Common workspace and local game wiring, 6 November
+
+133 offline tests pass on Windows/Linux. A local runc workspace trial passed five
+source/control/persistence/refusal checkpoints. Separate real-service engine
+wiring passed five checkpoints using an organizer-reconstructed flag, not a
+participant attack. Five of six service checks were UP; one deliberate restart
+DOWN was followed by UP next round. Successful cleanup preserved nine originals.
+Earlier failures and a targeted sender-cleanup follow-up remain recorded.
+[Evidence](../infra/evidence/common-workspace-local-20261106.json).
+New SSH, ARM/gVisor, production control/reset-pause and participant solve remain open.
+
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
 session. Independent final verification found the exact frozen starter source

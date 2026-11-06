@@ -46,10 +46,12 @@ def service_specs(path):
     return services
 
 
-def prepare(roster, specifications, out, host, first, last, platform_lock=None):
+def prepare(roster, specifications, out, host, first, last, platform_lock=None, workspace_image=None):
     counts = load(roster)
     specifications = service_specs(specifications)
     lock = validate_platform_lock(platform_lock) if platform_lock is not None else None
+    if workspace_image is not None and any(item['slug']=='workspace' for item in specifications):
+        raise ValueError('workspace is reserved for the common team entry point')
     if not re.fullmatch(r'[a-z][a-z0-9-]{0,20}', host):
         raise ValueError('Use a simple organizer-assigned host label')
     if not 1 <= first <= last <= len(counts):
@@ -91,7 +93,14 @@ def prepare(roster, specifications, out, host, first, last, platform_lock=None):
                 data_volume=data, release=f'/opt/silverhill/releases/{slug}',
                 game_address=f'10.78.{team}.{index+2}', port=spec['port'])
         policy['teams'][str(team)] = team_services
+    shell_compose = None
+    if workspace_image is not None:
+        from workspace_shell import prepare as prepare_shell
+        policy, shell_compose = prepare_shell(policy, workspace_image)
+        shell_compose['name'] = f'silverhill-shells-{host}'
     out.mkdir(parents=True, mode=0o700, exist_ok=False)
+    if shell_compose is not None:
+        (out/'workspace-compose.yaml').write_text(json.dumps(shell_compose,indent=2)+'\n',encoding='utf-8')
     if lock:
         (out/'platform-lock.json').write_text(json.dumps(lock, indent=2)+'\n', encoding='utf-8')
     (out/'compose.yaml').write_text(json.dumps(dict(name=f'silverhill-workspaces-{host}',
@@ -103,13 +112,14 @@ def prepare(roster, specifications, out, host, first, last, platform_lock=None):
     (out/'plan.json').write_text(json.dumps(dict(status='prepared-not-deployed', host=host,
         teams=list(range(first,last+1)), actual_devices=sum(counts[n] for n in range(first,last+1)),
         service_containers=len(definitions), runtime='runsc', network_preconfigured=False,
+        workspace_containers=len(shell_compose['services']) if shell_compose else 0,
         source_and_data_initialized=False), indent=2)+'\n')
     # Template only: explicitly install/review it on the target Linux host.
     from pathlib import PurePosixPath
     (out/'silverhill-workspaces.service').write_text(unit_text(
         PurePosixPath('/opt/silverhill/startup.py'), PurePosixPath('/opt/silverhill'), host))
     for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py','network_guard.py',
-                 'platform_images.py']:
+                 'platform_images.py','workspace_shell.py','workspace_control.py','workspace_boot.py']:
         shutil.copyfile(Path(__file__).parent/name, out/name)
     print(json.dumps({'prepared':str(out), 'service_containers':len(definitions), 'started':False}))
 
@@ -123,6 +133,7 @@ if __name__ == '__main__':
     parser.add_argument('--first-team', type=int, required=True)
     parser.add_argument('--last-team', type=int, required=True)
     parser.add_argument('--platform-lock', type=Path)
+    parser.add_argument('--workspace-image', help='Opt-in pinned common-shell image; access remains disabled')
     args = parser.parse_args()
     prepare(args.roster, args.services, args.out.resolve(), args.host, args.first_team, args.last_team,
-            load_platform_lock(args.platform_lock) if args.platform_lock else None)
+            load_platform_lock(args.platform_lock) if args.platform_lock else None, args.workspace_image)

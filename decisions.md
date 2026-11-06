@@ -528,3 +528,30 @@ services. Implement participant start/stop behind the trusted broker, disabled
 until approved validation. Resetting stopped services must leave them stopped.
 Common workspace, scored game, native ARM runtime and final capacity are still
 open. See [portability guide](docs/CLOUD_PORTABILITY.md).
+
+## 6 November — common workspaces and local game wiring
+
+Implement one source-only common workspace per team, with applications remaining
+separate isolated containers. Sources appear under `/workspace/challenges/`;
+application data is not mounted in the shell. Keep start/stop/restart/reset/status/logs
+behind a team-bound, bounded command service, never a participant Docker socket or
+host shell. Prepare-only startup permits applications to remain stopped while the
+workspace is available; freeze the final setup/scoring rules before release.
+
+Local evidence: 133 offline tests pass on Windows and Ubuntu WSL. A neutral runc
+workspace trial and a separate real-service game-wiring diagnostic each passed
+five checkpoints. The latter used an organizer-reconstructed engine flag, not a
+participant solve. It retained one DOWN check during a deliberate patch/restart,
+then both teams passed the next round with flag history intact. Earlier failures
+and targeted cleanup evidence remain recorded.
+
+Native ARM/gVisor, production control worker/socket transport, pause/reset recovery,
+real common-shell SSH and the participant solve remain release gates. gVisor's
+host-socket policy needs a reviewed workspace-only solution; do not broaden the
+application runtime globally. New access flags remain disabled. See
+[common workspace](docs/COMMON_WORKSPACE.md) and the maintained test checklist.
+
+The organizer permits stopping the previous year's Azure containers during an
+approved deployment, preserving their images and data. Ask before any Azure
+access; this does not authorize deletion, VM resize/deallocation or Docker restart.
+No Azure or AWS access occurred during this local work.

@@ -1,5 +1,10 @@
 # Local Docker startup recovery, 5 November 2026
 
+6 November: the same startup socket error recurred. Preserving the two exact
+runtime directories under new timestamped names again recovered Engine 29.1.2.
+This remains a workaround; the cause of failed socket cleanup on this PC is not
+established. No upgrade, factory reset or security-setting change was made.
+
 The Windows Docker Desktop backend failed before exposing its Linux engine.
 Its log identified an inaccessible leftover `Docker/run/dockerInference` socket;
 after that was cleared, startup reached the same problem with

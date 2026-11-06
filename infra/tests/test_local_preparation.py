@@ -127,7 +127,7 @@ class LocalPreparation(unittest.TestCase):
 
     def test_no_host_shell_arguments_or_team_override(self):
         self.assertEqual(ssh_gate.request('shell notes'),['shell','notes'])
-        for value in ['','bash','shell notes;id','shell notes --team 1','logs $(id)',
+        for value in ['bash','shell notes;id','shell notes --team 1','logs $(id)',
                       'shell notes\nrestart store','shell --privileged','sh -c whoami']:
             with self.subTest(value=value),self.assertRaises(ValueError): ssh_gate.request(value)
         self.assertEqual(team_access.caller_team(12345,'silverhill-team070'),'70')

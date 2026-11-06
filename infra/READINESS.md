@@ -1,5 +1,16 @@
 # SilverHill readiness and remaining inputs
 
+**6 November:** common workspace and scoped controls are implemented locally.
+133 offline tests pass on Windows/Linux; two local runc runtime trials passed
+five checkpoints each. Engine wiring used an organizer test flag and retained one
+restart DOWN followed by successful checks. Native ARM/gVisor, production control
+worker/socket/reset-pause, real common-shell SSH and participant solve are open.
+New access remains disabled. See [common workspace](../docs/COMMON_WORKSPACE.md).
+
+The organizer now permits stopping the old Azure containers at deployment time.
+Permission is still required before Azure access. Preserve their images/data;
+this does not authorize deletion, resizing or stopping/deallocating the VM.
+
 **Local migration preparation, 5 November:** AWS to ARM64 Azure is the selected
 direction. Further Azure access requires explicit permission, including read-only
 inspection; older routine-session delegation does not authorize it. No cloud
@@ -7,7 +18,7 @@ account was accessed during this preparation. Platform locks, generators, native
 startup refusal, read-only preflight and the private stdlib builder are implemented.
 116 offline tests and two six-check local amd64 container trials pass. The ARM
 service image is built only; native ARM/gVisor, the ARM control-stack artifacts,
-common workspace and complete scored game remain open. Participant start/stop is
+native common workspace and complete participant game remain open. Participant start/stop is
 implemented locally but disabled by default and not live-validated. Do not apply
 an AWS shutdown timer or restart Docker on the shared Azure host without approval.
 See [migration guide](../docs/CLOUD_PORTABILITY.md) and

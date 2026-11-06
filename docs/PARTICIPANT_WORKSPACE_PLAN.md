@@ -1,14 +1,16 @@
 # Participant workspace and service lifecycle plan
 
 Recorded 5 November 2026. This is an agreed direction and an implementation
-checklist, not a deployed feature or final competition rules.
+checklist, not final competition rules. Updated 6 November: common-shell code and
+local runc source/control tests pass; production gVisor/SSH validation is open.
+See [implementation](COMMON_WORKSPACE.md).
 
 ## Team entry point
 
 The organizer wants participants to SSH into one common workspace for their
 team, browse all of that team's challenge sources, and choose which service to
-work on. The current tested interface opens a specific service container using
-an explicit SSH command; it does not yet provide this common workspace.
+work on. New code maps default SSH to an assigned common workspace. The previous
+deployed practice still opens a named service and was not changed in this phase.
 
 Proposed layout:
 
@@ -30,9 +32,10 @@ Teams should be able to start their own challenge services, view status/logs,
 restart after editing, and reset source without deleting persistent application
 data. Start/stop are implemented behind the broker with a disabled-by-default
 feature flag and offline boundary tests. Live SSH/gVisor validation is pending.
-The common-workspace interface is not implemented yet.
+The common-workspace interface is now implemented and locally tested with a
+neutral runc adapter; the production broker/gVisor/SSH path remains unverified.
 
-Intended in-workspace commands; this common-shell wrapper is not available yet.
+Implemented in-workspace commands, for use after the new deployment is validated.
 The broker now accepts exact two-word SSH `start SERVICE` and `stop SERVICE`
 requests only when the organizer separately enables and validates the feature:
 

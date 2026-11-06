@@ -102,11 +102,15 @@ class Project:
             result[name] = info
         return result
 
-    def start(self):
+    def start(self, start_services=True):
         if self.policy.get('architecture'):
             self.verify_platform()
         existing = self.inspect()
+        if not start_services and any(info['State']['Running'] for info in existing.values()):
+            raise ValueError('Prepare-only refuses running applications; no service was stopped')
+        workspaces = self.inspect_workspaces()
         running = [info for info in existing.values() if info['State']['Running']]
+        running.extend(info for info in workspaces.values() if info['State']['Running'])
         guard=None;network_preparation=None
         if self.policy.get('network_guard_required') is True:
             if self.policy.get('network_state')!=str(self.path/'network-state.json'):
@@ -117,27 +121,44 @@ class Project:
             self.store.verify()
             if guard:guard.verify(self.policy)
         else:
-            allowed_ids = {info['Id'] for info in existing.values()}
+            allowed_ids = {info['Id'] for info in [*existing.values(),*workspaces.values()]}
             for row in self.plan['volumes']:
                 refs = set(self.storage.command(self.storage.DOCKER +
                     ['ps', '-aq', '--no-trunc', '--filter', 'volume=' + row['name']]).stdout.split())
                 if not refs <= allowed_ids:
                     raise ValueError('Foreign container references this storage; refusing recovery')
-            for info in existing.values():
+            for info in [*existing.values(),*workspaces.values()]:
                 self.storage.command(self.storage.DOCKER + ['rm', info['Id']])
             # This attaches existing images; it never formats or allocates new ones.
             self.store.attach()
             if guard:network_preparation=guard.prepare(self.policy)
         if guard:guard.ensure(self.policy)
-        self.storage.command(self.storage.DOCKER + ['compose', '-f', self.path/'compose.yaml',
-                             'up', '-d', '--wait', '--wait-timeout', '45'], timeout=90)
+        command = ['up', '-d', '--wait', '--wait-timeout', '45'] if start_services else ['create']
+        self.storage.command(self.storage.DOCKER + ['compose', '-f', self.path/'compose.yaml', *command], timeout=90)
         current = self.inspect()
-        if set(current) != set(self.expected) or any(not info['State']['Running'] for info in current.values()):
-            raise ValueError('Expected team services did not all start')
+        if set(current) != set(self.expected) or any(info['State']['Running'] is not start_services for info in current.values()):
+            raise ValueError('Team services have an unexpected prepared/running state')
         self.store.verify()
-        result={'status':'started','containers':len(current),
+        result={'status':'started' if start_services else 'created-not-started','containers':len(current),
                 'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()}
         if guard:result.update(network_guard_verified=True,network_preparation=network_preparation)
+        return result
+
+    def prepare(self):
+        return self.start(start_services=False)
+
+    def inspect_workspaces(self):
+        result={}
+        if not self.policy.get('workspaces'): return result
+        shell=self.broker.load_workspace_module()
+        for team in self.policy['workspaces']:
+            selected=shell.selection(self.policy,team)
+            found=self.storage.command(self.storage.DOCKER+['inspect',selected['container']],check=False)
+            if found.returncode:
+                self.storage.command(self.storage.DOCKER+['info','--format','{{.ServerVersion}}'])
+                continue
+            info=json.loads(found.stdout)[0]; shell.validate(info,self.policy,team)
+            result[selected['container']]=info
         return result
 
     def verify_platform(self):
@@ -192,7 +213,7 @@ def unit_text(script, project, host):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('start','stop'))
+    parser.add_argument('action', choices=('prepare','start','stop'))
     parser.add_argument('--project', type=Path, required=True)
     args = parser.parse_args()
     if sys.platform != 'linux' or os.geteuid() != 0:

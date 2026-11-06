@@ -1,0 +1,141 @@
+# Common team workspace
+
+Implemented locally on 6 November. No cloud deployment or new SSH session was
+performed. The local runtime fixture uses runc and volume-backed Unix sockets;
+native ARM/gVisor, production bind mounts, actual SSH and final network controls
+still need an approved host rehearsal.
+
+## Participant experience
+
+After importing the assigned VPN profile and preparing the supplied team key:
+
+```text
+ssh -F ssh_config -t silverhill-team
+```
+
+The forced-command parser chooses the assigned team's common workspace. It does
+not open a host shell. The working directory is `/workspace/challenges`:
+
+```text
+alpha/
+beta/
+```
+
+Real folders use the assigned challenge slugs, for example `secretbin`. Each
+folder mounts that team's existing editable source volume. An edit is therefore
+visible to the matching application; it does not affect another team or service.
+Application data stays in the separate application container's `/data` volume.
+The source-only workspace does not mount it. `vi` is included for source editing.
+
+```sh
+cd secretbin
+vi server.py
+silverhill status secretbin
+silverhill start secretbin
+silverhill stop secretbin
+silverhill restart secretbin
+silverhill logs secretbin
+silverhill reset-source secretbin
+```
+
+The workspace remains usable when applications stop. It has no general network
+access; participants run their attack tools on their own laptops against the
+approved VPN targets. No Docker daemon or Docker client credentials are provided
+inside the participant workspace.
+
+## Control boundary
+
+`workspace_control.py` runs as an organizer-owned Linux service. Each team gets
+one different Unix socket. Only that socket's directory is mounted read-only in
+its workspace. This is a narrow SilverHill command protocol, not the Docker API.
+The host socket parent is root-only; its per-team directory is root-owned and not
+team-writable, and the socket is mode 0600 for container UID 1000. Participants
+cannot discover another team's endpoint through their filesystem or network.
+
+The listener supplies team identity. Requests contain only an allowed action and
+an assigned service slug: no shell, team ID, host path or Docker options. Requests
+are bounded to 128 bytes. There are at most four active workers globally and one
+per team, with a one-second admission interval. Worker output is capped at 8 KiB,
+operation time is bounded, and service mutations retain the existing host lock
+and 15-second cooldown. Status/logs are also scoped to the team's application.
+
+A trusted worker calls the existing broker, which revalidates image/container
+ownership, required gVisor restrictions, bounded storage and network guard.
+There is no production fallback to runc. The local fixture uses a separate
+organizer-only runc adapter; it does not certify the production worker path.
+
+The native pilot must also resolve gVisor's host Unix-socket policy. Its default
+does not permit opening host sockets; mounting the directory alone is not proof
+that this transport works. Review a workspace-only runtime configuration and
+verify that application containers retain their existing restrictions. Do not
+enable host-socket access globally or change the shared host configuration as
+part of local preparation. See the upstream [HostUDS configuration](https://github.com/google/gvisor/blob/master/runsc/config/config.go).
+
+The shell has its own pinned image, UID/GID 1000, read-only root, dropped
+capabilities, no host namespaces/devices/ports, a network mode of `none`, and fixed
+128 MiB / 0.25 CPU / 64-PID ceilings. Its writable mounts contain only its team's
+source folders and a 16 MiB temporary directory. The scoped control directory is
+the only allowed host bind mount. Both unexpected host mounts and extra source
+mounts are refused.
+
+Source reset temporarily pauses the common workspace to prevent concurrent
+source writers. It restores source using the existing isolated helper, then
+resumes the workspace; application data remains unmounted in the reset helper.
+A root-only journal records the exact paused container ID. A later locked
+operation can recover an owned paused workspace. Changed IDs or uncertain pause
+completion cause refusal and preserve the journal for organizer review. This
+path is covered offline; native gVisor pause/reset recovery is still a release
+gate. Ordinary service restart does not pause the common workspace.
+
+## Organizer preparation
+
+These commands describe a future approved Linux installation. They do not
+authorize Azure access or make existing workloads disposable.
+
+1. Build a workspace image using `build_workspace.py`, which sends only the
+   public client to a temporary build context. Supply the pinned official Python
+   and BusyBox manifests for the chosen architecture. Both amd64 and arm64 images
+   were built locally; only amd64 has local execution evidence.
+2. Generate the existing service plan with the additional `--workspace-image`
+   argument, using the image's verified ID on the destination Docker store.
+   `workspace-compose.yaml` is separate from the application Compose project.
+   All participant/control access flags remain false by default.
+3. Install the reviewed root-owned helpers, provision bounded source/data storage,
+   seed the exact frozen author releases, and verify the network guard. Neither
+   common-shell startup nor Docker volume creation replaces release seeding.
+4. `startup.py prepare --project /opt/silverhill` verifies/attaches storage and
+   networking, then creates application containers without starting them. It
+   refuses to stop already-running applications. The existing `start` action still
+   deliberately starts the applications; `stop` affects only applications.
+5. In the approved bounded pilot, validate native image identity/runtime, install
+   the restricted SSH entry, review the three access flags, launch the root control
+   service and its sockets, then run `workspace_boot.py start --project /opt/silverhill`.
+   This starts only the common shells and never starts application services.
+   The control service snapshots policy; restart it deliberately after policy
+   changes rather than expecting a silent live reload.
+6. Test real SSH, service controls, stopped-state behavior, source reset with
+   concurrent editing, stale-pause recovery, revocation and final network rules.
+   Only then distribute new packages with `team_packages.py --common-workspace`.
+   Existing packages and their credentials are not rewritten.
+
+The final initial service state, shared setup period and scoring start still
+need to be frozen in the published rules. Source-only common shells add resource
+overhead: measure it with final services and gVisor before selecting event size.
+Do not treat summed per-container CPU ceilings as a measured CPU requirement.
+
+## Evidence and remaining rehearsal
+
+133 offline tests pass on both Windows and Ubuntu WSL.
+The two-team/two-service local workspace fixture passed five checkpoints:
+source visibility, matching-team edit propagation, usable workspace while apps
+are stopped, start/restart with retained data, and host/Docker/control refusals.
+Cleanup was empty and the nine pre-existing local containers were preserved.
+Earlier fixture setup failures are retained privately, including permission-order
+and adapter errors; they are not relabelled passes.
+
+The separate local SecretBin wiring diagnostic passed five checkpoints: fresh
+engine setup, real checker/flag placement, accepted source-team submission,
+public scoreboard offense change, and later successful checks/history after a
+defensive patch. It used an organizer-reconstructed engine flag, not a participant
+attack. One DOWN check during application restart was retained; the next round
+passed. A real participant solve over VPN/SSH remains open.

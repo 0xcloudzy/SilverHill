@@ -697,7 +697,48 @@ stack artifacts and end-to-end scored integration remain unvalidated.
 
 The broker now implements feature-gated start/stop with existing identity, guard,
 storage and lock checks. Source reset remembers whether the service was running.
-No deployed policy was changed. Common workspace remains unimplemented.
+No deployed policy was changed. Common workspace was still unimplemented at this checkpoint.
+
+## 6 November — source-only common workspace and local wiring results
+
+`workspace_shell.py` generates and validates pinned UID1000, read-only, networkless
+team shells mounting only their own service sources and a scoped control endpoint.
+`workspace_control.py` binds team identity at the listener and accepts only six
+named-service actions, with bounded input/output, workers and deadlines. The
+production worker retains the existing broker's runtime/storage/network checks.
+`workspace_client.py` supplies the participant `silverhill` command; `vi` is
+included in separately pinned amd64/arm64 workspace images. Only amd64 was executed.
+
+Bare SSH selects the common workspace when approved access is enabled. Generated
+access flags remain false. `startup.py prepare` creates applications without
+starting them; `workspace_boot.py` separately manages the shells. Reset pauses the
+workspace while restoring source, records its exact container identity in a
+root-owned journal, then resumes it. Offline recovery tests refuse changed or
+uncertain identity. Native pause/reset and host-socket operation remain unverified;
+the gVisor host-socket default requires explicit review before deployment.
+
+Validation: **133 offline tests passed on Windows and Ubuntu WSL**. Both generated
+Compose plans validate. A two-team/two-service runc fixture passed five checks for
+source visibility/isolation, scoped controls, stopped-service workspace access,
+restart/data persistence and prohibited host/Docker access. Its organizer adapter
+is disposable and is not production gVisor/SSH acceptance.
+
+A separate fresh local FAUST/SecretBin project passed five game-wiring checkpoints:
+real checker IPC and engine flags, accepted team-mapped organizer diagnostic
+submission, public offense-score increase and successful later checker/history
+after the intended defensive patch. Six checks were observed: five UP and one
+DOWN during the deliberate restart. The next complete round had both teams UP.
+The flag was reconstructed by the organizer; no participant attack is claimed.
+
+Successful trials have no cleanup errors and preserve nine original local
+containers. Earlier failed trials remain private; one missed disposable sender
+and its empty network were removed after exact ownership checks, with follow-up
+evidence retained. [Sanitized evidence](infra/evidence/common-workspace-local-20261106.json).
+
+Docker Desktop again failed on inaccessible local runtime socket paths. Renaming
+only the two stale runtime directories after stopping failed Docker processes
+restored the engine without deleting images/data or resetting WSL. This remains
+a workaround, not a proven permanent fix. No cloud access or changes occurred.
 
 Windows Docker failed on two inaccessible stale runtime sockets. Preserving the
 exact runtime directories under timestamped sibling names allowed Desktop to

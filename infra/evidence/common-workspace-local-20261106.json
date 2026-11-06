@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-06",
+  "cloud_access": false,
+  "cloud_changes": false,
+  "offline_tests": {
+    "Windows": 133,
+    "Ubuntu_WSL": 133
+  },
+  "workspace_probe": {
+    "status": "passed",
+    "checkpoints": [
+      "two UID1000 common workspaces show both assigned challenge directories",
+      "workspace edits reach only the matching team/service source volume",
+      "scoped control stops applications while common shell and files remain available",
+      "start/restart use edited source and preserve separate application data",
+      "participant shells lack Docker socket/writable root and reject host paths/team overrides"
+    ],
+    "runtime": "runc",
+    "cleanup_errors": 0,
+    "original_containers_preserved": true,
+    "scope": "Local source sharing and real scoped Unix-socket protocol; neutral runc adapter, no production broker/SSH/gVisor claim"
+  },
+  "engine_wiring": {
+    "status": "passed",
+    "checkpoints": [
+      "fresh two-team real service, database, web and scoreboard initialize locally",
+      "controller schedules real SecretBin checker IPC; engine flags are placed and both teams pass",
+      "organizer diagnostic flag submitted from team1 game identity is accepted exactly once",
+      "capture reaches calculated scores and the public leaderboard shows increased offense",
+      "a legitimate defensive source patch retains data and later complete checker/history succeeds"
+    ],
+    "submission_code": "OK",
+    "captures": 1,
+    "status_checks": 6,
+    "up_checks": 5,
+    "down_checks": 1,
+    "down_scope": "one check during deliberate defensive-patch restart; next round both teams pass",
+    "flag_source": "organizer-reconstructed engine-issued flag; no participant attack",
+    "cleanup_errors": 0,
+    "original_containers_preserved": true
+  },
+  "workspace_image_builds": {
+    "amd64": "built-and-local-runc-tested",
+    "arm64": "built-not-executed"
+  },
+  "earlier_failures_retained": true,
+  "earlier_sender_cleanup": "one failed wiring trial missed a disposable sender; targeted follow-up removed it and its empty network",
+  "remaining": [
+    "native ARM/gVisor and real SSH",
+    "production worker and bind-socket path",
+    "native pause/reset recovery",
+    "actual participant solve",
+    "final rate/network controls",
+    "ARM controller/checker image release",
+    "event-sized load and venue recovery"
+  ]
+}

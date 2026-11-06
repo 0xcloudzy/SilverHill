@@ -1,5 +1,10 @@
 # Team check-in without collecting member details
 
+6 November: `team_packages.py --common-workspace` opts into the new default team
+SSH entry and in-shell service controls. Use only after that deployment is
+validated. The option is off by default and existing ZIPs/keys stay unchanged.
+See [common workspace](COMMON_WORKSPACE.md).
+
 Decision, 3 November: use the existing Unstop team ID/name list. Do not require
 pre-event contact, member SSH-key submissions, device forms or individual setup
 at the organizer desk.

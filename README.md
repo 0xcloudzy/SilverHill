@@ -18,6 +18,11 @@ native-platform startup refusal, read-only host checks and private stdlib-servic
 builds. An ARM service image was built locally; native ARM/gVisor and final Azure
 deployment are not validated. See [portability and access gates](docs/CLOUD_PORTABILITY.md).
 
+The [common team workspace](docs/COMMON_WORKSPACE.md) is implemented locally.
+A two-team runc fixture passed source sharing, stopped-service access and scoped
+controls. Separate engine/checker/submission/scoreboard wiring passed using an
+organizer test flag. New SSH, native ARM/gVisor and a participant solve remain open.
+
 ## Components
 
 - Docker Compose diagnostics using pinned, already-loaded images and private backends.
@@ -41,7 +46,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 116 passing tests | Offline files/mocks, storage/access/network guards, platform/build-input refusals and service-control boundaries |
+| Local automated suite | 133 passing tests on Windows and Linux | Offline guards, common workspace/RPC/pause recovery, package instructions and native-platform preparation |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

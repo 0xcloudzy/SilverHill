@@ -1,6 +1,7 @@
 #!/usr/bin/python3 -I
 """Root-owned team access broker. Identity comes from sudo's caller UID, never CLI team input."""
 import json
+import contextlib
 import os
 import re
 import signal
@@ -101,6 +102,14 @@ def load_network_guard(path):
     return module.Guard.load(path)
 
 
+def load_workspace_module():
+    import importlib.util
+    helper=Path(__file__).resolve().with_name('workspace_shell.py'); trusted(helper)
+    spec=importlib.util.spec_from_file_location('silverhill_workspace_shell',helper)
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
+
 def execute(policy, selected, team, service, action):
     if policy.get('participant_access_enabled') is not True:
         raise ValueError('Participant access is disabled pending organizer validation')
@@ -188,37 +197,52 @@ def mutate(policy, selected, name, action, lock, fcntl, was_running=True):
     # Also recovers helpers left by a killed broker. Never start the app while a
     # previous source writer might still be running, including after SIGKILL.
     remove_reset_helper(policy, selected, name)
+    shell = None
+    if policy.get('workspaces'):
+        from types import SimpleNamespace
+        match = re.fullmatch(r'silverhill-team([0-9]{3})-[a-z][a-z0-9-]{0,29}',name)
+        if not match: raise ValueError('Invalid workspace reset identity')
+        team = str(int(match[1]))
+        shell = load_workspace_module()
+        workspace_broker = SimpleNamespace(DOCKER=DOCKER,trusted=trusted)
+        shell.recover_pause(policy,team,workspace_broker)
     if action in {'start', 'stop', 'restart'}:
         arguments = [action] + (['--timeout', '5'] if action != 'start' else []) + [name]
         subprocess.run(DOCKER+arguments,check=True,timeout=30)
     else:
-        release = Path(selected['release'])
-        trusted(release,directory=True)
-        helper = Path('/opt/silverhill/reset_source.py')
-        trusted(helper)
-        if not re.fullmatch(r'sha256:[0-9a-f]{64}', policy['reset_image']):
-            raise ValueError('Reset helper image must be pinned')
-        # Creation must finish before starting the source writer. If the create
-        # request times out, a delayed daemon response can only leave a stopped
-        # helper, never a writer racing an already-restarted application.
-        subprocess.run(DOCKER+['create','--name',reset_helper_name(name),
-                '--label','silverhill.kind=reset-helper','--label','silverhill.target='+name,
-                '--pull','never','--runtime','runsc','--network','none',
-                '--read-only','--cap-drop','ALL','--cap-add','CHOWN','--cap-add','DAC_OVERRIDE',
-                '--cap-add','FOWNER','--security-opt','no-new-privileges:true',
-                '--memory','128m','--cpus','0.25','--pids-limit','64',
-                '--mount',f'type=volume,src={selected["source_volume"]},dst=/workspace',
-                '--mount',f'type=bind,src={release},dst=/seed,readonly',
-                '--mount',f'type=bind,src={helper},dst=/reset_source.py,readonly',
-                policy['reset_image'],'python','-I','-B','/reset_source.py'],
-                check=True,stdout=subprocess.DEVNULL,timeout=15)
-        try:
-            subprocess.run(DOCKER+['stop','--timeout','5',name],check=True,timeout=30)
-            subprocess.run(DOCKER+['start','--attach',reset_helper_name(name)],check=True,timeout=60)
-        finally:
-            remove_reset_helper(policy, selected, name)
-            if was_running:
-                subprocess.run(DOCKER+['start',name],check=True,timeout=30)
+        guard = shell.quiesce(policy,team,workspace_broker) if shell else contextlib.nullcontext()
+        with guard:
+            reset_operation(policy,selected,name,was_running)
+
+
+def reset_operation(policy, selected, name, was_running):
+    release = Path(selected['release'])
+    trusted(release,directory=True)
+    helper = Path('/opt/silverhill/reset_source.py')
+    trusted(helper)
+    if not re.fullmatch(r'sha256:[0-9a-f]{64}', policy['reset_image']):
+        raise ValueError('Reset helper image must be pinned')
+    # Creation must finish before starting the source writer. If the create
+    # request times out, a delayed daemon response can only leave a stopped
+    # helper, never a writer racing an already-restarted application.
+    subprocess.run(DOCKER+['create','--name',reset_helper_name(name),
+            '--label','silverhill.kind=reset-helper','--label','silverhill.target='+name,
+            '--pull','never','--runtime','runsc','--network','none',
+            '--read-only','--cap-drop','ALL','--cap-add','CHOWN','--cap-add','DAC_OVERRIDE',
+            '--cap-add','FOWNER','--security-opt','no-new-privileges:true',
+            '--memory','128m','--cpus','0.25','--pids-limit','64',
+            '--mount',f'type=volume,src={selected["source_volume"]},dst=/workspace',
+            '--mount',f'type=bind,src={release},dst=/seed,readonly',
+            '--mount',f'type=bind,src={helper},dst=/reset_source.py,readonly',
+            policy['reset_image'],'python','-I','-B','/reset_source.py'],
+            check=True,stdout=subprocess.DEVNULL,timeout=15)
+    try:
+        subprocess.run(DOCKER+['stop','--timeout','5',name],check=True,timeout=30)
+        subprocess.run(DOCKER+['start','--attach',reset_helper_name(name)],check=True,timeout=60)
+    finally:
+        remove_reset_helper(policy, selected, name)
+        if was_running:
+            subprocess.run(DOCKER+['start',name],check=True,timeout=30)
 
 
 def interrupted(signum, frame):
@@ -237,11 +261,15 @@ def main():
     uid = int(os.environ['SUDO_UID'])
     account = pwd.getpwuid(uid)
     team = caller_team(uid, account.pw_name)
-    if len(sys.argv)!=3 or sys.argv[1] not in ACTIONS:
+    workspace_request = sys.argv[1:] == ['workspace']
+    if not workspace_request and (len(sys.argv)!=3 or sys.argv[1] not in ACTIONS):
         raise ValueError('Use: shell|status|logs|start|stop|restart|reset-source SERVICE')
     policy = json.loads(POLICY.read_text())
     signal.signal(signal.SIGTERM, interrupted)
-    execute(policy,target(policy,team,sys.argv[2]),team,sys.argv[2],sys.argv[1])
+    if workspace_request:
+        load_workspace_module().execute(policy,team,sys.modules[__name__])
+    else:
+        execute(policy,target(policy,team,sys.argv[2]),team,sys.argv[2],sys.argv[1])
 
 
 if __name__ == '__main__':

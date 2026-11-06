@@ -1,5 +1,11 @@
 # Team-container preparation
 
+6 November: `--workspace-image SHA256_IMAGE_ID` adds a separate source-only
+common-shell Compose plan and disabled workspace/control flags. New default SSH
+selects that team's shell. `startup.py prepare` creates applications without
+starting them; `workspace_boot.py start` starts only shells after storage/image/
+socket checks. [Setup and local evidence](../docs/COMMON_WORKSPACE.md).
+
 Local generators prepare the event deployment; a disposable three-team SSH/gVisor pilot has now passed. Temporary pilot accounts, keys, containers and RAM storage were cleaned up; the organizer confirms EC2 Stopped. Final participant enrollment and production deployment remain open. The author still supplies real challenges/checkers; `pilot/` is a neutral static-file fixture using the already-saved app image.
 
 ## Enrollment
@@ -75,8 +81,8 @@ refuse them. Enable only after an approved live validation. These operations use
 the same exact-team target, container restrictions, storage/network verification,
 host lock and 15-second cooldown. They do not create containers, pull images or
 mount new storage. Resetting an already-stopped service leaves it stopped.
-The shared all-services workspace and its in-shell command wrapper are still
-pending; the above remains the explicit service-specific SSH interface.
+The shared source workspace and wrapper are now locally implemented. New real
+SSH and native production controls remain open; named-service SSH stays compatible.
 See [platform migration preparation](../docs/CLOUD_PORTABILITY.md) before ARM use.
 
 The [corrected reset validation](pilot/RESET_VALIDATION.md) passed 13 checkpoints

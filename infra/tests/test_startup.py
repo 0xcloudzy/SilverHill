@@ -57,6 +57,33 @@ class StorageFirstStartup(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'missing mount'):project.start()
         project.storage.command.assert_not_called();project.store.attach.assert_not_called()
 
+    def test_running_common_workspace_keeps_storage_mounted_when_all_apps_are_stopped(self):
+        project=self.project()
+        current={name:{'Id':name,'State':{'Running':True}} for name in project.expected}
+        with patch.object(project,'inspect',side_effect=[{},current]), \
+             patch.object(project,'inspect_workspaces',return_value={'shell':{'Id':'shell-id','State':{'Running':True}}}), \
+             patch.object(Path,'read_text',return_value='boot-current'):
+            project.start()
+        project.store.attach.assert_not_called();project.store.verify.assert_called()
+        self.assertFalse(any('rm' in call.args[0] for call in project.storage.command.call_args_list))
+
+    def test_prepare_only_creates_service_containers_without_starting_apps(self):
+        project=self.project()
+        current={name:{'Id':name,'State':{'Running':False}} for name in project.expected}
+        project.storage.command.return_value=SimpleNamespace(stdout='')
+        with patch.object(project,'inspect',side_effect=[{},current]),patch.object(Path,'read_text',return_value='boot-current'):
+            result=project.prepare()
+        commands=[call.args[0] for call in project.storage.command.call_args_list]
+        compose=next(args for args in commands if 'compose' in args)
+        self.assertEqual(compose[-1],'create');self.assertNotIn('up',compose)
+        self.assertEqual(result['status'],'created-not-started')
+
+    def test_prepare_only_never_stops_existing_running_apps(self):
+        project=self.project()
+        with patch.object(project,'inspect',return_value={'one':{'State':{'Running':True}}}):
+            with self.assertRaisesRegex(ValueError,'refuses running'):project.prepare()
+        project.storage.command.assert_not_called();project.store.attach.assert_not_called()
+
     def test_foreign_volume_reference_blocks_recovery_before_removing_stopped_apps(self):
         project=self.project();project.storage.command.return_value=SimpleNamespace(stdout='foreign-id\n')
         with patch.object(project,'inspect',return_value={'own':{'Id':'own-id','State':{'Running':False}}}):

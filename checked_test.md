@@ -1,5 +1,35 @@
 # SilverHill test checklist
 
+### Common workspace and local game wiring, 6 November
+
+[Implementation](docs/COMMON_WORKSPACE.md) and
+[sanitized evidence](infra/evidence/common-workspace-local-20261106.json).
+No Azure/AWS access or cloud changes. Earlier failed trials are retained.
+
+- [x] C01: Source-only common-shell generation keeps network and participant access disabled.
+- [x] C02: Offline ownership, mount/runtime/resource and host-command refusals pass.
+- [x] C03: Scoped RPC bounds actions, service assignment, requests, output and concurrency.
+- [x] C04: Reset-pause recovery refuses changed identity and uncertain completion.
+- [x] C05: Prepare-only startup creates applications without starting them or stopping running apps.
+- [x] C06: Local UID1000 workspaces show both folders; edits reach only the matching team/service.
+- [x] C07: Scoped controls stop apps while shell stays usable; start/restart retain source/data.
+- [x] C08: Local shells lack Docker socket/writable root and reject host paths/team overrides.
+- [x] C09: Both generated Compose plans validate; new access flags remain disabled.
+- [x] C10: Opt-in team packages contain common SSH and in-shell controls; old packages unchanged.
+- [x] C11: Real checker/engine flags, accepted organizer diagnostic submission and public offense-score change pass.
+- [x] C12: After defensive patch/restart, the next real checker round passes with historical flags/data.
+- [ ] C13: Validate common-shell SSH, production worker/bind socket and reset-pause recovery on native ARM/gVisor.
+- [ ] C14: Complete a participant solve over final VPN and see its accepted capture on the leaderboard.
+- [ ] C15: Review and validate workspace-only gVisor host-socket transport without widening application permissions.
+
+**133 offline tests pass on Windows and Ubuntu WSL.** Both local runtime trials
+passed five checkpoints. Game wiring retained one DOWN during the patch restart,
+then both teams passed the next round. Its flag came from an organizer diagnostic;
+no participant exploit is claimed. One earlier failed trial missed a disposable
+sender; targeted follow-up removed that verified container and its empty network,
+and the harness cleanup was corrected. Successful trials have empty cleanup
+errors and preserve nine pre-existing local containers.
+
 ### Local portability preparation, 5 November
 
 Scope: [migration guide](docs/CLOUD_PORTABILITY.md),

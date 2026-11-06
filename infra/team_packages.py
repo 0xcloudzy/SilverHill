@@ -76,7 +76,7 @@ def safe_csv(value):
 
 
 def generate(csv_path,out,vpn_endpoint,download_origin,ssh_address,ssh_host_key,
-             slots=MAX_DEVICES,game_subnet='10.78.0.0/16',wg='wg',id_column='team_id',name_column='team_name'):
+             slots=MAX_DEVICES,game_subnet='10.78.0.0/16',wg='wg',id_column='team_id',name_column='team_name',common_workspace=False):
     teams=teams_from_csv(csv_path,id_column,name_column)
     if type(slots)!=int or not 1<=slots<=MAX_DEVICES:raise ValueError('Reserve 1..6 device slots per team')
     if not re.fullmatch(r'[a-zA-Z0-9.-]+:[0-9]{1,5}',vpn_endpoint) or not 1<=int(vpn_endpoint.rsplit(':',1)[1])<=65535:
@@ -158,6 +158,34 @@ reset discards source edits and keeps application data. Wait 15 seconds between
 restart/reset operations. Disconnect the VPN after the event. All members share
 the team's challenge environment.
 '''
+        if common_workspace:
+            guide=guide[:guide.index('3. Read the separately supplied challenge list')]+'''3. Connect to your team's common workspace:
+
+```text
+ssh -F ssh_config -t silverhill-team
+```
+
+Inside the shell, `pwd` shows `/workspace/challenges`. Use `ls` to see the
+challenge folders, `cd SERVICE` to enter one, and `vi server.py` to edit source.
+Only your team's source folders are mounted. Applications run separately; the
+workspace stays available when they are stopped.
+
+```text
+silverhill status SERVICE
+silverhill start SERVICE
+silverhill stop SERVICE
+silverhill restart SERVICE
+silverhill logs SERVICE
+silverhill reset-source SERVICE
+```
+
+Source reset discards edits and preserves the application's separate data. The
+shell may briefly pause during reset so edits cannot race the reset. Wait 15
+seconds between service changes. Run attacks from your laptop using the approved
+VPN target list; this editing workspace has no general network access.
+All members share their team's sources, service data and controls. Exit SSH and
+deactivate WireGuard after the event.
+'''
         write_private(folder/'START_HERE.md',guide)
         archive=out/'portal/packages'/f'team{number:03}.zip'
         with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as destination:
@@ -179,7 +207,8 @@ the team's challenge environment.
         (out/'checkin_cards.csv').chmod(0o600);writer=csv.writer(destination)
         writer.writerow(['internal_team','registration_id','team_name','private_download_url','reserved_device_slots']);writer.writerows(cards)
     return {'teams':len(teams),'reserved_slots':len(teams)*slots,'actual_assigned_devices':None,
-            'private_output':str(out),'keys_printed':False,'cloud_actions':False}
+            'private_output':str(out),'keys_printed':False,'cloud_actions':False,
+            'ssh_entry':'common-workspace' if common_workspace else 'named-service'}
 
 
 if __name__=='__main__':
@@ -190,6 +219,7 @@ if __name__=='__main__':
     parser.add_argument('--slots-per-team',type=int,default=MAX_DEVICES);parser.add_argument('--game-subnet',default='10.78.0.0/16')
     parser.add_argument('--wg',default=shutil.which('wg') or 'C:/Program Files/WireGuard/wg.exe')
     parser.add_argument('--id-column',default='team_id');parser.add_argument('--name-column',default='team_name')
+    parser.add_argument('--common-workspace',action='store_true',help='Generate common-shell instructions only after that deployment is validated')
     args=parser.parse_args()
     print(json.dumps(generate(args.teams,args.out,args.vpn_endpoint,args.download_origin,args.ssh_address,
-        args.ssh_host_public_key.read_text(encoding='utf-8'),args.slots_per_team,args.game_subnet,args.wg,args.id_column,args.name_column)))
+        args.ssh_host_public_key.read_text(encoding='utf-8'),args.slots_per_team,args.game_subnet,args.wg,args.id_column,args.name_column,args.common_workspace)))

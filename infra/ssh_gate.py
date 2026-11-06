@@ -8,6 +8,8 @@ import sys
 
 def request(value):
     words = shlex.split(value)
+    if not words or words == ['workspace']:
+        return ['workspace']
     if len(words)!=2 or words[0] not in {'shell','status','logs','start','stop','restart','reset-source'} \
             or not re.fullmatch(r'[a-z][a-z0-9-]{0,29}',words[1]):
         raise ValueError('Use: shell|status|logs|start|stop|restart|reset-source SERVICE; no host shell or forwarding')

@@ -25,7 +25,7 @@ class TeamPackageTests(unittest.TestCase):
         self.addCleanup(self.scratch.cleanup);self.root=Path(self.scratch.name)
         self.roster=self.root/'teams.csv';self.roster.write_text('team_id,team_name\nU-27,Team Alpha\nU-91,Team Beta\n',encoding='utf-8')
 
-    def build(self):
+    def build(self, common_workspace=False):
         counter=iter(range(1,100))
         def keys(_):
             n=next(counter);return tuple(base64.b64encode(bytes([v])*32).decode() for v in (n,n+100))
@@ -35,8 +35,18 @@ class TeamPackageTests(unittest.TestCase):
             return HOST_KEY
         out=self.root/'private'
         with patch.object(bundles,'wg_keypair',side_effect=keys),patch.object(bundles,'wg_psk',return_value=base64.b64encode(b'p'*32).decode()),patch.object(bundles,'ssh_keypair',side_effect=ssh):
-            report=bundles.generate(self.roster,out,'vpn.example.invalid:51820','https://join.example.invalid','10.78.0.254',HOST_KEY,slots=6)
+            report=bundles.generate(self.roster,out,'vpn.example.invalid:51820','https://join.example.invalid','10.78.0.254',HOST_KEY,slots=6,common_workspace=common_workspace)
         return out,report
+
+    def test_common_workspace_package_has_correct_entry_and_service_controls(self):
+        out,report=self.build(common_workspace=True)
+        with zipfile.ZipFile(out/'portal/packages/team001.zip') as archive:
+            guide=archive.read('START_HERE.md').decode()
+        self.assertIn('ssh -F ssh_config -t silverhill-team\n',guide)
+        self.assertIn('/workspace/challenges',guide)
+        self.assertIn('silverhill start SERVICE',guide)
+        self.assertNotIn('shell SERVICE',guide)
+        self.assertEqual(report['ssh_entry'],'common-workspace')
 
     def test_team_only_input_reserves_profiles_without_claiming_active_enrollment(self):
         out,report=self.build()
