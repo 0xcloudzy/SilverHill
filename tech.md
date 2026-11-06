@@ -881,3 +881,30 @@ Windows and Ubuntu WSL. A private checksummed three-file transfer bundle is
 prepared. Execution on Azure is pending organizer output; no direct cloud access
 was used by the local tooling. See infra/pilot/ARM_WORKSPACE_STORAGE.md and
 infra/evidence/azure-arm-workspace-image-20261107.json.
+
+## 7 November — native bounded storage prepared; files/persistence pilot ready
+
+Organizer output confirms four 64-MiB backing filesystems verified, each reporting
+61,820,928 filesystem bytes, 60,456,960 available bytes and 4096 inodes (4085 free).
+The backing-disk reserve is 3,008,482,508 bytes. All 46 original containers remain
+preserved with zero running. State is /var/lib/silverhill-storage/azure-ws-pilot/state.json;
+root-owned setup report is under /opt/silverhill-pilots/arm-workspace-20261107.
+This passes allocation/identity only. Source/data persistence is not yet proven.
+See infra/evidence/azure-arm-storage-20261107.json.
+
+Prepared native_workspace_files.py for an organizer-run two-team fixture using
+those volumes and verified images. It seeds exact frozen source, checks source-only
+workspaces and own-account SQLite data, editing isolation, workspace availability
+while apps stop, actual app replacement and source restoration with retained data.
+The reset test stops both source writers and runs the frozen source-only helper
+with explicitly limited root-inside-gVisor capabilities; live pause/RPC/SSH is not
+claimed. Every active container is labelled, resource-limited and networkless;
+main commands have independent seven-minute lifetimes, with a five-minute runner
+deadline and exact owned-container cleanup. Existing storage and synthetic data
+remain for later stages. Earlier reports are preserved; failure cleanup is reported.
+
+Four new ownership/mount/construction/client-parsing tests pass; all 147 offline
+tests pass on Windows and Ubuntu WSL. A private checksummed transfer bundle is
+ready. No native execution of this runner or direct cloud session occurred here.
+See infra/pilot/NATIVE_WORKSPACE_FILES.md. Production host-socket controls, live
+reset-pause recovery, common SSH/VPN, author checker/game and event capacity remain open.

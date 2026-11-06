@@ -7,10 +7,12 @@ acceptance remain separate.
 
 `prepare_native_workspace_storage.py` uses the exact checksummed existing
 `storage.py`, whose allocator and mount-identity guards already have offline
-coverage. The new bootstrap is prepared locally, not yet executed on Azure. Four
+coverage. Organizer-supplied output now confirms all four filesystems were
+prepared and verified, with all 46 original containers preserved and none running. Four
 additional offline tests cover its fixed allocation, modified-helper refusal,
-wrong-host refusal and running-workload refusal; all 143 tests pass on Windows
-and Ubuntu WSL.
+wrong-host refusal and running-workload refusal passed at the 143-test checkpoint
+on Windows and Ubuntu WSL. The subsequent files/persistence runner has not yet
+been executed on the destination.
 It requires the chosen host name, ARM64, both verified images, existing filesystem
 tools, no running containers, no matching old pilot installation/volumes and a
 backing-disk reserve of at least 2 GiB or 10% of the disk, whichever is larger.

@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied storage-bootstrap output",
+  "status": "prepared-not-service-tested",
+  "storage_root": "/var/lib/silverhill-storage/azure-ws-pilot",
+  "state": "/var/lib/silverhill-storage/azure-ws-pilot/state.json",
+  "allocated_mib": 256,
+  "filesystems": 4,
+  "per_backing_file_mib": 64,
+  "per_filesystem_size_bytes": 61820928,
+  "per_filesystem_available_bytes": 60456960,
+  "per_filesystem_inodes": 4096,
+  "per_filesystem_available_inodes": 4085,
+  "backing_disk_reserve_bytes": 3008482508,
+  "teams": [1, 2],
+  "roles_per_team": ["source", "data"],
+  "original_container_count": 46,
+  "original_containers_preserved": true,
+  "running_containers_after": 0,
+  "not_tested": ["source seeding/sharing", "data across application replacement", "source reset", "control socket and broker", "SSH/VPN", "host-reboot reattachment", "event capacity"]
+}
