@@ -758,3 +758,8 @@ CTFd, Redis and MariaDB. Stopping these is explicitly authorized; no stop result
 has yet been supplied. Preserve containers, images, volumes and existing files.
 The current small machine is a pilot target, not verified event capacity.
 No direct Azure access or host modification was performed by the local tooling.
+
+The organizer then supplied successful stop output for all five named containers
+and an empty `docker ps` table. This confirms no Docker containers running at that
+checkpoint, not a VM shutdown or absence of non-container host services. No
+container/image/volume deletion or Docker daemon restart was requested or reported.
