@@ -10,6 +10,7 @@
 - [x] B06: Files-pilot ownership/mount/native-construction/client parsing guards pass; full suite 147/147 on Windows and Ubuntu WSL.
 - [ ] B07: Validate production host-socket controls, live pause/reset recovery and actual common-shell SSH separately.
 - [ ] B08: Inspect destination gVisor runtime settings and host-UDS help before a separately reviewed workspace-only control runtime change.
+  - Runtime JSON confirms default runc and runsc path /usr/bin/runsc with no arguments. The --help filter produced no flag output; use the release's runsc flags command before applying changes.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
 Next: [native files/persistence pilot](infra/pilot/NATIVE_WORKSPACE_FILES.md).

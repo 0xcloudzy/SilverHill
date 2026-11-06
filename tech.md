@@ -926,3 +926,15 @@ Sanitized evidence is infra/evidence/azure-arm-workspace-files-20261107.json.
 The next gate is runtime/control transport inspection before any reviewed
 workspace-only host-socket configuration. No direct cloud session was used by
 the local tooling, and no runtime or network change was made in this continuation.
+
+## 7 November — current runtime settings confirmed; help command corrected
+
+Organizer-pasted Docker runtime JSON shows default runc and only one configured
+entry: runsc at /usr/bin/runsc with no runtime arguments. No workspace runtime
+alias exists yet. The earlier --help filter produced no host-UDS output; release
+source cli/help.go explicitly directs operators to runsc flags for top-level
+options, and cli/cli.go registers that command and config flags. The corrected
+read-only flags inspection is pending destination output. No configuration,
+container or network change was made. Workspace generation/validation and the
+reviewed backed-up runtime installer must be updated together before enabling
+native in-shell service controls.

@@ -75,6 +75,12 @@ verify that application containers retain their existing restrictions. Do not
 enable host-socket access globally or change the shared host configuration as
 part of local preparation. See the upstream [HostUDS configuration](https://github.com/google/gvisor/blob/master/runsc/config/config.go).
 
+For the installed release-20261102.0 CLI, use `runsc flags` to list global
+runtime options. `runsc --help` shows command help and its filtered output did
+not show host-UDS settings in the organizer's inspection. The actual Docker
+configuration currently has default runc and `/usr/bin/runsc` without runtime
+arguments. A workspace-only control entry is still a proposed, uninstalled change.
+
 The shell has its own pinned image, UID/GID 1000, read-only root, dropped
 capabilities, no host namespaces/devices/ports, a network mode of `none`, and fixed
 128 MiB / 0.25 CPU / 64-PID ceilings. Its writable mounts contain only its team's
