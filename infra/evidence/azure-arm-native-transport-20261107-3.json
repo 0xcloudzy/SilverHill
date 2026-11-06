@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied native transport report stdout; underlying private report not downloaded by local tooling",
+  "status": "passed-transport-only",
+  "checks": [
+    "both native workspaces and packaged clients reach only the mounted endpoint with listener-assigned team identity",
+    "production parser rejects team override, unassigned service, injection-shaped, multiple and oversized requests; listener recovers",
+    "ordinary application runsc cannot connect to the same mounted host socket",
+    "network-none non-root read-only resource/mount restrictions retained without source/data access"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "scope": "native host-socket transport and production request parser; synthetic status replies only",
+  "service_actions_tested": false,
+  "ssh_vpn_game_tested": false,
+  "storage_modified": false,
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-transport-3baae3f99d71186d/report.json",
+  "archive_sha256_verified": "0bdc4b2971aede38e95c22c772f0ec41b6d8d67173dd42f71bced46bf8135f9f",
+  "remaining": [
+    "production control daemon/worker and actual service actions",
+    "live source-reset pause/recovery with retained data",
+    "actual common-shell SSH and final VPN/network controls",
+    "author checker, participant capture/submission/leaderboard/defensive patch",
+    "host boot recovery and event capacity"
+  ]
+}

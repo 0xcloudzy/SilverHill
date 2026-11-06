@@ -1041,3 +1041,30 @@ retained. All 167 offline tests pass on Linux; 164 pass with three Linux-only
 skips on Windows. Failed-positive probes now also log guest-visible mode/owner
 metadata without masking the original connect exception. Revision 3 is prepared,
 not Azure-run. No direct cloud session occurred.
+
+## 7 November — native workspace transport accepted, four checks passed
+
+Organizer-supplied revision-3 output reports passed-transport-only with four
+checks: both assigned workspaces/packaged clients reach their endpoints with
+listener-bound team identity; malformed/unassigned requests are rejected and
+listener recovers; ordinary application runsc cannot connect to the same host
+socket; network-none/UID1000/read-only/resource/mount restrictions are retained.
+Failures and cleanup errors are empty, original inventory preserved, no storage
+modified, and zero containers remain running. Archive checksum matched. Private
+report: /opt/silverhill-pilots/arm-workspace-20261107/reports/native-transport-3baae3f99d71186d/report.json.
+Underlying report was not downloaded by local tooling; provenance is the supplied
+stdout. Prior two failures stay retained.
+
+This is production request handling with synthetic status workers only. It does
+not accept production daemon dispatch/rate limits, actual service mutations, live
+reset/pause recovery, common SSH, VPN, flags/gameplay, reboot or event capacity.
+B13/C15 are closed within transport scope; B11/B16/B17 retain service-control
+acceptance gates. No code was changed or tests rerun for this documentation record.
+No direct cloud session, new resource, fixture rerun or cloud configuration change.
+
+Next preparation must verify the native reset helper's execution identity before
+real broker reset. Current team_access.reset_operation uses policy reset_image
+without an explicit --user override, while the imported SecretBin/workspace images
+default to UID1000. Do not assume those are root-default reset helpers. Use a
+reviewed native helper image/execution contract and trusted root-owned worker
+installation before the next bounded service-control test.

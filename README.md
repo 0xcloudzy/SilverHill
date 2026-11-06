@@ -23,10 +23,10 @@ A two-team runc fixture passed source sharing, stopped-service access and scoped
 controls. Separate engine/checker/submission/scoreboard wiring passed using an
 organizer test flag. Native ARM source sharing and persistence also passed. New
 SSH, native service controls and a participant solve remain open. The workspace
-runtime is registered; its [transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
-has a third revision prepared after two failed runs. The first failed in a path
-check; the second reached connect and exposed a private-umask directory-mode bug,
-now reproduced and corrected locally. No native transport pass is claimed.
+runtime is registered; all four [native transport checks](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
+passed with synthetic status replies, retained restrictions and clean fixture
+removal. Actual production service-worker actions and live reset/pause remain
+open. Both earlier failed transport runs are retained in the evidence history.
 
 ## Components
 

@@ -12,18 +12,25 @@ prepared; all 156 offline tests pass on Windows/Linux. The organizer-run runtime
 installer now confirms loaded registration, unchanged application/default profiles,
 all 46 originals preserved and zero running containers.
 [Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
-Production control socket, live reset-pause and SSH acceptance remain pending.
+Production service-worker actions, live reset-pause and SSH acceptance remain pending.
 The source/data-free [native transport probe](pilot/NATIVE_CONTROL_TRANSPORT.md)
 failed twice: first at a foreign-path lookup, then at assigned-socket connect.
 Both runs cleaned up and restored zero running containers. The second failure
 led to a reproduced private-umask bug: mkdir 0711 became 0700. Both listener
 implementations now explicitly set intended permissions on new team directories;
 workspace entry refuses a different mode. A real local UID1000 connection through
-the directory FD fails before and succeeds after the fix. Native revision 3 is
-pending. [Second failed-run evidence](evidence/azure-arm-native-transport-20261107-2.json).
+the directory FD fails before and succeeds after the fix. Native revision 3 now
+passes all four checks: assigned workspace/client connections, invalid-request
+rejection/recovery, ordinary application socket refusal and retained container
+restrictions. Failures and cleanup errors are empty; originals are preserved,
+source/data storage unchanged and zero containers running.
+[Passed-run evidence](evidence/azure-arm-native-transport-20261107-3.json).
+[Retained second failure](evidence/azure-arm-native-transport-20261107-2.json).
 Its listener uses the production parser with synthetic status replies, not the
-production service worker. The current suite passes 167 tests on Linux and 164
-plus three Linux-only skips on Windows.
+production service worker. Actual service actions, live reset-pause, SSH/VPN and
+game acceptance remain open. The current suite passes 167 tests on Linux and
+164 plus three Linux-only skips on Windows; those tests were not rerun for this
+documentation-only acceptance record.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 

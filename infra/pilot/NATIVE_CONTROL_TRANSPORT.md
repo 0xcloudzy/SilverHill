@@ -65,7 +65,14 @@ Two Linux regressions failed before and pass after the correction under umask
 077. A separate real Linux UID1000 directory-FD probe demonstrates denial before
 and successful connect afterward, with parent/socket restrictions retained. All
 167 tests pass on Linux; 164 pass and three Linux-only tests skip on Windows.
-Actual Azure/gVisor transport still requires this new execution.
+The organizer-run revision 3 now passed all four native Azure/gVisor transport
+checks. Failures and cleanup errors were empty; originals were preserved,
+storage was unchanged and zero containers remained running.
+[Passed report](../evidence/azure-arm-native-transport-20261107-3.json).
+This accepts only the stated synthetic-worker transport scope. Production
+daemon/worker service actions, rate-limit acceptance, live pause/reset, actual
+common-shell SSH, VPN and gameplay remain separate stages. Do not rerun this
+completed transport probe as a substitute for those stages.
 See [Python mkdir/umask semantics](https://docs.python.org/3/library/os.html#os.mkdir).
 
 The private transfer archive contains only `native_control_transport.py`,

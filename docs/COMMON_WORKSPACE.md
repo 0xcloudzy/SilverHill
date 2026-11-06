@@ -150,12 +150,17 @@ The separate workspace runtime has now been registered by the organizer, with
 uses source/data-free containers and synthetic status replies. The first run
 failed before connect because the probe assumed a forbidden metadata lookup
 would return false instead of PermissionError. Cleanup passed. The corrected
-probe preserves strict assigned-socket failure and awaits a new native run.
+probe preserves strict assigned-socket failure.
 The second attempt reached socket connect but was denied. Private umask 077
 filters mkdir 0711 to 0700; this was reproduced in both listener implementations
 locally and corrected with an explicit chmod on new team directories. Parent
 directories remain 0700 and assigned UID1000 sockets remain 0600. Entry now checks
-the team directory is exactly 0711. The corrected native run is still pending.
+the team directory is exactly 0711. Revision 3 has now passed all four native
+transport checks with synthetic status replies, retained container restrictions,
+empty failure/cleanup arrays, originals preserved, storage unchanged and zero
+containers running. [Transport evidence](../infra/evidence/azure-arm-native-transport-20261107-3.json).
+Production service-worker actions, actual common-shell SSH, live reset/pause and
+participant gameplay remain open.
 The current offline suite has 167 tests: all pass on Linux; 164 pass and three
 Linux-only socket/permission cases skip on Windows.
 

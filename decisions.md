@@ -612,3 +612,12 @@ modes. Each workspace receives only its own read-only endpoint mount. This fixes
 a reproduced directory-creation bug without enabling socket creation, widening
 application runsc, or claiming native transport acceptance. Preserve both failed
 probe records; require a new destination pass before production service controls.
+
+## 7 November — accept native transport only; advance to real worker controls
+
+Organizer-run revision 3 passes the four native host-socket transport checks with
+synthetic status replies, clean removal, unchanged storage and original inventory.
+Close transport-specific gates without relabelling either previous failure. Keep
+production service actions/live reset-pause, actual common-shell SSH/VPN and full
+participant gameplay open. Prepare the real worker and native reset-helper
+contract next; do not repeat the completed transport probe to claim those gates.

@@ -12,16 +12,18 @@
 - [x] B08: Destination inspection confirms default runc, /usr/bin/runsc with no arguments, and host-UDS none/open/create/all with default none. Corrected runsc flags output supplied; original empty --help filter retained as history.
 - [x] B09: Prepared separate workspace-only runtime, generator/entry guards, protected backup/atomic update and conditional rollback; all 156 offline tests pass on Windows/Linux, plus a local Linux atomic-write roundtrip.
 - [x] B10: Organizer-run installer verified checksum, loaded runsc-workspace registration, unchanged application/default profiles, all 46 original containers preserved and zero running containers. [Evidence](infra/evidence/azure-arm-workspace-runtime-20261107.json).
-- [ ] B11: Validate native host-socket connection, application refusal and full team-scoped controls/live pause reset before participant access.
+- [ ] B11: Complete real team-scoped service controls/live pause reset before participant access. Native host-socket transport and application refusal passed within B13's synthetic-worker scope.
 - [x] B12: Prepared source/data-free native transport probe; 163 tests pass on Linux, 162 pass plus one Linux-only skip on Windows. Real local Unix-socket parsing/team binding passed; fixture mount/cleanup boundaries tested.
-- [ ] B13: Run the native transport probe: both workspace/packaged-client connections, listener-assigned team, malformed-request refusals and ordinary application runsc denial; verify cleanup. Synthetic replies do not prove service actions.
+- [x] B13: Organizer-run revision 3 passed all four native transport checks: both workspace/packaged-client connections, listener-assigned team, malformed-request refusals/recovery, ordinary application runsc denial and container restrictions. Failures/cleanup errors empty, original inventory preserved, storage unchanged and zero running containers. Synthetic replies do not prove service actions. [Passed-run evidence](infra/evidence/azure-arm-native-transport-20261107-3.json).
 - First B13 run failed before connect: pathlib.exists raised PermissionError on an unassigned nested path. No transport checks passed; cleanup errors empty, originals preserved and zero running containers. [Failed-run evidence](infra/evidence/azure-arm-native-transport-20261107-1.json).
-- [x] B14: Corrected only the foreign-path check, preserving strict assigned-socket connection failure. Embedded-client regressions cover missing/denied/visible foreign paths and denied own connect. Suite: 165 Linux passes; 164 Windows passes and one Linux-only skip. Fresh retry archive prepared; destination result pending.
+- [x] B14: Corrected only the foreign-path check, preserving strict assigned-socket connection failure. Embedded-client regressions cover missing/denied/visible foreign paths and denied own connect. Suite at preparation: 165 Linux passes; 164 Windows passes and one Linux-only skip. This revision's subsequent connect failure is retained below.
 - Second B13 run reached assigned socket connect and failed with EACCES; zero checks passed. Cleanup errors empty, originals preserved, storage unchanged and zero containers running. [Second failed run](infra/evidence/azure-arm-native-transport-20261107-2.json).
-- [x] B15: Reproduced private umask filtering intended team-directory 0711 to 0700 in both listener implementations. Explicit chmod on newly created directories and an exact-mode entry guard added. Linux UID1000 directory-FD connection fails before/correctly succeeds after the fix, retaining parent 0700/socket 0600. Suite: 167 Linux passes; 164 Windows passes and three Linux-only skips. Native retry remains pending.
+- [x] B15: Reproduced private umask filtering intended team-directory 0711 to 0700 in both listener implementations. Explicit chmod on newly created directories and an exact-mode entry guard added. Linux UID1000 directory-FD connection fails before/correctly succeeds after the fix, retaining parent 0700/socket 0600. Suite: 167 Linux passes; 164 Windows passes and three Linux-only skips. Native transport acceptance now passed as recorded in B13.
+- [ ] B16: Exercise the real native production service worker through workspace controls: status/logs/start/stop/restart, shell availability while app is stopped, matching-team source edits and persistent login/data. Prepare/verify the native reset-helper image and trusted installation first.
+- [ ] B17: Exercise actual brokered source reset with live workspace pause, restored starter source, retained account/paste/data, neighboring-team preservation, rate limiting and interrupted-operation recovery. Verify all fixture cleanup separately.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Next: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md).
+Passed: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md). Next: production service-worker actions and live reset/pause acceptance; common SSH/VPN/gameplay remain separate.
 
 ### User-run Azure preflight, 6 November
 
@@ -63,7 +65,7 @@ No Azure/AWS access or cloud changes. Earlier failed trials are retained.
 - [x] C12: After defensive patch/restart, the next real checker round passes with historical flags/data.
 - [ ] C13: Validate common-shell SSH, production worker/bind socket and reset-pause recovery on native ARM/gVisor.
 - [ ] C14: Complete a participant solve over final VPN and see its accepted capture on the leaderboard.
-- [ ] C15: Review and validate workspace-only gVisor host-socket transport without widening application permissions.
+- [x] C15: Workspace-only gVisor host-socket transport passed the organizer-run revision-3 native probe, including ordinary application runsc refusal. Synthetic worker scope only; production service operations remain open.
 
 **133 offline tests pass on Windows and Ubuntu WSL.** Both local runtime trials
 passed five checkpoints. Game wiring retained one DOWN during the patch restart,

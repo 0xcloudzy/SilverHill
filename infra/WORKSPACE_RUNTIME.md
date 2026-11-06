@@ -57,8 +57,12 @@ registration, preserved application/default profiles, all 46 original containers
 and zero running containers. The private backup is
 `/var/backups/silverhill/workspace-runtime-20261106T195706627526Z`.
 [Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
-Actual control-socket connectivity remains unverified; registration alone is not
-production RPC/SSH acceptance.
+The subsequent revision-3 native probe now passed all four transport checkpoints,
+including both assigned endpoints/packaged clients, request rejection/recovery,
+ordinary application runsc refusal and retained restrictions, with clean removal
+and zero running containers. [Transport evidence](evidence/azure-arm-native-transport-20261107-3.json).
+Its worker emits synthetic status replies; actual production service actions and
+common-shell SSH remain unverified by this result.
 
 ## Manual use
 
@@ -70,10 +74,11 @@ sudo python3 -I "$HOME/silverhill/setup/workspace_runtime_20261107.py" \
   --expected-host REVIEWED_HOSTNAME --apply
 ```
 
-Success reports `registered-not-transport-tested`. A later bounded test must prove
-the workspace can reach its assigned command socket, ordinary application runsc
-cannot, and controls reject invalid operations/team overrides while preserving
-data and enforcing runtime/storage/network restrictions.
+Installer success reports `registered-not-transport-tested`. The separate native
+transport probe has since passed its assigned-socket, application-refusal and
+invalid-request cases. It mounted no source/data. Real service control, retained
+data through brokered reset and live pause/recovery require the next bounded
+acceptance test; the installer and transport probe need not be repeated.
 
 Sources: [gVisor release flags](https://raw.githubusercontent.com/google/gvisor/release-20261102.0/runsc/config/flags.go),
 [HostUDS semantics](https://raw.githubusercontent.com/google/gvisor/release-20261102.0/runsc/config/config.go),
