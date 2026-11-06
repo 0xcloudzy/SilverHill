@@ -29,6 +29,16 @@ The downloaded image is retained. No ports, mounts, VPN or host runtime changes
 are made. This tests native basics, not challenge compatibility, socket transport,
 pause/reset recovery, VPN or the full participant experience.
 
+After the real-service ARM64 archive is loaded and its destination identity is
+verified, refresh the same script in the setup directory and run
+`bash "$HOME/silverhill/setup/native_arm_smoke.sh" --secretbin`. This mode uses the
+verified destination config ID, network none and the same UID1000/runsc/resource
+restrictions, with 16-MiB tmpfs data and temporary storage. It checks health,
+synthetic own-account register/login/write/read and SQLite operation, then removes
+the fixture and its temporary data. It does not test persistent storage, source
+sharing/reset, the author checker, production broker or VPN. No extra packages,
+image pulls, host runtime configuration or cloud ingress changes are requested.
+
 ## Change performed by --apply
 
 - Require the exact supplied host name, ARM64, Ubuntu 24.04, cgroup v2, default

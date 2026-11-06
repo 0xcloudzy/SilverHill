@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-06",
+  "source": "organizer-supplied image inspect output compared with locally verified archive metadata",
+  "status": "loaded-and-identity-verified-not-application-runtime-tested",
+  "archive_sha256": "2a8aaaa58d1147bf8276abf0839635f61f830f1f326f8d50fcf2618b9ce93ec4",
+  "source_manifest_digest": "sha256:7736852c0e9a8672710744b930510eacc538fac62774b2a5d7ed091b6ea89f80",
+  "destination_image_id": "sha256:cd070b40d2d86aba2ff94a61dac99ae426809828c023fdeedf5c643a06a14d57",
+  "destination_id_matches_archive_config": true,
+  "os": "linux",
+  "architecture": "arm64",
+  "user": "1000:1000",
+  "all_eight_rootfs_layers_match": true,
+  "initial_manifest_id_inspection_failed": true,
+  "service_started": false,
+  "scope": "Artifact import and identity only; not native application, checker, workspace, VPN or capacity acceptance"
+}

@@ -7,9 +7,11 @@ the build-store manifest digest as a destination-local image ID failed. Local
 inspection of the same checksummed archive confirms distinct manifest and config
 digests. Preserve both and inspect the loaded tag on the destination; compare its
 actual image ID, platform, user and rootfs layers to the frozen archive before
-creating the destination lock. Do not weaken image checks, replace Docker's store
-or rebuild solely to make the source-store ID work. Destination identity remains
-pending, and no application runtime success is claimed by importing an image.
+creating the destination lock. Subsequent organizer tag inspection passed:
+the destination config ID, Linux/arm64, UID1000 and all eight rootfs layers match.
+Keep the source manifest digest and destination config ID separately. Do not
+weaken image checks, replace Docker's store or rebuild solely to make the source
+ID work. No application runtime success is claimed by importing an image.
 
 The selected direction is AWS to the existing ARM64 Azure machine. The organizer
 requires permission before any further Azure access, including read-only access.

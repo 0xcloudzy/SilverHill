@@ -823,3 +823,20 @@ its config is Linux/arm64/UID1000 with the expected eight rootfs layers. A priva
 identity-mapping report preserves these digests. Destination tag inspection and
 comparison remain pending; do not erase image checks or alter the Docker store.
 No application container was started by this upload/load step.
+
+## 6 November — destination ARM service image identity verified
+
+Organizer-pasted tag inspection reports the archive config digest as the loaded
+image ID, with Linux/arm64, UID1000 and the same eight rootfs layers. This resolves
+the previous manifest/config mismatch without weakening image checks or changing
+Docker's store. Preserve the original failed inspect as historical evidence.
+The imported image is not yet native application runtime acceptance.
+
+Prepared --secretbin mode in pilot/native_arm_smoke.sh using the verified loaded
+config ID. It starts one networkless bounded UID1000/runsc service with temporary
+16-MiB data, tests health and synthetic own-account register/login/write/read,
+then cleans up. This does not test persistent volumes, common workspace, source
+reset, checker or VPN. Bash syntax and embedded Python parsing passed locally;
+native application execution remains pending user output. Destination identity
+is recorded in infra/evidence/azure-arm-image-import-20261106.json. No direct
+cloud access was performed by the local tooling.

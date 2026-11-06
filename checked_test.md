@@ -13,8 +13,8 @@ Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
 - [x] A07: Prepared guarded ARM prerequisite installer; six refusal tests and all 139 offline tests pass on Windows/Ubuntu WSL.
 - [x] A08: Organizer-run install passed: runsc 20261102.0 and WireGuard tools 1.0.20210914-1ubuntu4 installed; default runc retained, saved auto-start suspended and all 46 containers preserved/stopped.
 - [x] A09: Organizer-run native ARM64/runsc fixture passed: UID1000, network none, read-only root, no Docker socket; fixture removed and original stopped inventory preserved.
-- [ ] A10: Load the frozen real-service ARM64 image into the destination Docker store and verify its image ID/platform/user before native application tests.
-  - Archive checksum and image load passed in organizer output. The source manifest digest was not accepted as a local image ID; inspect the loaded tag and verify the archive's configuration digest before freezing destination identity. No service container was started.
+- [x] A10: Archive checksum/load and subsequent tag inspection passed: destination image ID matches the archive config digest, with Linux/arm64, UID1000 and all eight frozen rootfs layers. Initial manifest-as-ID inspection failure is retained; no service container was started.
+- [ ] A11: Run the real-service native smoke mode: health, synthetic own-account register/login/write/read, SQLite access, cleanup and old-container preservation. Uses temporary bounded data; no persistence/workspace/checker acceptance is implied.
 
 Installer scope and recovery notes: [ARM host preparation](infra/ARM_HOST_PREPARATION.md).
 
