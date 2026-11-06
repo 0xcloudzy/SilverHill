@@ -566,3 +566,16 @@ Do not create the production path early or move/reuse the old club workloads.
 The first prerequisite script was uploaded to the home directory; moving it into
 setup before execution is pending user-run output. Use these named folders for
 future uploads rather than leaving loose files in the home directory.
+
+## 7 November — native file/persistence milestone and next control boundary
+
+The native two-team files/persistence pilot passed its seven checks and cleanup.
+Retain its bounded store and reports. Do not equate organizer operations or
+control-client help with participant in-shell controls, SSH or full gameplay.
+
+Before enabling common-shell controls, inspect the current runtime entry and
+release-matched host-UDS support. Plan a separately reviewed workspace-only runtime
+entry for the mounted team-specific control socket; application runsc restrictions
+and default runc must remain unchanged. Update workspace generation/validation
+with any runtime distinction before native acceptance. No such runtime entry or
+production policy has been installed by this decision; new access remains disabled.

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied native files/persistence pilot output",
+  "status": "passed-files-and-persistence-only",
+  "checks": [
+    "two native runsc services use distinct bounded source/data and retain their own account data",
+    "native source-only workspaces show the challenge folder; vi and control-client help execute",
+    "workspace edit reaches only its matching service; neighboring team source stays frozen",
+    "common workspace and source remain available while its application is stopped",
+    "actual application removal/recreation retains edited source, login and stored paste",
+    "source-only helper restores frozen source while stored account/paste and neighboring team remain valid",
+    "bounded filesystem identities retained; no observed OOM or automatic restart"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "storage_retained": true,
+  "storage_mib": 256,
+  "production_rpc_ssh_vpn_tested": false,
+  "reset_scope": "organizer stops both source writers; no live pause/RPC reset acceptance",
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-files-3280ec96360da6da/report.json",
+  "remaining": ["workspace control transport", "production broker and live reset-pause recovery", "actual common-shell SSH", "VPN/network", "author checker and real game", "host reboot", "event capacity"]
+}

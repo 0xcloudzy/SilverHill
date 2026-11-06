@@ -6,9 +6,10 @@
 - [x] B02: Prepared a fixed 256-MiB two-team source/data storage plan using the unchanged checksummed production storage helper.
 - [x] B03: Bootstrap allocation/helper/host/running-workload guards pass; full suite 143/143 on Windows and Ubuntu WSL.
 - [x] B04: Organizer-run storage bootstrap verified four filesystems (each 61,820,928 filesystem bytes/4096 inodes), preserved 46 originals and ended with zero containers running.
-- [ ] B05: Run the prepared two-team native files/persistence test: seed source, shared edits, app replacement and source restoration with retained account/paste. Organizer operates lifecycle actions; no participant RPC/SSH claim.
+- [x] B05: Organizer-run native files/persistence pilot passed all seven checks, including shared edits, matching-team isolation, app replacement and source restoration with retained account/paste. Cleanup errors empty; original inventory restored and zero running containers. No participant RPC/SSH claim.
 - [x] B06: Files-pilot ownership/mount/native-construction/client parsing guards pass; full suite 147/147 on Windows and Ubuntu WSL.
 - [ ] B07: Validate production host-socket controls, live pause/reset recovery and actual common-shell SSH separately.
+- [ ] B08: Inspect destination gVisor runtime settings and host-UDS help before a separately reviewed workspace-only control runtime change.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
 Next: [native files/persistence pilot](infra/pilot/NATIVE_WORKSPACE_FILES.md).

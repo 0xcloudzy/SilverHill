@@ -908,3 +908,21 @@ tests pass on Windows and Ubuntu WSL. A private checksummed transfer bundle is
 ready. No native execution of this runner or direct cloud session occurred here.
 See infra/pilot/NATIVE_WORKSPACE_FILES.md. Production host-socket controls, live
 reset-pause recovery, common SSH/VPN, author checker/game and event capacity remain open.
+
+## 7 November — seven native workspace/files/persistence checks passed
+
+Organizer output reports passed-files-and-persistence-only with all seven
+checkpoints: distinct bounded source/data, native editor/client-help, matching-team
+source sharing, workspace availability while its app stops, actual application
+removal/recreation retaining source/login/paste, source-only restoration retaining
+data and the other team, and retained filesystem identities with no observed OOM
+or automatic restarts. Failures and cleanup_errors are empty. Original inventory
+was preserved, zero containers remain running and the 256-MiB store is retained.
+Private report: /opt/silverhill-pilots/arm-workspace-20261107/reports/native-files-3280ec96360da6da/report.json.
+
+Reset stopped both source writers and lifecycle actions were organizer-operated;
+production RPC/SSH/VPN/checker and live reset-pause acceptance remain unproven.
+Sanitized evidence is infra/evidence/azure-arm-workspace-files-20261107.json.
+The next gate is runtime/control transport inspection before any reviewed
+workspace-only host-socket configuration. No direct cloud session was used by
+the local tooling, and no runtime or network change was made in this continuation.

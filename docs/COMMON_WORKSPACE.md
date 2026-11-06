@@ -1,9 +1,13 @@
 # Common team workspace
 
-Implemented locally on 6 November. No cloud deployment or new SSH session was
-performed. The local runtime fixture uses runc and volume-backed Unix sockets;
-native ARM/gVisor, production bind mounts, actual SSH and final network controls
-still need an approved host rehearsal.
+Implemented locally on 6 November. An organizer-run ARM64/gVisor files/persistence
+pilot passed seven checks on 7 November: native common folders/editor, isolated
+source edits, workspace access with its app stopped, actual app replacement and
+source restoration with retained data. This used organizer lifecycle operations
+and stopped both writers for reset. It did not use participant SSH or the production
+control socket. The earlier local runc socket fixture also remains limited to its
+scope; production worker/bind mounts, live pause/reset and final network controls
+still need approved host validation.
 
 ## Participant experience
 
@@ -124,6 +128,13 @@ overhead: measure it with final services and gVisor before selecting event size.
 Do not treat summed per-container CPU ceilings as a measured CPU requirement.
 
 ## Evidence and remaining rehearsal
+
+The 7 November native files/persistence pilot passed all seven checkpoints,
+preserved the original stopped-container inventory and reported no cleanup errors.
+Its 256-MiB bounded store and synthetic data remain for later stages. See
+[native evidence](../infra/evidence/azure-arm-workspace-files-20261107.json).
+In-shell controls, actual SSH, live reset-pause and full participant game acceptance
+remain open. Client-help execution is not a control-socket test.
 
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:

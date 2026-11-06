@@ -1,5 +1,9 @@
 # Native two-team files and persistence test
 
+Organizer-supplied output on 7 November confirms all seven checkpoints passed,
+with no failures/cleanup errors, original inventory preserved and zero running
+containers afterward. This passes only the scope described below.
+
 Storage preparation has passed on the destination. This next test reuses those
 four bounded filesystems and the two verified ARM64 images. It creates no cloud
 resources, volumes, networks, ports, users, runtime aliases or boot units.
@@ -33,7 +37,7 @@ The organizer-run `native_workspace_files.py --apply` does the following:
 The main test has a five-minute deadline with interruption cleanup. Application
 supervisors and workspace commands independently limit their lifetime to seven
 minutes; Docker operations also have timeouts. Cleanup failures are reported and
-must be reviewed before continuing. Native execution of this test is pending.
+must be reviewed before continuing. Native execution passed its seven checkpoints.
 Four additional offline tests cover ownership refusal, source-only/native workspace
 construction, prohibited mount/root requests and embedded-client parsing. The
 complete suite passes 147 tests on Windows and Ubuntu WSL.

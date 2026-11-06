@@ -3,10 +3,13 @@
 **7 November:** organizer output verifies the ARM64 common-workspace archive and
 loaded config image ID, Linux/arm64 and UID1000. The 256-MiB two-team bounded
 storage bootstrap passed on the destination, preserving 46 stopped originals.
-The organizer-operated files/persistence runner is prepared; all 147 offline tests
-pass on Windows and Ubuntu WSL. Native shared-source, production control-socket,
-reset and SSH acceptance remain pending. No new direct cloud
-session was used by the local tooling.
+The organizer-operated files/persistence pilot passed all seven checks with empty
+cleanup errors, restored original inventory and zero running containers. Native
+source sharing, app replacement and source restoration with retained account/data
+passed their stated scope; all 147 offline tests pass on Windows and Ubuntu WSL.
+Production control socket, live reset-pause and SSH acceptance remain pending.
+No new direct cloud session was used by the local tooling.
+[Evidence](evidence/azure-arm-workspace-files-20261107.json).
 
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
 20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old
