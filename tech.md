@@ -978,3 +978,26 @@ registered-not-transport-tested. No direct Azure session occurred through local
 tooling. Native socket transport, production worker actions/live reset-pause and
 participant SSH/VPN/gameplay remain separate acceptance gates.
 Evidence: infra/evidence/azure-arm-workspace-runtime-20261107.json.
+
+## 7 November — native transport-only probe prepared
+
+Prepared native_control_transport.py: two native runsc-workspace fixtures and
+one ordinary-runsc comparison, network none, UID1000, read-only roots and one
+assigned read-only socket mount each. No source/data volume is mounted. The
+temporary host listener calls the frozen production parser/handler with a
+synthetic status-only worker, not production service dispatch. It tests the
+packaged client, assigned endpoint/team, malformed requests/recovery and ordinary
+application socket refusal. No real service action or participant access is enabled.
+
+The runner uses a 180-second alarm, 240-second guest idle lifetimes, guarded
+label/name/image cleanup and socket inode/directory ownership checks. It preserves
+original stopped inventory and retains a private report. No Docker config, cloud
+network, package, user, image or bounded-store change is requested. Destination
+execution remains pending organizer output.
+
+Current validation: 163 tests pass on Linux; 162 pass and one Linux-only socket
+case skips on Windows. The new real local Unix-socket case exercises both team
+endpoints with half-closed bounded requests and rejects invalid inputs. A
+pre-existing Windows oversized-request test exposed reset-on-unread-data behavior;
+it now accepts that Windows rejection while still requiring no worker call and
+thread termination. Production request handling was not changed.

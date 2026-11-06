@@ -145,6 +145,12 @@ Its 256-MiB bounded store and synthetic data remain for later stages. See
 In-shell controls, actual SSH, live reset-pause and full participant game acceptance
 remain open. Client-help execution is not a control-socket test.
 
+The separate workspace runtime has now been registered by the organizer, with
+46 originals preserved/stopped. The next [native transport probe](../infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
+uses source/data-free containers and synthetic status replies. It is prepared,
+not destination-run. The current offline suite has 163 tests: all pass on Linux;
+162 pass and one Linux-only socket case skips on Windows.
+
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:
 source visibility, matching-team edit propagation, usable workspace while apps

@@ -15,13 +15,16 @@ have passed; final isolation, real-service storage/recovery and scale remain ope
 
 Local AWS-to-Azure preparation now supports explicit amd64/arm64 image locks,
 native-platform startup refusal, read-only host checks and private stdlib-service
-builds. An ARM service image was built locally; native ARM/gVisor and final Azure
-deployment are not validated. See [portability and access gates](docs/CLOUD_PORTABILITY.md).
+builds. Native ARM/gVisor smoke and bounded files/persistence probes have passed;
+final Azure deployment remains open. See [portability and access gates](docs/CLOUD_PORTABILITY.md).
 
 The [common team workspace](docs/COMMON_WORKSPACE.md) is implemented locally.
 A two-team runc fixture passed source sharing, stopped-service access and scoped
 controls. Separate engine/checker/submission/scoreboard wiring passed using an
-organizer test flag. New SSH, native ARM/gVisor and a participant solve remain open.
+organizer test flag. Native ARM source sharing and persistence also passed. New
+SSH, native service controls and a participant solve remain open. The workspace
+runtime is registered; its [transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
+is prepared, not destination-tested.
 
 ## Components
 
@@ -46,7 +49,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 156 passing tests on Windows and Linux | Offline guards, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
+| Local automated suite | 163 tests: 163 pass on Linux; 162 pass and one Linux-only skip on Windows | Offline guards, local Unix-socket parsing, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

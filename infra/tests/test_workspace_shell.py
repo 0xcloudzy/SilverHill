@@ -141,10 +141,17 @@ class CommonWorkspace(unittest.TestCase):
     def test_oversized_connection_never_reaches_worker(self):
         policy,_=self.fixture();policy['workspace_access_enabled']=True;worker=Mock()
         left,right=socket.socketpair();thread=threading.Thread(target=workspace_control.handle,args=(right,'1',policy,worker));thread.start()
+        data=None
         with left:
             left.settimeout(3);left.sendall(b'x'*130);left.shutdown(socket.SHUT_WR)
-            data=left.recv(65536)
-        thread.join(3);worker.assert_not_called();self.assertFalse(json.loads(data)['ok'])
+            try:data=left.recv(65536)
+            except ConnectionResetError:
+                # Windows may reset on close with the excess byte unread. Both
+                # outcomes reject the request; the worker must never be called.
+                if sys.platform!='win32':raise
+            finally:thread.join(3)
+        worker.assert_not_called();self.assertFalse(thread.is_alive())
+        if data is not None:self.assertFalse(json.loads(data)['ok'])
 
     def test_reset_freezes_workspace_writers_and_unfreezes_after_failure(self):
         policy,_=self.fixture(); info=self.info(policy);info['State']['Paused']=False;events=[]

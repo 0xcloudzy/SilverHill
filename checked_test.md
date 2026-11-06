@@ -13,9 +13,11 @@
 - [x] B09: Prepared separate workspace-only runtime, generator/entry guards, protected backup/atomic update and conditional rollback; all 156 offline tests pass on Windows/Linux, plus a local Linux atomic-write roundtrip.
 - [x] B10: Organizer-run installer verified checksum, loaded runsc-workspace registration, unchanged application/default profiles, all 46 original containers preserved and zero running containers. [Evidence](infra/evidence/azure-arm-workspace-runtime-20261107.json).
 - [ ] B11: Validate native host-socket connection, application refusal and full team-scoped controls/live pause reset before participant access.
+- [x] B12: Prepared source/data-free native transport probe; 163 tests pass on Linux, 162 pass plus one Linux-only skip on Windows. Real local Unix-socket parsing/team binding passed; fixture mount/cleanup boundaries tested.
+- [ ] B13: Run the native transport probe: both workspace/packaged-client connections, listener-assigned team, malformed-request refusals and ordinary application runsc denial; verify cleanup. Synthetic replies do not prove service actions.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Next: [native files/persistence pilot](infra/pilot/NATIVE_WORKSPACE_FILES.md).
+Next: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md).
 
 ### User-run Azure preflight, 6 November
 
