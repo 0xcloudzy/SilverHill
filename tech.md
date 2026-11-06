@@ -967,3 +967,14 @@ POSIX binary path independent of the preparation host. All validation is local;
 no direct cloud session occurred. Actual host-socket connectivity, application
 refusal, root broker operations/live reset-pause and SSH remain release gates.
 See infra/WORKSPACE_RUNTIME.md.
+
+## 7 November — native workspace runtime registered by organizer
+
+Organizer-supplied checksum and installer output confirms runsc-workspace with
+--host-uds=open, unchanged default runc/application runsc, all 46 original
+containers preserved and zero running containers. Backup:
+/var/backups/silverhill/workspace-runtime-20261106T195706627526Z. Status remains
+registered-not-transport-tested. No direct Azure session occurred through local
+tooling. Native socket transport, production worker actions/live reset-pause and
+participant SSH/VPN/gameplay remain separate acceptance gates.
+Evidence: infra/evidence/azure-arm-workspace-runtime-20261107.json.

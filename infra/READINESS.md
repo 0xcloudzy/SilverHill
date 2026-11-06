@@ -8,8 +8,11 @@ cleanup errors, restored original inventory and zero running containers. Native
 source sharing, app replacement and source restoration with retained account/data
 passed their stated scope; all 147 offline tests pass on Windows and Ubuntu WSL.
 The separate workspace-only runtime installer and generator/entry guards are now
-prepared; all 156 offline tests pass on Windows/Linux. Destination registration,
-production control socket, live reset-pause and SSH acceptance remain pending.
+prepared; all 156 offline tests pass on Windows/Linux. The organizer-run runtime
+installer now confirms loaded registration, unchanged application/default profiles,
+all 46 originals preserved and zero running containers.
+[Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
+Production control socket, live reset-pause and SSH acceptance remain pending.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 

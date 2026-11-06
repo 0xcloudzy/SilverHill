@@ -594,3 +594,11 @@ original bytes on failure. Another administrator's changes are preserved for
 review. This source change is not evidence of destination registration or working
 controls. Native transport, production broker/live reset-pause, SSH/VPN and real
 participant gameplay still need separate acceptance.
+
+## 7 November — runtime registration accepted within its reported scope
+
+Record the organizer-run runtime setup as passed: preserved defaults and the 46
+stopped originals, with no running containers. Next use isolated, source/data-free
+transport fixtures and synthetic status replies before any production service
+control test. Registration does not establish actual socket connectivity or
+authorize participant access. Preserve the private configuration backup.

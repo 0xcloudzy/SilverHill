@@ -52,9 +52,13 @@ interrupted rollback is reported. Keep the backup and share errors before retryi
 Eight new configuration/registration/host/rollback tests plus the common-shell
 registration gate bring the full suite to 156 passing tests on Windows and Ubuntu
 WSL. A separate local Linux atomic write/restore test preserved exact bytes, modes
-and cleaned temporary files. Destination installation and actual control-socket
-connectivity remain unverified; registration alone is not production RPC/SSH
-acceptance.
+and cleaned temporary files. Organizer-supplied output now confirms destination
+registration, preserved application/default profiles, all 46 original containers
+and zero running containers. The private backup is
+`/var/backups/silverhill/workspace-runtime-20261106T195706627526Z`.
+[Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
+Actual control-socket connectivity remains unverified; registration alone is not
+production RPC/SSH acceptance.
 
 ## Manual use
 

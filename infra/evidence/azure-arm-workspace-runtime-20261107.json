@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied installer stdout; no direct cloud session",
+  "status": "registered-not-transport-tested",
+  "script_sha256_verified": "c3e2202d2a49463c6020b882d1570397d1bc5208e822e113cb3aea02dead8089",
+  "runtime": "runsc-workspace",
+  "runtime_args": ["--host-uds=open"],
+  "backup": "/var/backups/silverhill/workspace-runtime-20261106T195706627526Z",
+  "original_stopped_containers": 46,
+  "original_inventory_preserved": true,
+  "running_containers": 0,
+  "default_runtime": "runc",
+  "application_runtime_unchanged": true,
+  "transport_tested": false,
+  "production_service_actions_tested": false
+}

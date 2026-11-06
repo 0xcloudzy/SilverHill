@@ -11,7 +11,7 @@
 - [ ] B07: Validate production host-socket controls, live pause/reset recovery and actual common-shell SSH separately.
 - [x] B08: Destination inspection confirms default runc, /usr/bin/runsc with no arguments, and host-UDS none/open/create/all with default none. Corrected runsc flags output supplied; original empty --help filter retained as history.
 - [x] B09: Prepared separate workspace-only runtime, generator/entry guards, protected backup/atomic update and conditional rollback; all 156 offline tests pass on Windows/Linux, plus a local Linux atomic-write roundtrip.
-- [ ] B10: Apply the reviewed runtime addition and verify loaded registration, unchanged application/default profiles and zero running containers.
+- [x] B10: Organizer-run installer verified checksum, loaded runsc-workspace registration, unchanged application/default profiles, all 46 original containers preserved and zero running containers. [Evidence](infra/evidence/azure-arm-workspace-runtime-20261107.json).
 - [ ] B11: Validate native host-socket connection, application refusal and full team-scoped controls/live pause reset before participant access.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
