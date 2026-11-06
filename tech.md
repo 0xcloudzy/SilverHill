@@ -812,3 +812,14 @@ The previously prepared private real-service ARM64 archive was rehashed locally
 and matches its frozen build report. Destination upload/load and image identity
 verification are the next organizer-run step; no native application success is
 claimed yet. No direct cloud access was performed by the local tooling.
+
+## 6 November — real-service archive imported; destination identity check pending
+
+Organizer output confirms the frozen ARM service archive checksum passed and
+Docker loaded its versioned tag. The follow-up inspect command incorrectly used
+the source store's manifest digest as a destination-local image ID and failed.
+Local inspection verifies the archive's manifest and config digests separately;
+its config is Linux/arm64/UID1000 with the expected eight rootfs layers. A private
+identity-mapping report preserves these digests. Destination tag inspection and
+comparison remain pending; do not erase image checks or alter the Docker store.
+No application container was started by this upload/load step.

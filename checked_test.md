@@ -14,6 +14,7 @@ Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
 - [x] A08: Organizer-run install passed: runsc 20261102.0 and WireGuard tools 1.0.20210914-1ubuntu4 installed; default runc retained, saved auto-start suspended and all 46 containers preserved/stopped.
 - [x] A09: Organizer-run native ARM64/runsc fixture passed: UID1000, network none, read-only root, no Docker socket; fixture removed and original stopped inventory preserved.
 - [ ] A10: Load the frozen real-service ARM64 image into the destination Docker store and verify its image ID/platform/user before native application tests.
+  - Archive checksum and image load passed in organizer output. The source manifest digest was not accepted as a local image ID; inspect the loaded tag and verify the archive's configuration digest before freezing destination identity. No service container was started.
 
 Installer scope and recovery notes: [ARM host preparation](infra/ARM_HOST_PREPARATION.md).
 
