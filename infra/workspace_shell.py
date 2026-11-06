@@ -12,6 +12,15 @@ from pathlib import Path
 IMAGE = re.compile(r'sha256:[0-9a-f]{64}')
 CONTROL_ROOT = '/run/silverhill-control'
 PAUSE_ROOT = Path('/run/silverhill-access')
+RUNTIME = 'runsc-workspace'
+
+
+def verify_runtime(broker):
+    import importlib.util
+    helper=Path(__file__).resolve().with_name('workspace_runtime.py');broker.trusted(helper)
+    spec=importlib.util.spec_from_file_location('silverhill_workspace_runtime',helper)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.verify(broker.DOCKER)
 
 
 def selection(policy, team):
@@ -54,7 +63,7 @@ def prepare(policy, image):
         for volume in sources.values():
             volumes[volume] = dict(name=volume, external=True)
         services[item['container']] = dict(image=image, container_name=item['container'],
-            platform='linux/'+policy['architecture'], pull_policy='never', runtime='runsc',
+            platform='linux/'+policy['architecture'], pull_policy='never', runtime=RUNTIME,
             user='1000:1000', read_only=True, init=True, network_mode='none',
             cap_drop=['ALL'], security_opt=['no-new-privileges:true'], restart='no',
             mem_limit='128m', cpus=.25, pids_limit=64, working_dir='/workspace/challenges',
@@ -77,7 +86,7 @@ def validate(info, policy, team):
     if info['Name'] != '/'+item['container'] or info['Image'] != item['image'] \
             or labels.get('silverhill.kind') != 'team-workspace' or labels.get('silverhill.team') != team:
         raise ValueError('Workspace ownership/image differs')
-    if host.get('Runtime') != 'runsc' or host.get('Privileged') or not host.get('ReadonlyRootfs') \
+    if host.get('Runtime') != RUNTIME or host.get('Privileged') or not host.get('ReadonlyRootfs') \
             or config.get('User') != '1000:1000' or host.get('CapAdd') \
             or 'ALL' not in (host.get('CapDrop') or []) \
             or not any(x in (host.get('SecurityOpt') or []) for x in ['no-new-privileges','no-new-privileges:true']):
@@ -115,6 +124,7 @@ def execute(policy, team, broker):
     item = selection(policy, team)
     if policy.get('storage_required') is not True:
         raise ValueError('Common workspace requires verified bounded storage')
+    verify_runtime(broker)
     broker.load_storage(Path(policy['storage_state'])).verify(set(mounts(policy, team).values()))
     verify_socket(policy, team, broker.trusted)
     info = json.loads(subprocess.check_output(broker.DOCKER+['inspect',item['container']],timeout=10))[0]

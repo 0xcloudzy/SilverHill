@@ -1,0 +1,76 @@
+# Workspace-only local control connection
+
+The destination's `runsc flags` output confirms host-UDS values
+`none|open|create|all`, default `none`. Existing Docker configuration has default
+runc and one `/usr/bin/runsc` entry without extra arguments. The deprecated
+`fsgofer-host-uds` option is not used.
+
+## Exact proposed change
+
+`workspace_runtime.py --apply` adds just this named entry under `runtimes`:
+
+```json
+"runsc-workspace": {
+  "path": "/usr/bin/runsc",
+  "runtimeArgs": ["--host-uds=open"]
+}
+```
+
+The existing application `runsc` entry and default runc remain unchanged. Only
+workspace containers select the new name. `open` permits connecting to host Unix
+sockets visible through their mounts; it does not grant host-socket creation.
+The workspace retains only its own source mounts and its assigned read-only
+control directory, with no Docker socket, general network or host shell.
+
+New common-workspace generation and container validation require
+`runsc-workspace`; application generation still requires `runsc`. Startup and
+common-shell entry verify the root-owned configuration, exact alias arguments,
+binary ownership/release and loaded Docker registration. Access flags remain
+disabled. No existing generated/deployed policy is rewritten automatically.
+
+## Installer behavior
+
+The standalone installer requires the expected ARM64 host, root session, reviewed
+release-20261102.0, supported flags, unchanged application/default settings,
+no existing workspace entry and zero running containers. Without `--apply`, it
+only displays the proposed addition.
+
+With `--apply`, it saves the original bytes, proposal, installer and report in a
+new root-only `/var/backups/silverhill/workspace-runtime-.../` folder. It validates
+the candidate with dockerd, serializes its own config writers through a protected
+lock, atomically writes daemon.json and **reloads** Docker. It never restarts the
+daemon, installs packages, downloads images, starts containers, changes cloud
+networking, creates users or enables participant access. It verifies registration,
+the unchanged default/application profiles, original container IDs and zero
+running containers.
+
+On a write/reload/verification failure it attempts to restore the exact original
+bytes and reload, provided another administrator has not changed the config in
+the meantime. Concurrent config changes are preserved for review; failed or
+interrupted rollback is reported. Keep the backup and share errors before retrying.
+
+Eight new configuration/registration/host/rollback tests plus the common-shell
+registration gate bring the full suite to 156 passing tests on Windows and Ubuntu
+WSL. A separate local Linux atomic write/restore test preserved exact bytes, modes
+and cleaned temporary files. Destination installation and actual control-socket
+connectivity remain unverified; registration alone is not production RPC/SSH
+acceptance.
+
+## Manual use
+
+Copy the reviewed standalone script into the organizer's `~/silverhill/setup/`,
+verify its supplied checksum, then run:
+
+```sh
+sudo python3 -I "$HOME/silverhill/setup/workspace_runtime_20261107.py" \
+  --expected-host REVIEWED_HOSTNAME --apply
+```
+
+Success reports `registered-not-transport-tested`. A later bounded test must prove
+the workspace can reach its assigned command socket, ordinary application runsc
+cannot, and controls reject invalid operations/team overrides while preserving
+data and enforcing runtime/storage/network restrictions.
+
+Sources: [gVisor release flags](https://raw.githubusercontent.com/google/gvisor/release-20261102.0/runsc/config/flags.go),
+[HostUDS semantics](https://raw.githubusercontent.com/google/gvisor/release-20261102.0/runsc/config/config.go),
+[Docker runtime configuration](https://docs.docker.com/reference/cli/dockerd/#configure-runtimes-using-daemonjson).

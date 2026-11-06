@@ -7,7 +7,9 @@ The organizer-operated files/persistence pilot passed all seven checks with empt
 cleanup errors, restored original inventory and zero running containers. Native
 source sharing, app replacement and source restoration with retained account/data
 passed their stated scope; all 147 offline tests pass on Windows and Ubuntu WSL.
-Production control socket, live reset-pause and SSH acceptance remain pending.
+The separate workspace-only runtime installer and generator/entry guards are now
+prepared; all 156 offline tests pass on Windows/Linux. Destination registration,
+production control socket, live reset-pause and SSH acceptance remain pending.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 
@@ -23,7 +25,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-147 offline tests pass on Windows/Linux, including installer/pilot refusal checks; two local runc runtime trials passed
+156 offline tests pass on Windows/Linux, including installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control
 worker/socket/reset-pause, real common-shell SSH and participant solve are open.

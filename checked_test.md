@@ -9,8 +9,10 @@
 - [x] B05: Organizer-run native files/persistence pilot passed all seven checks, including shared edits, matching-team isolation, app replacement and source restoration with retained account/paste. Cleanup errors empty; original inventory restored and zero running containers. No participant RPC/SSH claim.
 - [x] B06: Files-pilot ownership/mount/native-construction/client parsing guards pass; full suite 147/147 on Windows and Ubuntu WSL.
 - [ ] B07: Validate production host-socket controls, live pause/reset recovery and actual common-shell SSH separately.
-- [ ] B08: Inspect destination gVisor runtime settings and host-UDS help before a separately reviewed workspace-only control runtime change.
-  - Runtime JSON confirms default runc and runsc path /usr/bin/runsc with no arguments. The --help filter produced no flag output; use the release's runsc flags command before applying changes.
+- [x] B08: Destination inspection confirms default runc, /usr/bin/runsc with no arguments, and host-UDS none/open/create/all with default none. Corrected runsc flags output supplied; original empty --help filter retained as history.
+- [x] B09: Prepared separate workspace-only runtime, generator/entry guards, protected backup/atomic update and conditional rollback; all 156 offline tests pass on Windows/Linux, plus a local Linux atomic-write roundtrip.
+- [ ] B10: Apply the reviewed runtime addition and verify loaded registration, unchanged application/default profiles and zero running containers.
+- [ ] B11: Validate native host-socket connection, application refusal and full team-scoped controls/live pause reset before participant access.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
 Next: [native files/persistence pilot](infra/pilot/NATIVE_WORKSPACE_FILES.md).

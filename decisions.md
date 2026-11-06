@@ -579,3 +579,18 @@ entry for the mounted team-specific control socket; application runsc restrictio
 and default runc must remain unchanged. Update workspace generation/validation
 with any runtime distinction before native acceptance. No such runtime entry or
 production policy has been installed by this decision; new access remains disabled.
+
+## 7 November — implement separate workspace control runtime, deployment pending
+
+Keep application runsc without extra host-socket permissions. Use a distinct
+runsc-workspace name with exactly --host-uds=open for source-only workspace
+containers exposing the assigned control endpoint. Generator/runtime validation
+now enforce the distinction, with root-owned config/binary/loaded-registration
+checks at startup and entry. New participant access remains disabled.
+
+Only the prepared backed-up installer may introduce the reviewed entry in the
+next organizer-run step; it validates/reloads and conditionally restores exact
+original bytes on failure. Another administrator's changes are preserved for
+review. This source change is not evidence of destination registration or working
+controls. Native transport, production broker/live reset-pause, SSH/VPN and real
+participant gameplay still need separate acceptance.

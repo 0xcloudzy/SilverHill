@@ -68,18 +68,21 @@ ownership, required gVisor restrictions, bounded storage and network guard.
 There is no production fallback to runc. The local fixture uses a separate
 organizer-only runc adapter; it does not certify the production worker path.
 
-The native pilot must also resolve gVisor's host Unix-socket policy. Its default
+The native pilot must also verify gVisor's host Unix-socket transport. Its default
 does not permit opening host sockets; mounting the directory alone is not proof
-that this transport works. Review a workspace-only runtime configuration and
-verify that application containers retain their existing restrictions. Do not
-enable host-socket access globally or change the shared host configuration as
-part of local preparation. See the upstream [HostUDS configuration](https://github.com/google/gvisor/blob/master/runsc/config/config.go).
+that this transport works. New workspace generation/validation now requires the
+separate `runsc-workspace` entry with only `--host-uds=open`; application containers
+retain the unmodified `runsc` entry. Common-shell entry/startup verify the root-owned
+runtime configuration, pinned binary release and loaded registration. The backed-up
+installer is prepared locally but has not yet run on the destination. Do not
+enable host-socket access globally. See [runtime change](../infra/WORKSPACE_RUNTIME.md).
 
 For the installed release-20261102.0 CLI, use `runsc flags` to list global
 runtime options. `runsc --help` shows command help and its filtered output did
 not show host-UDS settings in the organizer's inspection. The actual Docker
 configuration currently has default runc and `/usr/bin/runsc` without runtime
-arguments. A workspace-only control entry is still a proposed, uninstalled change.
+arguments. Corrected flag inspection confirmed the supported host-UDS option.
+The separate control entry remains an uninstalled change.
 
 The shell has its own pinned image, UID/GID 1000, read-only root, dropped
 capabilities, no host namespaces/devices/ports, a network mode of `none`, and fixed

@@ -33,7 +33,7 @@ class CommonWorkspace(unittest.TestCase):
         item=shell.selection(policy,'1')
         return dict(Name='/'+item['container'],Image=item['image'],Id='f'*64,State={'Running':True},
             Config={'User':'1000:1000','Labels':{'silverhill.kind':'team-workspace','silverhill.team':'1'}},
-            HostConfig=dict(Runtime='runsc',ReadonlyRootfs=True,CapDrop=['ALL'],SecurityOpt=['no-new-privileges:true'],
+            HostConfig=dict(Runtime=shell.RUNTIME,ReadonlyRootfs=True,CapDrop=['ALL'],SecurityOpt=['no-new-privileges:true'],
                             NetworkMode='none',Memory=128*1024**2,NanoCpus=250000000,PidsLimit=64,RestartPolicy={'Name':'no'}),
             NetworkSettings={'Networks':{'none':{}}},Mounts=[dict(Type='volume',Destination=dest,Name=name,RW=True)
                 for dest,name in shell.mounts(policy,'1').items()]+[dict(Type='bind',Destination=shell.CONTROL_ROOT,
@@ -47,6 +47,7 @@ class CommonWorkspace(unittest.TestCase):
         for team,item in policy['workspaces'].items():
             spec=compose['services'][item['container']]
             self.assertEqual(spec['network_mode'],'none')
+            self.assertEqual(spec['runtime'],'runsc-workspace')
             self.assertNotIn('ports',spec)
             self.assertNotIn('-data',json.dumps(spec))
             self.assertEqual(set(shell.mounts(policy,team).values()),
@@ -56,7 +57,7 @@ class CommonWorkspace(unittest.TestCase):
     def test_unsafe_runtime_host_access_other_team_and_mounts_are_rejected(self):
         policy,_=self.fixture(); original=self.info(policy); shell.validate(original,policy,'1')
         mutations=[]
-        for key,value in [('Runtime','runc'),('Privileged',True),('ReadonlyRootfs',False),('NetworkMode','host'),
+        for key,value in [('Runtime','runc'),('Runtime','runsc'),('Privileged',True),('ReadonlyRootfs',False),('NetworkMode','host'),
                           ('Memory',0),('PidsLimit',-1),('PortBindings',{'22/tcp':[]})]:
             bad=copy.deepcopy(original); bad['HostConfig'][key]=value; mutations.append(bad)
         for field,value in [('Name','/silverhill-team002-workspace'),('Image','sha256:'+'b'*64)]:
@@ -85,12 +86,19 @@ class CommonWorkspace(unittest.TestCase):
 
     def test_workspace_shell_uses_uid1000_and_matching_source_mounts(self):
         policy,_=self.fixture();policy['workspace_access_enabled']=True;broker=Mock(DOCKER=['docker'])
-        with patch.object(shell,'verify_socket'),patch.object(shell.subprocess,'check_output',return_value=json.dumps([self.info(policy)]).encode()), \
+        with patch.object(shell,'verify_runtime'),patch.object(shell,'verify_socket'),patch.object(shell.subprocess,'check_output',return_value=json.dumps([self.info(policy)]).encode()), \
              patch.object(shell.subprocess,'run') as run,patch.object(shell.sys.stdin,'isatty',return_value=False):
             shell.execute(policy,'1',broker)
         self.assertEqual(run.call_args.args[0],['docker','exec','-i','--user','1000:1000','--workdir',
             '/workspace/challenges','silverhill-team001-workspace','/bin/sh'])
         broker.load_storage.return_value.verify.assert_called_once_with(set(shell.mounts(policy,'1').values()))
+
+    def test_bad_runtime_registration_refuses_workspace_before_container_access(self):
+        policy,_=self.fixture();policy['workspace_access_enabled']=True
+        with patch.object(shell,'verify_runtime',side_effect=ValueError('runtime drift')), \
+             patch.object(shell.subprocess,'check_output') as inspect:
+            with self.assertRaisesRegex(ValueError,'runtime drift'):shell.execute(policy,'1',Mock())
+            inspect.assert_not_called()
 
     def test_boot_rejects_any_extra_compose_fields_or_control_mount_change(self):
         policy,compose=self.fixture();workspace_boot.validate_project(policy,compose,shell)

@@ -938,3 +938,32 @@ read-only flags inspection is pending destination output. No configuration,
 container or network change was made. Workspace generation/validation and the
 reviewed backed-up runtime installer must be updated together before enabling
 native in-shell service controls.
+
+## 7 November — workspace-only runtime and backed-up installer prepared
+
+Organizer flag output confirms host-UDS none/open/create/all with default none.
+The modern open option is selected for a separate runsc-workspace entry; the
+application runsc entry remains /usr/bin/runsc without arguments and default runc
+is preserved. New common-workspace generation/validation requires the separate
+name. Startup/entry verify root-owned runtime config, exact profile arguments,
+reviewed release-20261102.0 and loaded registration. Generated access flags remain
+false; no existing deployed plan is rewritten by this local change.
+
+The standalone workspace_runtime.py installer requires the reviewed ARM host,
+expected existing settings and zero running containers. --apply saves original
+bytes/proposal/report under /var/backups/silverhill, validates the JSON with dockerd,
+serializes its config write, atomically replaces daemon.json and reloads Docker.
+It verifies unchanged profiles/inventory and zero running containers. Failures
+attempt exact-byte restoration/reload only if no other administrator has changed
+the file. A concurrent writer is preserved and reported, not overwritten. No
+packages, images, sockets, accounts, cloud rules, containers or daemon restart are
+requested. Destination installation remains pending user output.
+
+Nine added runtime/entry boundary and rollback cases bring the suite to 156 passing
+tests on Windows and Ubuntu WSL. A separate local Linux atomic roundtrip preserved
+exact bytes/mode and removed its temporary files. A Windows path-string issue was
+caught offline and corrected before packaging; configuration data now keeps the
+POSIX binary path independent of the preparation host. All validation is local;
+no direct cloud session occurred. Actual host-socket connectivity, application
+refusal, root broker operations/live reset-pause and SSH remain release gates.
+See infra/WORKSPACE_RUNTIME.md.

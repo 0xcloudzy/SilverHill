@@ -53,6 +53,7 @@ def operate(action, project, broker, shell):
         running=[row['Id'] for row in current.values() if row['State']['Running']]
         if running: subprocess.run(broker.DOCKER+['stop','--timeout','5',*running],check=True,timeout=45)
         return {'status':'stopped','workspaces':len(running),'application_services_changed':False}
+    shell.verify_runtime(broker)
     pins=load_sibling('platform_images',broker.trusted)
     if pins.architecture(platform.machine())!=policy['architecture']: raise ValueError('Native workspace platform differs')
     volumes={volume for team in policy['workspaces'] for volume in shell.mounts(policy,team).values()}
