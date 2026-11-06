@@ -4,12 +4,14 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import socket
+import stat
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, Mock, patch
 
 INFRA=Path(__file__).resolve().parents[1]
 
@@ -21,6 +23,7 @@ def load(name,path):
 
 transport=load('transport_fixture_tests',INFRA/'pilot/native_control_transport.py')
 control=load('transport_production_parser_tests',INFRA/'workspace_control.py')
+shell=load('transport_workspace_shell_tests',INFRA/'workspace_shell.py')
 
 
 class NativeControlTransport(unittest.TestCase):
@@ -80,6 +83,7 @@ class NativeControlTransport(unittest.TestCase):
             def __init__(self,value):self.value=value
             def __truediv__(self,part):return ProbePath(self.value+'/'+part)
             def __str__(self):return self.value
+            def stat(self):return Mock(st_mode=0o711,st_uid=1000,st_gid=1000)
             def exists(self):
                 if '/team002/' in self.value:
                     if isinstance(foreign,Exception):raise foreign
@@ -88,7 +92,8 @@ class NativeControlTransport(unittest.TestCase):
         with patch('pathlib.Path',ProbePath),patch('os.getuid',return_value=1000,create=True), \
                 patch.object(socket,'AF_UNIX',getattr(socket,'AF_UNIX',1),create=True), \
                 patch.object(socket,'socket') as factory,patch.object(sys,'stdin',io.StringIO(
-                    json.dumps({'hex':b'status secretbin\n'.hex()}))),contextlib.redirect_stdout(io.StringIO()) as output:
+                    json.dumps({'hex':b'status secretbin\n'.hex()}))),contextlib.redirect_stdout(io.StringIO()) as output, \
+                contextlib.redirect_stderr(io.StringIO()):
             client=factory.return_value.__enter__.return_value
             client.connect.side_effect=connect_error
             client.recv.side_effect=[b'{"ok":true,"output":"transport-team1"}',b'']
@@ -103,8 +108,46 @@ class NativeControlTransport(unittest.TestCase):
         with self.assertRaises(AssertionError):self.run_embedded_client(True)
 
     def test_assigned_socket_permission_error_is_not_masked(self):
-        with self.assertRaises(PermissionError):
+        with self.assertRaisesRegex(PermissionError,'own connect denied'):
             self.run_embedded_client(PermissionError(13,'foreign path denied'),PermissionError(13,'own connect denied'))
+
+    @unittest.skipUnless(sys.platform=='linux','POSIX umask and Unix socket modes require Linux')
+    def test_fixture_directory_search_permission_survives_private_umask(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            endpoint=transport.Endpoint(control,Path(tmp)/'sockets');previous=os.umask(0o077)
+            try:
+                endpoint.start()
+                self.assertEqual(stat.S_IMODE(endpoint.root.stat().st_mode),0o700)
+                for team in (1,2):
+                    directory=endpoint.root/f'team{team:03}'
+                    self.assertEqual(stat.S_IMODE(directory.stat().st_mode),0o711)
+                    self.assertEqual(stat.S_IMODE((directory/'control.sock').stat().st_mode),0o600)
+            finally:
+                os.umask(previous);endpoint.close()
+
+    @unittest.skipUnless(sys.platform=='linux','POSIX umask and Unix socket modes require Linux')
+    def test_production_listener_modes_and_shell_guard_under_private_umask(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'control';broker=Mock();selector=MagicMock()
+            selector.__enter__.return_value=selector
+            def inspect_and_stop(timeout):
+                directory=root/'team001'
+                self.assertEqual(stat.S_IMODE(root.stat().st_mode),0o700)
+                self.assertEqual(stat.S_IMODE(directory.stat().st_mode),0o711)
+                with patch.object(shell,'selection',return_value={'control_directory':str(directory)}):
+                    shell.verify_socket({},'1',Mock())
+                    directory.chmod(0o700)
+                    with self.assertRaisesRegex(ValueError,'directory permissions'):shell.verify_socket({},'1',Mock())
+                    directory.chmod(0o711)
+                raise InterruptedError('inspection complete')
+            selector.select.side_effect=inspect_and_stop
+            previous=os.umask(0o077)
+            try:
+                with patch.object(control,'ROOT',root),patch.object(control.selectors,'DefaultSelector',return_value=selector):
+                    with self.assertRaisesRegex(InterruptedError,'inspection complete'):
+                        control.serve({'workspaces':{'1':{}}},broker)
+            finally:os.umask(previous)
+            self.assertFalse(root.exists())
 
     @unittest.skipUnless(sys.platform=='linux','Native Unix socket behavior requires Linux')
     def test_real_local_endpoints_parse_halfclosed_requests_and_assign_team(self):

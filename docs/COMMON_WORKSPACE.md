@@ -151,8 +151,13 @@ uses source/data-free containers and synthetic status replies. The first run
 failed before connect because the probe assumed a forbidden metadata lookup
 would return false instead of PermissionError. Cleanup passed. The corrected
 probe preserves strict assigned-socket failure and awaits a new native run.
-The current offline suite has 165 tests: all pass on Linux; 164 pass and one
-Linux-only socket case skips on Windows.
+The second attempt reached socket connect but was denied. Private umask 077
+filters mkdir 0711 to 0700; this was reproduced in both listener implementations
+locally and corrected with an explicit chmod on new team directories. Parent
+directories remain 0700 and assigned UID1000 sockets remain 0600. Entry now checks
+the team directory is exactly 0711. The corrected native run is still pending.
+The current offline suite has 167 tests: all pass on Linux; 164 pass and three
+Linux-only socket/permission cases skip on Windows.
 
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:

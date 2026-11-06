@@ -49,16 +49,31 @@ raised PermissionError on an unassigned nested path. It passed no transport
 checks, preserved all original containers and cleaned up to zero running.
 [Failure evidence](../evidence/azure-arm-native-transport-20261107-1.json).
 Revision 2 treats that foreign-path denial as inaccessible while still requiring
-the assigned socket to connect successfully. It does not change permissions or
-runtime settings. Embedded-client regressions exercise both behaviors; the suite
-passes 165 tests on Linux and 164 plus one Linux-only skip on Windows.
+the assigned socket to connect successfully. It reached connect and failed with
+EACCES; cleanup again passed, with no storage modification and zero containers
+running. [Second failure](../evidence/azure-arm-native-transport-20261107-2.json).
+
+Revision 3 fixes a reproduced code-level cause: process umask 077 turns
+`mkdir(mode=0711)` into 0700. The probe and production listener now explicitly
+chmod only their newly created root-owned team directories to 0711. This grants
+traversal, not listing or writing, to UID1000. Private parents stay 0700 and socket
+files stay UID1000/mode 0600; other teams' directories are not mounted. Workspace
+entry now refuses an unexpected directory mode. No existing VM directories,
+Docker settings or runtime permissions are changed by this probe.
+
+Two Linux regressions failed before and pass after the correction under umask
+077. A separate real Linux UID1000 directory-FD probe demonstrates denial before
+and successful connect afterward, with parent/socket restrictions retained. All
+167 tests pass on Linux; 164 pass and three Linux-only tests skip on Windows.
+Actual Azure/gVisor transport still requires this new execution.
+See [Python mkdir/umask semantics](https://docs.python.org/3/library/os.html#os.mkdir).
 
 The private transfer archive contains only `native_control_transport.py`,
 `workspace_runtime.py` and `workspace_control.py`. Verify the supplied archive
 checksum before extracting into a fresh organizer setup directory. Run:
 
 ```sh
-sudo python3 -I "$HOME/silverhill/setup/native-control-transport-20261107-2/native_control_transport.py" \
+sudo python3 -I "$HOME/silverhill/setup/native-control-transport-20261107-3/native_control_transport.py" \
   --expected-host hack0n2025-vm --apply
 ```
 

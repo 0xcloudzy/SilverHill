@@ -113,6 +113,8 @@ def validate(info, policy, team):
 def verify_socket(policy, team, trusted):
     directory = Path(selection(policy, team)['control_directory'])
     trusted(directory, directory=True)
+    if stat.S_IMODE(directory.lstat().st_mode) != 0o711:
+        raise ValueError('Expected exact team control directory permissions 0711')
     info = (directory/'control.sock').lstat()
     if not stat.S_ISSOCK(info.st_mode) or info.st_uid != 1000 or stat.S_IMODE(info.st_mode) != 0o600:
         raise ValueError('Expected this team\'s restricted control socket')

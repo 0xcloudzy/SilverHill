@@ -602,3 +602,13 @@ stopped originals, with no running containers. Next use isolated, source/data-fr
 transport fixtures and synthetic status replies before any production service
 control test. Registration does not establish actual socket connectivity or
 authorize participant access. Preserve the private configuration backup.
+
+## 7 November — establish control directory permissions independently of umask
+
+Keep global umask 077 and private parent/socket permissions. Newly created
+root-owned per-team control directories must explicitly become 0711, granting
+traversal without participant listing/write; startup/entry must refuse other
+modes. Each workspace receives only its own read-only endpoint mount. This fixes
+a reproduced directory-creation bug without enabling socket creation, widening
+application runsc, or claiming native transport acceptance. Preserve both failed
+probe records; require a new destination pass before production service controls.

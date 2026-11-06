@@ -1018,3 +1018,26 @@ policy were broadened. New regressions execute the embedded client to prove both
 denied-path recovery and strict own-connect failure. All 165 tests pass on Linux;
 164 pass plus one Linux-only skip on Windows. Fresh revision-2 transfer bundle
 is prepared, not destination-run. No direct cloud access occurred.
+
+## 7 November — native socket connect denied; restrictive umask reproduced and corrected
+
+Second native transport report native-transport-55ca9397c4f54c85 failed at the
+assigned socket connect with EACCES, zero checks passed. Original inventory was
+preserved, cleanup errors empty, storage unchanged and no containers left running.
+The earlier foreign-path fix exposed the real connection failure; preserve both
+failed reports/archives. Actual destination inode modes were not captured.
+
+Code inspection found umask 077 filters mkdir(mode=0711) to root-only 0700.
+Two Linux regressions reproduced that in both fixture and production listener
+before the correction. Both now create new directories privately, then explicitly
+chmod their team directory to 0711. Parent 0700 and UID1000 socket 0600 remain.
+Workspace entry checks exact team-directory mode. No existing/deployed directory
+is chmodded, no daemon/runtime configuration is changed, and production access
+remains disabled. The native bundle includes the new frozen control helper hash.
+
+A separate local Linux test ran a real UID1000 child connecting through a passed
+directory FD: 0700 denied, explicit 0711 succeeded; private parent/socket modes
+retained. All 167 offline tests pass on Linux; 164 pass with three Linux-only
+skips on Windows. Failed-positive probes now also log guest-visible mode/owner
+metadata without masking the original connect exception. Revision 3 is prepared,
+not Azure-run. No direct cloud session occurred.

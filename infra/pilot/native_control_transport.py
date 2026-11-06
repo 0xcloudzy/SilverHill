@@ -22,7 +22,7 @@ from pathlib import Path
 DEPLOY=Path('/opt/silverhill-pilots/arm-workspace-20261107')
 IMAGE='sha256:f0a15faa275ad9aa4110fe89820f8f17abf8235b80042ee8cd97bc8504ac1953'
 HASHES={'workspace_runtime.py':'c3e2202d2a49463c6020b882d1570397d1bc5208e822e113cb3aea02dead8089',
-        'workspace_control.py':'767e1ae4f915adc0da403e5b9cd0ef0ef2b95713c9a4be46d2481e403d00dad2'}
+        'workspace_control.py':'5af1128a9d10dfe8a7095070bc30a485d537ffb4426a86b7e068a282c4d6d6bb'}
 DOCKER=['/usr/bin/docker','--host','unix:///var/run/docker.sock']
 ENV={'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8'}
 POLICY={'participant_access_enabled':True,'workspace_access_enabled':True,
@@ -45,6 +45,12 @@ with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as client:
     try:client.connect(str(root/'control.sock'))
     except OSError:
         if payload.get('expect_denied'):print('host-socket-refused');sys.exit(0)
+        for path in (root,root/'control.sock'):
+            try:
+                info=path.stat()
+                print('socket diagnostic '+json.dumps({'path':str(path),'mode':oct(info.st_mode&0o777),
+                    'uid':info.st_uid,'gid':info.st_gid}),file=sys.stderr)
+            except OSError as error:print('socket diagnostic '+str(error),file=sys.stderr)
         raise
     if payload.get('expect_denied'):raise RuntimeError('Application unexpectedly reached host socket')
     client.sendall(bytes.fromhex(payload['hex']));client.shutdown(socket.SHUT_WR)
@@ -131,8 +137,11 @@ class Endpoint:
         self.root.mkdir(mode=0o700)
         self.root_inode=self.root.lstat().st_ino
         for team in (1,2):
-            directory=self.root/f'team{team:03}';directory.mkdir(mode=0o711)
+            directory=self.root/f'team{team:03}';directory.mkdir(mode=0o700)
             self.directories[directory]=directory.lstat().st_ino
+            directory.chmod(0o711)
+            if stat.S_IMODE(directory.lstat().st_mode)!=0o711:
+                raise ValueError('Team socket directory search permissions differ')
             listener=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);self.sockets.append(listener)
             path=directory/'control.sock';listener.bind(str(path));os.chown(path,1000,1000);path.chmod(0o600)
             self.inodes[path]=path.lstat().st_ino;listener.listen(2);listener.setblocking(False)

@@ -122,7 +122,10 @@ def serve(policy, broker):
         with selectors.DefaultSelector() as selector:
             for team in policy.get('workspaces', {}):
                 workspace.selection(policy,team)
-                directory=ROOT/f'team{int(team):03}'; directory.mkdir(mode=0o711)
+                directory=ROOT/f'team{int(team):03}'; directory.mkdir(mode=0o700)
+                # mkdir's mode is filtered by the process umask. Establish the
+                # intended search-only access explicitly, without writable dirs.
+                directory.chmod(0o711)
                 listener=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM); listeners.append(listener)
                 path=directory/'control.sock'; listener.bind(str(path)); path.chmod(0o600); os.chown(path,1000,1000)
                 inodes[path]=path.lstat().st_ino; listener.listen(2); listener.setblocking(False)

@@ -17,6 +17,8 @@
 - [ ] B13: Run the native transport probe: both workspace/packaged-client connections, listener-assigned team, malformed-request refusals and ordinary application runsc denial; verify cleanup. Synthetic replies do not prove service actions.
 - First B13 run failed before connect: pathlib.exists raised PermissionError on an unassigned nested path. No transport checks passed; cleanup errors empty, originals preserved and zero running containers. [Failed-run evidence](infra/evidence/azure-arm-native-transport-20261107-1.json).
 - [x] B14: Corrected only the foreign-path check, preserving strict assigned-socket connection failure. Embedded-client regressions cover missing/denied/visible foreign paths and denied own connect. Suite: 165 Linux passes; 164 Windows passes and one Linux-only skip. Fresh retry archive prepared; destination result pending.
+- Second B13 run reached assigned socket connect and failed with EACCES; zero checks passed. Cleanup errors empty, originals preserved, storage unchanged and zero containers running. [Second failed run](infra/evidence/azure-arm-native-transport-20261107-2.json).
+- [x] B15: Reproduced private umask filtering intended team-directory 0711 to 0700 in both listener implementations. Explicit chmod on newly created directories and an exact-mode entry guard added. Linux UID1000 directory-FD connection fails before/correctly succeeds after the fix, retaining parent 0700/socket 0600. Suite: 167 Linux passes; 164 Windows passes and three Linux-only skips. Native retry remains pending.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
 Next: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md).

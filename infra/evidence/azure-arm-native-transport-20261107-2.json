@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied native transport report stdout",
+  "status": "failed",
+  "checks": [],
+  "failure_stage": "positive probe connection to assigned control.sock",
+  "exception": "PermissionError: [Errno 13] Permission denied",
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "storage_modified": false,
+  "service_actions_tested": false,
+  "ssh_vpn_game_tested": false,
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-transport-55ca9397c4f54c85/report.json",
+  "archive_sha256": "c80be2f68b2e90b230259c40e675b1d901c26860b51d50f8a3502f220efa9a13",
+  "local_diagnosis": "process umask 077 filters intended mkdir 0711 to root-only 0700; reproduced on local Linux in fixture and production listener",
+  "destination_modes_captured": false,
+  "local_uid1000_fd_probe": "0700 directory denies; explicit 0711 permits connect with private parent 0700 and socket 0600 retained",
+  "retry_status": "revision 3 prepared; native connection outcome pending"
+}

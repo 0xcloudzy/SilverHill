@@ -24,8 +24,9 @@ controls. Separate engine/checker/submission/scoreboard wiring passed using an
 organizer test flag. Native ARM source sharing and persistence also passed. New
 SSH, native service controls and a participant solve remain open. The workspace
 runtime is registered; its [transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
-has a corrected retry prepared after its first run failed in a probe path check
-before connecting. No native transport pass is claimed.
+has a third revision prepared after two failed runs. The first failed in a path
+check; the second reached connect and exposed a private-umask directory-mode bug,
+now reproduced and corrected locally. No native transport pass is claimed.
 
 ## Components
 
@@ -50,7 +51,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 165 tests: 165 pass on Linux; 164 pass and one Linux-only skip on Windows | Offline guards, embedded-client permission regressions, local Unix-socket parsing, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
+| Local automated suite | 167 tests: 167 pass on Linux; 164 pass and three Linux-only skips on Windows | Offline guards, restrictive-umask and embedded-client permission regressions, local Unix-socket parsing, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |
