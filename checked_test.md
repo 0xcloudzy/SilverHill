@@ -11,7 +11,8 @@ Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
 - [x] A05: Organizer stopped all five named old containers; final docker ps output is empty. Images/data were not removed.
 - [x] A06: Organizer confirms kernel 6.11.0-1018-azure, cgroup v2/systemd, empty Docker settings and default runc. Four old containers use always; the challenge uses unless-stopped.
 - [x] A07: Prepared guarded ARM prerequisite installer; six refusal tests and all 139 offline tests pass on Windows/Ubuntu WSL.
-- [ ] A08: Run backed-up prerequisite install and verify old auto-start is suspended, runsc registered, WireGuard tools present and zero containers running.
+- [x] A08: Organizer-run install passed: runsc 20261102.0 and WireGuard tools 1.0.20210914-1ubuntu4 installed; default runc retained, saved auto-start suspended and all 46 containers preserved/stopped.
+- [ ] A09: Run one bounded native ARM64/runsc fixture; verify non-root/read-only execution, cleanup and preservation of the original stopped inventory.
 
 Installer scope and recovery notes: [ARM host preparation](infra/ARM_HOST_PREPARATION.md).
 

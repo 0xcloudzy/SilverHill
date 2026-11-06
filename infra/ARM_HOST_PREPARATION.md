@@ -1,10 +1,30 @@
 # ARM host prerequisites
 
 `prepare_arm_host.py` is an explicit organizer-run installer for the reviewed
-Ubuntu 24.04 ARM64 host. It has not yet been executed on the destination machine.
+Ubuntu 24.04 ARM64 host. Organizer-supplied output confirms installation passed
+on 6 November: runsc 20261102.0, WireGuard tools 1.0.20210914-1ubuntu4, default
+runc unchanged, and all 46 existing containers preserved and stopped.
 Six offline refusal tests pass; the complete suite now has 139 passing tests on
 Windows and Ubuntu WSL. These results do not prove installation or native gVisor
-execution.
+execution. Native container execution is the next unverified step.
+
+The recorded settings backup is
+`/var/backups/silverhill/arm-prerequisites-20261106T143522429774Z`.
+Only the two new packages were installed; the output reports zero upgrades and
+deferred service restarts. The pending-kernel notice is retained as a separate
+maintenance item, not treated as an installation failure or permission to reboot.
+
+## First native runtime test
+
+Copy `pilot/native_arm_smoke.sh` into `~/silverhill/setup/`, then run it with Bash.
+It pulls the pinned official ARM64 BusyBox manifest used by the workspace image,
+creates one networkless UID1000 runsc container with read-only root and bounded
+resources, and checks execution/root-write refusal/no Docker socket. An exit trap
+removes only its unique labelled fixture and compares the original container IDs.
+It saves output under a private `~/silverhill/reports/native-arm-smoke-.../` folder.
+The downloaded image is retained. No ports, mounts, VPN or host runtime changes
+are made. This tests native basics, not challenge compatibility, socket transport,
+pause/reset recovery, VPN or the full participant experience.
 
 ## Change performed by --apply
 

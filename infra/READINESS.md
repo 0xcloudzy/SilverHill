@@ -1,5 +1,11 @@
 # SilverHill readiness and remaining inputs
 
+**ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
+20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old
+containers preserved/stopped with automatic restart suspended. The native smoke
+test is still pending. No VPN or game is deployed by this prerequisite step.
+[Evidence](evidence/azure-arm-prerequisites-20261106.json).
+
 **6 November:** common workspace and scoped controls are implemented locally.
 139 offline tests pass on Windows/Linux, including six installer refusal checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one

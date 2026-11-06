@@ -776,3 +776,23 @@ host-socket permission is added. The six offline refusal tests pass on Windows a
 Ubuntu WSL; the complete suite passes 139 tests on each. Native installation has
 not been run or claimed successful. See infra/ARM_HOST_PREPARATION.md. No direct
 Azure access was performed by the local tooling.
+
+## 6 November — organizer-confirmed ARM prerequisite installation
+
+Organizer-pasted SSH output confirms the installer completed on ARM64 Ubuntu:
+runsc package 20261102.0 (release-20261102.0), WireGuard tools
+1.0.20210914-1ubuntu4, runsc registered and default runc retained after Docker
+reload. All 46 existing container IDs were preserved with zero running. Six
+non-no automatic restart policies were suspended after their original settings
+were saved under /var/backups/silverhill/arm-prerequisites-20261106T143522429774Z.
+Only two new packages were installed; the output shows zero upgrades, a pending
+kernel notice and deferred service restarts. No reboot occurred. VPN activation,
+cloud rules and game creation remain untouched by this prerequisite step.
+
+Prepared pilot/native_arm_smoke.sh for the next organizer-run step: pinned ARM64
+BusyBox, explicit runsc, network none, UID1000/read-only/capability and resource
+restrictions, bounded execution, unique-labelled fixture cleanup and original
+container inventory comparison. Bash syntax validation passed locally; native
+execution is pending. Logs go under ~/silverhill/reports. See sanitized evidence
+infra/evidence/azure-arm-prerequisites-20261106.json. No direct cloud access was
+performed by the local tooling.
