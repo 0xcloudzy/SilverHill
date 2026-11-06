@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-06",
+  "source": "organizer-supplied SSH output from native_arm_smoke.sh --secretbin",
+  "status": "passed-native-application-basics-only",
+  "image_id": "sha256:cd070b40d2d86aba2ff94a61dac99ae426809828c023fdeedf5c643a06a14d57",
+  "runtime": "runsc",
+  "network": "none",
+  "user": "1000:1000",
+  "read_only_root": true,
+  "privileged": false,
+  "health": "passed",
+  "synthetic_own_account_register_login_write_read": "passed",
+  "sqlite_access": "passed",
+  "docker_socket_absent": true,
+  "fixture_removed": true,
+  "original_container_inventory_preserved": true,
+  "original_containers_still_stopped": true,
+  "report_relative_to_organizer_home": "silverhill/reports/native-arm-smoke-EliqqR7j/output.log",
+  "data_scope": "temporary 16-MiB tmpfs; discarded at cleanup",
+  "not_tested": ["persistent data/source volumes", "common workspace", "production control socket and broker", "source reset", "author checker and game flags", "VPN", "event load"]
+}

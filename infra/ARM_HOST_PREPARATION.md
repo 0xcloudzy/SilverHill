@@ -8,7 +8,9 @@ Six offline refusal tests pass; the complete suite now has 139 passing tests on
 Windows and Ubuntu WSL. These results do not prove installation or native gVisor
 execution. The subsequent organizer-run BusyBox smoke test also passed on native
 ARM64/runsc: UID1000, read-only root and no Docker socket, with its fixture removed
-and the original stopped-container inventory preserved. Actual service images,
+and the original stopped-container inventory preserved. Subsequent SecretBin
+native smoke also passed health and synthetic own-account SQLite write/read,
+with cleanup and old-container preservation confirmed. Persistent source/data,
 common workspaces, control sockets and reset recovery remain unverified there.
 
 The recorded settings backup is

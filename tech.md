@@ -840,3 +840,21 @@ reset, checker or VPN. Bash syntax and embedded Python parsing passed locally;
 native application execution remains pending user output. Destination identity
 is recorded in infra/evidence/azure-arm-image-import-20261106.json. No direct
 cloud access was performed by the local tooling.
+
+## 6 November — native ARM SecretBin application smoke passed
+
+Organizer-supplied --secretbin output confirms the verified config image ran
+under runsc/network none as UID1000, with read-only root and privileged=false.
+Health, synthetic own-account registration/login/paste write/read and SQLite
+access passed. The unique fixture was removed and the original stopped-container
+inventory was preserved. Output lives under the organizer home at
+silverhill/reports/native-arm-smoke-EliqqR7j/output.log. Data was size-bounded
+16-MiB tmpfs and discarded at cleanup: this does not prove persistence, common
+workspace/source reset, the author checker, VPN or event capacity.
+Sanitized evidence: infra/evidence/azure-arm-service-smoke-20261106.json.
+
+The separately built ARM64 workspace image was exported locally into a private
+versioned artifact folder. Its archive checksum, manifest/config digest chain,
+Linux/arm64/UID1000 and seven rootfs layers were verified from the archive.
+Destination workspace image load and native runtime acceptance remain pending.
+No cloud API or direct remote session was used by the local tooling.
