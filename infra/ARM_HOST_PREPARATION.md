@@ -35,12 +35,29 @@ separate steps.
 
 ## Manual execution
 
-Copy the reviewed script from the organizer's local project through SSH. On the
-destination, first use the host name shown by that machine:
+Keep SilverHill files in named directories rather than loose in the login home:
+
+| Path | Purpose |
+| --- | --- |
+| `~/silverhill/setup/` | Reviewed installation and migration scripts |
+| `~/silverhill/artifacts/` | Uploaded image archives and release bundles |
+| `~/silverhill/reports/` | Organizer reports and installation logs |
+| `/opt/silverhill/` | Future root-owned installed runtime code, policies and frozen releases |
+| `/var/backups/silverhill/` | Root-only settings backups made by the installer |
+| `/run/silverhill-access/` and `/run/silverhill-control/` | Temporary root-managed runtime state |
+
+The home directories are private organizer staging areas, not trusted production
+code locations. Do not pre-create or reuse `/opt/silverhill` before the deployment
+review. Never move old club workloads into this tree or overwrite their files.
+
+Create the home directories with owner-only permissions before future uploads.
+Move the first already-uploaded script into `~/silverhill/setup/prepare_arm_host.py`
+without overwriting an existing file. Copy later artifacts directly to their
+corresponding folders. On the destination, use the host name shown by that machine:
 
 ```sh
-sudo python3 -I ./silverhill-prepare-arm-host.py --expected-host REVIEWED_HOSTNAME
-sudo python3 -I ./silverhill-prepare-arm-host.py --expected-host REVIEWED_HOSTNAME --apply
+sudo python3 -I "$HOME/silverhill/setup/prepare_arm_host.py" --expected-host REVIEWED_HOSTNAME
+sudo python3 -I "$HOME/silverhill/setup/prepare_arm_host.py" --expected-host REVIEWED_HOSTNAME --apply
 ```
 
 The first command only checks prerequisites. The second performs the documented

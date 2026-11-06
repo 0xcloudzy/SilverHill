@@ -555,3 +555,14 @@ The organizer permits stopping the previous year's Azure containers during an
 approved deployment, preserving their images and data. Ask before any Azure
 access; this does not authorize deletion, VM resize/deallocation or Docker restart.
 No Azure or AWS access occurred during this local work.
+
+## 6 November — organize VM files by purpose
+
+Keep organizer staging under ~/silverhill/setup, ~/silverhill/artifacts and
+~/silverhill/reports with owner-only access. Future deployment code/policies stay
+root-owned under /opt/silverhill; settings backups use /var/backups/silverhill and
+volatile broker state uses /run/silverhill-access and /run/silverhill-control.
+Do not create the production path early or move/reuse the old club workloads.
+The first prerequisite script was uploaded to the home directory; moving it into
+setup before execution is pending user-run output. Use these named folders for
+future uploads rather than leaving loose files in the home directory.
