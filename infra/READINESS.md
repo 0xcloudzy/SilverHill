@@ -1,7 +1,7 @@
 # SilverHill readiness and remaining inputs
 
 **6 November:** common workspace and scoped controls are implemented locally.
-133 offline tests pass on Windows/Linux; two local runc runtime trials passed
+139 offline tests pass on Windows/Linux, including six installer refusal checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control
 worker/socket/reset-pause, real common-shell SSH and participant solve are open.

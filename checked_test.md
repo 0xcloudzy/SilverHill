@@ -9,6 +9,11 @@ Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
 - [x] A03: Identified five active old containers: challenge, Nginx, CTFd, Redis and MariaDB.
 - [x] A04: No registered runsc runtime; runsc/wg not found in the supplied command-path check.
 - [x] A05: Organizer stopped all five named old containers; final docker ps output is empty. Images/data were not removed.
+- [x] A06: Organizer confirms kernel 6.11.0-1018-azure, cgroup v2/systemd, empty Docker settings and default runc. Four old containers use always; the challenge uses unless-stopped.
+- [x] A07: Prepared guarded ARM prerequisite installer; six refusal tests and all 139 offline tests pass on Windows/Ubuntu WSL.
+- [ ] A08: Run backed-up prerequisite install and verify old auto-start is suspended, runsc registered, WireGuard tools present and zero containers running.
+
+Installer scope and recovery notes: [ARM host preparation](infra/ARM_HOST_PREPARATION.md).
 
 ### Common workspace and local game wiring, 6 November
 

@@ -763,3 +763,16 @@ The organizer then supplied successful stop output for all five named containers
 and an empty `docker ps` table. This confirms no Docker containers running at that
 checkpoint, not a VM shutdown or absence of non-container host services. No
 container/image/volume deletion or Docker daemon restart was requested or reported.
+
+## 6 November — ARM prerequisite installer prepared, execution pending
+
+The organizer confirms kernel 6.11.0-1018-azure, cgroup v2/systemd and empty Docker
+settings/default runc. Four legacy containers have always restart policies; the
+old challenge uses unless-stopped. All five were already stopped by the organizer.
+The guarded prerequisite installer backs up settings and suspends all old automatic
+restart policies before installing signed release-channel gVisor and Ubuntu
+WireGuard tools, then reloads Docker while retaining default runc. No global
+host-socket permission is added. The six offline refusal tests pass on Windows and
+Ubuntu WSL; the complete suite passes 139 tests on each. Native installation has
+not been run or claimed successful. See infra/ARM_HOST_PREPARATION.md. No direct
+Azure access was performed by the local tooling.

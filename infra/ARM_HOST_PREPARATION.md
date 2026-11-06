@@ -1,0 +1,58 @@
+# ARM host prerequisites
+
+`prepare_arm_host.py` is an explicit organizer-run installer for the reviewed
+Ubuntu 24.04 ARM64 host. It has not yet been executed on the destination machine.
+Six offline refusal tests pass; the complete suite now has 139 passing tests on
+Windows and Ubuntu WSL. These results do not prove installation or native gVisor
+execution.
+
+## Change performed by --apply
+
+- Require the exact supplied host name, ARM64, Ubuntu 24.04, cgroup v2, default
+  runc, empty Docker configuration and no running containers. Refuse existing or
+  partial gVisor installation and unexpected configuration instead of overwriting.
+- Save Docker's prior configuration (or its absence), all existing container IDs,
+  names and restart policies, and the installer in a new root-only directory under
+  `/var/backups/silverhill/arm-prerequisites-...`. This is a settings backup, not an
+  application/database backup. Container environment and application data are omitted.
+- Set existing stopped containers' automatic restart policies to `no`, retaining
+  the original policies in the backup. This keeps the previous event's containers
+  from automatically returning during future Docker maintenance. No containers,
+  images or volumes are deleted.
+- Install Ubuntu WireGuard tools and required download/signature tools; add the
+  official signed gVisor release repository and install the complete `runsc`
+  package including its sidecar files. No full operating-system upgrade or Docker
+  reinstall is requested. Dependency changes remain subject to apt's resolution.
+- Register runsc and reload Docker configuration, retaining the default runc
+  runtime. No global host-socket exception is enabled. Record installed versions
+  and recheck that all original containers still exist and none are running.
+
+The installer does not configure a VPN, create keys/interfaces, start game
+containers, pull images, alter cloud networking, resize/deallocate/reboot the VM
+or request paid cloud resources. A successful install is still only a prerequisite:
+the native gVisor smoke test and workspace-only control-socket configuration are
+separate steps.
+
+## Manual execution
+
+Copy the reviewed script from the organizer's local project through SSH. On the
+destination, first use the host name shown by that machine:
+
+```sh
+sudo python3 -I ./silverhill-prepare-arm-host.py --expected-host REVIEWED_HOSTNAME
+sudo python3 -I ./silverhill-prepare-arm-host.py --expected-host REVIEWED_HOSTNAME --apply
+```
+
+The first command only checks prerequisites. The second performs the documented
+changes. Success ends with the installed versions, backup path, registered runsc,
+unchanged default runtime and zero running containers. No service/isolation test
+is claimed at that point.
+
+If a step fails, preserve the printed backup and output for review. Do not blindly
+rerun after a partial installation. The installer deliberately does not undo apt
+or restore old automatic restart policies on failure; doing so could revive the
+old workloads. Restore the saved settings only through a reviewed recovery step.
+
+Sources: [gVisor installation](https://gvisor.dev/docs/user_guide/install/),
+[Docker restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/),
+[Ubuntu WireGuard tools](https://packages.ubuntu.com/noble/wireguard-tools).
