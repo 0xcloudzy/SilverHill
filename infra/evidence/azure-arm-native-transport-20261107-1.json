@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied native transport report stdout",
+  "status": "failed",
+  "checks": [],
+  "failure_stage": "embedded client foreign-path metadata lookup, before socket connect",
+  "exception": "PermissionError: [Errno 13] Permission denied: /run/silverhill-control/team002/control.sock",
+  "interpretation": "probe assumed pathlib.exists returns false on permission denial; transport outcome not established",
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "storage_modified": false,
+  "service_actions_tested": false,
+  "ssh_vpn_game_tested": false,
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-transport-cc3e3662dbfd3cd5/report.json",
+  "archive_sha256": "46bbb69c9b4d30bea5688a97c0c30a4873c3dfa60922e9592ad3275dd78c8916",
+  "retry_status": "corrected probe requires separate destination execution"
+}

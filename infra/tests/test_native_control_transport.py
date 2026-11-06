@@ -1,6 +1,8 @@
 """Transport fixture boundaries and real local socket parsing; no Docker/cloud."""
 import ast
+import contextlib
 import importlib.util
+import io
 import json
 import socket
 import sys
@@ -72,6 +74,37 @@ class NativeControlTransport(unittest.TestCase):
         self.assertEqual(transport.Endpoint.worker('2',['status','secretbin']),(True,'transport-team2'))
         for action in ('start','stop','reset-source','restart','logs'):
             self.assertFalse(transport.Endpoint.worker('1',[action,'secretbin'])[0])
+
+    def run_embedded_client(self,foreign,connect_error=None):
+        class ProbePath:
+            def __init__(self,value):self.value=value
+            def __truediv__(self,part):return ProbePath(self.value+'/'+part)
+            def __str__(self):return self.value
+            def exists(self):
+                if '/team002/' in self.value:
+                    if isinstance(foreign,Exception):raise foreign
+                    return foreign
+                return False
+        with patch('pathlib.Path',ProbePath),patch('os.getuid',return_value=1000,create=True), \
+                patch.object(socket,'AF_UNIX',getattr(socket,'AF_UNIX',1),create=True), \
+                patch.object(socket,'socket') as factory,patch.object(sys,'stdin',io.StringIO(
+                    json.dumps({'hex':b'status secretbin\n'.hex()}))),contextlib.redirect_stdout(io.StringIO()) as output:
+            client=factory.return_value.__enter__.return_value
+            client.connect.side_effect=connect_error
+            client.recv.side_effect=[b'{"ok":true,"output":"transport-team1"}',b'']
+            exec(compile(transport.CLIENT,'<embedded-client-regression>','exec'),{})
+            client.connect.assert_called_once_with('/run/silverhill-control/control.sock')
+            client.sendall.assert_called_once_with(b'status secretbin\n')
+            return json.loads(output.getvalue())
+
+    def test_denied_foreign_lookup_still_reaches_assigned_socket(self):
+        for foreign in (False,PermissionError(13,'Permission denied')):
+            self.assertEqual(self.run_embedded_client(foreign),{'ok':True,'output':'transport-team1'})
+        with self.assertRaises(AssertionError):self.run_embedded_client(True)
+
+    def test_assigned_socket_permission_error_is_not_masked(self):
+        with self.assertRaises(PermissionError):
+            self.run_embedded_client(PermissionError(13,'foreign path denied'),PermissionError(13,'own connect denied'))
 
     @unittest.skipUnless(sys.platform=='linux','Native Unix socket behavior requires Linux')
     def test_real_local_endpoints_parse_halfclosed_requests_and_assign_team(self):

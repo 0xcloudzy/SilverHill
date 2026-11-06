@@ -15,6 +15,8 @@
 - [ ] B11: Validate native host-socket connection, application refusal and full team-scoped controls/live pause reset before participant access.
 - [x] B12: Prepared source/data-free native transport probe; 163 tests pass on Linux, 162 pass plus one Linux-only skip on Windows. Real local Unix-socket parsing/team binding passed; fixture mount/cleanup boundaries tested.
 - [ ] B13: Run the native transport probe: both workspace/packaged-client connections, listener-assigned team, malformed-request refusals and ordinary application runsc denial; verify cleanup. Synthetic replies do not prove service actions.
+- First B13 run failed before connect: pathlib.exists raised PermissionError on an unassigned nested path. No transport checks passed; cleanup errors empty, originals preserved and zero running containers. [Failed-run evidence](infra/evidence/azure-arm-native-transport-20261107-1.json).
+- [x] B14: Corrected only the foreign-path check, preserving strict assigned-socket connection failure. Embedded-client regressions cover missing/denied/visible foreign paths and denied own connect. Suite: 165 Linux passes; 164 Windows passes and one Linux-only skip. Fresh retry archive prepared; destination result pending.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
 Next: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md).

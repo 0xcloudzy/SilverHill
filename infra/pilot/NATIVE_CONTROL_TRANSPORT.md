@@ -44,12 +44,21 @@ or remove unrelated containers to force a pass.
 
 ## Transfer and execute
 
+The first destination attempt failed before connecting, when `pathlib.exists()`
+raised PermissionError on an unassigned nested path. It passed no transport
+checks, preserved all original containers and cleaned up to zero running.
+[Failure evidence](../evidence/azure-arm-native-transport-20261107-1.json).
+Revision 2 treats that foreign-path denial as inaccessible while still requiring
+the assigned socket to connect successfully. It does not change permissions or
+runtime settings. Embedded-client regressions exercise both behaviors; the suite
+passes 165 tests on Linux and 164 plus one Linux-only skip on Windows.
+
 The private transfer archive contains only `native_control_transport.py`,
 `workspace_runtime.py` and `workspace_control.py`. Verify the supplied archive
 checksum before extracting into a fresh organizer setup directory. Run:
 
 ```sh
-sudo python3 -I "$HOME/silverhill/setup/native-control-transport-20261107/native_control_transport.py" \
+sudo python3 -I "$HOME/silverhill/setup/native-control-transport-20261107-2/native_control_transport.py" \
   --expected-host hack0n2025-vm --apply
 ```
 

@@ -36,7 +36,9 @@ assert os.getuid()==1000
 assert not Path('/var/run/docker.sock').exists()
 assert not Path('/data').exists()
 root=Path('/run/silverhill-control')
-assert not (root/'team002'/'control.sock').exists()
+try:foreign_visible=(root/'team002'/'control.sock').exists()
+except PermissionError:foreign_visible=False
+assert not foreign_visible
 payload=json.load(sys.stdin)
 with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as client:
     client.settimeout(4)

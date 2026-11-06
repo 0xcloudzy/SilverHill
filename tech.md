@@ -1001,3 +1001,20 @@ endpoints with half-closed bounded requests and rejects invalid inputs. A
 pre-existing Windows oversized-request test exposed reset-on-unread-data behavior;
 it now accepts that Windows rejection while still requiring no worker call and
 thread termination. Production request handling was not changed.
+
+## 7 November — first native transport probe failed before connect; retry prepared
+
+Organizer output from native-transport-cc3e3662dbfd3cd5 reports zero checks and
+PermissionError at the embedded client's unassigned nested socket path lookup.
+pathlib.exists did not return false on that denial. Socket connect was never
+reached, so this is not evidence that host-UDS transport works or fails. Cleanup
+errors were empty, original inventory preserved, storage unchanged and zero
+containers running. Preserve that report and the first archive.
+
+Corrected only the foreign-path metadata test to treat PermissionError as
+inaccessible. A visible foreign path still fails; assigned-socket errors remain
+fatal in positive probes. No directory permissions, runtime settings or service
+policy were broadened. New regressions execute the embedded client to prove both
+denied-path recovery and strict own-connect failure. All 165 tests pass on Linux;
+164 pass plus one Linux-only skip on Windows. Fresh revision-2 transfer bundle
+is prepared, not destination-run. No direct cloud access occurred.

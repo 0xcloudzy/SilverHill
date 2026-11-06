@@ -14,9 +14,13 @@ all 46 originals preserved and zero running containers.
 [Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
 Production control socket, live reset-pause and SSH acceptance remain pending.
 The source/data-free [native transport probe](pilot/NATIVE_CONTROL_TRANSPORT.md)
-is prepared, not destination-run. Its listener uses the production parser with
-synthetic status replies, not the production service worker. The current suite
-passes 163 tests on Linux and 162 plus one Linux-only skip on Windows.
+failed in its first run at a foreign-path metadata check before socket connect;
+cleanup passed and zero containers remained running. A corrected retry handles
+that PermissionError without masking assigned-socket connection failures.
+[Failed-run evidence](evidence/azure-arm-native-transport-20261107-1.json).
+Its listener uses the production parser with synthetic status replies, not the
+production service worker. The current suite passes 165 tests on Linux and 164
+plus one Linux-only skip on Windows; the corrected destination run is pending.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 
@@ -32,7 +36,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-The current suite has 163 tests (one Linux-only test skips on Windows), including
+The current suite has 165 tests (one Linux-only test skips on Windows), including
 installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control
