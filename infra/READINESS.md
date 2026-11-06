@@ -1,5 +1,12 @@
 # SilverHill readiness and remaining inputs
 
+**7 November:** organizer output verifies the ARM64 common-workspace archive and
+loaded config image ID, Linux/arm64 and UID1000. The 256-MiB two-team bounded
+storage bootstrap is prepared, with four new offline guard tests; all 143 tests
+pass on Windows and Ubuntu WSL. Storage allocation and native shared-source,
+control-socket, reset and SSH acceptance remain pending. No new direct cloud
+session was used by the local tooling.
+
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
 20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old
 containers preserved/stopped with automatic restart suspended. A subsequent native
@@ -12,7 +19,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-139 offline tests pass on Windows/Linux, including six installer refusal checks; two local runc runtime trials passed
+143 offline tests pass on Windows/Linux, including installer/storage-bootstrap refusal checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control
 worker/socket/reset-pause, real common-shell SSH and participant solve are open.

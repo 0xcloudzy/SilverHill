@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied archive checksum/load/image-inspection output compared with local frozen archive metadata",
+  "status": "loaded-and-identity-verified-not-native-workspace-tested",
+  "archive_sha256": "9986d4d32ccc4068a2bd0479a3abba543bed3226079e0f1152b4d673c6388b9d",
+  "source_manifest_digest": "sha256:bfa546f57b8b3d0b2ec8fe713ab969418bcde0fb69284428e9498fa2168e7f93",
+  "destination_image_id": "sha256:f0a15faa275ad9aa4110fe89820f8f17abf8235b80042ee8cd97bc8504ac1953",
+  "destination_id_matches_archive_config": true,
+  "os": "linux",
+  "architecture": "arm64",
+  "user": "1000:1000",
+  "workspace_started": false,
+  "participant_access_enabled": false,
+  "remaining": ["bounded persistent storage", "source sharing", "workspace-only host-socket runtime review", "production controls/reset", "real SSH/VPN participant rehearsal"]
+}

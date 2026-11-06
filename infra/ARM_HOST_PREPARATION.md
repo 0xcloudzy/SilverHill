@@ -4,8 +4,8 @@
 Ubuntu 24.04 ARM64 host. Organizer-supplied output confirms installation passed
 on 6 November: runsc 20261102.0, WireGuard tools 1.0.20210914-1ubuntu4, default
 runc unchanged, and all 46 existing containers preserved and stopped.
-Six offline refusal tests pass; the complete suite now has 139 passing tests on
-Windows and Ubuntu WSL. These results do not prove installation or native gVisor
+Six offline refusal tests passed at the 139-test prerequisite checkpoint on
+Windows and Ubuntu WSL. These offline results alone do not prove installation or native gVisor
 execution. The subsequent organizer-run BusyBox smoke test also passed on native
 ARM64/runsc: UID1000, read-only root and no Docker socket, with its fixture removed
 and the original stopped-container inventory preserved. Subsequent SecretBin

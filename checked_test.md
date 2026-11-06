@@ -1,5 +1,15 @@
 # SilverHill test checklist
 
+### Native workspace image and storage preparation, 7 November
+
+- [x] B01: Organizer reports matching workspace archive checksum and loaded Linux/arm64/UID1000 config image ID.
+- [x] B02: Prepared a fixed 256-MiB two-team source/data storage plan using the unchanged checksummed production storage helper.
+- [x] B03: Bootstrap allocation/helper/host/running-workload guards pass; full suite 143/143 on Windows and Ubuntu WSL.
+- [ ] B04: Organizer runs the storage bootstrap; verify four bounded filesystems, retained original inventory and zero running containers.
+- [ ] B05: Seed source and validate native shared workspace edits plus persistent application data across restart/reset.
+
+Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
+
 ### User-run Azure preflight, 6 November
 
 Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
@@ -15,7 +25,7 @@ Evidence: organizer-pasted SSH output; no direct cloud access by this tooling.
 - [x] A09: Organizer-run native ARM64/runsc fixture passed: UID1000, network none, read-only root, no Docker socket; fixture removed and original stopped inventory preserved.
 - [x] A10: Archive checksum/load and subsequent tag inspection passed: destination image ID matches the archive config digest, with Linux/arm64, UID1000 and all eight frozen rootfs layers. Initial manifest-as-ID inspection failure is retained; no service container was started.
 - [x] A11: Organizer-run real-service native smoke passed: health, synthetic own-account register/login/write/read, SQLite access, cleanup and old-container preservation. Uses temporary bounded data; no persistence/workspace/checker acceptance is implied.
-- [ ] A12: Load the separately frozen ARM64 common-workspace image and verify its destination config ID/platform/user.
+- [x] A12: Organizer imported the separately frozen ARM64 workspace image and verified its destination config ID/platform/user on 7 November.
 - [ ] A13: Verify bounded persistent source/data storage and common workspace/control/reset behavior on the native host.
 
 Installer scope and recovery notes: [ARM host preparation](infra/ARM_HOST_PREPARATION.md).

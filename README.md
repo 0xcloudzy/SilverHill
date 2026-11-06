@@ -46,7 +46,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 139 passing tests on Windows and Linux | Offline guards, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer refusals |
+| Local automated suite | 143 passing tests on Windows and Linux | Offline guards, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/storage-bootstrap refusals |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

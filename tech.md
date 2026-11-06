@@ -858,3 +858,26 @@ versioned artifact folder. Its archive checksum, manifest/config digest chain,
 Linux/arm64/UID1000 and seven rootfs layers were verified from the archive.
 Destination workspace image load and native runtime acceptance remain pending.
 No cloud API or direct remote session was used by the local tooling.
+
+## 7 November — native workspace image verified; bounded storage prepared locally
+
+Organizer-supplied checksum/load/tag output matches the exported workspace archive
+and its Linux/arm64/UID1000 destination config ID. This proves import/identity;
+workspace execution and production controls/reset remain unverified there.
+Prepared a two-team source/data storage bootstrap using the unchanged frozen
+storage helper: four new 64-MiB ext4 image files, 256 MiB total, bounded inodes,
+labelled source/data volumes and existing backing-disk reserve checks. It checks
+the expected host/images, no running containers, helper checksum and absence of
+old pilot state. It never overwrites existing files or formats a physical disk.
+With --apply it installs root-owned helper/plan code under
+/opt/silverhill-pilots/arm-workspace-20261107 and allocates storage under
+/var/lib/silverhill-storage/azure-ws-pilot. No packages, runtime aliases, network
+changes, accounts, boot units or containers are created. Partial failures remain
+for review and may not be blindly rerun. Keep successful storage for the next
+pilot stage; reboot reattachment and source/data persistence are not yet proven.
+
+Four new bootstrap guard tests passed; the complete 143-test suite passed on
+Windows and Ubuntu WSL. A private checksummed three-file transfer bundle is
+prepared. Execution on Azure is pending organizer output; no direct cloud access
+was used by the local tooling. See infra/pilot/ARM_WORKSPACE_STORAGE.md and
+infra/evidence/azure-arm-workspace-image-20261107.json.
