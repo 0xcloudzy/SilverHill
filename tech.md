@@ -1503,3 +1503,31 @@ executed via existing password login. Subsequent connection reset followed the
 complete report; organizer enabled Cloudflare One, but cause is not verified.
 No VM power-state inference. Record output provenance rather than claiming a
 downloaded/authenticated private report.
+
+## 8 November - ARM64 game artifact assembly and export
+
+Repacked accepted FAUST 4d14451 public runtime, verifying 125 tracked files against
+Git blobs; preserved existing public schema and frontend assets, no new schema
+generated. Nineteen runtime dependencies keep existing versions; all 20 wheels
+(including FAUST) hash locked. Python 3.13.17 / Django 5.2.18, PostgreSQL 17.11,
+Nginx 1.30.6, sudo 1.9.16p2-3+deb13u2. Official ARM manifests pinned.
+
+Default builder explicitly failed on ARM execution. A separate pinned official
+BuildKit worker supplied build-time emulation with a one-CPU/1536-MiB cap; selected
+default builder and global binfmt registration unchanged. Assembly then exposed
+Windows-built wheel scripts with CRLF/0666 modes; Linux-built source-identical
+FAUST wheel corrected packaging. No fallback to a different app/dependency.
+Corrected image passed pip consistency, four command entrypoints, sudo, binary
+password/database/image modules, schema/assets and executable checker checks.
+Retain both failed logs and unused first candidate privately.
+
+Config-only ARM reset image has no added filesystem layers/implicit volumes,
+root default and a 90-second supervisor. Native execution remains open. Four-role
+archive game-platform-arm64-20261108-1.tar is 278343168 bytes, SHA256
+3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58.
+Archive configs/platform/layers verified; metadata records manifest/config IDs
+for classic/containerd import differences. Target must freeze actual loaded IDs.
+Temporary local builder/container/cache volume removed; 21 original containers
+and states, original images and three volumes preserved. No cloud deployment or spend.
+Native game stack, real flags/checkers/scoring and participant network remain
+separate gates. Existing frozen native pilot archives/images untouched.

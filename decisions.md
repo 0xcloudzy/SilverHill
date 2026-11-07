@@ -805,3 +805,13 @@ Close only the two-team/one-service loopback gate. Preserve frozen archive and
 report; no redundant rerun or VM power-state claim from later SSH disconnect.
 Keep final participant-device VPN, guarded networking and scored game separate.
 Disconnect other device tunnels during event VPN tests to avoid route/DNS changes.
+
+## 8 November - freeze ARM artifacts without claiming target acceptance
+
+Keep application versions and accepted FAUST source/schema/assets stable while
+changing architecture. Hash-lock native wheels and build public script wheels
+on Linux. Preserve explicit build failures; do not hide them behind architecture
+or version fallbacks. Build-time emulation proves assembly only, not target
+performance or native game correctness. Remove only the owned local builder.
+Preserve original images and native pilot versions; freeze actual loaded target
+IDs after verified import instead of assuming Docker stores expose identical IDs.

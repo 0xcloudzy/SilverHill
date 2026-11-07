@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "architecture": "arm64",
+  "os": "linux",
+  "archive": "game-platform-arm64-20261108-1.tar",
+  "archive_sha256": "3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58",
+  "archive_bytes": 278343168,
+  "source_commit": "4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39",
+  "roles": {
+    "app": {
+      "tag": "silverhill-game:arm64-20261107-2",
+      "containerd_image_id": "sha256:b88dd26cd49a94c9271eea48599911c83c283b4302768d99fc6fe0d40c4c5ede",
+      "config_digest": "sha256:48cb03cbe419373d6035c8ad1c4631b971b1478515fe1fbc7c622dc534258f90",
+      "rootfs_diff_ids": [
+        "sha256:e5593b7179d10a64cfe451e886e3ab13ccd476f906dc670865322ae1dbdf969f",
+        "sha256:8da418d5403ab69a387291997a318d587a8ee9ece1e9a5d9a9c0b24d6054b1f2",
+        "sha256:6c7bd5da7ecb180c58574ee86868cb65aa3bde3c9adf5156a1adb984c42a7002",
+        "sha256:3ebbad4973ad93b203d2ff655ad2b21a744dc50bb0fad88e1d2f41f50ec5888b",
+        "sha256:8e78df7d3c8b87e1f07b5851a3557287310a71db23c8ae393973773d615c3646",
+        "sha256:dce72957023fefdddbf8c5bdf0abf70116214ac98feed326ccdd3ec5f6c70c8e",
+        "sha256:62b228ff5736b67d3194986c62d0886838f8699e28243a2c17c4187d9c387cc4",
+        "sha256:e4f86ba0760f4c083de677762a9a4589f510440c1535dcd0b058df0f68ca583a",
+        "sha256:24fcfa483e500e5dd7c4513b1f1c265957a49e61b59e87344cd92298dee6623c",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:d0aa7e8d38188a500a01c9700557026484760a19ac7014ea93e8749dadfaf16f",
+        "sha256:75cacac9d8c7426b2890db6128472aeb9f765cbec82a6504c5212191a2fd7d5b"
+      ],
+      "size_bytes": 98089496,
+      "user": "",
+      "volumes": {},
+      "entrypoint": null,
+      "command": [
+        "python3"
+      ]
+    },
+    "postgres": {
+      "tag": "silverhill-postgres:arm64-17.11-20261107-1",
+      "containerd_image_id": "sha256:9da3effe923ca751b92343f54bb9a90674895c52975e0bd10efd568d6be49b21",
+      "config_digest": "sha256:5025eafe2dc42a558688b9abeed9beb8a66b373d7439f40cfa812bf14037149a",
+      "rootfs_diff_ids": [
+        "sha256:c96c411090da09187c55ab267826b3903b542b5c03f1cafa912d60e060e7850c",
+        "sha256:4887e189902ebc944dfa986cc6dd656e0fa4d05af7e455ae39e79a4d5993986c",
+        "sha256:bc50d78eebc83601b8a3458de179d610577df70ac0f49473a9cff53058cd3b6b",
+        "sha256:066dff5705fd00db8f52e12e4943db22cec3ab823cfd22f0460fd4c44070a1af",
+        "sha256:092860ce97108668db97278d9fa1d0a31c8e9a5ea25e168aacb3520a0bd8c6fc",
+        "sha256:d2b317603c53d4dd03fb2a98030ff629fcaae5651632938d85049ff97d9e9737",
+        "sha256:edc43596f8b4d2215d6f7c8b15abd505bf8efe4ea53bda567b1b953e684ed9ae",
+        "sha256:c2ebfffb03a49c5c4337c12ebeec36cd53e524cb97baffd9e4b1f371a63420d3",
+        "sha256:e13301d51ce4f103064d3b4a61b79fb3df8b88f3a2e44f578839d04c2fd575b8",
+        "sha256:346be0ba363810cca89ca1d8ed44c923493757462ef5cf8ff80d2c818d16ad9a",
+        "sha256:fb715834a87ea13a7b480e4f15c767f9abd7f21b7016383d09279c1560bc7661",
+        "sha256:99b40ce1edb57009f39bb16b75ec778005ed089a4d6157caa7b9548458cd7c07",
+        "sha256:8bc4a6d8d9a560dce3c2b2e89f9ff7bba5d79b9c6e3236daa9fff32bfb60d70d",
+        "sha256:51aad1af5c68d5d46ab63879481072e385ce47a0ed87d9f566e903b7bff62fb6"
+      ],
+      "size_bytes": 154224818,
+      "user": "",
+      "volumes": {
+        "/var/lib/postgresql/data": {}
+      },
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "command": [
+        "postgres"
+      ]
+    },
+    "nginx": {
+      "tag": "silverhill-nginx:arm64-1.30.6-20261107-1",
+      "containerd_image_id": "sha256:564a09935b00f058ca1b28c742169ba817499baa0479807bf7f373fe2804fbf7",
+      "config_digest": "sha256:ca1fa2353bc71f0a26fcd84a01385314fb5df4c61598bb57ccd577f7f2cbf460",
+      "rootfs_diff_ids": [
+        "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
+        "sha256:1267415daca287f73d039cf332c3544c68e1d5333baeda0bbb109b7ed1d41d58",
+        "sha256:2d6ac23bfa3b4dbc6efd098058065549654e1e4e550c11f6859bb5c3b5502353",
+        "sha256:64a9d4250be231558dd03e26b40796837d9dea611882c817e1d8327c195dbd41",
+        "sha256:e2ce9d4880fc0999cf2f446fb78e0f3aaad2f9ee2d7278aa307166967aaca582",
+        "sha256:5d33c865722a6c6b0b86c762eaca43f2eab7e5eb3c3888da096efeb3caa8dac6",
+        "sha256:bfe112d67814fcf3dc0df86600f9832dde340e14f9c9463ee5abc3ef08166c48",
+        "sha256:85d3913a30eba0a6f297e07b49441ccf35ece2df04c57beec911b658fbf0b245"
+      ],
+      "size_bytes": 25977488,
+      "user": "",
+      "volumes": {},
+      "entrypoint": [
+        "/docker-entrypoint.sh"
+      ],
+      "command": [
+        "nginx",
+        "-g",
+        "daemon off;"
+      ]
+    },
+    "reset": {
+      "tag": "silverhill-reset:arm64-game-20261107-1",
+      "containerd_image_id": "sha256:81de9c680edfb3b85090892fadc7c4d383a73153e52f2d43ec5870a2a53fed56",
+      "config_digest": "sha256:099fa3f068e2e8fd6274c39ec2dc4db1f78851c7169a438d04a2f69525425ba0",
+      "rootfs_diff_ids": [
+        "sha256:e5593b7179d10a64cfe451e886e3ab13ccd476f906dc670865322ae1dbdf969f",
+        "sha256:8da418d5403ab69a387291997a318d587a8ee9ece1e9a5d9a9c0b24d6054b1f2",
+        "sha256:6c7bd5da7ecb180c58574ee86868cb65aa3bde3c9adf5156a1adb984c42a7002",
+        "sha256:3ebbad4973ad93b203d2ff655ad2b21a744dc50bb0fad88e1d2f41f50ec5888b"
+      ],
+      "size_bytes": 43335345,
+      "user": "0:0",
+      "volumes": {},
+      "entrypoint": [
+        "python",
+        "-I",
+        "-B",
+        "-c",
+        "import subprocess,sys; subprocess.run(sys.argv[1:],timeout=90,check=True)"
+      ],
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "/reset_source.py"
+      ]
+    }
+  },
+  "native_target_tested": false,
+  "assembly_smoke_passed": true,
+  "original_containers_preserved": 21,
+  "temporary_builder_removed": true
+}

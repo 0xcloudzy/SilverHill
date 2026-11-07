@@ -1,5 +1,12 @@
 # SilverHill readiness and remaining inputs
 
+8 November update: actual native common SSH passed four checks with complete
+cleanup ([evidence](evidence/azure-arm-common-ssh-20261107-1.json)). Four ARM64
+game/platform artifacts are assembled and exported locally; command/native-module
+checks ran under build-time emulation, not on the target VM. Temporary local
+builder removed. Native import, real game/checker/database/network integration
+remain open. [Artifact guide](pilot/ARM_GAME_IMAGES.md).
+
 **7 November:** organizer output verifies the ARM64 common-workspace archive and
 loaded config image ID, Linux/arm64 and UID1000. The 256-MiB two-team bounded
 storage bootstrap passed on the destination, preserving 46 stopped originals.

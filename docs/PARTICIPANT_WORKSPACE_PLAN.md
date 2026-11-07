@@ -5,6 +5,12 @@ checklist, not final competition rules. Updated 6 November: common-shell code an
 local runc source/control tests pass; production gVisor/SSH validation is open.
 See [implementation](COMMON_WORKSPACE.md).
 
+7-8 November update: native common folders, brokered controls, reset recovery and
+actual two-team loopback common SSH now pass. Final participant-device VPN,
+guarded networking, complete scored game and final fleet acceptance remain
+open; see the current [master checklist](../checked_test.md). Earlier proposed
+competition timing and tie rules below are still proposals.
+
 ## Team entry point
 
 The organizer wants participants to SSH into one common workspace for their

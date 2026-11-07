@@ -1,21 +1,17 @@
 # Common team workspace
 
-Implemented locally on 6 November. An organizer-run ARM64/gVisor files/persistence
-pilot passed seven checks on 7 November: native common folders/editor, isolated
-source edits, workspace access with its app stopped, actual app replacement and
-source restoration with retained data. This used organizer lifecycle operations
-and stopped both writers for reset. It did not use participant SSH or the production
-control socket. The earlier local runc socket fixture also remains limited to its
-scope; production worker/bind mounts, live pause/reset and final network controls
-still need approved host validation.
+Implemented locally on 6 November. Native ARM64/gVisor files, persistence,
+production control transport, service actions and reset-fault recovery have now
+passed within their recorded two-team pilot scope. On 7 November the real
+loopback SSH pilot passed four checks: authenticated common shells, rejection of
+wrong-team/host/forwarding requests, scoped source edits with stopped-app shell
+access, and source reset retaining application data. Temporary access and
+configuration were removed, all 46 stopped originals preserved and zero
+containers left running.
 
-7 November update: production transport, native service controls and reset-fault
-recovery subsequently passed. The actual native common SSH pilot now passes four
-checks: two authenticated common shells, identity/command/forwarding refusal,
-scoped source edit with stopped-app workspace access, and retained-data reset.
-Temporary access/configuration was removed and all originals preserved.
 [Native SSH evidence](../infra/evidence/azure-arm-common-ssh-20261107-1.json).
-External participant VPN/network and complete game acceptance remain open.
+External participant VPN/network, complete scored gameplay and final six-service
+fleet acceptance remain open. This is not an event-capacity certification.
 
 ## Participant experience
 

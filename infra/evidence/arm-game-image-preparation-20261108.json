@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-08",
+  "scope": "local ARM64 artifact assembly/export; target-native game stack not tested",
+  "source_commit": "4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39",
+  "tracked_runtime_files_verified": 125,
+  "existing_public_schema_and_assets_files": 5739,
+  "new_database_migrations_generated": false,
+  "existing_runtime_dependency_versions_retained": 19,
+  "hash_locked_wheels": 20,
+  "python": "3.13.17",
+  "django": "5.2.18",
+  "postgres": "17.11",
+  "nginx": "1.30.6",
+  "sudo": "1.9.16p2-3+deb13u2",
+  "failures_retained": [
+    {
+      "case": "default-builder",
+      "result": "exec format error; no usable image accepted"
+    },
+    {
+      "case": "windows-built-faust-wheel",
+      "result": "Linux command startup failed; CRLF/non-executable scripts observed; source-identical wheel rebuilt on Linux"
+    }
+  ],
+  "corrected_assembly_checks": {
+    "pip_check": true,
+    "arm64_native_extension_password_hash_image_database_imports": true,
+    "controller_submission_checker_and_gunicorn_help_executed": 4,
+    "sudo_executed": true,
+    "existing_schema_and_assets_present": true,
+    "example_checker_executable": true
+  },
+  "reset_image": {
+    "root_default": true,
+    "implicit_volumes": false,
+    "filesystem_layers_added": 0,
+    "supervisor_seconds": 90,
+    "native_execution_tested": false
+  },
+  "archive": {
+    "file": "game-platform-arm64-20261108-1.tar",
+    "bytes": 278343168,
+    "sha256": "3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58",
+    "fresh_role_tags": 4,
+    "config_and_rootfs_manifest_verified": true
+  },
+  "cleanup": {
+    "temporary_builder_container_and_volume_removed": true,
+    "original_local_containers_and_states_preserved": 21,
+    "original_local_images_preserved": true,
+    "original_local_volumes_preserved": 3,
+    "default_builder_changed": false,
+    "global_binfmt_registration_changed": false
+  },
+  "azure_commands_executed_by_agent": false,
+  "target_native_runtime_tested": false,
+  "full_game_or_participant_flow_tested": false,
+  "new_cloud_spend": false
+}
