@@ -1068,3 +1068,44 @@ without an explicit --user override, while the imported SecretBin/workspace imag
 default to UID1000. Do not assume those are root-default reset helpers. Use a
 reviewed native helper image/execution contract and trusted root-owned worker
 installation before the next bounded service-control test.
+
+## 7 November — real native service-worker and clean-reset pilot prepared
+
+Prepared native_service_controls.py for the existing two-team 256-MiB pilot.
+A strict manifest freezes seven helper sources. Preflight refuses wrong host,
+architecture/runtime/image/store identity, running containers, existing canonical
+containers or existing /opt/silverhill, client, RPC and lock paths. Apply builds
+a config-only native root-default helper from the loaded immutable app image:
+no RUN/COPY/ADD, pull or new filesystem layers; 90-second fixed entrypoint
+supervisor, unique image label, root default, exact layers and UID0 execution
+are required. The new helper image/tag is retained and reported. The broker's
+existing root-default image contract is preserved instead of relaxing it.
+
+Temporary root-controlled code/config starts the actual production daemon and
+its real subprocess workers. Both source-only workspaces and applications use
+network none; fixture policy disables network guard only in that no-routing
+scope. No SSH accounts, sudo access, VPN, cloud rules, daemon settings, boot
+service, provider resource, VM resize or shutdown is requested.
+
+The pilot calls actual status/start/restart/logs/stop controls, checks matching
+source edits and own-account/paste persistence, stopped-app workspace availability,
+then brokered source reset with observed live pause, cleared journal/unpause,
+frozen source and both teams' retained data. It observes real per-team request
+spacing and the 15-second mutation cooldown without editing lock timestamps.
+Root subprocess workers now add -B to avoid unmanaged bytecode artifacts in
+the temporary code tree; prior transport archives remain frozen unchanged.
+
+Runner alarm eight minutes; app/workspace invocations ten minutes; reset helper
+90 seconds; real worker has its existing 95-second bound. Cleanup drains the
+daemon, removes identified reset writers before apps/workspaces, verifies original
+inventory/storage and zero running containers, and deletes only recorded unchanged
+code/config paths. Extra or altered files are preserved and reported. Reports,
+storage/synthetic data and the config-only helper image remain. Individual
+commands are bounded; exceptional drain/cleanup can extend beyond the run alarm.
+
+All 177 tests pass on Linux; 174 pass and three Linux-only tests skip on Windows.
+Ten new tests exercise policy/reset-image/manifest/ownership/cleanup/order/seed-
+bytes/request-spacing/wrong-host boundaries. Destination execution is pending.
+No native service-control, interruption-recovery, rate-rejection, real SSH/VPN,
+network guard, engine or event-capacity acceptance is claimed. No cloud session
+was opened by local tooling. Guide: infra/pilot/NATIVE_SERVICE_CONTROLS.md.

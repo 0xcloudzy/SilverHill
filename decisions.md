@@ -621,3 +621,15 @@ Close transport-specific gates without relabelling either previous failure. Keep
 production service actions/live reset-pause, actual common-shell SSH/VPN and full
 participant gameplay open. Prepare the real worker and native reset-helper
 contract next; do not repeat the completed transport probe to claim those gates.
+
+## 7 November — preserve reset-image contract for the real-worker native pilot
+
+Use a distinct config-only root-default ARM helper image with a bounded fixed
+supervisor and the app image's unchanged filesystem layers. Applications and
+workspaces remain UID1000. Keep the trusted reset operation source-only with
+its existing required capabilities; do not relax the platform lock's root-default
+helper requirement or change application runtime permissions. Retain the helper
+image identity for review. Real controls run only through a fresh temporary
+installation in a network-none fixture, then remove owned code/config/containers.
+This is prepared tooling; actual clean native controls and later interrupted-
+reset/SSH/VPN/game acceptance remain pending independent runs.

@@ -28,9 +28,12 @@ source/data storage unchanged and zero containers running.
 [Retained second failure](evidence/azure-arm-native-transport-20261107-2.json).
 Its listener uses the production parser with synthetic status replies, not the
 production service worker. Actual service actions, live reset-pause, SSH/VPN and
-game acceptance remain open. The current suite passes 167 tests on Linux and
-164 plus three Linux-only skips on Windows; those tests were not rerun for this
-documentation-only acceptance record.
+game acceptance remain open. The next [real-worker/clean-reset package](pilot/NATIVE_SERVICE_CONTROLS.md)
+is now prepared with fresh-path trusted installation, config-only native root
+helper/supervisor, actual daemon/subprocess workers, source/data checks and guarded
+cleanup. It has not run on Azure. The current suite passes 177 tests on Linux and
+174 plus three Linux-only skips on Windows. B16/B17 remain open until their native
+requirements pass; interruption/rejection, SSH/VPN, networking and game stages are separate.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 
@@ -46,7 +49,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-The current suite has 167 tests (three Linux-only tests skip on Windows), including
+The current suite has 177 tests (three Linux-only tests skip on Windows), including
 installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control

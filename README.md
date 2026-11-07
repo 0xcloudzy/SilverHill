@@ -27,6 +27,8 @@ runtime is registered; all four [native transport checks](infra/pilot/NATIVE_CON
 passed with synthetic status replies, retained restrictions and clean fixture
 removal. Actual production service-worker actions and live reset/pause remain
 open. Both earlier failed transport runs are retained in the evidence history.
+The [real service-worker/clean-reset package](infra/pilot/NATIVE_SERVICE_CONTROLS.md)
+is prepared for the existing two-team native store; its destination run remains pending.
 
 ## Components
 
@@ -51,7 +53,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 167 tests: 167 pass on Linux; 164 pass and three Linux-only skips on Windows | Offline guards, restrictive-umask and embedded-client permission regressions, local Unix-socket parsing, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
+| Local automated suite | 177 tests: 177 pass on Linux; 174 pass and three Linux-only skips on Windows | Offline guards, real-worker pilot preparation/cleanup, restrictive-umask and embedded-client permission regressions, local Unix-socket parsing, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

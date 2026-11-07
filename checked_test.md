@@ -21,9 +21,10 @@
 - [x] B15: Reproduced private umask filtering intended team-directory 0711 to 0700 in both listener implementations. Explicit chmod on newly created directories and an exact-mode entry guard added. Linux UID1000 directory-FD connection fails before/correctly succeeds after the fix, retaining parent 0700/socket 0600. Suite: 167 Linux passes; 164 Windows passes and three Linux-only skips. Native transport acceptance now passed as recorded in B13.
 - [ ] B16: Exercise the real native production service worker through workspace controls: status/logs/start/stop/restart, shell availability while app is stopped, matching-team source edits and persistent login/data. Prepare/verify the native reset-helper image and trusted installation first.
 - [ ] B17: Exercise actual brokered source reset with live workspace pause, restored starter source, retained account/paste/data, neighboring-team preservation, rate limiting and interrupted-operation recovery. Verify all fixture cleanup separately.
+- [x] B18: Prepared real native service-worker/clean-reset package with frozen helpers, config-only root-default reset image/supervisor, fresh-path installation, unchanged-file/inode cleanup and real client pacing. Ten added refusal/identity/cleanup/byte/pacing tests; full suite 177 Linux passes, 174 Windows passes and three Linux-only skips. Destination execution pending; B16/B17 remain open. [Guide](infra/pilot/NATIVE_SERVICE_CONTROLS.md).
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Passed: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md). Next: production service-worker actions and live reset/pause acceptance; common SSH/VPN/gameplay remain separate.
+Passed: [native control transport probe](infra/pilot/NATIVE_CONTROL_TRANSPORT.md). Next: [real service-worker/clean-reset pilot](infra/pilot/NATIVE_SERVICE_CONTROLS.md); common SSH/VPN/gameplay and reset-fault recovery remain separate.
 
 ### User-run Azure preflight, 6 November
 

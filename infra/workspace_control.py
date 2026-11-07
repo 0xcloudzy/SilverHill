@@ -48,7 +48,7 @@ def response(ok, output):
 
 
 def bounded_worker(team, words):
-    process=subprocess.Popen(['/usr/bin/python3','-I',str(Path(__file__).resolve()),'--worker',team,*words],
+    process=subprocess.Popen(['/usr/bin/python3','-I','-B',str(Path(__file__).resolve()),'--worker',team,*words],
         stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
         start_new_session=True,env={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8'})
     output=bytearray(); failure=None; deadline=time.monotonic()+95

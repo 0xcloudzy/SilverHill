@@ -161,8 +161,13 @@ empty failure/cleanup arrays, originals preserved, storage unchanged and zero
 containers running. [Transport evidence](../infra/evidence/azure-arm-native-transport-20261107-3.json).
 Production service-worker actions, actual common-shell SSH, live reset/pause and
 participant gameplay remain open.
-The current offline suite has 167 tests: all pass on Linux; 164 pass and three
-Linux-only socket/permission cases skip on Windows.
+The [real native service-worker pilot](../infra/pilot/NATIVE_SERVICE_CONTROLS.md)
+is prepared but not destination-run. It uses temporary fresh canonical paths,
+real workers and a config-only root-default helper image without changing the
+non-root application/workspace contract. Its clean reset must visibly pause and
+resume the workspace while preserving data. Interrupted-reset recovery and
+participant SSH/VPN/gameplay remain separate. The current offline suite has 177
+tests: all pass on Linux; 174 pass and three Linux-only cases skip on Windows.
 
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:
