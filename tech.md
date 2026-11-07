@@ -1636,3 +1636,20 @@ Cleanup errors empty; temporary SSH accounts/keys/rule/configuration removed;
 46 original stopped containers and image inventory preserved; zero running
 containers. No application starts or source/data writes. Native SFTP startup
 remains passed in isolation; authenticated transfer acceptance remains open.
+
+
+## 8 November - client tail confirms immediate handoff exit
+
+Organizer supplied the focused SFTP client's final 100 stderr lines: key
+authentication and subsystem request accepted, remote exit status 1, no remote
+error text. Root broker diagnostic log remains empty; root cause unconfirmed.
+OpenSSH 9.6 source shows subsystem stderr is discarded via ignore_fderr; a local
+SSH reproduction observed the same behavior. Do not infer no error occurred.
+
+The corrected disposable local fixture passed exact gate/sudo dispatch and real
+SFTP download through a synthetic broker, not the real storage/runtime broker.
+Initial fixture failures from Windows-rendered paths and absent system-Python
+path were retained privately; no native result was relabelled. Local fixtures
+removed, original states preserved; no new images committed or host packages
+installed. No Azure access or AWS startup. Read native sudo audit next; do not
+change production permissions or runtime based on these incomplete diagnostics.

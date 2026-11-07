@@ -883,3 +883,12 @@ Accepted SSH keys and forced-command startup do not establish broker execution
 or authenticated SFTP. An empty broker log leaves pre-entry/dispatch failures
 open; inspect the already-saved full client stderr instead of repeating the
 fixture or relaxing permissions. Preserve clean-removal evidence separately.
+
+
+## 8 November - distinguish missing error visibility from a successful broker
+
+Accepted subsystem plus exit 1 still fails W08. The client's missing error text
+is explained by OpenSSH's subsystem stderr handling, not proof that sudo or the
+broker succeeded. Check existing native sudo audit before another fixture; if
+needed, use an ordinary SSH exec probe to the same exact gate/identity checks so
+pre-broker errors are visible. Keep native isolation/authentication unchanged.

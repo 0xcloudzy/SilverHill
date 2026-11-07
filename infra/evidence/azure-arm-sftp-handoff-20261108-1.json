@@ -25,6 +25,10 @@
     "configured_forced_command_started": true,
     "broker_diagnostic_log_empty": true,
     "root_cause_unconfirmed": true,
-    "complete_sftp_client_stderr_pending": true
+    "complete_sftp_client_stderr_pending": false,
+    "supplied_client_tail_lines": 100,
+    "ssh_subsystem_request_accepted": true,
+    "remote_exit_status": 1,
+    "no_remote_error_text_in_client": true
   }
 }

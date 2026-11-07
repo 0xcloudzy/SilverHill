@@ -71,9 +71,29 @@ container starts, source/data writes, service operations or public network chang
 The main diagnostic deadline is two minutes; existing listener/container lifetime
 guards and ownership-checked cleanup remain. Two real Linux logging tests verify
 byte-exact stdout and refusal of linked or permissive logs. Organizer-run native handoff revision 1 failed after accepted key authentication
-and forced-command startup. Broker log empty; full saved client stderr must be
-read before attributing the cause. Cleanup passed, temporary accounts/listener/
+and forced-command startup. Broker log empty; the supplied 100-line client tail confirms authentication and subsystem
+acceptance followed by remote exit 1, without error text. Root cause remains
+unconfirmed. Cleanup passed, temporary accounts/listener/
 configuration were removed, originals/images preserved and zero containers
 running. [Evidence](../evidence/azure-arm-sftp-handoff-20261108-1.json).
 A later success would establish only authenticated shell/download,
 not full transfer, reset-concurrency, memory or participant-device acceptance.
+
+### Client error visibility
+
+The supplied client tail confirms remote exit 1 after authentication/subsystem
+acceptance. OpenSSH 9.6 session.c passes its subsystem flag as ignore_fderr into
+session_set_fds, selecting CHAN_EXTENDED_IGNORE. A disposable local Debian SSH
+reproduction likewise discarded subsystem stderr. This explains why a verbose
+client still lacks the underlying message; it does not identify the failure.
+Primary source: [OpenSSH session.c](https://github.com/openssh/openssh-portable/blob/V_9_6_P1/session.c).
+
+After correcting local fixture-only setup issues (Windows path rendering and a
+missing system-Python interpreter path), the exact outer gate/sudo entry worked
+with a synthetic root broker and real SFTP download. This tests dispatch only;
+the real storage/runtime-verifying broker was not exercised locally. All local
+reproduction containers were removed and original container states preserved.
+No Azure access, public listener or production permission/runtime change. Read
+the existing native sudo audit before another native run; preserve all failed
+reports. A future handoff diagnostic should also use an ordinary SSH exec probe
+so pre-broker stderr is visible, without bypassing any access checks.
