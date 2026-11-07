@@ -1,11 +1,19 @@
 # SilverHill readiness and remaining inputs
 
-8 November update: actual native common SSH passed four checks with complete
-cleanup ([evidence](evidence/azure-arm-common-ssh-20261107-1.json)). Four ARM64
-game/platform artifacts are assembled and exported locally; command/native-module
-checks ran under build-time emulation, not on the target VM. Temporary local
-builder removed. Native import, real game/checker/database/network integration
-remain open. [Artifact guide](pilot/ARM_GAME_IMAGES.md).
+8 November current update: native common SSH passed four checks; native ARM
+image import and private game wiring passed (six checks: real engine/checker,
+diagnostic accepted capture/leaderboard, flag IDs and patch/history). Native
+source transfer now also passed all seven SSH/SFTP/modern-SCP checks with
+complete cleanup, all 46 originals/images preserved and zero running containers.
+[Common SSH](evidence/azure-arm-common-ssh-20261107-1.json),
+[game wiring](evidence/azure-arm-game-wiring-20261108-2.json),
+[source transfer](evidence/azure-arm-workspace-sftp-20261108-2.json).
+
+Next: final private VPN/routed network restrictions, external participant game,
+durable deployment/recovery, final challenge and fleet acceptance. Source-transfer
+reset overlap, combined connection budget and memory peaks remain W09/W10.
+The authoritative current order is the [master checklist](../checked_test.md).
+Earlier dated checkpoint notes below retain their original historical scope.
 
 **7 November:** organizer output verifies the ARM64 common-workspace archive and
 loaded config image ID, Linux/arm64 and UID1000. The 256-MiB two-team bounded

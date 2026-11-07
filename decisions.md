@@ -903,3 +903,19 @@ old-versus-fixed reproduction supports the cause; native real-broker transfer
 still requires the corrected full pilot. Do not relabel the failed reports.
 Use an explicitly requested verified-image reuse mode, never an automatic
 import/runtime fallback. Preserve prior cloud workload, images and pilot storage.
+
+
+## 8 November - accept native SSH/SFTP/modern-SCP within the tested scope
+
+Accept the complete seven-check revision-2 source-transfer report and clean
+removal. Keep original failures and diagnostics as history. The matching fixed
+gate is now native-validated through the actual broker and ARM/gVisor image;
+no fallback or relaxed team/runtime/storage boundaries were needed.
+
+Close W08 for two-team native source transfer; split active-transfer/reset
+overlap and combined connection/memory acceptance into W09/W10. Opt-in policy
+and final VPN/external-device deployment remain distinct. Preserve the report's
+inherited native_common_ssh_tested false flag instead of changing raw evidence;
+its first checkpoint and the earlier dedicated common-SSH report state exactly
+what was exercised. Resume final private-network preparation next, with provider
+access/network changes still subject to the organizer's existing approval limits.

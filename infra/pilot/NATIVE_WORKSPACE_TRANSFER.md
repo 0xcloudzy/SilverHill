@@ -1,9 +1,14 @@
 # Optional workspace source transfer
 
-Status, 8 November: **candidate only; native acceptance failed**. The accepted
-common SSH fixture and its byte-pinned dependencies remain unchanged. The new
-path is disabled unless the organizer explicitly enables its separate policy
-flag. Do not enable it for participants based on the local results.
+Status, 8 November: **revision 2 passed all seven native two-team transfer
+checks** through the real broker and ARM64/gVisor workspaces. Failures and cleanup
+errors are empty; temporary access was removed, all 46 originals and images
+were preserved, and zero containers remain running. [Native evidence](../evidence/azure-arm-workspace-sftp-20261108-2.json).
+
+This closes the private loopback source-transfer gate, not final VPN/device,
+active-transfer/reset overlap, memory or event-capacity acceptance. Access is
+still explicitly opt-in and is not a permanent participant deployment. Preserve
+the accepted common SSH fixture, frozen failed packages and diagnostic reports.
 
 `transfer_gate.py` recognizes only the exact configured SFTP subsystem request.
 Other requests go to the unchanged shell gate. The root `team_transfer.py`
@@ -20,7 +25,7 @@ writable. Symlink/hardlink/copy-data requests are denied. Transfers have a
 inherited lock descriptors during Docker attachment. These slots are separate
 from shell sessions; a combined shell-plus-transfer limit is still pending.
 
-## Evidence and limitations
+## Earlier diagnostic evidence and remaining limits
 
 - Five actual local amd64/runc protocol checks passed: byte-exact transfer and
   rename, team isolation, protected paths, denied links and reconnect retention.
@@ -34,7 +39,7 @@ from shell sessions; a combined shell-plus-transfer limit is still pending.
 - The organizer supplied complete failed-run output: no operation checkpoints,
   empty cleanup errors, originals/images preserved, zero running containers,
   temporary SSH accounts/keys/rule/configuration removed. The later read-only
-  tail of the ERROR-level SSH log returned no text. Root cause is unconfirmed.
+  tail of the ERROR-level SSH log returned no text. The cause was unconfirmed at that earlier checkpoint.
 - Failed report: `native-workspace-sftp-0a5757b4f285ab4c/report.json` beneath the
   existing private ARM workspace report directory. Preserve the failed package.
   Its imported workspace image remains available; revision 1 intentionally
@@ -72,8 +77,8 @@ The main diagnostic deadline is two minutes; existing listener/container lifetim
 guards and ownership-checked cleanup remain. Two real Linux logging tests verify
 byte-exact stdout and refusal of linked or permissive logs. Organizer-run native handoff revision 1 failed after accepted key authentication
 and forced-command startup. Broker log empty; the supplied 100-line client tail confirms authentication and subsystem
-acceptance followed by remote exit 1, without error text. Root cause remains
-unconfirmed. Cleanup passed, temporary accounts/listener/
+acceptance followed by remote exit 1, without error text. The cause remained
+unconfirmed at that earlier checkpoint. Cleanup passed, temporary accounts/listener/
 configuration were removed, originals/images preserved and zero containers
 running. [Evidence](../evidence/azure-arm-sftp-handoff-20261108-1.json).
 A later success would establish only authenticated shell/download,
@@ -113,7 +118,8 @@ command to the unchanged gate and then the corrected gate: old client exit 255
 with Connection closed; corrected download succeeded with exact synthetic bytes.
 The broker was synthetic; this emulates the command formatting, not an actual
 9.6 daemon or the real runtime/storage broker. [Local evidence](../evidence/local-sftp-gate-compat-20261108-1.json).
-Native confirmation remains pending. No real challenge material is published.
+Native revision 2 subsequently passed all seven checks with the corrected gate;
+the earlier failures remain preserved. No real challenge material is published.
 
 The correction accepts only each existing exact subsystem command and that
 command plus one ASCII space. Leading spaces, repeated spaces, tabs, newlines,
@@ -141,3 +147,27 @@ transfer admission, stopped-app source access and source reset retaining data.
 Eight-minute main deadline and prior listener/container cleanup guards remain.
 Active-transfer/reset overlap, actual peak overhead, final participant networking
 and event-size capacity remain separate gates even if this pilot passes.
+
+## Accepted native revision-2 result
+
+Organizer report `native-workspace-sftp-938c1d6f16aa872c/report.json` passed all
+seven checkpoints listed above. It used the existing exact native workspace
+image without builds/imports, the frozen reset helper, and gate SHA256
+`ad104aafdaee3757d2bca822c1a24e868f70f6dd93ffbf85501fb3391acec555`,
+which matches the reviewed local source. Complete supplied output establishes
+`native_source_transfer_tested: true`, empty failures/cleanup errors, preserved
+storage/original containers/images, zero running containers, and removed
+temporary accounts/keys/rule/configuration. The private report was not directly
+downloaded. Do not rerun the passed pilot without a relevant change.
+
+The report leaves `native_common_ssh_tested: false` inherited from the separate
+fixture's default; this pilot's first checkpoint explicitly tests both common
+shells and source transfer. The older dedicated four-check common-SSH acceptance
+remains its own result. No claim is made that this seven-check run repeated that
+entire suite or any full VPN/scoring/participant game rehearsal.
+
+Teams can use local editors with authenticated SFTP or modern SCP once this
+validated configuration is deployed. Per-team credentials, private network
+access and deliberate policy enablement are still deployment requirements.
+Memory peaks and combined shell/transfer admission are unmeasured/unimplemented
+as previously recorded; no service count or final VM size is certified here.

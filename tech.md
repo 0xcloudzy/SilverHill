@@ -1677,3 +1677,26 @@ SFTP denial is checked separately from an ordinary exec's admission message,
 because subsystem stderr is discarded. No native run performed by the agent.
 
 Final correction verification: 287 Linux/root tests pass; Windows focused gate tests pass (six executed, three Linux-only skips). Actual local padded-command old/fixed SSH/SFTP comparison passed with synthetic broker; native revision 2 remains pending.
+
+
+## 8 November - native source transfer accepted in the two-team loopback pilot
+
+Organizer supplied complete report native-workspace-sftp-938c1d6f16aa872c:
+passed-native-workspace-sftp, all seven checkpoints, empty failures/cleanup
+errors and native_source_transfer_tested true. Authenticated source download/
+upload/rename, modern SCP, protected paths/wrong keys/commands/forwarding, two
+aggregate transfer slots with third refusal/recovery, own-only edit retention,
+stopped-app source access and source reset retaining both teams data passed.
+Gate SHA256 ad104aafdaee3757d2bca822c1a24e868f70f6dd93ffbf85501fb3391acec555
+matches local reviewed source. No image imported or built. Original 46 stopped
+containers/images and bounded storage preserved, zero running containers and
+temporary accounts/keys/rule/configuration removed. The supplied report, not a
+directly downloaded private file, is the evidence. No native run was performed
+by the agent and no AWS resource was started.
+
+W08 is closed within that native two-team scope. W09 separately retains active-
+transfer/reset overlap; W10 retains combined shell/transfer admission and measured
+peak guest/host connection overhead. Do not repeat accepted tests without a
+relevant change. Next master gate is final private VPN/network access, followed
+by real participant flag/submission/leaderboard/patch rehearsal. No native final
+network, external participant, fleet or permanent production deployment claimed.

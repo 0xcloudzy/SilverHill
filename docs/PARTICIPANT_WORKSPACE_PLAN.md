@@ -13,11 +13,14 @@ competition timing and tie rules below are still proposals.
 
 8 November: private native game wiring now passes real flags/checkers,
 diagnostic accepted capture/leaderboard, flag-ID HTTP feed and patch/history.
-That does not close the actual participant solve or final access gates. Source
-download/upload for local editors is also required (W08); the accepted common
-SSH pilot currently rejects SCP/SFTP. Keep terminal editing optional in the final
-participant workflow, and test any transfer mechanism within the same team-only
-source boundary before enabling it.
+That does not close the actual participant solve or final access gates. Native
+revision-2 source transfer now passed all seven two-team SSH/SFTP/modern-SCP
+checks with clean removal, enabling the intended local-editor workflow in the
+validated pilot. [Transfer acceptance](../infra/pilot/NATIVE_WORKSPACE_TRANSFER.md).
+Active-transfer/reset overlap, combined session budget, memory peaks and final
+external-device access remain open. The old frozen common-SSH pilot continues
+to reject transfers; deployment must explicitly select the validated new gate
+and workspace image.
 
 ## Team entry point
 
@@ -45,9 +48,9 @@ volumes, checker material, solutions or infrastructure credentials.
 Teams should be able to start their own challenge services, view status/logs,
 restart after editing, and reset source without deleting persistent application
 data. Start/stop are implemented behind the broker with a disabled-by-default
-feature flag and offline boundary tests. Live SSH/gVisor validation is pending.
-The common-workspace interface is now implemented and locally tested with a
-neutral runc adapter; the production broker/gVisor/SSH path remains unverified.
+feature flag and boundary tests. Native two-team broker/gVisor/common-SSH
+validation has passed, including start/stop, retained data and source reset.
+Final external participant deployment and fleet validation remain open.
 
 Implemented in-workspace commands, for use after the new deployment is validated.
 The broker now accepts exact two-word SSH `start SERVICE` and `stop SERVICE`
@@ -100,13 +103,16 @@ separate in updates and test records.
 
 ## Implementation and acceptance reminders
 
-- [ ] Build the common team workspace and document its actual SSH entry command.
-- [ ] Show all and only the assigned team's editable challenge files.
-- [ ] Keep the workspace usable when every application service is stopped.
-- [ ] Add controlled start/stop with existing broker identity and safety checks.
-- [ ] Verify shared source edits reach only the matching team's application.
-- [ ] Verify restart retains source/data; source reset restores the exact starter and retains data.
-- [ ] Reject wrong-team targets, host commands, Docker access and extra mounts.
+Checked functional items below cover two teams and SecretBin; final six-service
+fleet and external participant acceptance remain separate.
+
+- [x] Build the common team workspace and document its actual SSH entry command.
+- [x] Show all and only the assigned team's editable challenge files.
+- [x] Keep the workspace usable when every application service is stopped.
+- [x] Add controlled start/stop with existing broker identity and safety checks.
+- [x] Verify shared source edits reach only the matching team's application.
+- [x] Verify restart retains source/data; source reset restores the exact starter and retains data.
+- [x] Reject wrong-team targets, host commands, Docker access and extra mounts.
 - [ ] Freeze initial service state, setup duration, first scored round and reset semantics.
 - [ ] Verify startup before/after a check boundary produces the documented SLA result.
 - [ ] Test stopped services, broken legitimate behavior and historical flag loss.

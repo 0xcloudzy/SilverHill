@@ -109,6 +109,8 @@ Members who directly test game endpoints still need their own VPN profiles.
 
 An alternative is VPN access per device with one or two simultaneous SSH shells
 per team. This is a proposed operating policy, not an implemented aggregate team
-limit: SSH MaxSessions is per connection. The accepted common-SSH pilot rejects
-SFTP/SCP, so a supported source download/upload path must be provided and tested
-before relying on local editing. Neither option establishes fleet capacity.
+limit: SSH MaxSessions is per connection. Native two-team SFTP/modern-SCP
+acceptance has now passed with a separately opt-in transfer gate; the old
+common-SSH pilot remains frozen. The new two-transfer limit is separate from
+shell sessions. Combined admission and measured host/guest transfer overhead
+remain open; source-transfer success does not establish fleet capacity.

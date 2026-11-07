@@ -23,16 +23,18 @@ capture/leaderboard, public flag IDs and patch/history, with complete cleanup.
 External participant VPN/network, actual opponent solve and final deployment
 durability/recovery remain open.
 
-**Active access issue:** optional laptop source transfer is implemented locally,
-but its first native SSH/SFTP run closed the connection before its first passed
-checkpoint. Cleanup passed. W08 stays open; the accepted common-shell path and
-its frozen pilot are unchanged. Native SFTP INIT passes in isolation. The older OpenSSH subsystem formatter adds one trailing ASCII space; the original gate rejected it before sudo. The corrected gate passes a local authenticated reproduction; corrected native acceptance is next.
+**Source transfer completed for the two-team native pilot:** revision 2 passed
+all seven SSH/SFTP/modern-SCP checks, including team-only editing, two transfer
+slots, stopped-app access and retained-data source reset, with complete cleanup.
+The older OpenSSH trailing-space correction is now validated through the real
+native broker. W08 is closed within that scope; W09/W10 retain overlap, combined
+connection-budget and memory checks. Final private networking remains next.
 
 | Order | Remaining gate | Completion evidence needed | Detailed references |
 | --- | --- | --- | --- |
 | 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
 | 2 — complete for the pilot | Reset failure and control limits | Six native fault/limit checks and B27 RPC-pipe recovery passed with complete cleanup. The failed-worker response returned in 0.059 seconds. | B17, B22, B25–B28 |
-| 3 - complete for the two-team pilot | Common team SSH entry | Four native loopback SSH checks passed: assigned common folders, restricted commands/forwarding, scoped editing, stopped-app shell access and retained-data source reset. External VPN/device acceptance stays separate. | B07, B11, A13, C13, W01-W03, P12, B33 |
+| 3 - complete for the two-team pilot | Common team SSH entry | Four native common-SSH checks and seven native SSH/SFTP/modern-SCP checks passed, with scoped editing, stopped-app access and retained-data reset. External VPN/device acceptance stays separate. | B07, B11, A13, C13, W01-W03, W08-W10, P12, B33 |
 | 4 - next | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
 | 5 - complete for private two-team wiring | Native game/controller/checker stack | Six native ARM checks passed with complete cleanup, real engine/checker/flag IDs, diagnostic accepted capture/leaderboard and patch/history. Final durable storage, restart/recovery and participant solve remain separate. | P11, B34-B38, P14 |
 | 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
@@ -207,7 +209,9 @@ Agreed direction and pending tests: [workspace plan](docs/PARTICIPANT_WORKSPACE_
 - [ ] W05: Real engine flags -> opponent capture -> accepted submission -> visible leaderboard change -> valid defensive patch.
 - [ ] W06: Publish and verify a tie-break policy; manual startup does not guarantee different SLA scores.
 - [ ] W07: Rehearse at intended event capacity before D-Day; choose CPU/RAM from load and agreed budget.
-- [ ] W08: Provide and test source download/upload for local editors, restricted to the authenticated team's source. An opt-in candidate and local amd64/runc protocol tests exist; native revision 1 failed with `Connection closed` before any checkpoint. Its error-level SSH log was empty. Cleanup passed, all 46 originals were preserved and zero containers remained running. A separate native binary-INIT diagnostic passed with complete cleanup; this closes server startup only, not authenticated transfers. [Startup evidence](infra/evidence/azure-arm-sftp-startup-20261108-1.json). The focused handoff diagnostic failed after accepted key authentication; client exit 1, broker log empty, and no transfer invocation/denial in the supplied sudo window. A source-backed trailing-space mismatch was reproduced locally and fixed; native revision 2 is prepared with explicit verified-image reuse, not yet run. [Handoff evidence](infra/evidence/azure-arm-sftp-handoff-20261108-1.json). Native acceptance, reset interaction and actual resource overhead remain open. See [source-transfer status](infra/pilot/NATIVE_WORKSPACE_TRANSFER.md).
+- [x] W08: Two-team native source download/upload for local editors passed all seven revision-2 SSH/SFTP/modern-SCP checks with binary roundtrips, isolated paths/identity, two live transfer slots, stopped-app access and retained-data source reset. Empty failures/cleanup errors; originals/images preserved, temporary access removed, zero running containers. [Native evidence](infra/evidence/azure-arm-workspace-sftp-20261108-2.json). Earlier failures are retained in the [transfer guide](infra/pilot/NATIVE_WORKSPACE_TRANSFER.md). Final external participant deployment is separate.
+- [ ] W09: Exercise active-transfer/reset overlap and new transfer attempts during pause; verify clear retry/failure behavior, bounded completion, retained data and unaffected neighboring sources. The successful pilot reset after its transfers had closed.
+- [ ] W10: Decide and enforce an aggregate per-team shell-plus-transfer connection budget, then measure guest and host SSH/sudo/broker/attach overhead under intended concurrency. Current candidate has two transfer slots separate from shell connections; no peak/fleet memory acceptance yet.
 
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney
