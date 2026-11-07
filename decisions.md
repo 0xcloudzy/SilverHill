@@ -642,3 +642,15 @@ Correct the supervisor's extra argument and require actual local child invocatio
 and nonzero-exit tests before a fresh native attempt. Keep the 90-second deadline
 and existing confinement/cleanup contract. Preserve the old image/report/archive
 for review; B16/B17 remain open pending the real native checks.
+
+## 7 November — preserve functional result, recover shutdown state separately
+
+Keep the six actual native service-control/clean-reset checks as observed passes,
+but preserve overall failed-cleanup. Do not repeat that workload just to clean
+up. Replace daemon exception-based stop with an idempotent stop event; retain
+worker interruption behavior. Verify real process/signal behavior rather than
+mocking selector exceptions. Target recovery only at the known failed attempt,
+with frozen ownership/content, no active process/container, backup and identity
+rechecks; do not stop arbitrary processes or delete unknown/changed state.
+Source/data volumes, image/report history and original inventory stay intact.
+Persistent deployment waits for native recovery and graceful-stop acceptance.

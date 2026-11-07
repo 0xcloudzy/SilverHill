@@ -25,12 +25,14 @@ organizer test flag. Native ARM source sharing and persistence also passed. New
 SSH, native service controls and a participant solve remain open. The workspace
 runtime is registered; all four [native transport checks](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
 passed with synthetic status replies, retained restrictions and clean fixture
-removal. Actual production service-worker actions and live reset/pause remain
-open. Both earlier failed transport runs are retained in the evidence history.
+removal. Real service-worker results are recorded below; both earlier failed
+transport runs are retained in the evidence history.
 The [real service-worker/clean-reset package](infra/pilot/NATIVE_SERVICE_CONTROLS.md)
-has a corrected revision 2 prepared after the initial native run failed in the
-helper launcher before service checks. Original inventory and temporary-config
-cleanup passed; real service-control acceptance remains open.
+passed all six native functional checks in revision 2, including live reset pause
+and data retention. Controller shutdown timed out; the run remains failed-cleanup
+with zero containers running and temporary configuration retained. A locally
+verified shutdown fix and [targeted recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md)
+are prepared; native recovery/graceful-stop acceptance is pending.
 
 ## Components
 
@@ -55,7 +57,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 179 tests: 179 pass on Linux; 176 pass and three Linux-only skips on Windows | Offline guards, actual supervisor child execution/failure, real-worker pilot preparation/cleanup, restrictive-umask and embedded-client permission regressions, local Unix-socket parsing, common workspace/RPC/pause recovery, package instructions, native-platform preparation and installer/pilot/runtime rollback checks |
+| Local automated suite | 188 tests: 188 pass on Linux; 182 pass and six Linux-only skips on Windows | Real process/signal shutdown, fixed-attempt recovery refusal/identity guards, actual supervisor child execution/failure, real-worker pilot preparation/cleanup, restrictive-umask and socket regressions, native-platform preparation and installer rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

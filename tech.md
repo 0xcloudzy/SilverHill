@@ -1131,3 +1131,41 @@ contract, source-only reset, permissions, storage, worker and cleanup guards
 are unchanged. All 179 tests pass on Linux; 176 pass and three Linux-only tests
 skip on Windows. Fresh revision-2 archive is prepared, not Azure-run. No direct
 cloud session or deletion of previous images/state was performed.
+
+## 7 November — six native functional checks passed; controller cleanup failed
+
+Organizer report native-service-controls-5e490b34d4634a79 passes all six checks,
+including actual root-default helper execution, real controller/workers, service
+start/restart/logs/stop, stopped-app workspace availability, matching source edits,
+retained account/paste data and live reset pause/resume with recovered journal.
+There were no operation failures. Overall status is failed-cleanup: daemon drain
+timed out. Originals were preserved and zero containers remained running;
+temporary code/client/socket/lock configuration was intentionally retained.
+The valid config-only helper image is
+sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504f29327.
+Do not relabel the combined run as passed or repeat completed service operations.
+
+The old daemon handler raised InterruptedError and ignored subsequent SIGTERM.
+Python's real selector consumes InterruptedError and returns no events, so the
+serve loop continued. Both idle and active-request real Linux subprocess/signal
+regressions reproduced the timeout before the fix. Daemon signals now set an
+explicit stop flag, stop accepting and drain existing requests. Repeated SIGTERM
+is idempotent; actual worker interruption handling remains the broker handler.
+Both native local signal tests now exit cleanly and remove sockets. All 188 tests
+pass on Linux; 182 pass and six Linux-only tests skip on Windows. No patched
+controller code has been installed on Azure by local tooling.
+
+Prepared recover_service_control_state.py for only the failed attempt. A contract
+freezes the original v2 archive runner/helpers, exact policy and frozen source.
+Recovery requires the original failed-cleanup report, owner markers, file hashes/
+permissions/inodes, recognized stale sockets, no canonical controller/worker PIDs
+and zero running containers. It backs up verified regular temporary files,
+rechecks before removal, then deletes only captured files/empty directories.
+Images, bounded source/data volumes, original stopped inventory, old reports and
+backups stay intact. The client parent is retained because its creation identity
+was not persisted. Changed/unknown/active state refuses cleanup. Six new recovery
+tests cover contract targeting, changed/replaced-file preservation, exact PID
+matching, original report/runner and real active-versus-stale Unix sockets.
+Native recovery and targeted native graceful-stop acceptance remain pending.
+No direct cloud session, container workload, image build or provider mutation was
+performed by local tooling. Guide: infra/pilot/SERVICE_CONTROL_RECOVERY.md.

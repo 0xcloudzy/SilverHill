@@ -3,7 +3,9 @@
 Prepared for the existing two-team ARM64 pilot on `hack0n2025-vm`. Native files/
 persistence and transport have already passed; they do not establish these real
 service operations. The initial package failed at its helper execution probe;
-corrected revision 2 is prepared for a new native run.
+revision 2 then passed all six functional checks but failed controller drain/
+cleanup. Temporary state remains with zero containers running. Use the
+[targeted recovery](SERVICE_CONTROL_RECOVERY.md), not another full pilot run.
 
 ## What this package does
 
@@ -83,13 +85,22 @@ image. [Failed native report](../evidence/azure-arm-service-controls-20261107-1.
 That run cleaned up with originals preserved, zero containers running and all
 temporary configuration removed. Its report/archive/image remain retained.
 
-Current offline suite: 179 tests pass on Linux; 176 pass and three Linux-only tests
-skip on Windows. Twelve new cases cover actual child invocation, broker policy boundaries, reset image
+Revision 2's [native result](../evidence/azure-arm-service-controls-20261107-2.json)
+has six passed functional checks, empty operation failures and one daemon-drain
+cleanup error. Originals are preserved and zero containers remain running;
+temporary code/config remains. The status is failed-cleanup, not an overall pass.
+The locally corrected daemon uses a stop event because selectors consumes the
+old InterruptedError. Real idle/repeated SIGTERM regressions pass. Recovery and
+a targeted native graceful-stop test remain pending before persistent deployment.
+
+Current offline suite: 188 tests pass on Linux; 182 pass and six Linux-only tests
+skip on Windows. Preparation cases cover actual child invocation, broker policy boundaries, reset image
 contract, cleanup identity/order, changed-file preservation/partial installation,
 helper manifest integrity, exact seed bytes, request pacing and wrong-host refusal.
 These are preparation checks, not a destination-runtime result.
 
-Verify the supplied archive checksum and extract into a fresh setup directory:
+The following original execution is retained as reference only. **Do not rerun**
+while recovering the failed-cleanup state; use the recovery guide above.
 
 ```sh
 sudo python3 -I -B "$HOME/silverhill/setup/native-service-controls-20261107-2/native_service_controls.py" \

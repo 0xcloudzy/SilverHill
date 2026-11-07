@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied native service-control report stdout",
+  "status": "failed-cleanup",
+  "checks": [
+    "config-only native reset image has unchanged filesystem layers, root default and bounded supervisor; UID0 execution verified",
+    "real daemon and subprocess workers identify both stopped applications from their assigned source-only workspaces",
+    "actual workspace start controls bring up both native services; separate account/paste writes succeed",
+    "real restart/logs controls work; edited source, login and own paste survive while the neighboring source stays frozen",
+    "real stop leaves the workspace usable; later start retains edited source and application data",
+    "actual brokered reset visibly pauses and resumes the live workspace, restores source and preserves both teams account/paste data"
+  ],
+  "failures": [],
+  "cleanup_errors": ["Daemon drain timed out; preserve code/state for worker review"],
+  "scope": "real native daemon/worker service actions and clean live source reset; private network-none fixture",
+  "ssh_vpn_game_tested": false,
+  "interrupted_reset_recovery_tested": false,
+  "production_network_guard_tested": false,
+  "storage_retained": true,
+  "reset_image": "sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504f29327",
+  "reset_image_tag": "silverhill-reset:arm64-control-5e490b34d4634a79",
+  "reset_image_retained": true,
+  "reset_image_new_filesystem_layers": 0,
+  "live_clean_reset_pause_tested": true,
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "temporary_configuration_removed": false,
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-service-controls-5e490b34d4634a79/report.json",
+  "archive_sha256_verified": "89edc7a3f8f6f440c1a0e50e657d96b10e69ba514831271632df3d33070de953",
+  "recovery_status": "targeted frozen-state recovery prepared; native execution pending"
+}

@@ -142,8 +142,9 @@ The 7 November native files/persistence pilot passed all seven checkpoints,
 preserved the original stopped-container inventory and reported no cleanup errors.
 Its 256-MiB bounded store and synthetic data remain for later stages. See
 [native evidence](../infra/evidence/azure-arm-workspace-files-20261107.json).
-In-shell controls, actual SSH, live reset-pause and full participant game acceptance
-remain open. Client-help execution is not a control-socket test.
+That files-only result does not exercise in-shell controls; subsequent transport
+and real-worker results are recorded below. Actual SSH and full participant game
+acceptance remain open. Client-help execution is not a control-socket test.
 
 The separate workspace runtime has now been registered by the organizer, with
 46 originals preserved/stopped. The next [native transport probe](../infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
@@ -170,8 +171,14 @@ participant SSH/VPN/gameplay remain separate. The initial native run failed at
 the helper launcher before service checks, with original inventory restored,
 temporary configuration removed and zero running containers. Revision 2 corrects
 argument forwarding; actual local child execution/argument/failure tests pass.
-Native service controls remain unverified. The current offline suite has 179
-tests: all pass on Linux; 176 pass and three Linux-only cases skip on Windows.
+The subsequent revision-2 run passed all six native functional checks, including
+real service actions and observed clean reset pause/resume with retained data.
+It failed controller drain/cleanup; zero containers run, originals are preserved,
+and temporary configuration was retained for review. [Evidence](../infra/evidence/azure-arm-service-controls-20261107-2.json).
+The stop-event correction passes real local SIGTERM tests. [Targeted recovery](../infra/pilot/SERVICE_CONTROL_RECOVERY.md)
+is prepared, not native-run; persistent deployment waits for state recovery and
+native graceful-stop acceptance. The current offline suite has 188 tests: all
+pass on Linux; 182 pass and six Linux-only cases skip on Windows.
 
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:
