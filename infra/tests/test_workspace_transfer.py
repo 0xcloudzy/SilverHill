@@ -31,11 +31,12 @@ class WorkspaceTransfer(unittest.TestCase):
         return workspace, engine, policy, info
 
     def test_exact_subsystem_only_and_other_requests_use_unchanged_gate(self):
-        for value in gate.SUBSYSTEMS:
+        for value in gate.SUBSYSTEMS | {item + ' ' for item in gate.SUBSYSTEMS}:
             executable, words = gate.dispatch(value)
             self.assertEqual(executable, '/usr/bin/sudo')
             self.assertEqual(words, ['sudo', '-n', '--', '/opt/silverhill/team_transfer.py'])
-        for value in ('internal-sftp -R', 'internal-sftp; id', 'internal-sftp\n', 'scp -t /etc/passwd'):
+        for value in ('internal-sftp -R', 'internal-sftp; id', 'internal-sftp\n', 'internal-sftp\t',
+                'internal-sftp  ', 'internal-sftp \n', ' internal-sftp', 'scp -t /etc/passwd'):
             self.assertEqual(gate.dispatch(value)[0], '/opt/silverhill/ssh_gate.py')
             with self.assertRaises(ValueError): old_gate.request(value)
         self.assertEqual(gate.dispatch('')[0], '/opt/silverhill/ssh_gate.py')

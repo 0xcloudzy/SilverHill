@@ -7,7 +7,10 @@ SUBSYSTEMS = {'internal-sftp', '/usr/lib/openssh/sftp-server'}
 
 
 def dispatch(command):
-    if command in SUBSYSTEMS:
+    # OpenSSH 9.6 assembles an argument-free subsystem as "%s %s", leaving
+    # one ASCII space; newer versions omit it. Accept only these exact forms,
+    # without stripping arbitrary whitespace or allowing subsystem arguments.
+    if command in SUBSYSTEMS or command in {value + ' ' for value in SUBSYSTEMS}:
         return '/usr/bin/sudo', ['sudo', '-n', '--', '/opt/silverhill/team_transfer.py']
     return '/opt/silverhill/ssh_gate.py', ['/opt/silverhill/ssh_gate.py']
 

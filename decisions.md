@@ -892,3 +892,14 @@ is explained by OpenSSH's subsystem stderr handling, not proof that sudo or the
 broker succeeded. Check existing native sudo audit before another fixture; if
 needed, use an ordinary SSH exec probe to the same exact gate/identity checks so
 pre-broker errors are visible. Keep native isolation/authentication unchanged.
+
+
+## 8 November - accept only the documented subsystem formatting variants
+
+Correct the pre-sudo gate to recognize OpenSSH's two argument-free spellings,
+with or without one final ASCII space. Keep arguments, other whitespace and
+injected commands rejected. Source comparison plus a local authenticated
+old-versus-fixed reproduction supports the cause; native real-broker transfer
+still requires the corrected full pilot. Do not relabel the failed reports.
+Use an explicitly requested verified-image reuse mode, never an automatic
+import/runtime fallback. Preserve prior cloud workload, images and pilot storage.

@@ -1,0 +1,19 @@
+{
+  "scope": "Local actual authenticated SSH/SFTP with synthetic broker; padded command emulates OpenSSH 9.6 formatting, not a native-host run",
+  "source": "https://github.com/openssh/openssh-portable/blob/V_9_6_P1/servconf.c",
+  "formatted_subsystem_command": "internal-sftp ",
+  "before": {
+    "gate": "original exact-only gate",
+    "sftp_returncode": 255,
+    "stderr": "Connection closed"
+  },
+  "after": {
+    "gate_sha256": "ad104aafdaee3757d2bca822c1a24e868f70f6dd93ffbf85501fb3391acec555",
+    "sftp_returncode": 0,
+    "exact_synthetic_download": true
+  },
+  "original_local_container_states_preserved": true,
+  "temporary_local_container_removed": true,
+  "real_storage_runtime_broker_tested": false,
+  "native_corrected_gate_tested": false
+}

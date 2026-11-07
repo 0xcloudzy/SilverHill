@@ -1,5 +1,6 @@
 """Candidate transfer SSH configuration, frozen-helper and native-image import boundaries."""
 import hashlib
+import copy
 import importlib.util
 import json
 import tempfile
@@ -13,6 +14,23 @@ native=importlib.util.module_from_spec(spec);spec.loader.exec_module(native)
 
 
 class NativeWorkspaceTransfer(unittest.TestCase):
+    def test_reused_image_must_retain_exact_identity_layers_platform_user_and_no_volumes(self):
+        metadata=dict(config_id=native.IMAGE,archive_sha256=native.ARCHIVE_SHA,rootfs_layers=['sha256:'+'1'*64])
+        image=dict(Id=native.IMAGE,Architecture='arm64',Os='linux',RootFS=dict(Layers=metadata['rootfs_layers']),
+            Config=dict(User='1000:1000'))
+        native.verify_image(image,metadata)
+        for field,value in [('Id','sha256:'+'0'*64),('Architecture','amd64'),('Os','windows')]:
+            bad=copy.deepcopy(image);bad[field]=value
+            with self.assertRaises(ValueError):native.verify_image(bad,metadata)
+        for field,value in [('User','0:0'),('Volumes',{'/data':{}})]:
+            bad=copy.deepcopy(image);bad['Config'][field]=value
+            with self.assertRaises(ValueError):native.verify_image(bad,metadata)
+        bad=copy.deepcopy(image);bad['RootFS']['Layers']=[]
+        with self.assertRaises(ValueError):native.verify_image(bad,metadata)
+        for field in ('config_id','archive_sha256'):
+            bad=dict(metadata);bad[field]='sha256:'+'0'*64
+            with self.assertRaises(ValueError):native.verify_image(image,bad)
+
     def effective(self):
         return dict(port='22222',listenaddress='127.0.0.1:22222',forcecommand=native.FORCE,
             authenticationmethods='publickey',passwordauthentication='no',kbdinteractiveauthentication='no',

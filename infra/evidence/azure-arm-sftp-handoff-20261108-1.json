@@ -29,6 +29,9 @@
     "supplied_client_tail_lines": 100,
     "ssh_subsystem_request_accepted": true,
     "remote_exit_status": 1,
-    "no_remote_error_text_in_client": true
+    "no_remote_error_text_in_client": true,
+    "sudo_audit_window_supplied": true,
+    "workspace_broker_invocation_present": true,
+    "transfer_broker_invocation_or_denial_present": false
   }
 }

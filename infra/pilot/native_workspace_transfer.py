@@ -58,13 +58,21 @@ def helpers(directory):
     return result
 
 
+def verify_image(candidate, metadata):
+    if metadata['config_id'] != IMAGE or metadata['archive_sha256'] != ARCHIVE_SHA \
+            or candidate['Id'] != IMAGE or candidate['Architecture'] != 'arm64' or candidate['Os'] != 'linux' \
+            or candidate['RootFS']['Layers'] != metadata['rootfs_layers'] \
+            or candidate['Config'].get('User') != '1000:1000' or candidate['Config'].get('Volumes'):
+        raise ValueError('Source-transfer workspace image differs')
+
+
 def make_pilot_class(base, faults, common, gate, extra):
     original_policy=base.make_policy
     def policy(reset,shell):
         result=original_policy(reset,shell); result['workspace_file_transfer_enabled']=True; return result
     base.make_policy=policy; base.SHELL=IMAGE
     config=common.ssh_config; sudo=common.sudoers_text
-    common.ssh_config=lambda work:config(work).replace('/opt/silverhill/ssh_gate.py',FORCE)
+    common.ssh_config=lambda work:config(work).replace('/opt/silverhill/ssh_gate.py',FORCE).replace('LogLevel ERROR','LogLevel VERBOSE')
     common.sudoers_text=lambda:sudo()+'%'+common.GROUP+' ALL=(root) NOPASSWD: /opt/silverhill/team_transfer.py ""\n'
     common.verify_effective=verify_effective
     Parent=common.make_pilot_class(base,faults,gate)
@@ -90,6 +98,8 @@ def make_pilot_class(base, faults, common, gate, extra):
             batch=self.work/('sftp-'+secrets.token_hex(4));batch.write_text('\n'.join(lines)+'\n');batch.chmod(0o600)
             result=self.host(['/usr/bin/sftp',*self.file_options(team,key_team),'-b',str(batch),
                 common.USERS[team][0]+'@127.0.0.1'],check=False,timeout=35)
+            batch.with_suffix('.result.json').write_text(json.dumps(dict(
+                returncode=result.returncode,stdout=result.stdout,stderr=result.stderr),indent=2)+'\n')
             if (result.returncode==0)!=ok:raise ValueError('Unexpected authenticated SFTP result: '+result.stderr[-1400:])
             return result
 
@@ -118,6 +128,9 @@ def make_pilot_class(base, faults, common, gate, extra):
                     raise ValueError('Two actual SFTP sessions did not hold admission')
                 time.sleep(.1)
             refused=self.sftp(1,['pwd'],ok=False)
+            # OpenSSH discards subsystem stderr. An ordinary exec request to the
+            # same exact gate preserves it and must hit the same admission guard.
+            refused=self.ssh(1,'internal-sftp',allowed=False)
             if 'Two file transfers' not in refused.stderr:raise ValueError('Excess transfer was not explicitly refused')
             for proc in self.transfer_clients:
                 _,error=proc.communicate(input=b'',timeout=10)
@@ -146,6 +159,9 @@ def make_pilot_class(base, faults, common, gate, extra):
                 output=self.ssh(team,body='id -u\npwd\ntest -f secretbin/server.py && echo COMMON_OK\nexit\n').stdout
                 if not all(value in output for value in ('1000','/workspace/challenges','COMMON_OK')):
                     raise ValueError('Common shell regressed with transfer entry')
+                # Exercise the same authenticated broker with EOF before the
+                # subsystem exchange, so pre-protocol errors remain visible.
+                for request in ('internal-sftp','internal-sftp '):self.ssh(team,request)
                 download=self.work/f'download{team}.py'
                 self.sftp(team,['pwd','ls','get secretbin/server.py '+str(download)])
                 if download.read_bytes()!=raw:raise ValueError('SFTP starter download differs')
@@ -224,7 +240,10 @@ def make_pilot_class(base, faults, common, gate, extra):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--expected-host',required=True)
-    parser.add_argument('--apply',action='store_true');args=parser.parse_args()
+    parser.add_argument('--apply',action='store_true')
+    parser.add_argument('--reuse-verified-image',action='store_true',
+        help='Require the exact already imported candidate; no image load or fallback')
+    args=parser.parse_args()
     directory=Path(__file__).resolve().parent;common=load_common(directory);faults=common.load_faults(directory)
     gate=(directory/'ssh_gate.py').read_bytes()
     if digest(gate)!=common.GATE_HASH:raise ValueError('Accepted shell gate differs')
@@ -244,36 +263,38 @@ def main():
     finally:sys.argv=original_argv
     base=capture['base'];probe=capture['probe']
     for path in ('/usr/bin/sftp','/usr/bin/scp'):base.trusted(Path(path).resolve(strict=True))
-    archive=directory/ARCHIVE
-    info=archive.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size!=44307968:raise ValueError('Unexpected workspace archive')
-    checksum=hashlib.sha256()
-    with archive.open('rb') as source:
-        while raw:=source.read(1024**2):checksum.update(raw)
-    if checksum.hexdigest()!=ARCHIVE_SHA:raise ValueError('Workspace archive checksum differs')
     metadata=json.loads((directory/'workspace-transfer-arm64-20261108-1.json').read_text())
     if metadata['config_id']!=IMAGE or metadata['archive_sha256']!=ARCHIVE_SHA:raise ValueError('Workspace metadata differs')
-    if probe.command(['image','inspect',metadata['tag']],check=False).returncode==0:
-        raise ValueError('Candidate workspace tag already exists; preserve and review before retrying')
+    archive=directory/ARCHIVE
+    if args.reuse_verified_image:
+        verify_image(json.loads(probe.command(['image','inspect',metadata['tag']]).stdout)[0],metadata)
+    else:
+        info=archive.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size!=44307968:raise ValueError('Unexpected workspace archive')
+        checksum=hashlib.sha256()
+        with archive.open('rb') as source:
+            while raw:=source.read(1024**2):checksum.update(raw)
+        if checksum.hexdigest()!=ARCHIVE_SHA:raise ValueError('Workspace archive checksum differs')
+        if probe.command(['image','inspect',metadata['tag']],check=False).returncode==0:
+            raise ValueError('Candidate workspace tag already exists; preserve and review before retrying')
     docker_root=Path(probe.command(['info','--format','{{.DockerRootDir}}']).stdout.strip())
     import shutil
     usage=shutil.disk_usage(docker_root)
     if usage.free<max(2*1024**3,usage.total//10)+256*1024**2:raise ValueError('Insufficient Docker backing-disk reserve')
-    print('Preflight passed: accepted SSH/core/storage, 46 stopped originals and verified source-transfer archive.',flush=True)
+    print('Preflight passed: accepted SSH/core/storage, 46 stopped originals and verified transfer image input.',flush=True)
     if not args.apply:return 0
     token=secrets.token_hex(8);work=base.DEPLOY/'reports'/('native-workspace-sftp-'+token);work.mkdir(mode=0o700)
     print('Private report: '+str(work/'report.json'),flush=True)
-    image_state=dict(status='image-import-started',game_fixtures_created=False,archive_sha256=ARCHIVE_SHA)
+    image_state=dict(status='existing-image-verification-started' if args.reuse_verified_image else 'image-import-started',
+        game_fixtures_created=False,archive_sha256=ARCHIVE_SHA,image_import_requested=not args.reuse_verified_image)
     (work/'image-import.json').write_text(json.dumps(image_state,indent=2)+'\n')
     old_images=set(probe.command(['image','ls','--no-trunc','--format','{{.Repository}}:{{.Tag}} {{.ID}}']).stdout.splitlines())
     original=set(probe.command(['ps','-aq','--no-trunc']).stdout.split())
     try:
-        probe.command(['image','load','-i',str(archive)],timeout=120)
+        if not args.reuse_verified_image:probe.command(['image','load','-i',str(archive)],timeout=120)
         candidate=json.loads(probe.command(['image','inspect',metadata['tag']]).stdout)[0]
-        if candidate['Id']!=IMAGE or candidate['Architecture']!='arm64' or candidate['Os']!='linux' \
-                or candidate['RootFS']['Layers']!=metadata['rootfs_layers'] or candidate['Config'].get('User')!='1000:1000' \
-                or candidate['Config'].get('Volumes'):raise ValueError('Loaded source-transfer workspace differs')
-        image_state['status']='workspace-imported-not-service-tested'
+        verify_image(candidate,metadata)
+        image_state['status']='existing-workspace-verified-not-service-tested' if args.reuse_verified_image else 'workspace-imported-not-service-tested'
     except BaseException as error:
         image_state.update(status='failed-image-import',error=type(error).__name__+': '+str(error),partial_images_retained=True)
         raise
@@ -283,6 +304,9 @@ def main():
             or probe.command(['ps','-q']).stdout.strip():raise ValueError('Workloads changed during image import; no fixture started')
     probe.store.verify();probe.store.no_containers()
     Pilot=make_pilot_class(base,faults,common,gate,extra);pilot=Pilot(token,work,raw,probe.store)
+    pilot.report.update(image_imported=not args.reuse_verified_image,
+        transfer_gate_sha256=digest(extra['transfer_gate.py']),
+        openssh_single_trailing_space_supported=True)
     (work/'runner.py').write_bytes(Path(__file__).read_bytes())
     for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP,signal.SIGALRM):signal.signal(sig,base.interrupted)
     signal.alarm(480)

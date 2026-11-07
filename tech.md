@@ -1653,3 +1653,27 @@ path were retained privately; no native result was relabelled. Local fixtures
 removed, original states preserved; no new images committed or host packages
 installed. No Azure access or AWS startup. Read native sudo audit next; do not
 change production permissions or runtime based on these incomplete diagnostics.
+
+
+## 8 November - OpenSSH trailing-space dispatch mismatch corrected locally
+
+Supplied sudo audit contains ordinary workspace invocations but no transfer
+helper invocation/denial in the failed-test windows. Source inspection found
+OpenSSH 9.6 formats no-argument subsystem commands with a trailing ASCII space;
+10.0 omits it. The exact-only gate rejected the older spelling before sudo.
+A real local authenticated SSH/SFTP test emulated this formatted command through
+a synthetic broker: old gate exit255/Connection closed, corrected exact-form
+gate downloaded exact synthetic bytes. All local fixtures removed; originals
+preserved. This is not native real-broker acceptance.
+
+Accept only the existing commands and one explicit trailing-space spelling; no
+generic trimming, argument acceptance, permission/runtime fallback or host SFTP.
+Prepared native full-transfer revision2, 51,924 bytes, SHA256
+fa0bad407a9651488d3ca06478e920f7ed4d4d5c0224222d880add792db3d52a.
+Explicit exact-image reuse avoids another import/archive upload; strict image
+identity/platform/layers/user/no-volumes guards apply. Keep revision1 frozen.
+New client-result records and ordinary exec probes make errors visible; third
+SFTP denial is checked separately from an ordinary exec's admission message,
+because subsystem stderr is discarded. No native run performed by the agent.
+
+Final correction verification: 287 Linux/root tests pass; Windows focused gate tests pass (six executed, three Linux-only skips). Actual local padded-command old/fixed SSH/SFTP comparison passed with synthetic broker; native revision 2 remains pending.

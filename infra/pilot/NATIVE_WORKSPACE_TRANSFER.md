@@ -97,3 +97,47 @@ No Azure access, public listener or production permission/runtime change. Read
 the existing native sudo audit before another native run; preserve all failed
 reports. A future handoff diagnostic should also use an ordinary SSH exec probe
 so pre-broker stderr is visible, without bypassing any access checks.
+
+## OpenSSH command-format correction and revision 2
+
+The supplied sudo audit covers both failed attempts: workspace broker invocations
+are present, but no transfer broker invocation or sudo denial is recorded.
+OpenSSH 9.6 `servconf.c` assembles a no-argument subsystem with `"%s %s"`, leaving
+one trailing ASCII space; 10.0 omits the separator when the argument string is
+empty. The original gate rejected this spelling before invoking sudo.
+Primary sources: [9.6 formatter](https://github.com/openssh/openssh-portable/blob/V_9_6_P1/servconf.c),
+[10.0 formatter](https://github.com/openssh/openssh-portable/blob/V_10_0_P1/servconf.c).
+
+A disposable local authenticated SSH/SFTP fixture supplied the same padded
+command to the unchanged gate and then the corrected gate: old client exit 255
+with Connection closed; corrected download succeeded with exact synthetic bytes.
+The broker was synthetic; this emulates the command formatting, not an actual
+9.6 daemon or the real runtime/storage broker. [Local evidence](../evidence/local-sftp-gate-compat-20261108-1.json).
+Native confirmation remains pending. No real challenge material is published.
+
+The correction accepts only each existing exact subsystem command and that
+command plus one ASCII space. Leading spaces, repeated spaces, tabs, newlines,
+arguments and injected commands remain rejected. There is no generic strip or
+shell parsing, extra sudo permission, alternate runtime or host SFTP fallback.
+
+Revision 2 is a fresh approximately 52-KB package with no image archive. The
+explicit `--reuse-verified-image` mode requires the already loaded exact image,
+native platform/layers, UID1000 and no implicit volumes, checks again before
+fixtures, and refuses absence/mismatch without importing a replacement. The
+original fresh-import path still refuses an existing tag. Frozen revision 1
+and its failure are preserved.
+
+The full transfer pilot checks both exact older/newer spellings through normal
+SSH exec before a real subsystem transfer. This preserves pre-protocol errors.
+It saves each SFTP result privately. While two transfer slots are occupied it
+checks that a third SFTP fails, then verifies the same admission refusal through
+an ordinary SSH exec request whose stderr is visible. OpenSSH subsystem stderr
+is not used as the reason assertion. No application/checker/game tests are
+repeated except service operations needed to validate the changed transfer path.
+
+Seven functional checkpoints cover shell/download, negative authentication and
+commands, binary upload/rename/download and protected paths, modern SCP, live
+transfer admission, stopped-app source access and source reset retaining data.
+Eight-minute main deadline and prior listener/container cleanup guards remain.
+Active-transfer/reset overlap, actual peak overhead, final participant networking
+and event-size capacity remain separate gates even if this pilot passes.
