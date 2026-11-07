@@ -110,7 +110,8 @@ def load_broker():
     return module,json.loads(POLICY.read_text(encoding='utf-8'))
 
 
-def serve(policy, broker):
+def serve(policy, broker, stop=None):
+    if stop is None:stop=lambda:False
     workspace=broker.load_workspace_module()
     if ROOT.exists() or ROOT.is_symlink():
         raise ValueError('Preserve existing control state; review before restarting')
@@ -136,8 +137,9 @@ def serve(policy, broker):
                 finally:
                     per_team[team].release(); slots.release()
                     with mutex: active.discard(threading.current_thread())
-            while True:
+            while not stop():
                 for key,_ in selector.select(1):
+                    if stop():break
                     connection,_=key.fileobj.accept(); team=key.data
                     if time.monotonic()-last.get(team,0)<1 or not slots.acquire(blocking=False):
                         connection.close(); continue
@@ -164,13 +166,23 @@ def main():
     args=parser.parse_args()
     if sys.platform!='linux' or os.geteuid()!=0: raise ValueError('Reviewed Linux root session required')
     broker,policy=load_broker()
-    signal.signal(signal.SIGTERM,broker.interrupted)
-    signal.signal(signal.SIGINT,broker.interrupted)
     if args.worker:
+        signal.signal(signal.SIGTERM,broker.interrupted)
+        signal.signal(signal.SIGINT,broker.interrupted)
         team,action,service=args.worker
         words=parse((action+' '+service+'\n').encode('ascii'),policy,team)
         broker.execute(policy,broker.target(policy,team,service),team,service,words[0])
-    else: serve(policy,broker)
+    else:
+        # selectors consumes InterruptedError. A signal must set explicit state
+        # instead of throwing that exception through selector.select().
+        stop_requested=False
+        def request_stop(signum,frame):
+            nonlocal stop_requested
+            # Signal handlers must not acquire locks (including Event.set()).
+            stop_requested=True
+        signal.signal(signal.SIGTERM,request_stop)
+        signal.signal(signal.SIGINT,request_stop)
+        serve(policy,broker,lambda:stop_requested)
 
 
 if __name__=='__main__':
