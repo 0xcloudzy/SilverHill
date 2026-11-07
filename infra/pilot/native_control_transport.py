@@ -22,7 +22,7 @@ from pathlib import Path
 DEPLOY=Path('/opt/silverhill-pilots/arm-workspace-20261107')
 IMAGE='sha256:f0a15faa275ad9aa4110fe89820f8f17abf8235b80042ee8cd97bc8504ac1953'
 HASHES={'workspace_runtime.py':'c3e2202d2a49463c6020b882d1570397d1bc5208e822e113cb3aea02dead8089',
-        'workspace_control.py':'37c006d60c79b97081f7f9deb53d9ee7725674a646166bdfd009522b0eefbd68'}
+        'workspace_control.py':'7bf845cb4425aff27e833488cda9bf260ec0f8ca585b34c86aed5a0fa0b7feeb'}
 DOCKER=['/usr/bin/docker','--host','unix:///var/run/docker.sock']
 ENV={'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8'}
 POLICY={'participant_access_enabled':True,'workspace_access_enabled':True,

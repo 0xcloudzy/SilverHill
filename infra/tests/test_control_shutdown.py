@@ -46,6 +46,39 @@ controller.main()
 
 
 class ControlShutdown(unittest.TestCase):
+    def worker_result(self,code,raw):
+        process=Mock(returncode=code);process.poll.return_value=code
+        selector=Mock();selector.get_map.side_effect=[True,False]
+        selector.select.return_value=[(SimpleNamespace(fileobj=process.stdout),1)]
+        with patch.object(control.subprocess,'Popen',return_value=process), \
+                patch.object(control.selectors,'DefaultSelector') as create, \
+                patch.object(control.os,'read',return_value=raw):
+            create.return_value.__enter__.return_value=selector
+            return control.bounded_worker('1',['status','secretbin'])
+
+    def test_empty_failed_worker_output_is_explicit_and_success_stays_empty(self):
+        for code in (7,-9):
+            self.assertEqual(self.worker_result(code,b' \n'),
+                (False,f'Service worker exited with status {code}; organizer review required'))
+        self.assertEqual(self.worker_result(0,b''),(True,''))
+
+    def test_existing_worker_error_context_is_preserved(self):
+        self.assertEqual(self.worker_result(1,b'reset failed with context\n'),
+            (False,'reset failed with context\n'))
+        self.assertEqual(self.worker_result(-9,b'reset started\n'),
+            (False,'Service worker exited with status -9; organizer review required\nreset started\n'))
+
+    @unittest.skipUnless(sys.platform=='linux','Real killed-worker pipe behavior requires Linux')
+    def test_real_sigkill_worker_with_no_output_gets_explicit_error(self):
+        original=subprocess.Popen
+        for prefix,detail in [('', ''),('print("reset started",flush=True);','\nreset started\n')]:
+            def child(args,**kwargs):
+                return original([sys.executable,'-I','-B','-c',
+                    'import os,signal;'+prefix+'os.kill(os.getpid(),signal.SIGKILL)'],**kwargs)
+            with patch.object(control.subprocess,'Popen',side_effect=child):
+                result=control.bounded_worker('1',['status','secretbin'])
+            self.assertEqual(result,(False,'Service worker exited with status -9; organizer review required'+detail))
+
     def test_worker_retains_broker_interrupt_handler(self):
         policy={'workspaces':{'1':{}},'teams':{'1':{'secretbin':{}}},
             'participant_access_enabled':True,'workspace_access_enabled':True}

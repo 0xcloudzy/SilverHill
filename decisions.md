@@ -708,3 +708,23 @@ completed shutdown, transport or clean service-control workloads. Keep native
 real-worker reset failure/interruption and request-limit acceptance as the next
 gate. While the organizer is away, continue local preparation and documentation;
 no direct Azure access or provider mutation is authorized by that continuation.
+
+## 7 November — explicit reset fault injection, scoped interruption and recovery
+
+Keep expected fault injection confined to the temporary two-team pilot helper:
+a frozen diagnostic prefix plus exact original reset body, never event behavior
+or a guessed fallback. Verify partial-source failure stays stopped, then perform
+explicit reset/start recovery. Use real cooldowns and one excess harmless request;
+do not flood, alter timestamps, or repeat ordinary checks without a fault-related
+reason. Reuse existing verified images rather than building or downloading more.
+
+Native interruption targets require exact command, direct-parent and start-time
+identity plus pidfd; no arbitrary PID signalling fallback. The hard-kill fixture
+owns its directly launched production worker and private log, observes the live
+leftover helper/pause, then verifies production recovery and attach-client exit.
+Preserve private reports/original inventory and mark any cleanup uncertainty failed.
+
+Empty or signal-terminated worker failure output must identify the actual exit
+status and retain context. This local change does not invalidate the accepted
+shutdown path or silently update Azure. Preserve old archives and native reports;
+require new fault acceptance before claiming the later revision is target-tested.

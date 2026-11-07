@@ -17,6 +17,9 @@ be retained as evidence, but must not be presented as a complete success.
   Errors still propagate. Native failure/interruption acceptance remains required.
 - Retry only a known transient operation within explicit bounds. Never blindly
   repeat a mutating operation with an unknown outcome. Report exhausted retries.
+- A worker killed by a signal must report its exit status even if it printed
+  partial output first. Empty failed-worker output gets an explicit error;
+  existing error context is preserved. A failed worker never becomes success.
 - Alternative behavior must be an explicit, documented and tested choice. The
   pilot's selected Docker legacy build backend and network-none fixture are
   declared diagnostic choices; a failed build/guard still fails. They are not
@@ -29,3 +32,9 @@ of normal success/prior-state behavior. Two old tests were updated to enforce th
 new requirement rather than retaining their unsafe restart expectation.
 The queued targeted recovery archive remains byte-for-byte unchanged; this local
 source correction does not patch retained Azure code or establish a native pass.
+
+The later native reset-fault package uses a declared disposable diagnostic prefix
+to exercise partial source, error, timeout and interruption paths. These injected
+faults are not production behavior. Local worker-error and preparation tests pass;
+native fault acceptance remains pending. Previously accepted recovery/shutdown
+archives and their reports remain unchanged.

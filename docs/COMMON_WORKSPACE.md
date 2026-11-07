@@ -185,7 +185,10 @@ passed with zero exit codes, clean socket removal and unchanged stopped inventor
 Real service-worker fault recovery remains open. Failed reset/timeout now leaves a stopped app
 stopped in local source; restart requires confirmed helper success and cleanup.
 [Failure policy](FAILURE_BEHAVIOR.md). Native fault acceptance remains open.
-The current offline suite has 201 tests: all pass on Linux/root; 191 pass and 10
+The [targeted reset-fault package](../infra/pilot/NATIVE_RESET_FAULTS.md) is now
+prepared; native execution remains pending. The later worker-error reporting
+change is local source only and leaves the completed shutdown archive unchanged.
+The current offline suite has 218 tests: all pass on Linux/root; 204 pass and 14
 Linux/root-specific cases skip on Windows.
 
 At the local wiring checkpoint, 133 offline tests passed on Windows and Ubuntu WSL.

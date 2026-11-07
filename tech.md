@@ -1274,3 +1274,53 @@ real-service worker/reset recovery or SSH/VPN/gameplay. Next prepare targeted
 reset-fault/interruption and request-limit acceptance. No direct Azure session,
 VM power change or code mutation occurred while recording this result. The prior
 201 Linux/root and 191 Windows passes plus 10 skips were not rerun for docs.
+
+## 7 November — reset fault/request-limit preparation and explicit worker errors
+
+Prepared infra/pilot/native_reset_faults.py and NATIVE_RESET_FAULTS.md for the
+next organizer-run B17/B22 acceptance. Reuses the frozen existing pilot harness,
+ARM app/workspace/root-reset images and four bounded filesystems; builds no image.
+A declared diagnostic prefix before the exact frozen reset helper body appends
+one bounded source comment, then injects error/wait. It never mounts application
+data. Error, real attach timeout and TERM run through the production controller;
+the hard-kill case directly launches an owned production worker with a private
+log so inherited attach pipes cannot delay live-leftover recovery. PID command,
+direct parent and start-time must match; pidfd pins signals with no PID fallback.
+Record the owned attach client and require it to exit after helper recovery.
+
+The next explicit reset must remove an identifiable leftover helper, recover
+workspace pause/journal, restore source and retain stopped state; a separate
+explicit start then re-logins/reads both teams' stored pastes. Neighbor source is
+checked during each fault. Real 15-second mutation cooldown and one excess
+same-team listener request are checked without timestamp edits or flooding.
+Main work deadline 480s, controller independent alarm 420s, existing fixtures
+600s, helper supervisor 90s; only pilot-owned state is removed. Unknown state or
+failed cleanup stays failed. Native execution remains pending; no Azure session
+or cloud/provider/VM change occurred while preparing the package.
+
+Preparing SIGKILL coverage exposed blank failure messages from a worker that
+exited without stderr. Bounded worker now supplies an explicit exit-status error
+for empty failures and signal exits (even after partial output), preserving
+existing error context and success. Three added tests include real local killed
+workers. Fourteen native-fault preparation tests cover modified-source refusal,
+mode/cleanup scope, exact worker identity, real pidfd signalling, actual local
+production-listener excess rejection/recovery and live attach refusal.
+Full suite: 218 Linux/root passes; Windows 204 passes plus 14 skips. The new
+controller SHA256 is 7bf845cb4425aff27e833488cda9bf260ec0f8ca585b34c86aed5a0fa0b7feeb.
+This message-only worker change does not alter the accepted daemon stop flag or
+relabel native results. Current probe source pins follow the new revision;
+accepted recovery/shutdown archives retain their original verified checksums.
+
+Frozen native-reset-faults-20261107-1.tar.gz: 35777 bytes, SHA256
+f338a6f6bfdb5822f8e1cdcf6f6be4bd806d6e2bcdc2d589a197628e31489118.
+Ten exact archive members, no challenge source/solutions/credentials. Operational
+private preparation.json retains member hashes. B25/B26 preparation checked;
+B17 native faults stays open. Final host test and participant acceptance are not
+claimed by local unit/process tests.
+
+Additional discovered scope: record B27 separately for a killed RPC worker whose
+Docker attach descendant keeps the response pipe open. The direct-owned-worker
+KILL fixture deliberately avoids that pipe to verify immediate live-helper/pause
+recovery; it cannot claim RPC descendant drain. The production response collector
+retains its deadline, but native descendant exit/recovery acceptance is still open.
+Keep this gate visible rather than treating a future B26 pass as complete coverage.

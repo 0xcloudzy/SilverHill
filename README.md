@@ -40,7 +40,9 @@ and preserved the 46 stopped originals. Reset-fault/interruption acceptance is n
 [Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
 uncertain critical operations. A failed reset now leaves a stopped app stopped;
 restart requires confirmed helper success and successful cleanup. Native fault
-acceptance remains pending.
+acceptance remains pending; the [targeted fault/request-limit package](infra/pilot/NATIVE_RESET_FAULTS.md)
+is prepared and locally tested. The later explicit worker-error-message change
+is local source, not an automatic update to the accepted native shutdown run.
 
 ## Components
 
@@ -65,7 +67,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 201 tests: all pass on Linux/root; 191 pass and 10 Linux/root-specific skips on Windows | Shutdown-only native-package guards and real local deadline/process tests, failed-reset restart refusal, fixed-attempt recovery guards, supervisor execution, native pilot preparation/cleanup, socket and installer rollback checks |
+| Local automated suite | 218 tests: all pass on Linux/root; 204 pass and 14 Linux/root-specific skips on Windows | Reset-fault fixture/process guards, real local pidfd/listener and killed-worker error tests; shutdown/deadline, reset restart refusal, recovery, supervisor, native preparation, socket and installer rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

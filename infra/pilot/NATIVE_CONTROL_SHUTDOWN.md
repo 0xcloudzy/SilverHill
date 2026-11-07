@@ -9,6 +9,10 @@ All 46 originals remain stopped/preserved and zero containers run.
 [Native result](../evidence/azure-arm-control-shutdown-20261107-1.json).
 Do not repeat this completed check. Real service-worker reset faults and request
 limits are next; SSH/VPN/gameplay are still separate.
+The later [reset-fault package](NATIVE_RESET_FAULTS.md) includes an explicit
+worker-error-reporting improvement. Current standalone source pins follow that
+revision; the completed version-1 archive, its hashes and native result remain
+unchanged. No repeat of this shutdown check is required for that message change.
 
 ## Scope and limits
 

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-07",
+  "status": "prepared-local-validation-passed-native-pending",
+  "scope": "private two-team real broker reset error/timeout/TERM/KILL and request-limit acceptance",
+  "archive": "native-reset-faults-20261107-1.tar.gz",
+  "archive_sha256": "f338a6f6bfdb5822f8e1cdcf6f6be4bd806d6e2bcdc2d589a197628e31489118",
+  "archive_bytes": 35777,
+  "driver_sha256": "f367b1247036d0f990427b5d3a6c22d6a79ca12cbfff8a7e80359d54a931c224",
+  "harness_sha256": "761b36006bd145a5cc780e97b7162e800ed3f4b54fe195fa91440b7ca76f156f",
+  "controller_sha256": "7bf845cb4425aff27e833488cda9bf260ec0f8ca585b34c86aed5a0fa0b7feeb",
+  "production_reset_sha256": "fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c",
+  "diagnostic_reset_prefix": true,
+  "image_builds": 0,
+  "existing_reset_image": "sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504f29327",
+  "local_tests": {
+    "linux_root": {"passed": 218, "skipped": 0},
+    "windows": {"passed": 204, "skipped": 14},
+    "new_fault_preparation_cases": 14,
+    "new_worker_error_cases": 3,
+    "real_owned_child_pidfd_signal": true,
+    "real_local_listener_excess_request_rejection": true,
+    "real_local_killed_worker_error_reporting": true
+  },
+  "native_execution": false,
+  "cloud_access": false,
+  "docker_workload_executed_locally": false,
+  "native_gate_b17_complete": false,
+  "native_reset_failure_policy_complete": false,
+  "historical_shutdown_and_recovery_archives_unchanged": true
+}

@@ -58,8 +58,8 @@ are empty; all 46 originals remain stopped/preserved and zero containers run.
 [Native shutdown evidence](evidence/azure-arm-control-shutdown-20261107-1.json).
 No Docker/container mutation or service action occurred in this shutdown check.
 Ten added tests include actual local root processes and the independent deadline;
-the current suite passes 201 tests on Linux/root and 191 plus 10 Linux/root-specific
-skips on Windows. They were not rerun for this documentation-only native result.
+the suite at that checkpoint passed 201 tests on Linux/root and 191 plus 10
+Linux/root-specific skips on Windows. The newer current suite is recorded below.
 B16 is functionally satisfied; B23 recovery and B21 graceful-stop passed, while B17's
 remaining real-worker interruption/rejection requirements stay open. SSH/VPN, networking and
 game stages are separate.
@@ -70,6 +70,21 @@ stopped. Native reset-fault acceptance remains pending. The supplied recovery
 archive and retained Azure state were not changed by this source correction.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
+
+The [targeted reset-fault/request-limit package](pilot/NATIVE_RESET_FAULTS.md) is
+now prepared. It reuses existing frozen images and pilot storage, with a declared
+diagnostic prefix for partial source/error/wait injection and explicit recovery.
+No image is built. Native execution remains pending. Preparation found and fixed
+blank killed-worker failure output locally; negative exits now identify the status
+and preserve prior output. This later source revision is not automatically
+installed by the earlier successful shutdown test. The full current suite passes
+218 tests on Linux/root; 204 pass and 14 skip on Windows. Real local tests cover
+owned-child pidfd signalling, listener rejection/recovery and killed-worker errors;
+they do not establish native Docker/gVisor fault acceptance.
+[Preparation evidence](evidence/native-reset-faults-preparation-20261107.json).
+The direct-worker hard-kill fixture does not test an RPC parent with a surviving
+attach descendant holding its pipe; B27 separately tracks deadline, descendant
+exit and recovery acceptance before this fault coverage is called complete.
 
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
 20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old
@@ -83,7 +98,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-The current suite has 201 tests (10 Linux/root-specific tests skip on Windows), including
+The current suite has 218 tests (14 Linux/root-specific tests skip on Windows), including
 installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control

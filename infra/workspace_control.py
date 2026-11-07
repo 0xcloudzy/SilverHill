@@ -73,7 +73,14 @@ def bounded_worker(team, words):
             except subprocess.TimeoutExpired:
                 os.killpg(process.pid,signal.SIGKILL); process.wait(timeout=5)
         process.stdout.close()
-    return (False,failure) if failure else (process.returncode==0,output.decode('utf-8',errors='replace'))
+    if failure:
+        return False,failure
+    message=output.decode('utf-8',errors='replace')
+    if process.returncode!=0 and (process.returncode<0 or not message.strip()):
+        detail=message if message.strip() else ''
+        message=f'Service worker exited with status {process.returncode}; organizer review required'
+        if detail:message+='\n'+detail
+    return process.returncode==0,message
 
 
 def handle(connection, team, policy, worker=bounded_worker):
