@@ -46,6 +46,19 @@ class NativeServiceControls(unittest.TestCase):
         with self.assertRaises(ValueError):pilot.verify_reset(changed,base,token)
         with self.assertRaises(ValueError):pilot.reset_dockerfile('bad\nRUN unwanted')
 
+    def test_supervisor_executes_real_child_with_exact_arguments(self):
+        arguments=['argument with spaces','literal;value']
+        result=subprocess.run([sys.executable,*pilot.SUPERVISOR[1:],sys.executable,'-I','-B','-c',
+            'import json,sys;print(json.dumps(sys.argv[1:]))',*arguments],
+            check=True,capture_output=True,text=True,timeout=5)
+        self.assertEqual(json.loads(result.stdout),arguments)
+
+    def test_supervisor_reports_real_child_failure(self):
+        result=subprocess.run([sys.executable,*pilot.SUPERVISOR[1:],sys.executable,'-I','-B','-c',
+            'import sys;sys.exit(7)'],capture_output=True,text=True,timeout=5)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('exit status 7',result.stderr)
+
     def test_cleanup_identity_rejects_other_containers_and_reset_targets(self):
         name='silverhill-team001-secretbin-reset-helper';image='sha256:'+'a'*64
         info={'Name':'/'+name,'Image':image,'Config':{'Labels':{'silverhill.kind':'reset-helper',

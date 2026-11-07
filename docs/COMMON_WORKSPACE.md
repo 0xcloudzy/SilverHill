@@ -162,12 +162,16 @@ containers running. [Transport evidence](../infra/evidence/azure-arm-native-tran
 Production service-worker actions, actual common-shell SSH, live reset/pause and
 participant gameplay remain open.
 The [real native service-worker pilot](../infra/pilot/NATIVE_SERVICE_CONTROLS.md)
-is prepared but not destination-run. It uses temporary fresh canonical paths,
+uses temporary fresh canonical paths,
 real workers and a config-only root-default helper image without changing the
 non-root application/workspace contract. Its clean reset must visibly pause and
 resume the workspace while preserving data. Interrupted-reset recovery and
-participant SSH/VPN/gameplay remain separate. The current offline suite has 177
-tests: all pass on Linux; 174 pass and three Linux-only cases skip on Windows.
+participant SSH/VPN/gameplay remain separate. The initial native run failed at
+the helper launcher before service checks, with original inventory restored,
+temporary configuration removed and zero running containers. Revision 2 corrects
+argument forwarding; actual local child execution/argument/failure tests pass.
+Native service controls remain unverified. The current offline suite has 179
+tests: all pass on Linux; 176 pass and three Linux-only cases skip on Windows.
 
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:

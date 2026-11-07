@@ -633,3 +633,12 @@ image identity for review. Real controls run only through a fresh temporary
 installation in a network-none fixture, then remove owned code/config/containers.
 This is prepared tooling; actual clean native controls and later interrupted-
 reset/SSH/VPN/game acceptance remain pending independent runs.
+
+## 7 November — verify executable supervisor arguments, retain failed native evidence
+
+Do not accept image metadata as root-helper execution proof. The first native
+service-control attempt failed before service checks and is retained as failed.
+Correct the supervisor's extra argument and require actual local child invocation
+and nonzero-exit tests before a fresh native attempt. Keep the 90-second deadline
+and existing confinement/cleanup contract. Preserve the old image/report/archive
+for review; B16/B17 remain open pending the real native checks.

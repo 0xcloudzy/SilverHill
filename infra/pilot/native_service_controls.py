@@ -36,8 +36,8 @@ FILES={'team_access.py','workspace_control.py','workspace_shell.py','workspace_r
 DOCKER=['/usr/bin/docker','--host','unix:///var/run/docker.sock']
 ENV={'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8','DOCKER_BUILDKIT':'0'}
 LABEL='silverhill.native-service-controls'
-SUPERVISOR=['python','-I','-B','-c','import subprocess,sys; subprocess.run(sys.argv[1:],timeout=90,check=True)',
-            'silverhill-reset-supervisor']
+# Python -c fixes argv[0] to "-c"; argv[1:] must start with the real command.
+SUPERVISOR=['python','-I','-B','-c','import subprocess,sys; subprocess.run(sys.argv[1:],timeout=90,check=True)']
 
 
 def digest(raw):return hashlib.sha256(raw).hexdigest()

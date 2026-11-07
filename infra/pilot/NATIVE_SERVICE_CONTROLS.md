@@ -2,7 +2,8 @@
 
 Prepared for the existing two-team ARM64 pilot on `hack0n2025-vm`. Native files/
 persistence and transport have already passed; they do not establish these real
-service operations. This package has not been run on Azure yet.
+service operations. The initial package failed at its helper execution probe;
+corrected revision 2 is prepared for a new native run.
 
 ## What this package does
 
@@ -71,8 +72,19 @@ No routed network is created or used. Those remaining stages stay open.
 
 ## Evidence and execution
 
-Current offline suite: 177 tests pass on Linux; 174 pass and three Linux-only tests
-skip on Windows. Ten new cases cover broker policy boundaries, reset image
+The first native run failed before source seeding/service creation when the
+supervisor attempted to launch its label as a program. Python `-c` keeps `-c` as
+`argv[0]`; the extra label was consequently the first element of the forwarded
+child command. Revision 2 removes that label, retaining the same 90-second
+deadline, root-default image contract and all other guards. Exact local invocation
+tests reproduce the original failure and now verify real child argument delivery
+and nonzero-exit handling. Do not use the retained failed helper image as a reset
+image. [Failed native report](../evidence/azure-arm-service-controls-20261107-1.json).
+That run cleaned up with originals preserved, zero containers running and all
+temporary configuration removed. Its report/archive/image remain retained.
+
+Current offline suite: 179 tests pass on Linux; 176 pass and three Linux-only tests
+skip on Windows. Twelve new cases cover actual child invocation, broker policy boundaries, reset image
 contract, cleanup identity/order, changed-file preservation/partial installation,
 helper manifest integrity, exact seed bytes, request pacing and wrong-host refusal.
 These are preparation checks, not a destination-runtime result.
@@ -80,7 +92,7 @@ These are preparation checks, not a destination-runtime result.
 Verify the supplied archive checksum and extract into a fresh setup directory:
 
 ```sh
-sudo python3 -I -B "$HOME/silverhill/setup/native-service-controls-20261107-1/native_service_controls.py" \
+sudo python3 -I -B "$HOME/silverhill/setup/native-service-controls-20261107-2/native_service_controls.py" \
   --expected-host hack0n2025-vm --apply
 ```
 

@@ -1109,3 +1109,25 @@ bytes/request-spacing/wrong-host boundaries. Destination execution is pending.
 No native service-control, interruption-recovery, rate-rejection, real SSH/VPN,
 network guard, engine or event-capacity acceptance is claimed. No cloud session
 was opened by local tooling. Guide: infra/pilot/NATIVE_SERVICE_CONTROLS.md.
+
+## 7 November — service-control attempt stopped at supervisor; exact invocation fixed
+
+Organizer-supplied native-service-controls-0348f7fec1299eac report failed with
+zero checks at root-probe start. The metadata-only image built with no added
+filesystem layers, but its Python -c entrypoint forwarded an extra descriptive
+label as the executable. FileNotFoundError named silverhill-reset-supervisor.
+Cleanup errors were empty, originals preserved, zero containers running and
+temporary configuration removed. The failure preceded source seeding and service
+creation. Retain its archive/report and failed helper image
+sha256:f0537a68384a24f418360710886d5bc0ed021ae509f9003a097ed7d3eb659309;
+it is not an accepted reset helper. Native UID0 execution remains unverified.
+
+Two new tests execute the actual configured supervisor invocation rather than
+comparing metadata alone. Both reproduced the pre-fix failure. Removing the
+extra label leaves Python -c argv[1:] beginning at the real child command.
+Successful argument delivery (including spaces/literal punctuation) and child
+exit-status propagation now pass with real local subprocesses. Timeout, root
+contract, source-only reset, permissions, storage, worker and cleanup guards
+are unchanged. All 179 tests pass on Linux; 176 pass and three Linux-only tests
+skip on Windows. Fresh revision-2 archive is prepared, not Azure-run. No direct
+cloud session or deletion of previous images/state was performed.
