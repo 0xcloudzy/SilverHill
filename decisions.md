@@ -680,3 +680,12 @@ functional service operations. Next validate only native graceful shutdown of
 the corrected controller before persistent deployment; keep reset-fault and
 full participant acceptance separate. Historical stop-event wording refers to
 the corrected daemon's lock-free boolean stop flag.
+
+## 7 November — one master checklist with current priorities
+
+Use checked_test.md as the master test/release checklist, with a concise current
+order above the dated evidence history. Consolidate overlapping references;
+close gates only with evidence at their required scope. Do not repeat completed
+work without a relevant change or unresolved concern. Keep local preparation,
+native acceptance and participant gameplay distinct. Add newly discovered work
+before proceeding and retain failures alongside subsequent recovery.

@@ -1,5 +1,47 @@
 # SilverHill test checklist
 
+## Current priorities — updated 7 November 2026
+
+This is the master checklist. Use this section for the current order of work;
+the dated sections below retain detailed results, failures and evidence. Older
+overlapping IDs are references to the same work, not reasons to repeat a test.
+Local tests, native-host tests and a participant rehearsal are separate results.
+
+**Completed foundation:** native ARM64/gVisor application execution; bounded
+two-team source/data storage; common-workspace file sharing and team isolation;
+assigned control-socket transport; real start/stop/status/logs/restart and clean
+source reset with retained data; targeted recovery of temporary pilot state.
+The original service pilot's cleanup failure remains in history. Recovery passed
+separately; the patched controller's native shutdown remains unverified.
+
+| Order | Remaining gate | Completion evidence needed | Detailed references |
+| --- | --- | --- | --- |
+| 1 — next | Native controller shutdown | Corrected controller stops cleanly, removes its sockets and leaves no owned processes or temporary state; preserve originals. Do not repeat the six completed service operations. | B21; B23 is already complete |
+| 2 | Reset failure and control limits | Real error/timeout/interruption stays visible, leaves an uncertain reset stopped, preserves data/neighbors, and recovers safely; excess requests are rejected. | B17, B22 |
+| 3 | Common team SSH entry | Actual SSH opens only the team's challenge folders; shell survives stopped apps; editing and permitted controls work without host/Docker privileges. | B07, B11, A13, C13, W01–W03, P12 |
+| 4 | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
+| 5 | Native game/controller/checker stack | Freeze ARM64 artifacts and final platform lock; real engine/checker/storage/scoreboard work together on the target deployment. Verify flag-ID publication and recovery. | P11, D10, P14 |
+| 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
+| 7 | Final challenge acceptance | Validate every final challenge's image, checker, intended capture/patch, persistence and measured resource limits on the target runtime; keep author material private. | F01–F06 |
+| 8 | Event capacity and recovery | Agree resources/cost with owner; test final team/device/service counts, concurrency, latency, full-duration stability, reboot/storage reattachment and backup/restore. Shared-VM reboot needs separate approval. | P13, W07, F07–F11, R08–R09, S15, I05–I06 |
+| 9 | Event release | Final roster/check-in and credential delivery; venue rehearsal; publish setup/scoring/tie rules; freeze versions and run final smoke checks with monitoring and rollback ready. | O05, W04, W06, F12–F14, resource/reimbursement section |
+
+Challenge authoring, roster preparation, rule drafts and local artifact preparation
+can continue alongside the native tests. Final acceptance still uses the actual
+deployment. The current small two-team pilot is not proof of 70-team capacity.
+
+Maintenance rules:
+
+- Check an item only after the required result is observed; link the evidence and
+  state whether it was local, organizer-run on the VM, or a real participant test.
+- Keep partial passes and failed cleanup visible. A fix prepared locally does not
+  close a native-host gate; a recovered run does not overwrite its failed report.
+- Before each run, name the gate it closes, its bounds and cleanup checks. Repeat
+  completed checks only when a relevant change or unresolved failure justifies it.
+- Record newly discovered work here and update the current order before moving on.
+- Update this file, `tech.md`, `decisions.md` and relevant guides after meaningful
+  results; sync the operational copy and GitHub without publishing private files.
+
 ### Native workspace image and storage preparation, 7 November
 
 - [x] B01: Organizer reports matching workspace archive checksum and loaded Linux/arm64/UID1000 config image ID.

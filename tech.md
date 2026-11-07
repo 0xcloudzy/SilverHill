@@ -1215,3 +1215,15 @@ Native reset-fault, SSH/VPN/network, gameplay and capacity gates stay open.
 No direct cloud access or VM power change occurred. This checkpoint changes
 only records; the prior 191 Linux passes / 185 Windows passes plus six skips
 were not rerun or presented as new runtime evidence.
+
+## 7 November — consolidate current checklist priorities
+
+Added a current-priorities section at the top of checked_test.md: nine ordered
+remaining gates, completion evidence and references to existing detailed IDs.
+Keep historical results rather than treating overlapping IDs as independent
+retests. Native controller stop is next; failure/reset limits, common SSH,
+network/VPN, native game stack, participant game, final challenge acceptance,
+capacity/recovery and release remain separate. Offline challenge/roster/rule
+preparation may proceed alongside native checks. Each run must identify the gate,
+bounds and cleanup result. This is a documentation change, not a new test pass
+or cloud action.
