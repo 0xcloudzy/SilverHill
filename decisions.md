@@ -874,3 +874,12 @@ Do not blame or replace gVisor: the same candidate server starts under the
 required workspace runtime. Keep the original SSH/SFTP failure and W08 open.
 Next isolate authenticated handoff with private error capture and existing
 verified images; do not repeat game/reset tests or relax access restrictions.
+
+
+## 8 November - inspect client handoff failure before changing access
+
+Keep the failed focused handoff visible alongside the passed native server INIT.
+Accepted SSH keys and forced-command startup do not establish broker execution
+or authenticated SFTP. An empty broker log leaves pre-entry/dispatch failures
+open; inspect the already-saved full client stderr instead of repeating the
+fixture or relaxing permissions. Preserve clean-removal evidence separately.

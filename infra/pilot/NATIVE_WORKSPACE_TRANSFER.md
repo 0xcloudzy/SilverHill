@@ -70,6 +70,10 @@ Two temporary common workspaces test existing source downloads only. No app
 container starts, source/data writes, service operations or public network changes.
 The main diagnostic deadline is two minutes; existing listener/container lifetime
 guards and ownership-checked cleanup remain. Two real Linux logging tests verify
-byte-exact stdout and refusal of linked or permissive logs. Native handoff
-execution is pending. Success would establish only authenticated shell/download,
+byte-exact stdout and refusal of linked or permissive logs. Organizer-run native handoff revision 1 failed after accepted key authentication
+and forced-command startup. Broker log empty; full saved client stderr must be
+read before attributing the cause. Cleanup passed, temporary accounts/listener/
+configuration were removed, originals/images preserved and zero containers
+running. [Evidence](../evidence/azure-arm-sftp-handoff-20261108-1.json).
+A later success would establish only authenticated shell/download,
 not full transfer, reset-concurrency, memory or participant-device acceptance.

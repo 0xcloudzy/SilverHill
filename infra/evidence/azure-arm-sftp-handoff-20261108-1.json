@@ -1,0 +1,30 @@
+{
+  "provenance": "Organizer-supplied terminal output; private report and client stderr not downloaded",
+  "report_path": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-sftp-handoff-71eec36a5c0c736d/report.json",
+  "result": {
+    "status": "failed",
+    "scope": "diagnostic native authenticated shell/SFTP download only; existing image",
+    "checks": [],
+    "failures": [
+      "ValueError: Authenticated SFTP failed; full client/listener/broker logs retained"
+    ],
+    "cleanup_errors": [],
+    "new_workspace_image": "sha256:c5f12e3dd4a73e8954816518f6a5c8b780cc48701d6fe5ec36155a9aa864011d",
+    "last_sftp_returncode": 255,
+    "source_transfer_acceptance": false,
+    "service_actions_tested": false,
+    "source_data_written": false,
+    "temporary_ssh_accounts_keys_and_rule_removed": true,
+    "original_inventory_preserved": true,
+    "zero_running_containers": true,
+    "temporary_configuration_removed": true,
+    "original_images_preserved": true
+  },
+  "observations": {
+    "ssh_public_key_authentication_accepted": true,
+    "configured_forced_command_started": true,
+    "broker_diagnostic_log_empty": true,
+    "root_cause_unconfirmed": true,
+    "complete_sftp_client_stderr_pending": true
+  }
+}

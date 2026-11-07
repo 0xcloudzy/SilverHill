@@ -1621,3 +1621,18 @@ source-only workspaces and download-only requests. No app starts, source/data
 writes, public ports, image imports or cloud settings change. Main deadline
 120 seconds; existing guarded cleanup/lifetime limits retained. Two actual
 Linux logging tests passed. Native handoff test pending; no Azure accessed.
+
+
+## 8 November - focused SFTP handoff failed with clean removal
+
+Organizer supplied native-sftp-handoff-71eec36a5c0c736d: SFTP exited 255 before
+any passed checkpoint. The listener log records accepted team key authentication
+and the configured forced-command entry for both the shell and transfer
+connections. The broker diagnostic tail is empty. This does not identify the
+root cause; full saved sftp-team1.stderr is the next read-only evidence needed.
+No new pilot run or permission/runtime change is justified yet.
+
+Cleanup errors empty; temporary SSH accounts/keys/rule/configuration removed;
+46 original stopped containers and image inventory preserved; zero running
+containers. No application starts or source/data writes. Native SFTP startup
+remains passed in isolation; authenticated transfer acceptance remains open.
