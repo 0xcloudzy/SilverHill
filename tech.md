@@ -1544,3 +1544,39 @@ and report for review; no automatic retry/prune. No containers or network start.
 Nine new guards tested: full suite 258 Linux/root passes; Windows 233 passes and
 25 platform skips. Actual export/local profiles and launcher syntax validated.
 User-run native report remains pending. B35 records preparation; B36 acceptance.
+
+## 8 November - native import and private game wiring accepted
+
+Organizer-run four-image import passed with exact native config-ID lock, archive
+SHA256 3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58,
+all 46 stopped originals preserved and zero running containers. B36 records the
+pasted terminal evidence, not a directly downloaded private report.
+
+Prepared native_game_stack.py and frozen two-team wiring packages. Local
+amd64/runc adapter passed six real engine/checker/submission/scoreboard/flag-ID/
+patch-history checks and cleanup. Earlier host HTTP on an internal bridge and
+Windows input encoding failures retained; fixture now queries actual participant
+Nginx entirely on its private network and uses explicit UTF-8 subprocess I/O.
+Fourteen added boundary tests; full suite 272 Linux/root passes, Windows 246
+passes and 26 skips. No dependency changes to accepted game images.
+
+Native revision 1 refused before fixtures: Ubuntu Docker 29.1.3 had no Compose
+plugin. Revision 2 bundles official Compose 2.40.3 ARM64 after official checksum
+and ELF verification, selected through a per-fixture root-owned CLI configuration.
+No system package, daemon restart, global plugin configuration or legacy fallback.
+Official x86 sibling passed plugin/version/daemon-read/config validation locally.
+
+Organizer-run revision 2 report940fabe22fea passed all six checks, including new
+native reset-supervisor execution, both actual SecretBin checker results, an OK
+diagnostic engine-flag submission, capture/public leaderboard, completed-round
+flag-ID feed and later legitimate/history checks after patch/restart. Empty
+failures/cleanup errors; original containers/images preserved; zero running
+containers. Two temporary internal bridges, no published ports, 896 MiB combined
+RAM-volume ceiling, eight-minute main deadline and independent ten-minute cleanup.
+Reports/code and verified tool retained privately; no shared-VM shutdown/reboot.
+
+Four memory observations 38.05-40.57 MiB/128 MiB and 41-42 PID slots are samples,
+not peaks or fleet measurements. Durable deployment storage, abrupt watchdog
+recovery, production routed network/limits, real participant solve and final
+110-team/six-challenge load acceptance remain open. Do not rerun passed pilots.
+Source transfer for laptop editors remains W08, not implemented or enabled.

@@ -11,6 +11,14 @@ guarded networking, complete scored game and final fleet acceptance remain
 open; see the current [master checklist](../checked_test.md). Earlier proposed
 competition timing and tie rules below are still proposals.
 
+8 November: private native game wiring now passes real flags/checkers,
+diagnostic accepted capture/leaderboard, flag-ID HTTP feed and patch/history.
+That does not close the actual participant solve or final access gates. Source
+download/upload for local editors is also required (W08); the accepted common
+SSH pilot currently rejects SCP/SFTP. Keep terminal editing optional in the final
+participant workflow, and test any transfer mechanism within the same team-only
+source boundary before enabling it.
+
 ## Team entry point
 
 The organizer wants participants to SSH into one common workspace for their

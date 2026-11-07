@@ -1,8 +1,14 @@
 # Guarded native ARM image import
 
-Prepared 8 November. **Native execution pending.** This stage imports four frozen
+Prepared and organizer-run 8 November. **Native image import passed.** This stage imports four frozen
 images and writes their actual loaded native IDs. It starts no containers and
 does not change networking, Docker settings, original workloads or VM power.
+
+The completed [native report](../evidence/azure-arm-game-image-import-20261108-1.json)
+verified all four roles, preserved 46 originals and left zero running containers.
+Do not repeat this accepted import. The commands below are retained as history.
+The separate [native game wiring pilot](NATIVE_GAME_STACK.md) subsequently passed
+all six checks with complete cleanup; final participant/network release remains open.
 
 ## Checks before import
 

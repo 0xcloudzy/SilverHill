@@ -1,8 +1,12 @@
 # ARM64 game-stack artifacts
 
-Prepared locally, completed 8 November. **Not imported or run on Azure.**
+Prepared locally, imported and game-wiring tested on the native host, 8 November.
+**Six private two-team native game checks passed with complete cleanup.**
 This is preparation for the native game/controller/checker gate, separate from
 the passed two-team common SSH pilot.
+
+[Native game evidence](../evidence/azure-arm-game-wiring-20261108-2.json).
+Final participant solve, routed access, deployment durability and capacity remain open.
 
 ## Frozen software and checks
 
@@ -71,7 +75,7 @@ actual loaded native IDs with `platform_images.py`. Preserve original images.
 ## Next native step
 
 The [guarded import package and run instructions](ARM_GAME_IMPORT.md) are prepared;
-target import is awaiting the organizer's report. Import only these artifacts
+target import passed with four roles and originals preserved under B36. Do not repeat it. Import only these artifacts
 into the organized VM folders after checking
 free disk space, stopped original inventory, fresh tags and absence of conflicting
 deployment state. Import is not permission to start the game stack or change

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-08",
+  "provenance": "organizer-pasted complete terminal summary; private report not independently downloaded",
+  "status": "passed-native-game-wiring",
+  "report_path": "/opt/silverhill-pilots/arm-game-20261108/rehearsal-940fabe22fea/report.json",
+  "checks": [
+    "native database, web/participant scoreboard and two bounded non-root runsc services initialize",
+    "imported native root-default reset supervisor executes without host/source/data mounts",
+    "real native controller and SecretBin checker place engine flags and both teams pass",
+    "diagnostic engine flag accepted from team1 identity; capture and public leaderboard offense increase",
+    "participant HTTP team feed publishes the completed-round opponent flag ID",
+    "later complete legitimate/history checks pass after defensive patch and restart"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "scope": "organizer-only native game wiring; diagnostic engine-issued flag, not a participant solve",
+  "external_participant_tested": false,
+  "production_network_guard_tested": false,
+  "persistent_storage_tested": false,
+  "fixture_ram_volume_limit_mib": 896,
+  "bundled_compose_version": "2.40.3",
+  "resource_samples_not_peaks": [
+    {"team": 1, "sample": 1, "memory_mib": 38.21, "memory_limit_mib": 128, "docker_cpu_percent": 0.53, "pid_slots": 41},
+    {"team": 2, "sample": 1, "memory_mib": 38.05, "memory_limit_mib": 128, "docker_cpu_percent": 1.33, "pid_slots": 41},
+    {"team": 1, "sample": 2, "memory_mib": 40.57, "memory_limit_mib": 128, "docker_cpu_percent": 0.54, "pid_slots": 42},
+    {"team": 2, "sample": 2, "memory_mib": 38.91, "memory_limit_mib": 128, "docker_cpu_percent": 0.53, "pid_slots": 42}
+  ],
+  "submission_code": "OK",
+  "patch_tick": 1,
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "original_images_preserved": true,
+  "event_capacity_tested": false,
+  "watchdog_abrupt_failure_recovery_tested": false
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-08",
+  "provenance": "organizer-pasted complete terminal report; private report not independently downloaded",
+  "status": "passed-native-image-import",
+  "scope": "image import and native identity freeze only",
+  "archive_sha256": "3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58",
+  "disk_free_before_bytes": 9151737856,
+  "required_free_bytes": 4665372876,
+  "original_container_count": 46,
+  "containers_started": false,
+  "network_changed": false,
+  "native_game_tested": false,
+  "loaded_roles": 4,
+  "platform_lock": {
+    "schema_version": 1,
+    "architecture": "arm64",
+    "images": {
+      "app": "sha256:48cb03cbe419373d6035c8ad1c4631b971b1478515fe1fbc7c622dc534258f90",
+      "postgres": "sha256:5025eafe2dc42a558688b9abeed9beb8a66b373d7439f40cfa812bf14037149a",
+      "nginx": "sha256:ca1fa2353bc71f0a26fcd84a01385314fb5df4c61598bb57ccd577f7f2cbf460",
+      "reset": "sha256:099fa3f068e2e8fd6274c39ec2dc4db1f78851c7169a438d04a2f69525425ba0"
+    }
+  },
+  "platform_lock_path": "/opt/silverhill-pilots/arm-game-20261108/platform-lock.json",
+  "report_path": "/opt/silverhill-pilots/arm-game-20261108/image-import-report.json",
+  "original_inventory_preserved": true,
+  "zero_running_containers": true
+}

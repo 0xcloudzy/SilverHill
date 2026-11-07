@@ -829,3 +829,23 @@ Reducing terminal count does not reduce challenge/checker count. Per-device VPN
 and aggregate per-team shell limits are separate controls; current MaxSessions
 is not a per-team total. Provide and test source transfer before local-edit
 workflow, because the accepted SSH pilot rejects SFTP/SCP.
+
+## 8 November - accept native game wiring within its observed scope
+
+Accept B36 native image import and B38 six-check native game wiring from complete
+organizer-supplied output. Preserve the revision-1 missing-Compose failure and
+both frozen packages. A private verified Compose tool is explicit, not an engine
+upgrade or hidden fallback. Retain the original shared machine and stopped club
+workloads. Never repeat the accepted pilot merely to obtain a cleaner narrative.
+
+Close private native engine/checker/flag-ID/diagnostic scoring/patch-history only.
+An organizer-reconstructed flag is not a participant attack. Temporary RAM-volume
+restart retention is not durable deployment or reboot acceptance. Do not use four
+memory snapshots as peak usage or a final capacity guarantee. Keep final private
+network, actual participant workflow, durable recovery and six-service fleet gates.
+
+Support local source editing through a reviewed team-only transfer mechanism;
+mandatory vi is not the intended final experience. Current SCP/SFTP rejection
+remains unchanged until the new path is implemented, tested and deliberately
+enabled. Keep source-only mounts, UID1000, bounded storage, reset coordination
+and no host/Docker/data access; update negative acceptance tests to the new scope.

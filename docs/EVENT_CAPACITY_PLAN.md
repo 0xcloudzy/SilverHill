@@ -76,6 +76,13 @@ No remaining-credit balance or final cost has been verified here.
 
 ## Release gates
 
+On 8 November, the native two-team SecretBin game-wiring pilot passed actual
+engine/checker, diagnostic capture/leaderboard, flag-ID publication and defensive
+patch/history checks with complete cleanup. Four application snapshots were
+38.05-40.57 MiB under a 128 MiB limit, with 41-42 PID slots. These are snapshots,
+not memory/CPU peaks or throughput measurements; do not extrapolate them into
+approval for 110 teams and six different challenges. [Native evidence](../infra/evidence/azure-arm-game-wiring-20261108-2.json).
+
 Local tooling supports team IDs 1..250 and up to six services within the existing
 IPv4 team-octet and three-digit account layout. The upper bound is input headroom, not approval for
 250 live teams. At most 1500 declared endpoints and 3000 source/data volumes
