@@ -31,7 +31,7 @@ def trusted(path, directory=False):
 
 def caller_team(uid, username):
     match = re.fullmatch(r'silverhill-team([0-9]{3})', username)
-    if type(uid) is not int or uid <= 0 or not match or not 1 <= int(match[1]) <= 99:
+    if type(uid) is not int or uid <= 0 or not match or not 1 <= int(match[1]) <= 250:
         raise ValueError('Not an enrolled team account')
     return str(int(match[1]))
 

@@ -22,8 +22,8 @@ def service_specs(path):
     if set(document) != {'services'} or not isinstance(document['services'], list):
         raise ValueError('Expected a services list')
     services, used = [], set()
-    if not 1 <= len(document['services']) <= 2:
-        raise ValueError('This first release supports one or two services')
+    if not 1 <= len(document['services']) <= 6:
+        raise ValueError('Use one to six services')
     for item in document['services']:
         if set(item) != {'slug', 'image', 'command', 'port', 'memory_mib', 'cpus'}:
             raise ValueError('Unexpected service fields')

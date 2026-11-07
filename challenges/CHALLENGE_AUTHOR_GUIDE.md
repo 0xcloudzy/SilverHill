@@ -19,7 +19,7 @@ Before full implementation, send the organizer a short proposal: service name, l
 | Item | Contract |
 | --- | --- |
 | Hosting | AWS Linux/amd64 hosts; Docker Compose per host; gVisor `runsc` for team services |
-| Team environments | Separate container and source/data volumes for each team/service; current generator supports one or two distinct services |
+| Team environments | Separate container and source/data volumes for each team/service; current generator supports up to six distinct services (updated 7 November) |
 | Application identity | UID 1000, GID 1000; no participant host-root or Docker access |
 | Filesystem | Read-only image root; writable `/workspace`, `/data` and a small temporary `/tmp` |
 | Network service | Start with one ordinary TCP listener, port 1024-65535, bound to `0.0.0.0` |

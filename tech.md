@@ -1455,3 +1455,33 @@ temporary endpoint directories and probes the engine with a bounded wait.
 Actual helper startup and already-healthy no-op passed; 21 recovered containers,
 36 images and three volumes preserved. Desktop Safe Start shortcut supplied;
 normal vendor restart is still affected. No Azure/AWS access or cloud spend.
+
+## 7 November — final roster and six-challenge planning correction
+
+Organizer clarified 104 current teams / 233 people, planning for 110 teams while
+registration closes. Final event has five to six challenges; SecretBin is only
+the one finished today, not the final challenge count. Alumni confirms planned
+64 GB final-day upgrade; vCPU count and disk size/type still need confirmation.
+Do not infer capacity from current 2-CPU/8-GB two-team pilot.
+
+Expanded input-only team IDs to 1..250, retaining IPv4 octet and three-digit
+account identities. Standalone team regexes now allow three canonical digits
+with explicit 250 ceiling; 251 refused. Service manifests and network endpoints
+allow one through six services; seventh refused. At most 1500 endpoints and
+3000 source/data volumes are representable, but explicit allocation budget and
+absolute 160 GiB per-host provision cap remain unchanged. Old archives unchanged;
+installed pilot storage pin remains separate from the new single candidate pin.
+
+249 Linux/root tests pass; Windows 225 pass plus 24 skips. Synthetic 110-team/233-
+device planning, three-digit workspace/SSH/VPN/submission identity and real
+team110 token download pass. Six-service startup plan contains 660 applications,
+110 source-only workspaces and 1320 bounded volumes. No event containers started.
+Default source/data allocation alone 126720 MiB (123.75 GiB); a 128-GiB disk fails
+the enforced reserve arithmetic. Memory limit sums are not usage measurements.
+
+Documented possible AWS game/control/checker/database plus Azure team/SSH/VPN
+placement. It is not deployed; requires encrypted private link, route isolation,
+correct submission identity, latency/recovery checks and transfer-budget review.
+Moving control services alone does not split Azure challenge load. A separate
+team-host placement can do that but requires additional approved hardware and
+routing validation. No Azure/AWS access, resource resize or spend performed.

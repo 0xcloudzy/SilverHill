@@ -37,7 +37,7 @@ def validate_project(policy, compose, plan, storage, broker):
         raise ValueError('Workspace startup requires this exact bounded-storage state')
     expected = {}
     for team, services in policy['teams'].items():
-        if not re.fullmatch(r'[1-9][0-9]?', team) or not 1 <= int(team) <= 99:
+        if not re.fullmatch(r'[1-9][0-9]{0,2}', team) or not 1 <= int(team) <= 250:
             raise ValueError('Invalid team identity')
         for service in services:
             selected = broker.target(policy, team, service)

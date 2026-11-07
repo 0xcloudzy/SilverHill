@@ -19,11 +19,11 @@ import time
 import types
 from pathlib import Path
 
-BASE_HASH = 'ecaafd4dcdc051b96c9506913a51a329f795ff150933dbcbe6a421ebe3ad9353'
+BASE_HASH = 'd9e9d1bb35aa238cb59103f3120801469ebf115e07de5a2fd63792045c47af64'
 RESET_IMAGE = 'sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504f29327'
 RESET_IMAGE_ATTEMPT = '5e490b34d4634a79'
 CORE_HASHES = {
-    'team_access.py': '75f286706b11b64949d8877d720d5331a9758ab949c874c98c72ef417b3ce71f',
+    'team_access.py': 'd8b9ad4ae634808303caa59e03303b7c2810f180cd46341a3bb1a67e33d84497',
     'workspace_control.py': '4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4',
     'reset_source.py': 'fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c',
 }

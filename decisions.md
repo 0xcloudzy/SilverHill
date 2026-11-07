@@ -784,3 +784,16 @@ Retain frozen installed pilot helpers and old archives; separately pin new
 candidate bundle bytes. No automatic old/new fallback. Native common-SSH v1
 remains the prepared two-team version. Keep Docker recovery local and reversible;
 use the guarded startup helper instead of factory reset or data deletion.
+
+## 7 November — plan final event for 110 teams and six challenges
+
+Distinguish today's one finished challenge from the final 5-6 challenge event.
+Use 110 teams/233 people for planning, not assumed turnout.64 GB RAM is a planned
+upgrade, not verified final capacity; confirm CPU and disk and test the full
+service mix. Support three-digit IDs with input ceiling 250 and six services,
+without raising allocation budgets or silently weakening isolation.
+
+Consider separate AWS control/game services only after link/budget review.
+They relieve some Azure work but do not divide its challenge-container load.
+Do not enable a new cloud resource or inter-cloud network from this proposal.
+Keep final capacity and complete participant game gates open.

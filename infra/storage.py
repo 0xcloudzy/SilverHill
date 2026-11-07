@@ -32,15 +32,15 @@ def validate_plan(plan):
     if plan['root'] != str(BASE / plan['host']):
         raise ValueError('Storage root must be the fixed host-specific directory')
     rows = plan['volumes']
-    if not isinstance(rows, list) or not 2 <= len(rows) <= 396:
-        raise ValueError('Expected 2..396 explicit source/data volumes')
+    if not isinstance(rows, list) or not 2 <= len(rows) <= 3000:
+        raise ValueError('Expected 2..3000 explicit source/data volumes')
     names, pairs = set(), {}
     for row in rows:
         if not isinstance(row, dict) or set(row) != {'name', 'size_mib', 'inodes'}:
             raise ValueError('Unexpected volume fields')
         name = row['name']
         match = VOLUME.fullmatch(name) if isinstance(name, str) else None
-        if not match or not 1 <= int(match[1]) <= 99 or name in names:
+        if not match or not 1 <= int(match[1]) <= 250 or name in names:
             raise ValueError('Invalid or duplicate team volume')
         if type(row['size_mib']) is not int or not 64 <= row['size_mib'] <= 4096:
             raise ValueError('Each volume needs 64..4096 MiB')

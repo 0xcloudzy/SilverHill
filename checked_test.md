@@ -28,12 +28,12 @@ cleanup completed. Common SSH entry is next.
 | 5 | Native game/controller/checker stack | Freeze ARM64 artifacts and final platform lock; real engine/checker/storage/scoreboard work together on the target deployment. Verify flag-ID publication and recovery. | P11, D10, P14 |
 | 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
 | 7 | Final challenge acceptance | Validate every final challenge's image, checker, intended capture/patch, persistence and measured resource limits on the target runtime; keep author material private. | F01–F06 |
-| 8 | Event capacity and recovery | Latest registration: 90 teams / 206 people. Tooling now supports up to 99 teams; agree resources/storage/cost, then verify final concurrency, stability and recovery. Shared-VM reboot needs separate approval. | B29, P13, W07, F07–F11, R08–R09, S15, I05–I06 |
+| 8 | Event capacity and recovery | Latest registration: 104 teams / 233 people; plan for 110 teams and six challenges. Tooling supports up to 250 team IDs and six services; agree resources/storage/cost, then verify final concurrency, stability and recovery. Shared-VM reboot needs separate approval. | B29, B32, P13, W07, F07–F11, R08–R09, S15, I05–I06 |
 | 9 | Event release | Final roster/check-in and credential delivery; venue rehearsal; publish setup/scoring/tie rules; freeze versions and run final smoke checks with monitoring and rollback ready. | O05, W04, W06, F12–F14, resource/reimbursement section |
 
 Challenge authoring, roster preparation, rule drafts and local artifact preparation
 can continue alongside the native tests. Final acceptance still uses the actual
-deployment. The current small two-team pilot is not proof of 90-team capacity.
+deployment. The current small two-team pilot is not proof of 110-team/six-challenge capacity.
 
 Maintenance rules:
 
@@ -84,9 +84,10 @@ Maintenance rules:
 - [x] B29: Raised and tested roster, credentials/download portal, broker, storage, workspace, startup and network bounds to 99 teams. Synthetic 90-team / 206-device plan, private last-team HTTP download, submission identity, 99-team/two-service boundaries and 100-team refusal passed. Full suite: 247 Linux/root passes; Windows 223 passes and 24 skips. This is local code support only; current VM disk rejects even minimum full-roster storage. [Evidence](infra/evidence/registration-99-preparation-20261107.json).
 - [x] B30: Prepared loopback-only real common-SSH pilot, independently timed listener, temporary key-only accounts, broker-only sudo and guarded account/key cleanup. Local suite: 242 Linux/root passes; Windows 218 passes and 24 skips. Native execution and participant device/VPN acceptance remain pending. [Guide](infra/pilot/NATIVE_COMMON_SSH.md), [preparation evidence](infra/evidence/native-common-ssh-preparation-20261107.json).
 - [x] B31: Recovered local Docker engine and passed bounded non-root/container execution with all 21 recovered containers, 36 images and three volumes preserved. Normal Desktop restart reproduced the socket fault; guarded startup helper restored operation and healthy no-op passed. This is a local workaround, not a permanent vendor fix or native deployment result. [Evidence](infra/evidence/local-docker-recovery-20261107.json).
+- [x] B32: Updated latest planning to 110 teams / 233 people and six final challenges (only SecretBin finished today). Code accepts IDs 1..250 and 1..6 services; three-digit SSH/VPN/submission identities, 110 private package downloads/233 synthetic actual-device profiles and 251/seventh-service refusal tested. Full six-service configuration: 660 apps, 110 shells, 1320 bounded volumes; no containers launched. Full suite: 249 Linux/root passes, Windows 225 passes and 24 skips. Capacity remains open: default storage alone 123.75 GiB, plus host reserve/images/OS/backups. [Evidence](infra/evidence/registration-six-services-preparation-20261107.json), [capacity and possible hybrid plan](docs/EVENT_CAPACITY_PLAN.md).
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md), [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [six reset-fault/request-limit checks](infra/pilot/NATIVE_RESET_FAULTS.md) and [B27 RPC-pipe recovery](infra/pilot/NATIVE_RPC_PIPE.md). Next: actual common SSH entry, then VPN/gameplay. Do not rerun completed pilots. Today's target is SecretBin's complete participant flow; capacity and native end-to-end acceptance still block a 90-team release.
+Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md), [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [six reset-fault/request-limit checks](infra/pilot/NATIVE_RESET_FAULTS.md) and [B27 RPC-pipe recovery](infra/pilot/NATIVE_RPC_PIPE.md). Next: actual common SSH entry, then VPN/gameplay. Do not rerun completed pilots. Today's immediate test uses SecretBin; final release targets 110 teams and six challenges and still needs native end-to-end and measured fleet acceptance.
 
 ### User-run Azure preflight, 6 November
 

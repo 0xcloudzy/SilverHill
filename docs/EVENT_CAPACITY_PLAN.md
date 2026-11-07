@@ -1,0 +1,94 @@
+# Event capacity and possible AWS/Azure split
+
+Updated 7 November. Organizer reports **104 registered teams / 233 people** and
+requests planning for **110 teams** while registration closes. SecretBin is the
+only finished challenge today; the final event is expected to have **5-6
+challenges**, so final capacity planning uses six. The alumni confirms a planned final-day upgrade
+to 64 GB RAM; vCPU count, disk size/type and timing remain unconfirmed.
+
+## What we can conclude
+
+The last native pilot reported 2 logical CPUs, 7916 MiB RAM and 9449226240 bytes
+free on the root disk. Those measurements establish pilot capacity only. They
+do not support approving a 110-team live deployment. Do not provision the full
+roster on that machine now or rely on lower attendance.
+
+The final six-service deployment is substantially larger than today's SecretBin
+pilot. Do not approve 64 GB as sufficient without measuring the complete fleet. CPU, gVisor host overhead, database/checker load,
+disk space/IOPS, participant actions and attack traffic must be measured. Ask the
+owner for the final VM size/vCPU count and usable disk capacity before deciding
+whether another host is needed. No provider change is authorized by this plan.
+
+## Resource arithmetic, not measurements
+
+Each team has one shared workspace and one container per challenge. Extra
+teammates add VPN peers/SSH sessions, rather than separate challenge copies.
+
+| Planning quantity for 110 teams | One challenge (pilot scope) | Five challenges | Six challenges (event target) |
+| --- | ---: | ---: | ---: |
+| Workspace containers | 110 | 110 | 110 |
+| Application containers | 110 | 550 | 660 |
+| Total workspace/application containers | 220 | 660 | 770 |
+| Sum of 128 MiB workspace/application memory ceilings | 27.5 GiB | 82.5 GiB | 96.25 GiB |
+| Default bounded source/data allocation (64 + 128 MiB per team/service) | 20.625 GiB | 103.125 GiB | 123.75 GiB |
+
+These memory ceilings are not reservations or predicted usage. They exclude
+gVisor host processes, host services and the game stack. Challenge-specific
+limits can differ. Disk figures exclude OS, original preserved workloads,
+images, logs, database, backups and the enforced host reserve. Even minimum
+64+64 MiB volumes for one challenge need 13.75 GiB, above the measured 8.80 GiB
+free before any reserve. Therefore a disk increase/appropriate separate disk
+needs confirmation; a RAM upgrade alone does not resolve storage. A 128 GiB disk would fail the
+six-service default allocation once the required reserve is included, even
+without OS/images. Confirm usable capacity rather than only the disk label.
+
+## Possible split, not deployed
+
+| Azure | AWS |
+| --- | --- |
+| Team workspace and challenge containers | Game controller and flag submission |
+| Participant SSH broker | Checkers |
+| Participant WireGuard gateway | Scoreboard/web and database |
+
+Participants reach Azure directly for SSH and challenge traffic; do not send
+interactive sessions through the earlier Sydney AWS host. Team-to-team service
+traffic remains on Azure. This is placement of different components, rather
+than balancing requests between two copies of one team's application.
+
+AWS checkers and controller need a separate authenticated, encrypted link to
+the permitted Azure endpoints. Keep management/database ports private, retain
+per-team submission identity, restrict checker access and test route isolation,
+MTU, latency and link failure/recovery. Existing single-host Compose generation
+does not make this cross-cloud topology deployed or accepted automatically.
+The split can move game/checker load away from Azure, but does not split its
+application CPU/RAM/disk load. If that remains too high, moving a defined subset
+of team environments to another approved host can divide the actual challenge
+load. That requires native images for each architecture, explicit team placement,
+private inter-host routing, correct submission identity and measured isolation/
+recovery. It is not implemented by putting a load balancer in front of the apps.
+Whether either split is worth its additional complexity depends on measurements.
+
+Inter-cloud traffic can incur outbound data-transfer charges; check the actual
+accounts' allowances, regions and budget before enabling it. See
+[AWS EC2 data-transfer pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
+and [Azure bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/).
+No remaining-credit balance or final cost has been verified here.
+
+## Release gates
+
+Local tooling supports team IDs 1..250 and up to six services within the existing
+IPv4 team-octet and three-digit account layout. The upper bound is input headroom, not approval for
+250 live teams. At most 1500 declared endpoints and 3000 source/data volumes
+are representable; the separate explicit allocation budget and absolute 160 GiB
+per-host allocation ceiling are unchanged. A larger plan requires reviewed host
+placement or explicit capacity work; there is no automatic budget increase. Preserve old frozen two-team archives and installed pilot state.
+
+Before event release: confirm final resources and roster; verify native common
+SSH and private network; complete real flag/checker/submission/leaderboard/patch
+rehearsal; load test all 110 teams, actual peer/session concurrency and control
+actions on the intended final hardware; confirm tick completion, responsive SSH,
+bounded disk/logs, failure recovery and spend. Keep measured failures explicit.
+Do not weaken isolation, silently truncate the roster or substitute synthetic
+passes when resources or connectivity are unavailable.
+
+The authoritative progress record is [checked_test.md](../checked_test.md).

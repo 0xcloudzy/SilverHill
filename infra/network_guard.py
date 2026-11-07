@@ -30,14 +30,14 @@ def trusted(path):
 def endpoints(policy):
     result=[]
     for team,services in policy['teams'].items():
-        if not re.fullmatch(r'[1-9][0-9]?',team) or not 1<=int(team)<=99:
+        if not re.fullmatch(r'[1-9][0-9]{0,2}',team) or not 1<=int(team)<=250:
             raise ValueError('Invalid network team identity')
-        if not 1<=len(services)<=2:raise ValueError('Expected one or two team services')
+        if not 1<=len(services)<=6:raise ValueError('Expected one to six team services')
         for selected in services.values():
             address=str(ipaddress.IPv4Address(selected['game_address']));port=selected['port']
             if type(port)!=int or not 1024<=port<=65535:raise ValueError('Invalid game port')
             result.append([address,port])
-    if not result or len(result)>198 or len({x[0] for x in result})!=len(result):
+    if not result or len(result)>1500 or len({x[0] for x in result})!=len(result):
         raise ValueError('Ambiguous game addresses')
     return sorted(result)
 

@@ -32,7 +32,7 @@ SHELL='sha256:f0a15faa275ad9aa4110fe89820f8f17abf8235b80042ee8cd97bc8504ac1953'
 SOURCE_HASH='e5b8315b60fc235782748ba0e581a1c31ea2549dbb2b8425ec42b6696be0ba1a'
 STORAGE_HASH='46f1edb4222664613fece2afbbb54ce74f5e87210dd1165d25466c8a68e0763c'
 # Installed two-team pilot state retains its frozen helper; new bundles have one exact candidate pin.
-PACKAGED_STORAGE_HASH='2ec6123956d4e639fd43373aadec6a745774ce1d86d76d8b55c84f4854ec7755'
+PACKAGED_STORAGE_HASH='1768b583c42ba342a77e2c6b6dc3c2e4f1c48d8cfc453fa96625c3dbab7f9273'
 FILES={'team_access.py','workspace_control.py','workspace_shell.py','workspace_runtime.py',
        'storage.py','reset_source.py','native_workspace_files.py'}
 DOCKER=['/usr/bin/docker','--host','unix:///var/run/docker.sock']

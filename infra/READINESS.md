@@ -115,7 +115,7 @@ invalidate the completed report. Do not rerun the passed package.
 
 The native report measures 2 logical CPUs, 7916 MiB RAM and 9,449,226,240 free
 root bytes (about 8.8 GiB). This supports current small-pilot planning only;
-the 90-team release still requires B29 and an agreed/measured capacity plan.
+the 110-team/six-challenge release still requires an agreed/measured capacity plan.
 No VM power-state change or verification is implied by an SSH disconnection.
 
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
@@ -170,11 +170,13 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest organizer update, 7 November: **90 teams and 206 people**, variable team
-sizes; SecretBin is the only finished challenge for today's deployment. Plan for
+Latest organizer update, 7 November: **104 teams and 233 people**, planning for 110 teams, variable team
+sizes; SecretBin is the only finished challenge today; plan the final event for six
+challenges. The alumni confirms a planned 64 GB final-day upgrade; CPU and disk
+size remain unconfirmed. Plan for
 all registrations rather than assuming lower attendance. Local roster/workspace/storage/network and package checks now support up to
-99 teams (B29). Synthetic 90-team/206-device planning, 99-team boundaries and
-100-team refusal pass; this does not establish runtime capacity. Neither 70-team nor 90-team final
+250 teams and six services (B32). Synthetic 110-team/233-device planning, six-service configuration and
+250-team bounds with 251-team refusal pass; this does not establish runtime capacity. Neither 70-team nor 110-team final
 real-service load has been validated. Actual roster counts, agreed CPU/RAM/disk
 and budget remain required for capacity acceptance. Maintain the detailed
 [test checklist](../checked_test.md) after every run.

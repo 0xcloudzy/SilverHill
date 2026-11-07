@@ -32,7 +32,7 @@ class NativeWorkspaceStorage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'frozen version'):
                 setup.load_helper(helper)
         # This historical bootstrap belongs to the immutable two-team archive.
-        # The newer 99-team helper must not silently replace its installed version.
+        # The newer expanded-team helper must not silently replace its installed version.
         self.assertEqual(setup.STORAGE_SHA256,'46f1edb4222664613fece2afbbb54ce74f5e87210dd1165d25466c8a68e0763c')
         with self.assertRaisesRegex(ValueError,'frozen version'):
             setup.load_helper(ROOT/'storage.py')

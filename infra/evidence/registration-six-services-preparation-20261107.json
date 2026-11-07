@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-07",
+  "scope": "local input/configuration and onboarding checks only; no live capacity acceptance",
+  "latest_registration": {
+    "teams": 104,
+    "people": 233
+  },
+  "planning": {
+    "teams": 110,
+    "final_challenges": 6,
+    "finished_challenges_today": [
+      "SecretBin"
+    ],
+    "final_ram_gb_confirmed_by_organizer": 64,
+    "final_vcpu_count": null,
+    "final_disk_size": null
+  },
+  "input_bounds": {
+    "teams": 250,
+    "services_per_team": 6,
+    "game_endpoints": 1500,
+    "paired_source_data_volumes": 3000,
+    "absolute_allocation_ceiling_gib_unchanged": 160
+  },
+  "checks": {
+    "synthetic_110_team_233_device_plan": true,
+    "actual_device_profile_fixture_count": 233,
+    "private_team_download_packages": 110,
+    "reserved_slots_not_actual_enrollment": 660,
+    "last_team_http_download": true,
+    "three_digit_identity_routing_workspace_and_pause_journal": true,
+    "submission_regex_boundaries": [
+      90,
+      128,
+      250
+    ],
+    "upper_250_team_two_service_policy": true,
+    "six_service_110_team_startup_configuration": true,
+    "seven_services_and_team251_refused": true,
+    "app_definitions": 660,
+    "source_only_workspace_definitions": 110,
+    "bounded_volume_definitions": 1320,
+    "source_data_default_allocation_mib": 126720,
+    "128_gib_disk_fails_reserve_arithmetic": true,
+    "existing_allocation_budget_unchanged": true
+  },
+  "validation": {
+    "linux_root_passed": 249,
+    "windows_passed": 225,
+    "windows_skipped": 24
+  },
+  "capacity_tested": false,
+  "azure_accessed": false,
+  "aws_accessed": false,
+  "new_cloud_spend": false,
+  "hybrid_topology_deployed": false,
+  "old_frozen_archives_modified": false
+}
