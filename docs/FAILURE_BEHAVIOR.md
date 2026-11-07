@@ -41,3 +41,9 @@ the subsequent native package also passed its six declared checks with complete
 cleanup. The hard-kill case directly owns a production worker; it does not close
 B27's RPC-parent inherited-pipe gate. Previously accepted recovery/shutdown
 archives and their reports remain unchanged.
+
+B27 preparation now detects worker exit independently of pipe EOF. An inherited
+pipe after leader exit fails explicitly, including a zero-exit leader. The
+collector drains bounded buffered output, stops its owned group before reaping
+the waitable leader, and refuses missing wait support or lost ownership. Local
+real-process regressions pass; the B27 target-host run remains pending.

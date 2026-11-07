@@ -1351,3 +1351,40 @@ this pass or rerun the completed package. Actual common SSH follows this gate.
 No direct Azure session, cloud power/provider change or code edit occurred in
 recording this result. The prior 218 Linux/root and 204 Windows passes plus 14
 skips remain preparation evidence; no redundant test run for documentation.
+
+## 7 November — RPC inherited-pipe fix and single-case B27 package
+
+Reproduced B27 locally before fixing: killed/zero-exit workers with a surviving
+stdout-holding descendant delayed the response 4.058/4.053 seconds in the bounded
+fixture. Both prompt-response regressions failed. Collector now uses Linux
+waitid WNOWAIT to observe exit without releasing child identity, drains bounded
+buffered output, explicitly fails an inherited pipe, stops only its owned process
+group before reaping, and refuses unavailable wait support/non-default SIGCHLD or
+lost ownership. No poll()/wait() releases the leader before group signals. Existing
+95-second operation / ten-second TERM grace remain. Normal 7000-byte output,
+output bounds, signal/no-output context and unrelated processes are preserved.
+Eight collector cases and three native-package guards added; full suite 229 passes
+on local Linux/root. Windows: 210 passes and 19 Linux/root-specific skips.
+
+Prepared native_rpc_pipe.py with a frozen reusable fault harness and B27-only
+entry mode. Uses existing images/store, declares one bounded partial-source
+fault, kills the exact controller-owned RPC worker via pidfd, requires explicit
+status -9/inherited-pipe error within five seconds and attach-client exit, then
+verifies stopped app/live helper/pause. Next explicit reset/start restores source,
+both teams' stored data and pause state. Existing ownership cleanup restores
+original inventory/zero running containers. No image build or network/provider
+change; records VM CPU/RAM/root availability for later capacity planning.
+
+Frozen native-rpc-pipe-20261107-1.tar.gz is 38757 bytes, SHA256
+cf6357319f516e55d63366028d000286c868bbc81afdfe64a419f45ed503603b.
+Controller SHA256 4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4.
+Old accepted archives remain unchanged. Source probe pins/reusable harness follow
+the new candidate; native acceptance remains B27, not inferred from local tests.
+No direct Azure or Docker workload was executed by local tooling.
+
+Organizer now reports 90 registered teams / 206 people and SecretBin as the only
+finished challenge for today's deployment. Record full-roster planning, not an
+assumed smaller offline turnout. B29 tracks raising the current distributed
+80-team code limit; this is distinct from actual capacity/resource approval.
+Today's immediate target is the full SecretBin participant flow after B27/common
+SSH/VPN/game wiring. No claim that a two-team pilot is a 90-team event release.

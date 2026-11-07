@@ -737,3 +737,19 @@ KILL/helper/pause recovery. Keep B27 RPC-parent inherited-pipe deadline, descend
 exit and recovery acceptance open; no participant SSH/VPN/game/capacity claim.
 Do not repeat passed fault/transport/ordinary service/shutdown workloads without
 new relevant changes. Preserve original failed reports and immutable archives.
+
+## 7 November — finish B27 with one targeted case, retain wait identity
+
+Detect worker exit separately from response-pipe EOF. Do not reap a Popen leader
+before stopping its owned process group; retain waitable identity with WNOWAIT
+and fail on missing/changed ownership. An exited zero-status leader with an
+inherited pipe is still an incomplete operation, not fabricated success. Preserve
+bounded buffered context and normal responses. Require real local descendant,
+output/deadline and unrelated-process regressions, then one native RPC KILL/
+recovery case; do not repeat completed fault modes or shutdown merely for cleanup.
+
+Today uses SecretBin only; plan event capacity for all 90 teams / 206 registrants.
+Raise the existing 80-team validation limit as B29 before full provisioning, with
+appropriate compatibility checks for frozen pilot storage. A code limit change
+must not be represented as measured CPU/RAM/disk capacity. No provider resize,
+additional resource purchase or direct Azure access is implied by these inputs.

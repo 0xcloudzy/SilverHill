@@ -102,7 +102,7 @@ old InterruptedError. Real idle/repeated SIGTERM regressions pass; the targeted
 native idle/in-flight-request shutdown check has also passed. Real-worker fault
 recovery remains separate.
 
-Current offline suite: 218 tests pass on Linux/root; 204 pass and 14 Linux/root-specific tests
+Current offline suite: 229 tests pass on Linux/root; 210 pass and 19 Linux/root-specific tests
 skip on Windows. Preparation cases cover actual child invocation, broker policy boundaries, reset image
 contract, cleanup identity/order, changed-file preservation/partial installation,
 helper manifest integrity, exact seed bytes, request pacing and wrong-host refusal.

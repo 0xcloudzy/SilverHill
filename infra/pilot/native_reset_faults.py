@@ -24,7 +24,7 @@ RESET_IMAGE = 'sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504
 RESET_IMAGE_ATTEMPT = '5e490b34d4634a79'
 CORE_HASHES = {
     'team_access.py': '11bbe9f62ac06e9ff196868b2055055db9b89ebcfe63089729ce1613e2e4409e',
-    'workspace_control.py': '7bf845cb4425aff27e833488cda9bf260ec0f8ca585b34c86aed5a0fa0b7feeb',
+    'workspace_control.py': '4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4',
     'reset_source.py': 'fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c',
 }
 MODES = ('error', 'timeout', 'term', 'kill')
@@ -393,7 +393,12 @@ def make_pilot_class(base):
     return FaultPilot
 
 
-def main():
+def main(*, pilot_factory=None, report_prefix='native-reset-faults',
+        success_status='passed-native-reset-faults-and-cooldown', entry_path=None):
+    if (report_prefix,success_status) not in {
+            ('native-reset-faults','passed-native-reset-faults-and-cooldown'),
+            ('native-rpc-pipe','passed-native-rpc-pipe-recovery')}:
+        raise ValueError('Unexpected fixed native acceptance mode')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--expected-host', required=True)
     parser.add_argument('--apply', action='store_true')
@@ -407,6 +412,8 @@ def main():
     base = load_base(directory);raw = base.bundle(directory)
     if any(digest(raw[name]) != expected for name, expected in CORE_HASHES.items()):
         raise ValueError('Frozen production core differs')
+    controller = base.load('workspace_control.py', raw['workspace_control.py'], directory / 'workspace_control.py')
+    controller.require_worker_wait()
     runtime = base.load('workspace_runtime.py', raw['workspace_runtime.py'], directory / 'workspace_runtime.py')
     runtime.verify()
     for path in (base.DEPLOY, base.DEPLOY / 'reports', base.DEPLOY / 'storage.py'):base.trusted(path)
@@ -418,7 +425,7 @@ def main():
             {base.volume(t, r) for t in (1, 2) for r in ('source', 'data')} or any(row['size_mib'] != 64 for row in store.plan['volumes']):
         raise ValueError('Existing bounded two-team pilot storage differs')
     store.verify();store.no_containers()
-    FaultPilot = make_pilot_class(base)
+    FaultPilot = make_pilot_class(base) if pilot_factory is None else pilot_factory(base)
     raw['reset_source.py'] = diagnostic_source(raw['reset_source.py'])
     probe = FaultPilot('preflight', base.DEPLOY, raw, store)
     original = set(probe.command(['ps', '-aq', '--no-trunc']).stdout.split())
@@ -443,16 +450,16 @@ def main():
     print('Preflight passed: native frozen images/runtime, bounded storage, no active fixture, 46 stopped originals.', flush=True)
     if not args.apply:
         print('Read-only preflight. --apply runs private reset faults and cooldown checks.');return 0
-    token = secrets.token_hex(8);work = base.DEPLOY / 'reports' / ('native-reset-faults-' + token)
+    token = secrets.token_hex(8);work = base.DEPLOY / 'reports' / (report_prefix + '-' + token)
     work.mkdir(mode=0o700)
-    (work / 'runner.py').write_bytes(Path(__file__).resolve().read_bytes())
+    (work / 'runner.py').write_bytes(Path(entry_path or __file__).resolve().read_bytes())
     (work / 'manifest.json').write_text(json.dumps({name: digest(value) for name, value in raw.items()}, indent=2) + '\n')
     pilot = FaultPilot(token, work, raw, store)
     print('Private report: ' + str(work / 'report.json'), flush=True)
     for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP, signal.SIGALRM):signal.signal(sig, base.interrupted)
     signal.alarm(480)
     try:
-        pilot.run();pilot.report['status'] = 'passed-native-reset-faults-and-cooldown'
+        pilot.run();pilot.report['status'] = success_status
     except BaseException as error:
         pilot.report['status'] = 'failed';pilot.report['failures'].append(type(error).__name__ + ': ' + str(error))
         if isinstance(error, subprocess.CalledProcessError):pilot.report['operation_stderr'] = (error.stderr or '')[-2000:]
@@ -461,7 +468,7 @@ def main():
         if pilot.report['cleanup_errors']:pilot.report['status'] = 'failed-cleanup'
         (work / 'report.json').write_text(json.dumps(pilot.report, indent=2) + '\n')
     print(json.dumps(pilot.report, indent=2), flush=True);print('Report: ' + str(work / 'report.json'))
-    return 0 if pilot.report['status'] == 'passed-native-reset-faults-and-cooldown' else 1
+    return 0 if pilot.report['status'] == success_status else 1
 
 
 if __name__ == '__main__':

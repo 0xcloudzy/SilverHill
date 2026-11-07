@@ -192,7 +192,9 @@ containers run and temporary configuration is removed. [Native fault evidence](.
 [Failure policy](FAILURE_BEHAVIOR.md). B27 RPC-parent inherited-pipe coverage remains
 separate, as do common-shell SSH/VPN/gameplay. The completed shutdown archive
 remains unchanged.
-The current offline suite has 218 tests: all pass on Linux/root; 204 pass and 14
+The B27 inherited-pipe issue is now reproduced/fixed locally and its
+[single native test package](../infra/pilot/NATIVE_RPC_PIPE.md) is prepared.
+The current offline suite has 229 tests: all pass on Linux/root; 210 pass and 19
 Linux/root-specific cases skip on Windows.
 
 At the local wiring checkpoint, 133 offline tests passed on Windows and Ubuntu WSL.

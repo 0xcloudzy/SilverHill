@@ -25,6 +25,8 @@ ACTIONS = {'start','stop','restart','reset-source','status','logs'}
 MAX_REQUEST = 128
 MAX_OUTPUT = 8192
 MAX_CONNECTIONS = 4
+WORKER_TIMEOUT = 95
+WORKER_TERM_GRACE = 10
 
 
 def parse(payload, policy, team):
@@ -47,34 +49,89 @@ def response(ok, output):
     return (json.dumps({'ok':bool(ok),'output':str(output)[:MAX_OUTPUT]},ensure_ascii=True)+'\n').encode('ascii')
 
 
+def require_worker_wait():
+    required=('waitid','P_PID','WEXITED','WNOHANG','WNOWAIT','CLD_EXITED','CLD_KILLED','CLD_DUMPED')
+    if any(not hasattr(os,name) for name in required) or not callable(getattr(os,'waitid',None)) \
+            or not callable(getattr(os,'killpg',None)) or not hasattr(signal,'SIGCHLD') \
+            or signal.getsignal(signal.SIGCHLD)!=signal.SIG_DFL:
+        raise ValueError('Worker collection requires waitid/WNOWAIT and default SIGCHLD; refusing unsafe cleanup')
+
+
+def peek_worker_exit(process):
+    # Never reap the leader until its owned process group has been stopped.
+    # Its waitable PID keeps the process-group number from being reused.
+    try:state=os.waitid(os.P_PID,process.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+    except ChildProcessError as error:
+        raise ValueError('Worker wait ownership lost; refusing process-group signals') from error
+    if state is None:return None
+    if state.si_pid!=process.pid or state.si_code not in (os.CLD_EXITED,os.CLD_KILLED,os.CLD_DUMPED):
+        raise ValueError('Unexpected worker wait identity/status; refusing process-group signals')
+    return state.si_status if state.si_code==os.CLD_EXITED else -state.si_status
+
+
+def signal_worker_group(process, signum):
+    # Verify wait ownership again before every group signal. Do not poll()/wait()
+    # here: either would reap an exited leader and release its numeric identity.
+    peek_worker_exit(process)
+    try:os.killpg(process.pid,signum)
+    except ProcessLookupError:pass
+
+
+def finish_worker(process):
+    if peek_worker_exit(process) is None:
+        signal_worker_group(process,signal.SIGTERM)
+        deadline=time.monotonic()+WORKER_TERM_GRACE
+        while peek_worker_exit(process) is None and time.monotonic()<deadline:time.sleep(.05)
+    # A dead leader cannot finish cleanup; stop its remaining CLI descendants.
+    # For a still-live worker, the existing bounded TERM grace has now expired.
+    signal_worker_group(process,signal.SIGKILL)
+    process.wait(timeout=5)
+
+
+def read_worker_output(selector, events, output):
+    for key,_ in events:
+        data=os.read(key.fileobj.fileno(),min(4096,MAX_OUTPUT+1-len(output)))
+        if not data:selector.unregister(key.fileobj)
+        else:
+            output.extend(data)
+            if len(output)>MAX_OUTPUT:raise ValueError('Output limit reached; operation stopped')
+
+
 def bounded_worker(team, words):
+    require_worker_wait()
     process=subprocess.Popen(['/usr/bin/python3','-I','-B',str(Path(__file__).resolve()),'--worker',team,*words],
         stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
         start_new_session=True,env={'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C.UTF-8'})
-    output=bytearray(); failure=None; deadline=time.monotonic()+95
+    output=bytearray(); failure=None; deadline=time.monotonic()+WORKER_TIMEOUT
     try:
         with selectors.DefaultSelector() as selector:
             selector.register(process.stdout,selectors.EVENT_READ)
             while selector.get_map():
                 remaining=deadline-time.monotonic()
                 if remaining<=0: raise TimeoutError('Service operation deadline reached')
-                for key,_ in selector.select(min(1,remaining)):
-                    data=os.read(key.fileobj.fileno(),min(4096,MAX_OUTPUT+1-len(output)))
-                    if not data: selector.unregister(key.fileobj); break
-                    output.extend(data)
-                    if len(output)>MAX_OUTPUT: raise ValueError('Output limit reached; operation stopped')
-        process.wait(timeout=max(.1,deadline-time.monotonic()))
+                read_worker_output(selector,selector.select(min(.2,remaining)),output)
+                code=peek_worker_exit(process)
+                if code is not None:
+                    # Drain bytes already buffered by the exited worker. Waiting
+                    # for EOF instead can wait on an inherited descendant pipe.
+                    while True:
+                        events=selector.select(0)
+                        if not events:break
+                        read_worker_output(selector,events,output)
+                    if selector.get_map():
+                        failure=f'Service worker exited with status {code}; descendant held response pipe; organizer review required'
+                    break
+        while peek_worker_exit(process) is None:
+            if time.monotonic()>=deadline:raise TimeoutError('Service operation deadline reached')
+            time.sleep(.05)
     except (TimeoutError,ValueError,subprocess.TimeoutExpired) as error:
         failure=str(error)
     finally:
-        if process.poll() is None:
-            os.killpg(process.pid,signal.SIGTERM)
-            try: process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid,signal.SIGKILL); process.wait(timeout=5)
-        process.stdout.close()
+        try:finish_worker(process)
+        finally:process.stdout.close()
     if failure:
-        return False,failure
+        detail=output.decode('utf-8',errors='replace')
+        return False,failure+('\n'+detail if detail.strip() else '')
     message=output.decode('utf-8',errors='replace')
     if process.returncode!=0 and (process.returncode<0 or not message.strip()):
         detail=message if message.strip() else ''

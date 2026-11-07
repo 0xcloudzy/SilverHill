@@ -87,7 +87,8 @@ and preserve prior output. This later source revision is not automatically
 installed by the earlier successful shutdown test; it was included in this later
 fault package, whose direct-worker KILL scope does not prove the RPC output path.
 The full current suite passes
-218 tests on Linux/root; 204 pass and 14 skip on Windows. Real local tests cover
+218 tests at that preparation checkpoint on Linux/root; 204 passed and 14 skipped
+on Windows. Real local tests cover
 owned-child pidfd signalling, listener rejection/recovery and killed-worker errors;
 the native result above separately establishes the stated Docker/gVisor fault
 scope. These local tests were not rerun for this documentation-only result.
@@ -95,6 +96,17 @@ scope. These local tests were not rerun for this documentation-only result.
 The direct-worker hard-kill fixture does not test an RPC parent with a surviving
 attach descendant holding its pipe; B27 separately tracks deadline, descendant
 exit and recovery acceptance before this fault coverage is called complete.
+
+The inherited-pipe delay was subsequently reproduced locally for killed and
+zero-exit workers (about four seconds in the controlled fixture). The collector
+now checks exit with non-reaping waitid, drains buffered output and stops its own
+group before reaping. It refuses missing wait support or lost ownership rather
+than signalling a potentially reused process-group number. The
+[B27-only native package](pilot/NATIVE_RPC_PIPE.md) is prepared with existing
+images/storage and one RPC fault/recovery, not a repeat of the four-fault suite.
+Current full suite: 229 Linux/root passes; Windows 210 passes plus 19 skips.
+No cloud session occurred; B27 native execution is still pending.
+[Preparation evidence](evidence/native-rpc-pipe-preparation-20261107.json).
 
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
 20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old
@@ -108,7 +120,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-The current suite has 218 tests (14 Linux/root-specific tests skip on Windows), including
+The current suite has 229 tests (19 Linux/root-specific tests skip on Windows), including
 installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control
@@ -148,7 +160,14 @@ Event date confirmed: **14 November 2026**. Organizer will operate infrastructur
 alone. Keep the remaining 12-day rehearsal window in deployment decisions;
 see [orchestration comparison](../docs/orchestration_comparison.md).
 
-Latest registration: **about 70 teams and 144 people**, variable team sizes. Planning headroom: 80 team environments and roughly 200 device identities, adjusted to the final actual roster. Local tooling now supports 80 teams and actual counts of 1..6 devices per team; 99 offline tests passed, including pilot/reporting/reset-diagnostic/resource-probe checks. The actual roster is still needed. No 70-team real-service load test has been authorized or executed. Maintain the detailed [test checklist](../checked_test.md) after every run.
+Latest organizer update, 7 November: **90 teams and 206 people**, variable team
+sizes; SecretBin is the only finished challenge for today's deployment. Plan for
+all registrations rather than assuming lower attendance. Current tooling still
+caps roster/workspace/storage/network checks at 80 teams: B29 must raise and
+validate that limit before full provisioning. Neither 70-team nor 90-team final
+real-service load has been validated. Actual roster counts, agreed CPU/RAM/disk
+and budget remain required for capacity acceptance. Maintain the detailed
+[test checklist](../checked_test.md) after every run.
 
 | Area | Current evidence | Remaining gate |
 | --- | --- | --- |

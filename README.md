@@ -5,7 +5,9 @@ Attack–defence CTF infrastructure built around the
 
 SilverHill provides isolated diagnostic deployments, WireGuard team identities,
 restricted application access, backup/recovery and measured rehearsal tooling.
-The event is planned for approximately **70 teams and 144 participants**.
+Latest registration is **90 teams and 206 participants**. Today's deployment
+target is SecretBin's full participant flow. The current 80-team tooling limit
+must be raised and capacity verified before provisioning the event roster.
 
 **Status: under development.** A short 50-team synthetic rehearsal passed; final
 challenge capacity and a complete five-hour event have not been validated.
@@ -47,6 +49,8 @@ restart requires confirmed helper success and successful cleanup. Native fault
 acceptance passed within the package's declared two-team scope. The revised
 controller was included, but its RPC signal-killed-worker output branch remains
 separate under B27; the direct-worker KILL fixture does not test that pipe path.
+That pipe bug is now reproduced/fixed locally; the [single B27 native package](infra/pilot/NATIVE_RPC_PIPE.md)
+is ready. Native execution remains pending, followed by common SSH entry.
 
 ## Components
 
@@ -71,7 +75,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 218 tests: all pass on Linux/root; 204 pass and 14 Linux/root-specific skips on Windows | Reset-fault fixture/process guards, real local pidfd/listener and killed-worker error tests; shutdown/deadline, reset restart refusal, recovery, supervisor, native preparation, socket and installer rollback checks |
+| Local automated suite | 229 tests: all pass on Linux/root; 210 pass and 19 Linux/root-specific skips on Windows | RPC descendant-pipe cleanup/ownership and B27 package guards; reset-fault, pidfd/listener, shutdown/deadline, recovery, supervisor, socket and installer checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

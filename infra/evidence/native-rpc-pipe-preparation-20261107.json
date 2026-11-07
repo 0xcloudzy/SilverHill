@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-07",
+  "status": "prepared-local-validation-passed-native-pending",
+  "scope": "B27 RPC worker signal exit, inherited response pipe, attach descendant exit and explicit reset recovery",
+  "archive": "native-rpc-pipe-20261107-1.tar.gz",
+  "archive_sha256": "cf6357319f516e55d63366028d000286c868bbc81afdfe64a419f45ed503603b",
+  "archive_bytes": 38757,
+  "driver_sha256": "7c30a99d39199664c03801fd2e46d6a222a92830d02776ff5094c4734840c13e",
+  "controller_sha256": "4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4",
+  "fault_harness_sha256": "a459653a1396e547240e9736017d9ebddc791bd27d11e37eab323b54e42cb08d",
+  "local_reproduction_before_fix": {
+    "killed_worker_response_seconds": 4.058,
+    "zero_exit_worker_response_seconds": 4.053,
+    "prompt_response_regressions_failed": 2
+  },
+  "local_tests": {
+    "linux_root": {"passed": 229, "skipped": 0},
+    "windows": {"passed": 210, "skipped": 19},
+    "new_collector_cases": 8,
+    "new_native_preparation_cases": 3,
+    "real_owned_descendant_termination": true,
+    "unrelated_process_preserved": true,
+    "normal_buffered_output_preserved": true,
+    "wait_ownership_refusal": true
+  },
+  "native_execution": false,
+  "cloud_access": false,
+  "gate_b27_complete": false,
+  "old_accepted_archives_unchanged": true
+}

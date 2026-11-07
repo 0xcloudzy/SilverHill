@@ -49,10 +49,11 @@ class ControlShutdown(unittest.TestCase):
     def worker_result(self,code,raw):
         process=Mock(returncode=code);process.poll.return_value=code
         selector=Mock();selector.get_map.side_effect=[True,False]
-        selector.select.return_value=[(SimpleNamespace(fileobj=process.stdout),1)]
+        selector.select.side_effect=[[(SimpleNamespace(fileobj=process.stdout),1)],[]]
         with patch.object(control.subprocess,'Popen',return_value=process), \
                 patch.object(control.selectors,'DefaultSelector') as create, \
-                patch.object(control.os,'read',return_value=raw):
+                patch.object(control.os,'read',return_value=raw),patch.object(control,'require_worker_wait'), \
+                patch.object(control,'peek_worker_exit',return_value=code),patch.object(control,'finish_worker'):
             create.return_value.__enter__.return_value=selector
             return control.bounded_worker('1',['status','secretbin'])
 
