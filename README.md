@@ -22,7 +22,8 @@ The [common team workspace](docs/COMMON_WORKSPACE.md) is implemented locally.
 A two-team runc fixture passed source sharing, stopped-service access and scoped
 controls. Separate engine/checker/submission/scoreboard wiring passed using an
 organizer test flag. Native ARM source sharing and persistence also passed. New
-SSH, native service controls and a participant solve remain open. The workspace
+SSH, the separate B27 RPC-parent pipe path and a participant solve remain open.
+Native service controls and scoped reset-fault recovery have passed. The workspace
 runtime is registered; all four [native transport checks](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
 passed with synthetic status replies, retained restrictions and clean fixture
 removal. Real service-worker results are recorded below; both earlier failed
@@ -35,14 +36,17 @@ passed: temporary configuration removed, all 46 stopped originals preserved,
 zero containers running and source/data volumes/images unchanged. The subsequent
 [shutdown-only check](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) passed natively:
 idle and in-flight disabled-request cases exited normally, removed their sockets
-and preserved the 46 stopped originals. Reset-fault/interruption acceptance is next.
+and preserved the 46 stopped originals. The subsequent
+[native reset-fault/request-limit run](infra/pilot/NATIVE_RESET_FAULTS.md) passed
+six checks with complete cleanup, including explicit error/timeout/TERM and
+direct-worker KILL recovery. RPC-parent inherited-pipe acceptance remains B27.
 
 [Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
 uncertain critical operations. A failed reset now leaves a stopped app stopped;
 restart requires confirmed helper success and successful cleanup. Native fault
-acceptance remains pending; the [targeted fault/request-limit package](infra/pilot/NATIVE_RESET_FAULTS.md)
-is prepared and locally tested. The later explicit worker-error-message change
-is local source, not an automatic update to the accepted native shutdown run.
+acceptance passed within the package's declared two-team scope. The revised
+controller was included, but its RPC signal-killed-worker output branch remains
+separate under B27; the direct-worker KILL fixture does not test that pipe path.
 
 ## Components
 

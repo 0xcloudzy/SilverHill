@@ -14,7 +14,8 @@ be retained as evidence, but must not be presented as a complete success.
   interruption must not automatically restart it with potentially partial source.
   Only confirmed helper success followed by successful helper cleanup may restore
   the application's prior running state. A previously stopped app stays stopped.
-  Errors still propagate. Native failure/interruption acceptance remains required.
+  Errors still propagate. Native error/timeout/TERM/direct-worker KILL acceptance
+  passed; RPC-parent inherited-pipe coverage remains separately required as B27.
 - Retry only a known transient operation within explicit bounds. Never blindly
   repeat a mutating operation with an unknown outcome. Report exhausted retries.
 - A worker killed by a signal must report its exit status even if it printed
@@ -36,5 +37,7 @@ source correction does not patch retained Azure code or establish a native pass.
 The later native reset-fault package uses a declared disposable diagnostic prefix
 to exercise partial source, error, timeout and interruption paths. These injected
 faults are not production behavior. Local worker-error and preparation tests pass;
-native fault acceptance remains pending. Previously accepted recovery/shutdown
+the subsequent native package also passed its six declared checks with complete
+cleanup. The hard-kill case directly owns a production worker; it does not close
+B27's RPC-parent inherited-pipe gate. Previously accepted recovery/shutdown
 archives and their reports remain unchanged.

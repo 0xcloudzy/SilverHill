@@ -147,7 +147,7 @@ and real-worker results are recorded below. Actual SSH and full participant game
 acceptance remain open. Client-help execution is not a control-socket test.
 
 The separate workspace runtime has now been registered by the organizer, with
-46 originals preserved/stopped. The next [native transport probe](../infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
+46 originals preserved/stopped. The subsequent [native transport probe](../infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
 uses source/data-free containers and synthetic status replies. The first run
 failed before connect because the probe assumed a forbidden metadata lookup
 would return false instead of PermissionError. Cleanup passed. The corrected
@@ -160,8 +160,9 @@ the team directory is exactly 0711. Revision 3 has now passed all four native
 transport checks with synthetic status replies, retained container restrictions,
 empty failure/cleanup arrays, originals preserved, storage unchanged and zero
 containers running. [Transport evidence](../infra/evidence/azure-arm-native-transport-20261107-3.json).
-Production service-worker actions, actual common-shell SSH, live reset/pause and
-participant gameplay remain open.
+That transport result alone does not establish production service actions or
+live reset/pause; their later passes are recorded below. Actual common-shell
+SSH and participant gameplay remain open.
 The [real native service-worker pilot](../infra/pilot/NATIVE_SERVICE_CONTROLS.md)
 uses temporary fresh canonical paths,
 real workers and a config-only root-default helper image without changing the
@@ -182,12 +183,15 @@ source/data volumes and images untouched. [Recovery evidence](../infra/evidence/
 The subsequent native patched-controller idle/in-flight-request shutdown check
 passed with zero exit codes, clean socket removal and unchanged stopped inventory.
 [Shutdown evidence](../infra/evidence/azure-arm-control-shutdown-20261107-1.json).
-Real service-worker fault recovery remains open. Failed reset/timeout now leaves a stopped app
-stopped in local source; restart requires confirmed helper success and cleanup.
-[Failure policy](FAILURE_BEHAVIOR.md). Native fault acceptance remains open.
-The [targeted reset-fault package](../infra/pilot/NATIVE_RESET_FAULTS.md) is now
-prepared; native execution remains pending. The later worker-error reporting
-change is local source only and leaves the completed shutdown archive unchanged.
+The [native reset-fault package](../infra/pilot/NATIVE_RESET_FAULTS.md) subsequently
+passed six checks: cooldown/excess-request rejection plus error, timeout, TERM
+and directly owned-worker KILL recovery. Failed resets left the application
+stopped; explicit reset/start restored source and retained both teams' data.
+Failures/cleanup errors are empty; original inventory is preserved, zero
+containers run and temporary configuration is removed. [Native fault evidence](../infra/evidence/azure-arm-reset-faults-20261107-1.json).
+[Failure policy](FAILURE_BEHAVIOR.md). B27 RPC-parent inherited-pipe coverage remains
+separate, as do common-shell SSH/VPN/gameplay. The completed shutdown archive
+remains unchanged.
 The current offline suite has 218 tests: all pass on Linux/root; 204 pass and 14
 Linux/root-specific cases skip on Windows.
 

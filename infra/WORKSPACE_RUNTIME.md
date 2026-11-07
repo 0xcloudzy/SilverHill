@@ -84,7 +84,8 @@ transport probe has since passed its assigned-socket, application-refusal and
 invalid-request cases. It mounted no source/data. Later real service-control and
 live clean-reset functional checks passed, but controller cleanup failed. Targeted
 state recovery and native patched-controller idle/in-flight-request shutdown
-have now passed; remaining real-worker fault/SSH acceptance is open.
+have now passed. Scoped native reset faults/request limits subsequently passed
+with complete cleanup; B27 RPC-parent pipe handling and SSH acceptance remain open.
 The installer and transport probe need not be repeated.
 
 Sources: [gVisor release flags](https://raw.githubusercontent.com/google/gvisor/release-20261102.0/runsc/config/flags.go),

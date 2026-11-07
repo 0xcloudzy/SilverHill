@@ -728,3 +728,12 @@ Empty or signal-terminated worker failure output must identify the actual exit
 status and retain context. This local change does not invalidate the accepted
 shutdown path or silently update Azure. Preserve old archives and native reports;
 require new fault acceptance before claiming the later revision is target-tested.
+
+## 7 November — accept native fault scope, retain B27 separately
+
+Accept the six native reset-fault/request-limit checks and complete cleanup from
+organizer output. Close only their documented scope, including direct-owned-worker
+KILL/helper/pause recovery. Keep B27 RPC-parent inherited-pipe deadline, descendant
+exit and recovery acceptance open; no participant SSH/VPN/game/capacity claim.
+Do not repeat passed fault/transport/ordinary service/shutdown workloads without
+new relevant changes. Preserve original failed reports and immutable archives.

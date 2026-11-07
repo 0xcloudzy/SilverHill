@@ -8,8 +8,9 @@ cleanup. Subsequent [targeted recovery](SERVICE_CONTROL_RECOVERY.md) passed with
 temporary state removed, originals preserved and zero containers running.
 The original failed-cleanup report stays unchanged. The subsequent
 [native controller shutdown check](NATIVE_CONTROL_SHUTDOWN.md) passed with clean
-socket removal. Real-worker fault/request-limit acceptance is next; do not repeat
-the full service workload.
+socket removal. [Scoped native fault/request-limit acceptance](NATIVE_RESET_FAULTS.md)
+has also passed with complete cleanup. B27 RPC-parent inherited-pipe acceptance
+is next; do not repeat these completed workloads.
 
 ## What this package does
 
@@ -74,7 +75,9 @@ This scope does **not** accept injected-interruption recovery, rate-limit reject
 under adversarial load, production bridge/firewall rules, SSH/VPN, real flags/
 checker/scoring, reboot recovery or event capacity. Network guard is explicitly
 disabled only in this fixture policy because all guests use Docker network none.
-No routed network is created or used. Those remaining stages stay open.
+No routed network is created or used. The later fault package passed its stated
+interruption/cooldown/one-excess-request checks; B27 and the final routed-network,
+SSH/VPN/gameplay and capacity stages remain open.
 
 ## Evidence and execution
 

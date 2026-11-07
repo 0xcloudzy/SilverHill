@@ -1,7 +1,11 @@
 # Native reset faults and request limits
 
-Prepared for the next B17/B22 gate. **Native execution is pending.** The completed
-shutdown, transport and ordinary clean-reset tests do not need repeating.
+Organizer-run native execution **passed**: all six checks and four fault cases,
+with empty failures/cleanup errors, preserved original inventory, zero running
+containers and temporary configuration removed. The preflight confirmed all 46
+originals stopped. [Native evidence](../evidence/azure-arm-reset-faults-20261107-1.json).
+Do not repeat this completed package. B27 RPC-parent inherited-pipe acceptance
+is next; shutdown, transport and ordinary clean-reset tests also stay completed.
 
 ## What this tests
 
@@ -83,12 +87,13 @@ source, solutions, participant credentials or cloud keys.
 Local Linux/root: **218 tests pass**. Windows: **204 pass, 14 skip**. New tests
 cover declared partial-source faults, changed-input refusal, exact worker
 selection, real owned-child pidfd signalling, leftover-client refusal, real
-listener rejection/recovery and visible killed-worker errors. The full native
-Docker/gVisor fault sequence has not been executed locally or on Azure.
+listener rejection/recovery and visible killed-worker errors. At preparation,
+the full native Docker/gVisor fault sequence had not been executed. The later
+organizer-run Azure result linked above now establishes its stated native scope.
 
 [Preparation evidence](../evidence/native-reset-faults-preparation-20261107.json).
 
-## Organizer execution
+## Original organizer execution — completed, reference only
 
 In a separate Windows PowerShell window:
 

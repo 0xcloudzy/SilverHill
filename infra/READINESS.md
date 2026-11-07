@@ -60,27 +60,37 @@ No Docker/container mutation or service action occurred in this shutdown check.
 Ten added tests include actual local root processes and the independent deadline;
 the suite at that checkpoint passed 201 tests on Linux/root and 191 plus 10
 Linux/root-specific skips on Windows. The newer current suite is recorded below.
-B16 is functionally satisfied; B23 recovery and B21 graceful-stop passed, while B17's
-remaining real-worker interruption/rejection requirements stay open. SSH/VPN, networking and
+B16 is functionally satisfied; B23 recovery, B21 graceful-stop and B17's scoped
+native interruption/rejection checks passed. B27 remains open. SSH/VPN, networking and
 game stages are separate.
 An [explicit failure-policy audit](../docs/FAILURE_BEHAVIOR.md) additionally changed
 reset failure handling locally: a stopped application restarts only after the
 helper succeeds and cleanup succeeds. Timeout/error stays visible and leaves it
-stopped. Native reset-fault acceptance remains pending. The supplied recovery
+stopped. Native reset-fault acceptance has now passed within the package's stated
+scope; the separate RPC-parent pipe path remains B27. The supplied recovery
 archive and retained Azure state were not changed by this source correction.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 
-The [targeted reset-fault/request-limit package](pilot/NATIVE_RESET_FAULTS.md) is
-now prepared. It reuses existing frozen images and pilot storage, with a declared
+The [targeted reset-fault/request-limit package](pilot/NATIVE_RESET_FAULTS.md) has
+now passed its organizer-run native execution. It reuses frozen images and pilot storage, with a declared
 diagnostic prefix for partial source/error/wait injection and explicit recovery.
-No image is built. Native execution remains pending. Preparation found and fixed
+No image was built. All six checks/four fault cases passed; error, real attach
+timeout, TERM and directly owned-worker KILL failures kept the app stopped, and
+explicit reset/start recovered source and both teams' data. Real cooldown and
+one-excess-request rejection passed. Cleanup errors/failures are empty, original
+inventory preserved, zero containers running and temporary config removed.
+[Native fault evidence](evidence/azure-arm-reset-faults-20261107-1.json).
+Preparation found and fixed
 blank killed-worker failure output locally; negative exits now identify the status
 and preserve prior output. This later source revision is not automatically
-installed by the earlier successful shutdown test. The full current suite passes
+installed by the earlier successful shutdown test; it was included in this later
+fault package, whose direct-worker KILL scope does not prove the RPC output path.
+The full current suite passes
 218 tests on Linux/root; 204 pass and 14 skip on Windows. Real local tests cover
 owned-child pidfd signalling, listener rejection/recovery and killed-worker errors;
-they do not establish native Docker/gVisor fault acceptance.
+the native result above separately establishes the stated Docker/gVisor fault
+scope. These local tests were not rerun for this documentation-only result.
 [Preparation evidence](evidence/native-reset-faults-preparation-20261107.json).
 The direct-worker hard-kill fixture does not test an RPC parent with a surviving
 attach descendant holding its pipe; B27 separately tracks deadline, descendant

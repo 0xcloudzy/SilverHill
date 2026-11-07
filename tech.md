@@ -1324,3 +1324,30 @@ KILL fixture deliberately avoids that pipe to verify immediate live-helper/pause
 recovery; it cannot claim RPC descendant drain. The production response collector
 retains its deadline, but native descendant exit/recovery acceptance is still open.
 Keep this gate visible rather than treating a future B26 pass as complete coverage.
+
+## 7 November — native reset faults and request limits accepted
+
+Organizer-supplied output for native-reset-faults-2ba949e489dde453 reports
+passed-native-reset-faults-and-cooldown. All six checks/four fault cases passed:
+real mutation cooldown, one excess same-team request with listener recovery,
+helper error, real attach timeout, TERM worker cleanup and direct-owned-worker
+KILL live-leftover/pause recovery. Every failed app stayed stopped; explicit
+reset/start restored source and both teams' login/paste data. The hard-kill case
+observed live leftovers and verified the recorded attach client exited.
+
+Failures/cleanup_errors are empty, original inventory is preserved, zero
+containers run and temporary configuration is removed. Preflight confirmed 46
+stopped originals. Bounded pilot storage and existing reset image retained;
+image_builds=0. No SSH/VPN/network guard/game or event-scale acceptance is implied.
+Parsed the supplied JSON and validated six checks, four modes and cleanup fields;
+recorded provenance/private report path in
+infra/evidence/azure-arm-reset-faults-20261107-1.json. Closed scoped B17/B11/A13,
+updated B22/B26 and current priorities. Original failed-cleanup history unchanged.
+
+B27 remains next: an RPC worker killed while an attach descendant retains its
+response pipe is distinct from the passed directly owned-worker KILL case. The
+RPC signal-exit message branch is still native-unverified; do not infer it from
+this pass or rerun the completed package. Actual common SSH follows this gate.
+No direct Azure session, cloud power/provider change or code edit occurred in
+recording this result. The prior 218 Linux/root and 204 Windows passes plus 14
+skips remain preparation evidence; no redundant test run for documentation.

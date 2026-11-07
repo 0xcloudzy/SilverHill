@@ -1,0 +1,77 @@
+{
+  "status": "passed-native-reset-faults-and-cooldown",
+  "checks": [
+    "real broker rejects a second mutation inside its unchanged 15-second cooldown without stopping the app",
+    "listener rejects one excess same-team request and serves the valid request and next status normally",
+    "native error fault stays visible/stopped; explicit reset/start restores source and retains both teams data",
+    "native timeout fault stays visible/stopped; explicit reset/start restores source and retains both teams data",
+    "native term fault stays visible/stopped; explicit reset/start restores source and retains both teams data",
+    "native kill fault stays visible/stopped; explicit reset/start restores source and retains both teams data"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "scope": "native real broker reset faults and cooldown; private network-none fixture",
+  "ssh_vpn_game_tested": false,
+  "interrupted_reset_recovery_tested": true,
+  "production_network_guard_tested": false,
+  "storage_retained": true,
+  "diagnostic_reset_prefix": true,
+  "listener_flood_tested": false,
+  "production_reset_sha256": "fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c",
+  "fault_results": [
+    {
+      "mode": "error",
+      "failed_app_stayed_stopped": true,
+      "partial_source_injected": true,
+      "own_data_and_neighbor_verified_after_recovery": true,
+      "explicit_recovery_restored_source": true,
+      "hard_kill_leftovers_observed": false,
+      "orphan_attach_exit_verified": false
+    },
+    {
+      "mode": "timeout",
+      "failed_app_stayed_stopped": true,
+      "partial_source_injected": true,
+      "own_data_and_neighbor_verified_after_recovery": true,
+      "explicit_recovery_restored_source": true,
+      "hard_kill_leftovers_observed": false,
+      "orphan_attach_exit_verified": false
+    },
+    {
+      "mode": "term",
+      "failed_app_stayed_stopped": true,
+      "partial_source_injected": true,
+      "own_data_and_neighbor_verified_after_recovery": true,
+      "explicit_recovery_restored_source": true,
+      "hard_kill_leftovers_observed": false,
+      "orphan_attach_exit_verified": false
+    },
+    {
+      "mode": "kill",
+      "failed_app_stayed_stopped": true,
+      "partial_source_injected": true,
+      "own_data_and_neighbor_verified_after_recovery": true,
+      "explicit_recovery_restored_source": true,
+      "hard_kill_leftovers_observed": true,
+      "orphan_attach_exit_verified": true
+    }
+  ],
+  "reset_image": "sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504f29327",
+  "reset_image_retained": true,
+  "image_builds": 0,
+  "controller_hard_deadline_seconds": 420,
+  "fixture_lifetime_seconds": 600,
+  "listener_excess_request_rejection_tested": true,
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "temporary_configuration_removed": true,
+  "date": "2026-11-07",
+  "source": "organizer-supplied native fault stdout; private VM report not downloaded by local tooling",
+  "archive_sha256_verified": "f338a6f6bfdb5822f8e1cdcf6f6be4bd806d6e2bcdc2d589a197628e31489118",
+  "preflight_stopped_inventory_count": 46,
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-reset-faults-2ba949e489dde453/report.json",
+  "native_gate_b17_fault_scope_complete": true,
+  "gate_b27_complete": false,
+  "hard_kill_scope": "directly owned production reset worker; RPC-parent inherited attach-pipe case remains separate",
+  "next": "B27 RPC killed-worker inherited-pipe deadline, descendant exit and recovery acceptance"
+}
