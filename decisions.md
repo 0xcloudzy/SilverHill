@@ -654,3 +654,19 @@ with frozen ownership/content, no active process/container, backup and identity
 rechecks; do not stop arbitrary processes or delete unknown/changed state.
 Source/data volumes, image/report history and original inventory stay intact.
 Persistent deployment waits for native recovery and graceful-stop acceptance.
+
+## 7 November — explicit failure instead of hidden substitutes
+
+Critical security/identity/data/flags/scoring/resource decisions must stop and
+report failure or uncertainty instead of inventing values or weakening checks.
+Partial functional passes must not hide failed cleanup. Alternatives must be
+explicit, documented, bounded and tested; no silent runtime/guard downgrade.
+Readiness retries cannot turn failure into fabricated success.
+
+Audit found reset_operation propagated helper failures but its finally block
+attempted app restart even after failure. Change that older recovery policy:
+after the app is stopped, restart only on confirmed reset completion and
+successful helper cleanup; otherwise keep it stopped and propagate the error.
+A previously stopped app stays stopped. Explicit later operator action is
+separate from automatic recovery. Native failure acceptance remains open.
+Preserve all historical reports and the supplied frozen recovery archive.

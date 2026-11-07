@@ -236,12 +236,16 @@ def reset_operation(policy, selected, name, was_running):
             '--mount',f'type=bind,src={helper},dst=/reset_source.py,readonly',
             policy['reset_image'],'python','-I','-B','/reset_source.py'],
             check=True,stdout=subprocess.DEVNULL,timeout=15)
+    reset_completed = False
     try:
         subprocess.run(DOCKER+['stop','--timeout','5',name],check=True,timeout=30)
         subprocess.run(DOCKER+['start','--attach',reset_helper_name(name)],check=True,timeout=60)
+        reset_completed = True
     finally:
         remove_reset_helper(policy, selected, name)
-        if was_running:
+        # A failed/unknown reset can leave partial source. Keep the stopped app
+        # stopped and propagate the error instead of serving that source.
+        if was_running and reset_completed:
             subprocess.run(DOCKER+['start',name],check=True,timeout=30)
 
 

@@ -60,7 +60,7 @@ class ResetRecovery(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'still present'):
                 broker.remove_reset_helper(self.policy,self.selected,self.name)
 
-    def test_timeout_and_termination_cleanup_precede_app_start(self):
+    def test_timeout_and_termination_clean_helper_without_restarting_app(self):
         for error in [subprocess.TimeoutExpired(['docker'],60),InterruptedError('terminated')]:
             events=[]
             def run(args,**kwargs):
@@ -71,7 +71,7 @@ class ResetRecovery(unittest.TestCase):
                  patch.object(broker.subprocess,'run',side_effect=run):
                 with self.assertRaises(type(error)):
                     broker.mutate(self.policy,self.selected,self.name,'reset-source',io.StringIO(),Mock(LOCK_EX=1,LOCK_NB=2))
-            self.assertEqual(events,['cleanup','create','stop','attach','cleanup','start'])
+            self.assertEqual(events,['cleanup','create','stop','attach','cleanup'])
 
     def test_delayed_create_failure_never_starts_a_source_writer(self):
         with patch.object(broker,'trusted'),patch.object(broker,'remove_reset_helper'), \

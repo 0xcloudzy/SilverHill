@@ -27,6 +27,7 @@
 - Revision 2 passed all six functional checks, including observed live reset pause/resume and retained data. It failed controller drain/cleanup, preserved originals and zero running containers, and retained temporary configuration for review. Do not relabel the combined run as passed.
 - [x] B20: Reproduced idle/repeated SIGTERM shutdown timeout in real local Linux processes; explicit daemon stop event now exits/drains cleanly. Worker interruption handlers unchanged. Targeted fixed-attempt recovery prepared; full suite 188 Linux passes, 182 Windows passes and six Linux-only skips.
 - [ ] B21: Run targeted leftover-state recovery, verify matching processes absent, unchanged stopped inventory, backup, removed temporary config and zero running containers; separately validate patched daemon shutdown natively before persistent deployment.
+- [x] B22: Audited critical failure paths and documented explicit failure policy. Reset helper failure/timeout no longer automatically restarts a stopped app; helper cleanup must also succeed. Errors propagate, successful prior-state behavior remains. Suite: 191 Linux passes, 185 Windows passes and six Linux-only skips. Native reset-fault acceptance remains open; supplied recovery archive unchanged. [Policy](docs/FAILURE_BEHAVIOR.md).
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
 Passed: native transport and six service functional checks. Next: [targeted shutdown-state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md); common SSH/VPN/gameplay and reset-fault recovery remain separate.

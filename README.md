@@ -34,6 +34,11 @@ with zero containers running and temporary configuration retained. A locally
 verified shutdown fix and [targeted recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md)
 are prepared; native recovery/graceful-stop acceptance is pending.
 
+[Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
+uncertain critical operations. A failed reset now leaves a stopped app stopped;
+restart requires confirmed helper success and successful cleanup. Native fault
+acceptance remains pending.
+
 ## Components
 
 - Docker Compose diagnostics using pinned, already-loaded images and private backends.
@@ -57,7 +62,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 188 tests: 188 pass on Linux; 182 pass and six Linux-only skips on Windows | Real process/signal shutdown, fixed-attempt recovery refusal/identity guards, actual supervisor child execution/failure, real-worker pilot preparation/cleanup, restrictive-umask and socket regressions, native-platform preparation and installer rollback checks |
+| Local automated suite | 191 tests: 191 pass on Linux; 185 pass and six Linux-only skips on Windows | Failed-reset restart refusal, real process/signal shutdown, fixed-attempt recovery refusal/identity guards, actual supervisor child execution/failure, real-worker pilot preparation/cleanup, restrictive-umask and socket regressions, native-platform preparation and installer rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

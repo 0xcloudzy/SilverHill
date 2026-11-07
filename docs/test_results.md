@@ -75,6 +75,11 @@ storage-aware broker routing, isolated module loading and bounded pilot/shutdown
 handling. Docker and privileged
 operations are mocked. This does not certify a hostile production environment.
 
+The 85-test checkpoint above used the older restart-after-reset-failure policy.
+It is superseded on 7 November: helper failure/timeout now leaves a stopped app
+stopped, and restart requires confirmed helper success plus cleanup. See the
+[current failure policy](FAILURE_BEHAVIOR.md); native fault acceptance is pending.
+
 Latest coverage includes owned-helper ID removal/absence, foreign helper refusal,
 daemon failure versus absence, timeout/termination cleanup ordering, blocked app
 restart when cleanup is uncertain, delayed-create safety, next-operation recovery,

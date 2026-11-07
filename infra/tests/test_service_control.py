@@ -1,6 +1,7 @@
 """Offline broker lifecycle boundaries; no claim of real SSH/gVisor execution."""
 import io
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -60,6 +61,36 @@ class ServiceControl(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'15 seconds'):
                     broker.mutate(self.policy,self.selected,self.name,action,io.StringIO('99'),Mock(LOCK_EX=1,LOCK_NB=2))
                 run.assert_not_called()
+
+    def test_reset_error_or_timeout_does_not_restart_application(self):
+        helper=broker.reset_helper_name(self.name)
+        for failure in (subprocess.CalledProcessError(2,['reset-helper']),subprocess.TimeoutExpired(['reset-helper'],60)):
+            with self.subTest(failure=type(failure).__name__):
+                def command(args,**kwargs):
+                    if args==broker.DOCKER+['start','--attach',helper]:raise failure
+                with patch.object(broker,'trusted'),patch.object(broker,'remove_reset_helper') as cleanup, \
+                        patch.object(broker.subprocess,'run',side_effect=command) as run:
+                    with self.assertRaises(type(failure)):
+                        broker.reset_operation(self.policy,self.selected,self.name,was_running=True)
+                self.assertNotIn(broker.DOCKER+['start',self.name],[call.args[0] for call in run.call_args_list])
+                cleanup.assert_called_once_with(self.policy,self.selected,self.name)
+
+    def test_uncertain_reset_cleanup_blocks_application_restart(self):
+        with patch.object(broker,'trusted'),patch.object(broker,'remove_reset_helper',side_effect=ValueError('cleanup uncertain')), \
+                patch.object(broker.subprocess,'run') as run:
+            with self.assertRaisesRegex(ValueError,'cleanup uncertain'):
+                broker.reset_operation(self.policy,self.selected,self.name,was_running=True)
+        self.assertNotIn(broker.DOCKER+['start',self.name],[call.args[0] for call in run.call_args_list])
+
+    def test_successful_reset_restores_only_confirmed_prior_running_state(self):
+        for running in (True,False):
+            events=[]
+            with patch.object(broker,'trusted'),patch.object(broker,'remove_reset_helper',side_effect=lambda *a:events.append('cleanup')), \
+                    patch.object(broker.subprocess,'run',side_effect=lambda args,**kwargs:events.append(args)):
+                broker.reset_operation(self.policy,self.selected,self.name,was_running=running)
+            start=broker.DOCKER+['start',self.name]
+            self.assertEqual(start in events,running)
+            if running:self.assertLess(events.index('cleanup'),events.index(start))
 
 
 if __name__=='__main__': unittest.main()

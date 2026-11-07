@@ -196,7 +196,7 @@ class LocalPreparation(unittest.TestCase):
             with self.assertRaises(ValueError): team_access.mutate(policy,selected,selected['container'],'restart',lock,locking)
             execute.assert_not_called()
 
-    def test_reset_helper_headroom_keeps_data_unmounted_and_restarts_app_after_failure(self):
+    def test_reset_helper_headroom_keeps_data_unmounted_and_app_stopped_after_failure(self):
         _,policy=self.plan(); selected=team_access.target(policy,'70','notes')
         locking=Mock(LOCK_EX=1,LOCK_NB=2)
         calls=[]
@@ -219,7 +219,7 @@ class LocalPreparation(unittest.TestCase):
         self.assertEqual([value for value in mounts if value.startswith('type=volume,')],
                          [f'type=volume,src={selected["source_volume"]},dst=/workspace'])
         self.assertNotIn(selected['data_volume'],' '.join(helper))
-        self.assertEqual(calls[-1],team_access.DOCKER+['start',selected['container']])
+        self.assertNotIn(team_access.DOCKER+['start',selected['container']],calls)
         self.assertEqual(cleanup.call_count,2)
 
 

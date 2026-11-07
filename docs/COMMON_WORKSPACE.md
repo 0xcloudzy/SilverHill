@@ -177,8 +177,11 @@ It failed controller drain/cleanup; zero containers run, originals are preserved
 and temporary configuration was retained for review. [Evidence](../infra/evidence/azure-arm-service-controls-20261107-2.json).
 The stop-event correction passes real local SIGTERM tests. [Targeted recovery](../infra/pilot/SERVICE_CONTROL_RECOVERY.md)
 is prepared, not native-run; persistent deployment waits for state recovery and
-native graceful-stop acceptance. The current offline suite has 188 tests: all
-pass on Linux; 182 pass and six Linux-only cases skip on Windows.
+native graceful-stop acceptance. Failed reset/timeout now leaves a stopped app
+stopped in local source; restart requires confirmed helper success and cleanup.
+[Failure policy](FAILURE_BEHAVIOR.md). Native fault acceptance remains open.
+The current offline suite has 191 tests: all pass on Linux; 185 pass and six
+Linux-only cases skip on Windows.
 
 133 offline tests pass on both Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:

@@ -45,10 +45,15 @@ Do not repeat the functional workload. The daemon now uses an explicit stop flag
 real local idle/repeated SIGTERM regressions pass. A frozen-attempt [recovery](pilot/SERVICE_CONTROL_RECOVERY.md)
 backs up and removes only unchanged temporary state after requiring no active
 controller/worker and zero running containers. Native execution is pending.
-The current suite passes 188 tests on Linux and 182 plus six Linux-only skips on
+The current suite passes 191 tests on Linux and 185 plus six Linux-only skips on
 Windows. B16 is functionally satisfied; B21 cleanup/graceful-stop and B17's
 remaining interruption/rejection requirements stay open. SSH/VPN, networking and
 game stages are separate.
+An [explicit failure-policy audit](../docs/FAILURE_BEHAVIOR.md) additionally changed
+reset failure handling locally: a stopped application restarts only after the
+helper succeeds and cleanup succeeds. Timeout/error stays visible and leaves it
+stopped. Native reset-fault acceptance remains pending. The supplied recovery
+archive and retained Azure state were not changed by this source correction.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
 
@@ -64,7 +69,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-The current suite has 188 tests (six Linux-only tests skip on Windows), including
+The current suite has 191 tests (six Linux-only tests skip on Windows), including
 installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control

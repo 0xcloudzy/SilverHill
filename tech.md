@@ -1169,3 +1169,29 @@ matching, original report/runner and real active-versus-stale Unix sockets.
 Native recovery and targeted native graceful-stop acceptance remain pending.
 No direct cloud session, container workload, image build or provider mutation was
 performed by local tooling. Guide: infra/pilot/SERVICE_CONTROL_RECOVERY.md.
+
+## 7 November — failure-policy audit and reset restart gate
+
+User requested visibly failing critical behavior rather than hardcoded substitutes
+or silent fallback. Reviewed reset, controller shutdown and recovery paths.
+Current failed-cleanup status and changed/active-state recovery refusals remain
+explicit. Documented policy in docs/FAILURE_BEHAVIOR.md. Selected legacy Docker
+build backend is an explicit diagnostic setting; its failure still fails.
+
+Found one recovery behavior to tighten: reset_operation's finally block restarted
+a previously running app even if the reset helper errored or timed out. The error
+already propagated, but serving potentially partial source was unnecessary.
+Add reset_completed only after checked helper success, then allow restart only
+if prior state was running and helper cleanup also succeeded. Error/timeout/
+interruption keeps an already-stopped app stopped; the original error propagates.
+No image, capability, source/data mount, runtime or cleanup ownership guard changed.
+
+New regressions reproduced the old restart behavior for helper error and timeout.
+Three new tests cover error/timeout refusal, uncertain cleanup and successful
+prior-state restoration. Two older tests deliberately expected restart after
+failure; their expectations/names now enforce the stricter policy. Old checkpoint
+documentation is annotated rather than relabelled. All 191 tests pass on Linux;
+185 pass and six Linux-only tests skip on Windows. Native reset-fault acceptance
+remains pending. No cloud session or deployed-file modification occurred. The
+queued recovery archive is byte-for-byte unchanged and still targets the frozen
+old failed attempt; it must not be rebuilt with the new broker hashes.
