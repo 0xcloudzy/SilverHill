@@ -1580,3 +1580,28 @@ not peaks or fleet measurements. Durable deployment storage, abrupt watchdog
 recovery, production routed network/limits, real participant solve and final
 110-team/six-challenge load acceptance remain open. Do not rerun passed pilots.
 Source transfer for laptop editors remains W08, not implemented or enabled.
+
+
+## 8 November - optional source transfer candidate and native failure
+
+Added an opt-in transfer gate/root broker and copy-only standalone SFTP workspace
+derivative. Preserve the accepted common SSH/core bytes and their frozen pilots.
+Five actual local amd64/runc protocol checks passed; preparation suite: 284 Linux/
+root passes, 255 Windows passes plus 29 platform skips. Native SFTP revision 1
+failed before its first checkpoint with Connection closed. Its earlier vendor
+query/common-shell step completed; actual protocol startup remains unverified.
+Organizer supplied empty cleanup errors, original inventory/images preserved,
+zero running containers and removed temporary accounts/keys/rule/configuration.
+A later tail of the ERROR-level SSH log returned no text; no root cause claimed.
+
+Prepared a separate bounded network-none startup diagnostic using the imported
+image, without team storage, SSH accounts or listener changes. It sends a binary
+SFTP INIT with stdin held open until the reply, captures stderr and removes only
+its own labelled container. Local amd64/runc execution passed with original
+container states preserved; native diagnostic remains pending. No Azure accessed
+and no AWS resources started. See infra/pilot/NATIVE_WORKSPACE_TRANSFER.md.
+
+Transfer processes share the workspace cap, but host SSH/sudo/broker/attach
+processes are outside it. Actual transfer peaks and combined per-team shell plus
+transfer admission remain pending; current candidate has two separate transfer
+slots. No production transfer enablement or event capacity acceptance.

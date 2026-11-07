@@ -849,3 +849,19 @@ mandatory vi is not the intended final experience. Current SCP/SFTP rejection
 remains unchanged until the new path is implemented, tested and deliberately
 enabled. Keep source-only mounts, UID1000, bounded storage, reset coordination
 and no host/Docker/data access; update negative acceptance tests to the new scope.
+
+
+## 8 November - retain source-transfer failure and isolate startup
+
+Keep W08 open. Local protocol success does not override the native connection
+closure, even though cleanup passed and the old common-shell flow worked.
+Preserve the failed package/report and imported candidate image; do not blindly
+repeat its fresh-image import. An empty SSH error log is not evidence that the
+broker or runtime succeeded. Isolate actual server protocol startup in a small
+network-none fixture before changing permissions, runtime or full pilot code.
+No host SFTP server, alternate-runtime fallback or relaxed isolation is enabled.
+
+Laptop editing remains the intended workflow. Memory overhead must be measured
+including host connection processes, and a combined connection budget remains
+separate work. Do not assume lazy creation eliminates the cost of simultaneously
+scored challenge services, or treat registration no-shows as capacity headroom.

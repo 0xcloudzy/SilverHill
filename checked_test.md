@@ -23,6 +23,11 @@ capture/leaderboard, public flag IDs and patch/history, with complete cleanup.
 External participant VPN/network, actual opponent solve and final deployment
 durability/recovery remain open.
 
+**Active access issue:** optional laptop source transfer is implemented locally,
+but its first native SSH/SFTP run closed the connection before its first passed
+checkpoint. Cleanup passed. W08 stays open; the accepted common-shell path and
+its frozen pilot are unchanged. Diagnose startup before another complete run.
+
 | Order | Remaining gate | Completion evidence needed | Detailed references |
 | --- | --- | --- | --- |
 | 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
@@ -202,7 +207,7 @@ Agreed direction and pending tests: [workspace plan](docs/PARTICIPANT_WORKSPACE_
 - [ ] W05: Real engine flags -> opponent capture -> accepted submission -> visible leaderboard change -> valid defensive patch.
 - [ ] W06: Publish and verify a tie-break policy; manual startup does not guarantee different SLA scores.
 - [ ] W07: Rehearse at intended event capacity before D-Day; choose CPU/RAM from load and agreed budget.
-- [ ] W08: Provide and test source download/upload for local editors, restricted to the authenticated team's source. Current accepted SSH pilot rejects SCP/SFTP; no file-transfer capability is implemented yet. Verify cross-team/host/data isolation and reset concurrency before release.
+- [ ] W08: Provide and test source download/upload for local editors, restricted to the authenticated team's source. An opt-in candidate and local amd64/runc protocol tests exist; native revision 1 failed with `Connection closed` before any checkpoint. Its error-level SSH log was empty. Cleanup passed, all 46 originals were preserved and zero containers remained running. Native acceptance, reset interaction and actual resource overhead remain open. See [source-transfer status](infra/pilot/NATIVE_WORKSPACE_TRANSFER.md).
 
 **Participant practice, 4 November:** one Windows participant completed VPN,
 challenge SSH, source editing, restart and source reset in a fresh bounded Sydney

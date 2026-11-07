@@ -1,0 +1,57 @@
+# Optional workspace source transfer
+
+Status, 8 November: **candidate only; native acceptance failed**. The accepted
+common SSH fixture and its byte-pinned dependencies remain unchanged. The new
+path is disabled unless the organizer explicitly enables its separate policy
+flag. Do not enable it for participants based on the local results.
+
+`transfer_gate.py` recognizes only the exact configured SFTP subsystem request.
+Other requests go to the unchanged shell gate. The root `team_transfer.py`
+derives team identity from the authenticated operating-system account, verifies
+the assigned workspace/storage/runtime/mount profile, and attaches to its
+immutable container ID as UID1000. It does not run a host SFTP server or expose
+the Docker socket. No new listening port or permanent transfer container exists.
+
+The copy-only workspace derivative includes Debian's verified standalone
+OpenSSH SFTP server and its license. It adds a non-login UID1000 account record.
+The protocol starts in `/workspace/challenges`; only assigned source mounts are
+writable. Symlink/hardlink/copy-data requests are denied. Transfers have a
+300-second guest deadline and two aggregate transfer slots per team, held by
+inherited lock descriptors during Docker attachment. These slots are separate
+from shell sessions; a combined shell-plus-transfer limit is still pending.
+
+## Evidence and limitations
+
+- Five actual local amd64/runc protocol checks passed: byte-exact transfer and
+  rename, team isolation, protected paths, denied links and reconnect retention.
+  These do not validate SSH authentication or native gVisor behavior.
+- The local suite passed 284 tests under Linux/root; Windows passed 255 with 29
+  platform skips. This is the preparation checkpoint, not native acceptance.
+- Native revision 1 failed before its first completed checkpoint with
+  `Unexpected authenticated SFTP result: Connection closed`. The server's
+  `-Q requests` query and preceding common shell step had completed, but this
+  does not prove an actual SFTP protocol exchange worked.
+- The organizer supplied complete failed-run output: no operation checkpoints,
+  empty cleanup errors, originals/images preserved, zero running containers,
+  temporary SSH accounts/keys/rule/configuration removed. The later read-only
+  tail of the ERROR-level SSH log returned no text. Root cause is unconfirmed.
+- Failed report: `native-workspace-sftp-0a5757b4f285ab4c/report.json` beneath the
+  existing private ARM workspace report directory. Preserve the failed package.
+  Its imported workspace image remains available; revision 1 intentionally
+  refuses a blind rerun because its tag now exists.
+- `native_sftp_startup.py` is a separate, small diagnostic using that exact
+  already-imported image. It sends a binary SFTP INIT while keeping stdin open
+  until the version reply, captures stderr, and removes its own container.
+  No SSH accounts, ports, network, mounts, team files or Docker settings change.
+  It requires the named ARM host and 46 stopped originals. One UID1000,
+  network-none, read-only runsc-workspace container has a 128 MiB memory ceiling,
+  0.25 CPU quota and 64 PID slots. Its internal alarm is 20 seconds; host attach
+  timeout is 35 seconds. Original inventory and zero running containers are
+  checked afterward. Local amd64/runc diagnostic execution passed and cleaned
+  up; native diagnostic execution is pending.
+
+File-transfer memory peaks have **not** been measured. Guest processes share the
+workspace ceiling; host SSH, sudo, broker and Docker attachment processes also
+consume resources outside that ceiling. Neither this pilot nor the two-team
+game samples establish event-size capacity. No VM scaling or cloud access was
+performed to prepare the diagnostic.
