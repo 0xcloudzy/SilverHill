@@ -699,3 +699,12 @@ Do not start application/workspace containers or invoke service workers to prove
 this stop-flag correction. Native result closes only the host-controller shutdown
 gate; reset-fault/rate-limit, real worker, SSH/VPN and gameplay acceptance retain
 their own scope. Keep failures explicit and preserve unknown/residual state.
+
+## 7 November — close native controller stop gate with scoped evidence
+
+Accept B21 from organizer-run normal idle/in-flight disabled-request exits and
+socket cleanup, preserving all original stopped containers. Do not rerun the
+completed shutdown, transport or clean service-control workloads. Keep native
+real-worker reset failure/interruption and request-limit acceptance as the next
+gate. While the organizer is away, continue local preparation and documentation;
+no direct Azure access or provider mutation is authorized by that continuation.

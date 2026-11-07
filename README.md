@@ -32,10 +32,10 @@ passed all six native functional checks in revision 2, including live reset paus
 and data retention. Controller shutdown timed out; the original run remains
 failed-cleanup in history. Subsequent [targeted recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md)
 passed: temporary configuration removed, all 46 stopped originals preserved,
-zero containers running and source/data volumes/images unchanged. The locally
-verified shutdown fix still requires a targeted native graceful-stop check.
-The [shutdown-only package](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) is prepared
-and locally tested; destination execution remains pending.
+zero containers running and source/data volumes/images unchanged. The subsequent
+[shutdown-only check](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) passed natively:
+idle and in-flight disabled-request cases exited normally, removed their sockets
+and preserved the 46 stopped originals. Reset-fault/interruption acceptance is next.
 
 [Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
 uncertain critical operations. A failed reset now leaves a stopped app stopped;

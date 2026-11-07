@@ -179,8 +179,10 @@ The stop-flag correction passes real local SIGTERM tests. [Targeted recovery](..
 subsequently passed on the native host: backup saved, all 46 stopped originals
 preserved, zero containers running and temporary configuration removed, with
 source/data volumes and images untouched. [Recovery evidence](../infra/evidence/azure-arm-service-control-recovery-20261107-1.json).
-Persistent deployment still waits for native patched-controller graceful-stop
-acceptance. Failed reset/timeout now leaves a stopped app
+The subsequent native patched-controller idle/in-flight-request shutdown check
+passed with zero exit codes, clean socket removal and unchanged stopped inventory.
+[Shutdown evidence](../infra/evidence/azure-arm-control-shutdown-20261107-1.json).
+Real service-worker fault recovery remains open. Failed reset/timeout now leaves a stopped app
 stopped in local source; restart requires confirmed helper success and cleanup.
 [Failure policy](FAILURE_BEHAVIOR.md). Native fault acceptance remains open.
 The current offline suite has 201 tests: all pass on Linux/root; 191 pass and 10

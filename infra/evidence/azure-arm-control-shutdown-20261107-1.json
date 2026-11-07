@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-07",
+  "source": "organizer-supplied native shutdown stdout; private VM report not downloaded by local tooling",
+  "status": "passed-native-controller-shutdown",
+  "scope": "native host production controller shutdown; access disabled",
+  "archive_sha256_verified": "c574333ec51d062009fbb66460224e53b61cf6bff7ba54a2dfdff12dab897545",
+  "checks": [
+    {"case": "idle", "returncode": 0, "elapsed_seconds": 1.057, "socket_tree_removed": true, "forced_termination": false, "process_exited": true, "service_action_enabled": false},
+    {"case": "drain", "returncode": 0, "elapsed_seconds": 1.068, "socket_tree_removed": true, "forced_termination": false, "process_exited": true, "service_action_enabled": false}
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "code_sha256": {
+    "workspace_control.py": "37c006d60c79b97081f7f9deb53d9ee7725674a646166bdfd009522b0eefbd68",
+    "team_access.py": "11bbe9f62ac06e9ff196868b2055055db9b89ebcfe63089729ce1613e2e4409e",
+    "workspace_shell.py": "e3762f6b64106e45ca97b9170ce61756aba10826730df68539723d41f90f25bd"
+  },
+  "independent_child_deadline_seconds": 8,
+  "container_actions": false,
+  "service_actions": false,
+  "ssh_vpn_game_tested": false,
+  "runtime_paths": ["/run/sh-stop-dad6ecc35837-idle", "/run/sh-stop-dad6ecc35837-drain"],
+  "original_inventory_preserved": true,
+  "stopped_inventory_count": 46,
+  "zero_running_containers": true,
+  "private_report": "/opt/silverhill-pilots/arm-workspace-20261107/reports/native-shutdown-dad6ecc35837/report.json",
+  "gate_b21_complete": true,
+  "real_service_worker_interrupted_reset_tested": false,
+  "next": "targeted native reset failure/interruption and request-limit acceptance"
+}

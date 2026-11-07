@@ -14,8 +14,8 @@ all 46 originals preserved and zero running containers.
 [Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
 Native service-worker actions and clean live reset-pause subsequently passed their
 functional checks; the combined run failed controller drain/cleanup. Temporary
-state recovery has since passed; native patched-controller graceful-stop
-acceptance is pending. SSH is separate.
+state recovery and native patched-controller idle/in-flight-request shutdown
+have since passed. Real-worker fault recovery and SSH remain separate.
 The source/data-free [native transport probe](pilot/NATIVE_CONTROL_TRANSPORT.md)
 failed twice: first at a foreign-path lookup, then at assigned-socket connect.
 Both runs cleaned up and restored zero running containers. The second failure
@@ -50,16 +50,18 @@ passed: backup saved, 25 verified temporary entries removed, original failed
 report retained, all 46 stopped originals preserved and zero containers running.
 Source/data volumes and images were untouched; temporary configuration is removed.
 [Recovery evidence](evidence/azure-arm-service-control-recovery-20261107-1.json).
-This does not establish native shutdown of the patched controller; that targeted
-check is next, without repeating the completed service operations.
-The [shutdown-only package](pilot/NATIVE_CONTROL_SHUTDOWN.md) is now prepared:
-real idle and in-flight disabled-request cases, independent eight-second child
-deadline, and stopped-inventory checks without Docker/container mutations.
+Recovery alone did not establish native shutdown. The subsequent
+[shutdown-only check](pilot/NATIVE_CONTROL_SHUTDOWN.md) now passed natively:
+idle and in-flight disabled-request cases exited zero in 1.057 and 1.068 seconds,
+removed socket trees and needed no forced termination. Failures/cleanup errors
+are empty; all 46 originals remain stopped/preserved and zero containers run.
+[Native shutdown evidence](evidence/azure-arm-control-shutdown-20261107-1.json).
+No Docker/container mutation or service action occurred in this shutdown check.
 Ten added tests include actual local root processes and the independent deadline;
 the current suite passes 201 tests on Linux/root and 191 plus 10 Linux/root-specific
-skips on Windows. Native shutdown execution remains pending.
-B16 is functionally satisfied; B23 recovery passed, while B21 graceful-stop and B17's
-remaining interruption/rejection requirements stay open. SSH/VPN, networking and
+skips on Windows. They were not rerun for this documentation-only native result.
+B16 is functionally satisfied; B23 recovery and B21 graceful-stop passed, while B17's
+remaining real-worker interruption/rejection requirements stay open. SSH/VPN, networking and
 game stages are separate.
 An [explicit failure-policy audit](../docs/FAILURE_BEHAVIOR.md) additionally changed
 reset failure handling locally: a stopped application restarts only after the

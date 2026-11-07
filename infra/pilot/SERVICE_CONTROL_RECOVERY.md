@@ -13,10 +13,10 @@ entries, saved a backup, removed temporary configuration, preserved all 46
 stopped originals and left zero containers running. No controller/worker/game
 container action or bounded-volume/image action occurred. The original failed
 report and backup remain private. [Recovery evidence](../evidence/azure-arm-service-control-recovery-20261107-1.json).
-Do not repeat this completed recovery; the next requirement is a separate native
-graceful-stop check of the patched controller.
-The [shutdown-only package](NATIVE_CONTROL_SHUTDOWN.md) is prepared for that
-separate next check; its local validation does not establish native success.
+Do not repeat this completed recovery. The separate
+[native shutdown check](NATIVE_CONTROL_SHUTDOWN.md) subsequently passed with normal
+idle/in-flight-request exits and clean socket removal. Real-worker reset faults
+and request limits are next; neither completed check needs repeating.
 
 ## Shutdown correction
 

@@ -6,8 +6,10 @@ service operations. The initial package failed at its helper execution probe;
 revision 2 then passed all six functional checks but failed controller drain/
 cleanup. Subsequent [targeted recovery](SERVICE_CONTROL_RECOVERY.md) passed with
 temporary state removed, originals preserved and zero containers running.
-The original failed-cleanup report stays unchanged. Native patched-controller
-graceful-stop acceptance is next; do not repeat the full service workload.
+The original failed-cleanup report stays unchanged. The subsequent
+[native controller shutdown check](NATIVE_CONTROL_SHUTDOWN.md) passed with clean
+socket removal. Real-worker fault/request-limit acceptance is next; do not repeat
+the full service workload.
 
 ## What this package does
 
@@ -93,8 +95,9 @@ cleanup error. Originals are preserved and zero containers remain running;
 temporary code/config was retained. The original status is failed-cleanup, not
 an overall pass. Subsequent targeted recovery passed as recorded above.
 The locally corrected daemon uses a stop flag because selectors consumes the
-old InterruptedError. Real idle/repeated SIGTERM regressions pass. A targeted
-native graceful-stop test remains pending before persistent deployment.
+old InterruptedError. Real idle/repeated SIGTERM regressions pass; the targeted
+native idle/in-flight-request shutdown check has also passed. Real-worker fault
+recovery remains separate.
 
 Current offline suite: 201 tests pass on Linux/root; 191 pass and 10 Linux/root-specific tests
 skip on Windows. Preparation cases cover actual child invocation, broker policy boundaries, reset image

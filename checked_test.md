@@ -12,12 +12,14 @@ two-team source/data storage; common-workspace file sharing and team isolation;
 assigned control-socket transport; real start/stop/status/logs/restart and clean
 source reset with retained data; targeted recovery of temporary pilot state.
 The original service pilot's cleanup failure remains in history. Recovery passed
-separately; the patched controller's native shutdown remains unverified.
+separately; the patched controller's native idle/in-flight-request shutdown now
+passes with normal exits and clean socket removal. Real service-worker fault
+recovery remains separate.
 
 | Order | Remaining gate | Completion evidence needed | Detailed references |
 | --- | --- | --- | --- |
-| 1 — next | Native controller shutdown | Corrected controller stops cleanly, removes its sockets and leaves no owned processes or temporary state; preserve originals. Do not repeat the six completed service operations. | B21; B23 is already complete |
-| 2 | Reset failure and control limits | Real error/timeout/interruption stays visible, leaves an uncertain reset stopped, preserves data/neighbors, and recovers safely; excess requests are rejected. | B17, B22 |
+| 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
+| 2 — next | Reset failure and control limits | Real error/timeout/interruption stays visible, leaves an uncertain reset stopped, preserves data/neighbors, and recovers safely; excess requests are rejected. | B17, B22 |
 | 3 | Common team SSH entry | Actual SSH opens only the team's challenge folders; shell survives stopped apps; editing and permitted controls work without host/Docker privileges. | B07, B11, A13, C13, W01–W03, P12 |
 | 4 | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
 | 5 | Native game/controller/checker stack | Freeze ARM64 artifacts and final platform lock; real engine/checker/storage/scoreboard work together on the target deployment. Verify flag-ID publication and recovery. | P11, D10, P14 |
@@ -68,13 +70,13 @@ Maintenance rules:
 - [x] B19: Reproduced the exact supervisor invocation failure, removed the extra argument and added real child-execution/argument/failure regressions. Suite at preparation: 179 Linux passes; 176 Windows passes plus three Linux-only skips. Revision-2 archive prepared; subsequent native root-helper and service results are recorded under B16.
 - Revision 2 passed all six functional checks, including observed live reset pause/resume and retained data. It failed controller drain/cleanup, preserved originals and zero running containers, and retained temporary configuration for review. Do not relabel the combined run as passed.
 - [x] B20: Reproduced idle/repeated SIGTERM shutdown timeout in real local Linux processes; explicit daemon stop flag now exits/drains cleanly. Worker interruption handlers unchanged. Targeted fixed-attempt recovery prepared; full suite at preparation: 188 Linux passes, 182 Windows passes and six Linux-only skips.
-- [ ] B21: Validate patched daemon shutdown natively before persistent deployment. The separate targeted leftover-state recovery is complete as recorded in B23.
+- [x] B21: Organizer-run patched daemon native shutdown passed: idle 1.057 seconds and in-flight disabled-request drain 1.068 seconds, both exit zero without forced termination, socket trees removed and no cleanup errors. All 46 originals preserved/stopped, zero running containers. This does not prove interrupted real-service worker recovery. [Native shutdown evidence](infra/evidence/azure-arm-control-shutdown-20261107-1.json).
 - [x] B22: Audited critical failure paths and documented explicit failure policy. Reset helper failure/timeout no longer automatically restarts a stopped app; helper cleanup must also succeed. Errors propagate, successful prior-state behavior remains. Suite: 191 Linux passes, 185 Windows passes and six Linux-only skips. Native reset-fault acceptance remains open; supplied recovery archive unchanged. [Policy](docs/FAILURE_BEHAVIOR.md).
 - [x] B23: Organizer-run targeted recovery passed: 25 verified temporary entries removed after backup; all 46 stopped originals preserved, zero running containers, no bounded-volume/image actions and no cleanup errors. Temporary configuration removed; empty client parent, backup/images and original failed report retained. Patched-controller native stop remains separate. [Recovery evidence](infra/evidence/azure-arm-service-control-recovery-20261107-1.json).
-- [x] B24: Prepared shutdown-only native package using real production main/trust/selector/handler with disabled service actions. Ten new tests verify real local idle/in-flight shutdown, explicit broken-loop failure, independent child deadline, scoped queries and refusal guards. Suite: 201 Linux/root passes; 191 Windows passes and 10 skips. Native B21 remains open. [Guide](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [preparation evidence](infra/evidence/native-control-shutdown-preparation-20261107.json).
+- [x] B24: Prepared shutdown-only native package using real production main/trust/selector/handler with disabled service actions. Ten new tests verify real local idle/in-flight shutdown, explicit broken-loop failure, independent child deadline, scoped queries and refusal guards. Suite at preparation: 201 Linux/root passes; 191 Windows passes and 10 skips. Subsequent native result passed under B21. [Guide](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [preparation evidence](infra/evidence/native-control-shutdown-preparation-20261107.json).
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Passed: native transport, six service functional checks and [targeted shutdown-state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md). Next: run the [shutdown-only package](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) for native patched-controller graceful stop; common SSH/VPN/gameplay and reset-fault recovery remain separate.
+Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md) and [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md). Next: targeted reset-fault/interruption and request-limit acceptance; common SSH/VPN/gameplay remain separate.
 
 ### User-run Azure preflight, 6 November
 

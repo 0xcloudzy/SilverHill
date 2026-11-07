@@ -1,8 +1,14 @@
 # Native controller shutdown check
 
-This is the next B21 gate after the successful targeted cleanup recovery. It
+This closes B21 after the successful targeted cleanup recovery. It
 does not repeat application start/stop/reset tests or install persistent access.
-Native execution is pending until the organizer supplies its result.
+Organizer-supplied native execution **passed**: idle exit in 1.057 seconds and
+in-flight disabled-request drain in 1.068 seconds, both normal exit zero with
+socket trees removed, no forced termination and empty failures/cleanup errors.
+All 46 originals remain stopped/preserved and zero containers run.
+[Native result](../evidence/azure-arm-control-shutdown-20261107-1.json).
+Do not repeat this completed check. Real service-worker reset faults and request
+limits are next; SSH/VPN/gameplay are still separate.
 
 ## Scope and limits
 
@@ -61,7 +67,7 @@ Success is `passed-native-controller-shutdown`, two normal-exit checks, empty
 containers and `zero_running_containers: true`. Record this separately from the
 original failed-cleanup pilot and the completed targeted recovery.
 
-## Organizer execution
+## Original organizer execution — completed, reference only
 
 Upload the frozen package to `~/silverhill/artifacts/`, verify the supplied
 archive SHA256, refuse an existing extraction directory, then extract into
@@ -83,4 +89,5 @@ Ten new tests cover exact code hashes, disabled access, read-only Docker query
 scope, existing-path preservation, host refusal, real main/handler shutdown,
 normal reports, visible failure for a broken loop and the independent deadline.
 The full suite passes 201 tests on local Linux/root. On Windows, 191 pass and
-10 Linux/root-specific cases skip. These local results do not close native B21.
+10 Linux/root-specific cases skip. Those local results did not close B21; the
+subsequent native result linked above does.

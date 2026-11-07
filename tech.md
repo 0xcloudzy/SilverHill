@@ -1256,3 +1256,21 @@ c574333ec51d062009fbb66460224e53b61cf6bff7ba54a2dfdff12dab897545.
 Private operational artifact contains only driver plus the three public helpers.
 Guide and sanitized preparation evidence recorded; B24 checked, B21 still open.
 No direct Azure access occurred. Organizer execution/result is the next step.
+
+## 7 November — native controller shutdown accepted
+
+Organizer-supplied output for native-shutdown-dad6ecc35837 reports
+passed-native-controller-shutdown. Idle SIGTERM exited zero in 1.057 seconds;
+in-flight disabled-request/repeated-SIGTERM drain exited zero in 1.068 seconds.
+Both removed their socket trees, exited without forced termination and had no
+failures or cleanup errors. Frozen helper hashes match. All 46 original
+containers remain preserved/stopped and zero containers run; no container or
+service action occurred. Private VM report path is retained in sanitized evidence.
+
+Closed B21 using infra/evidence/azure-arm-control-shutdown-20261107-1.json.
+Kept the original service pilot failed-cleanup and separate successful recovery
+unchanged. This establishes host-controller idle/request drain, not interrupted
+real-service worker/reset recovery or SSH/VPN/gameplay. Next prepare targeted
+reset-fault/interruption and request-limit acceptance. No direct Azure session,
+VM power change or code mutation occurred while recording this result. The prior
+201 Linux/root and 191 Windows passes plus 10 skips were not rerun for docs.
