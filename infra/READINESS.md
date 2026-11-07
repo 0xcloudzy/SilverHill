@@ -52,8 +52,12 @@ Source/data volumes and images were untouched; temporary configuration is remove
 [Recovery evidence](evidence/azure-arm-service-control-recovery-20261107-1.json).
 This does not establish native shutdown of the patched controller; that targeted
 check is next, without repeating the completed service operations.
-The current suite passes 191 tests on Linux and 185 plus six Linux-only skips on
-Windows. These tests were not rerun for this documentation-only recovery record.
+The [shutdown-only package](pilot/NATIVE_CONTROL_SHUTDOWN.md) is now prepared:
+real idle and in-flight disabled-request cases, independent eight-second child
+deadline, and stopped-inventory checks without Docker/container mutations.
+Ten added tests include actual local root processes and the independent deadline;
+the current suite passes 201 tests on Linux/root and 191 plus 10 Linux/root-specific
+skips on Windows. Native shutdown execution remains pending.
 B16 is functionally satisfied; B23 recovery passed, while B21 graceful-stop and B17's
 remaining interruption/rejection requirements stay open. SSH/VPN, networking and
 game stages are separate.
@@ -77,7 +81,7 @@ real checker/game and VPN deployment remain pending.
 [Native service evidence](evidence/azure-arm-service-smoke-20261106.json).
 
 **6 November:** common workspace and scoped controls are implemented locally.
-The current suite has 191 tests (six Linux-only tests skip on Windows), including
+The current suite has 201 tests (10 Linux/root-specific tests skip on Windows), including
 installer/pilot/runtime rollback checks; two local runc runtime trials passed
 five checkpoints each. Engine wiring used an organizer test flag and retained one
 restart DOWN followed by successful checks. Native ARM/gVisor, production control

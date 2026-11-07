@@ -1227,3 +1227,32 @@ capacity/recovery and release remain separate. Offline challenge/roster/rule
 preparation may proceed alongside native checks. Each run must identify the gate,
 bounds and cleanup result. This is a documentation change, not a new test pass
 or cloud action.
+
+## 7 November — prepare shutdown-only native controller acceptance
+
+Prepared infra/pilot/native_control_shutdown.py for B21. It refuses wrong host/
+architecture, changed helper hashes, existing canonical paths or a running/
+changed original inventory. Docker commands are ps queries only. It copies
+three public frozen infrastructure modules into a private root report directory
+and runs real controller main/load_broker/selection/serve/handle with relocated
+socket/policy paths and all participant/service access disabled. An entry marker
+observes the in-flight request without replacing its behavior. Idle SIGTERM and
+repeated SIGTERM while awaiting request EOF must exit zero and remove socket
+roots; the request returns explicit disabled-access refusal, not synthetic success.
+
+Each child has an independent default-terminating 8-second alarm, four CPU-seconds,
+256-MiB address-space ceiling and 64-file limit. Only its own Popen child is
+signalled on failure; residual runtime state is preserved and never relabelled a
+pass. Driver work has a 60-second alarm; final Docker queries are separately
+bounded. Reports/code snapshots remain private records rather than active config.
+No game containers, images, volumes, Docker settings, VPN or cloud power changes.
+
+Ten new tests include real local Linux/root controller processes, complete driver
+reporting with Docker queries stubbed, visible broken-loop failure, independent
+alarm termination without driver signals, disabled-policy and scope/refusal tests.
+Full suite: 201 Linux/root passes; Windows 191 passes with 10 Linux/root skips.
+Frozen package native-control-shutdown-20261107-1.tar.gz is 13288 bytes, SHA256
+c574333ec51d062009fbb66460224e53b61cf6bff7ba54a2dfdff12dab897545.
+Private operational artifact contains only driver plus the three public helpers.
+Guide and sanitized preparation evidence recorded; B24 checked, B21 still open.
+No direct Azure access occurred. Organizer execution/result is the next step.

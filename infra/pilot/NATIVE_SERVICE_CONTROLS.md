@@ -96,7 +96,7 @@ The locally corrected daemon uses a stop flag because selectors consumes the
 old InterruptedError. Real idle/repeated SIGTERM regressions pass. A targeted
 native graceful-stop test remains pending before persistent deployment.
 
-Current offline suite: 191 tests pass on Linux; 185 pass and six Linux-only tests
+Current offline suite: 201 tests pass on Linux/root; 191 pass and 10 Linux/root-specific tests
 skip on Windows. Preparation cases cover actual child invocation, broker policy boundaries, reset image
 contract, cleanup identity/order, changed-file preservation/partial installation,
 helper manifest integrity, exact seed bytes, request pacing and wrong-host refusal.

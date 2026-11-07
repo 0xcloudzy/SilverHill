@@ -71,9 +71,10 @@ Maintenance rules:
 - [ ] B21: Validate patched daemon shutdown natively before persistent deployment. The separate targeted leftover-state recovery is complete as recorded in B23.
 - [x] B22: Audited critical failure paths and documented explicit failure policy. Reset helper failure/timeout no longer automatically restarts a stopped app; helper cleanup must also succeed. Errors propagate, successful prior-state behavior remains. Suite: 191 Linux passes, 185 Windows passes and six Linux-only skips. Native reset-fault acceptance remains open; supplied recovery archive unchanged. [Policy](docs/FAILURE_BEHAVIOR.md).
 - [x] B23: Organizer-run targeted recovery passed: 25 verified temporary entries removed after backup; all 46 stopped originals preserved, zero running containers, no bounded-volume/image actions and no cleanup errors. Temporary configuration removed; empty client parent, backup/images and original failed report retained. Patched-controller native stop remains separate. [Recovery evidence](infra/evidence/azure-arm-service-control-recovery-20261107-1.json).
+- [x] B24: Prepared shutdown-only native package using real production main/trust/selector/handler with disabled service actions. Ten new tests verify real local idle/in-flight shutdown, explicit broken-loop failure, independent child deadline, scoped queries and refusal guards. Suite: 201 Linux/root passes; 191 Windows passes and 10 skips. Native B21 remains open. [Guide](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [preparation evidence](infra/evidence/native-control-shutdown-preparation-20261107.json).
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Passed: native transport, six service functional checks and [targeted shutdown-state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md). Next: native patched-controller graceful stop; common SSH/VPN/gameplay and reset-fault recovery remain separate.
+Passed: native transport, six service functional checks and [targeted shutdown-state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md). Next: run the [shutdown-only package](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) for native patched-controller graceful stop; common SSH/VPN/gameplay and reset-fault recovery remain separate.
 
 ### User-run Azure preflight, 6 November
 

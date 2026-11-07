@@ -689,3 +689,13 @@ close gates only with evidence at their required scope. Do not repeat completed
 work without a relevant change or unresolved concern. Keep local preparation,
 native acceptance and participant gameplay distinct. Add newly discovered work
 before proceeding and retain failures alongside subsequent recovery.
+
+## 7 November — native shutdown check without repeating service workloads
+
+Validate the corrected controller using disabled access and two short host-Python
+processes, real production signal/selector/request behavior and an independent
+child deadline. Relocate diagnostic sockets/policy only; retain trust checks.
+Do not start application/workspace containers or invoke service workers to prove
+this stop-flag correction. Native result closes only the host-controller shutdown
+gate; reset-fault/rate-limit, real worker, SSH/VPN and gameplay acceptance retain
+their own scope. Keep failures explicit and preserve unknown/residual state.

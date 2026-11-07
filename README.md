@@ -34,6 +34,8 @@ failed-cleanup in history. Subsequent [targeted recovery](infra/pilot/SERVICE_CO
 passed: temporary configuration removed, all 46 stopped originals preserved,
 zero containers running and source/data volumes/images unchanged. The locally
 verified shutdown fix still requires a targeted native graceful-stop check.
+The [shutdown-only package](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) is prepared
+and locally tested; destination execution remains pending.
 
 [Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
 uncertain critical operations. A failed reset now leaves a stopped app stopped;
@@ -63,7 +65,7 @@ network/storage contract, checker API, packaging examples and acceptance checkli
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Local automated suite | 191 tests: 191 pass on Linux; 185 pass and six Linux-only skips on Windows | Failed-reset restart refusal, real process/signal shutdown, fixed-attempt recovery refusal/identity guards, actual supervisor child execution/failure, real-worker pilot preparation/cleanup, restrictive-umask and socket regressions, native-platform preparation and installer rollback checks |
+| Local automated suite | 201 tests: all pass on Linux/root; 191 pass and 10 Linux/root-specific skips on Windows | Shutdown-only native-package guards and real local deadline/process tests, failed-reset restart refusal, fixed-attempt recovery guards, supervisor execution, native pilot preparation/cleanup, socket and installer rollback checks |
 | Short engine rehearsal | 300/300 checks OK; zero missing results/restarts/OOM | 50 teams, one synthetic service, 12 minutes |
 | VPN identity integration | 200 test identities passed sequentially | Private transport; not concurrent Internet clients |
 | Team access pilot | Login, UID, edit, restart and access restrictions passed | Three private neutral fixtures |

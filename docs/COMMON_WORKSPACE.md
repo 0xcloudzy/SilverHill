@@ -183,10 +183,10 @@ Persistent deployment still waits for native patched-controller graceful-stop
 acceptance. Failed reset/timeout now leaves a stopped app
 stopped in local source; restart requires confirmed helper success and cleanup.
 [Failure policy](FAILURE_BEHAVIOR.md). Native fault acceptance remains open.
-The current offline suite has 191 tests: all pass on Linux; 185 pass and six
-Linux-only cases skip on Windows.
+The current offline suite has 201 tests: all pass on Linux/root; 191 pass and 10
+Linux/root-specific cases skip on Windows.
 
-133 offline tests pass on both Windows and Ubuntu WSL.
+At the local wiring checkpoint, 133 offline tests passed on Windows and Ubuntu WSL.
 The two-team/two-service local workspace fixture passed five checkpoints:
 source visibility, matching-team edit propagation, usable workspace while apps
 are stopped, start/restart with retained data, and host/Docker/control refusals.

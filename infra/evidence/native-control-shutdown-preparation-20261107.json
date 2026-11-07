@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-07",
+  "status": "prepared-local-validation-passed-native-pending",
+  "scope": "shutdown-only package; production host controller with access-disabled policy",
+  "archive": "native-control-shutdown-20261107-1.tar.gz",
+  "archive_sha256": "c574333ec51d062009fbb66460224e53b61cf6bff7ba54a2dfdff12dab897545",
+  "archive_bytes": 13288,
+  "driver_sha256": "fa9d8a3654e9de9c7c8486ae9fa3409410bf2e1600a97fb08833aeaf146db9c0",
+  "helper_sha256": {
+    "workspace_control.py": "37c006d60c79b97081f7f9deb53d9ee7725674a646166bdfd009522b0eefbd68",
+    "team_access.py": "11bbe9f62ac06e9ff196868b2055055db9b89ebcfe63089729ce1613e2e4409e",
+    "workspace_shell.py": "e3762f6b64106e45ca97b9170ce61756aba10826730df68539723d41f90f25bd"
+  },
+  "local_tests": {
+    "linux_root": {"passed": 201, "skipped": 0},
+    "windows": {"passed": 191, "skipped": 10},
+    "new_cases": 10,
+    "real_idle_and_inflight_shutdown": true,
+    "broken_loop_failure_observed": true,
+    "independent_child_deadline_observed": true,
+    "full_driver_report_exercised": true
+  },
+  "independent_child_deadline_seconds": 8,
+  "controller_cpu_seconds": 4,
+  "controller_address_space_mib": 256,
+  "native_execution": false,
+  "cloud_access": false,
+  "container_workload_or_settings_changes": false,
+  "gate_b21_complete": false
+}

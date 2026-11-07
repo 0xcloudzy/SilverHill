@@ -15,6 +15,8 @@ container action or bounded-volume/image action occurred. The original failed
 report and backup remain private. [Recovery evidence](../evidence/azure-arm-service-control-recovery-20261107-1.json).
 Do not repeat this completed recovery; the next requirement is a separate native
 graceful-stop check of the patched controller.
+The [shutdown-only package](NATIVE_CONTROL_SHUTDOWN.md) is prepared for that
+separate next check; its local validation does not establish native success.
 
 ## Shutdown correction
 
