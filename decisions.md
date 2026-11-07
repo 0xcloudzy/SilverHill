@@ -865,3 +865,12 @@ Laptop editing remains the intended workflow. Memory overhead must be measured
 including host connection processes, and a combined connection budget remains
 separate work. Do not assume lazy creation eliminates the cost of simultaneously
 scored challenge services, or treat registration no-shows as capacity headroom.
+
+
+## 8 November - separate native SFTP startup from SSH handoff
+
+Accept only native server query/INIT startup from the supplied clean report.
+Do not blame or replace gVisor: the same candidate server starts under the
+required workspace runtime. Keep the original SSH/SFTP failure and W08 open.
+Next isolate authenticated handoff with private error capture and existing
+verified images; do not repeat game/reset tests or relax access restrictions.

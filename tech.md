@@ -1605,3 +1605,19 @@ Transfer processes share the workspace cap, but host SSH/sudo/broker/attach
 processes are outside it. Actual transfer peaks and combined per-team shell plus
 transfer admission remain pending; current candidate has two separate transfer
 slots. No production transfer enablement or event capacity acceptance.
+
+
+## 8 November - native SFTP startup isolated successfully
+
+Organizer supplied sftp-startup-825754a7c03d26b2: native UID1000 server query and
+real binary SFTP INIT returned a valid version reply under runsc-workspace.
+No stderr/failures/cleanup errors; 46 originals preserved, zero running containers.
+This rules out basic native protocol startup as the failure observed in the
+full SSH pilot; it does not establish authenticated transfer acceptance.
+
+Prepared a small image-reusing SSH handoff diagnostic with root-private broker
+stderr/function/exception logs, verbose dedicated-listener/client logs, two
+source-only workspaces and download-only requests. No app starts, source/data
+writes, public ports, image imports or cloud settings change. Main deadline
+120 seconds; existing guarded cleanup/lifetime limits retained. Two actual
+Linux logging tests passed. Native handoff test pending; no Azure accessed.

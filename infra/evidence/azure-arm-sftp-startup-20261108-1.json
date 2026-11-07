@@ -1,0 +1,27 @@
+{
+  "provenance": "Organizer-supplied terminal output; private report not downloaded",
+  "report_path": "/opt/silverhill-pilots/arm-workspace-20261107/reports/sftp-startup-825754a7c03d26b2.json",
+  "result": {
+    "status": "passed-native-sftp-startup-only",
+    "scope": "native server query and binary INIT only; no SSH or team mounts",
+    "checks": [
+      "native non-root server answers an actual SFTP v3 INIT under runsc-workspace"
+    ],
+    "failures": [],
+    "cleanup_errors": [],
+    "image": "sha256:c5f12e3dd4a73e8954816518f6a5c8b780cc48701d6fe5ec36155a9aa864011d",
+    "script_sha256": "10eede83ad426a5bc51b53da6b80962929f4b83ca5038cbd5a79f127d12a9a17",
+    "container_returncode": 0,
+    "container_stderr": "",
+    "startup": {
+      "uid": 1000,
+      "query_returncode": 0,
+      "query_stderr": "",
+      "protocol_returncode": 0,
+      "version_packet_valid": true,
+      "protocol_stderr": ""
+    },
+    "original_inventory_preserved": true,
+    "zero_running_containers": true
+  }
+}

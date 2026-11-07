@@ -48,10 +48,28 @@ from shell sessions; a combined shell-plus-transfer limit is still pending.
   0.25 CPU quota and 64 PID slots. Its internal alarm is 20 seconds; host attach
   timeout is 35 seconds. Original inventory and zero running containers are
   checked afterward. Local amd64/runc diagnostic execution passed and cleaned
-  up; native diagnostic execution is pending.
+  up; the organizer-run native diagnostic also passed with UID1000, a valid version reply, empty stderr/failures/cleanup errors, preserved originals and zero running containers. [Evidence](../evidence/azure-arm-sftp-startup-20261108-1.json).
 
 File-transfer memory peaks have **not** been measured. Guest processes share the
 workspace ceiling; host SSH, sudo, broker and Docker attachment processes also
 consume resources outside that ceiling. Neither this pilot nor the two-team
 game samples establish event-size capacity. No VM scaling or cloud access was
 performed to prepare the diagnostic.
+
+## Focused SSH handoff diagnostic
+
+`native_sftp_handoff.py` reuses the exact already-loaded candidate image after
+verifying its immutable identity, architecture, layers and user. It does not
+import or rebuild images. It uses the original accepted helper bytes, with
+separately generated diagnostic copies of the outer gate and transfer broker.
+Access checks are unchanged; binary stdout remains untouched. Broker stderr and
+function/exception markers go to a root-owned mode-0600 private report log. The
+loopback listener logs session events; complete client stderr is also retained.
+
+Two temporary common workspaces test existing source downloads only. No app
+container starts, source/data writes, service operations or public network changes.
+The main diagnostic deadline is two minutes; existing listener/container lifetime
+guards and ownership-checked cleanup remain. Two real Linux logging tests verify
+byte-exact stdout and refusal of linked or permissive logs. Native handoff
+execution is pending. Success would establish only authenticated shell/download,
+not full transfer, reset-concurrency, memory or participant-device acceptance.
