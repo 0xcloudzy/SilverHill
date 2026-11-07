@@ -14,7 +14,8 @@ all 46 originals preserved and zero running containers.
 [Registration evidence](evidence/azure-arm-workspace-runtime-20261107.json).
 Native service-worker actions and clean live reset-pause subsequently passed their
 functional checks; the combined run failed controller drain/cleanup. Temporary
-state recovery and native graceful-stop acceptance are pending. SSH is separate.
+state recovery has since passed; native patched-controller graceful-stop
+acceptance is pending. SSH is separate.
 The source/data-free [native transport probe](pilot/NATIVE_CONTROL_TRANSPORT.md)
 failed twice: first at a foreign-path lookup, then at assigned-socket connect.
 Both runs cleaned up and restored zero running containers. The second failure
@@ -40,13 +41,20 @@ and left zero containers running. [Failure evidence](evidence/azure-arm-service-
 Revision 2 then passed all six native functional checks with valid UID0 helper
 execution and clean live reset pause/resume/data retention. Controller drain
 timed out: originals and zero running containers were verified, but temporary
-configuration remains. [Failed-cleanup evidence](evidence/azure-arm-service-controls-20261107-2.json).
+configuration was retained. [Failed-cleanup evidence](evidence/azure-arm-service-controls-20261107-2.json).
 Do not repeat the functional workload. The daemon now uses an explicit stop flag;
 real local idle/repeated SIGTERM regressions pass. A frozen-attempt [recovery](pilot/SERVICE_CONTROL_RECOVERY.md)
 backs up and removes only unchanged temporary state after requiring no active
-controller/worker and zero running containers. Native execution is pending.
+controller/worker and zero running containers. The organizer-run recovery now
+passed: backup saved, 25 verified temporary entries removed, original failed
+report retained, all 46 stopped originals preserved and zero containers running.
+Source/data volumes and images were untouched; temporary configuration is removed.
+[Recovery evidence](evidence/azure-arm-service-control-recovery-20261107-1.json).
+This does not establish native shutdown of the patched controller; that targeted
+check is next, without repeating the completed service operations.
 The current suite passes 191 tests on Linux and 185 plus six Linux-only skips on
-Windows. B16 is functionally satisfied; B21 cleanup/graceful-stop and B17's
+Windows. These tests were not rerun for this documentation-only recovery record.
+B16 is functionally satisfied; B23 recovery passed, while B21 graceful-stop and B17's
 remaining interruption/rejection requirements stay open. SSH/VPN, networking and
 game stages are separate.
 An [explicit failure-policy audit](../docs/FAILURE_BEHAVIOR.md) additionally changed

@@ -8,6 +8,14 @@ deadline. The runner escalated to kill, restored the original stopped-container
 inventory and left zero containers running, but preserved temporary code/config
 for review. This is not a complete cleanup pass.
 
+The subsequent organizer-run recovery **passed**. It verified 25 temporary
+entries, saved a backup, removed temporary configuration, preserved all 46
+stopped originals and left zero containers running. No controller/worker/game
+container action or bounded-volume/image action occurred. The original failed
+report and backup remain private. [Recovery evidence](../evidence/azure-arm-service-control-recovery-20261107-1.json).
+Do not repeat this completed recovery; the next requirement is a separate native
+graceful-stop check of the patched controller.
+
 ## Shutdown correction
 
 The old daemon handler raised `InterruptedError` and ignored further SIGTERM.

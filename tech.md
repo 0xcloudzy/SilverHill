@@ -1195,3 +1195,23 @@ documentation is annotated rather than relabelled. All 191 tests pass on Linux;
 remains pending. No cloud session or deployed-file modification occurred. The
 queued recovery archive is byte-for-byte unchanged and still targets the frozen
 old failed attempt; it must not be rebuilt with the new broker hashes.
+
+## 7 November — targeted native cleanup recovery completed
+
+Organizer-supplied recovery output reports recovered-temporary-state-only for
+attempt 5e490b34d4634a79. All 25 verified temporary entries were backed up and
+removed; cleanup_errors is empty. All 46 original containers remain preserved
+and stopped, zero containers run, and bounded source/data volumes and images
+were untouched. No controller, worker or container was started, stopped or
+deleted by recovery. The empty Docker client parent and original failed report
+remain; the private recovery backup checksum is recorded in public evidence.
+
+Recorded output provenance in
+infra/evidence/azure-arm-service-control-recovery-20261107-1.json and checked B23.
+The original six-check pilot remains failed-cleanup historically; this separate
+recovery does not prove graceful stop of the patched controller. That targeted
+native check is next, without repeating completed application/reset operations.
+Native reset-fault, SSH/VPN/network, gameplay and capacity gates stay open.
+No direct cloud access or VM power change occurred. This checkpoint changes
+only records; the prior 191 Linux passes / 185 Windows passes plus six skips
+were not rerun or presented as new runtime evidence.

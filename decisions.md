@@ -670,3 +670,13 @@ successful helper cleanup; otherwise keep it stopped and propagate the error.
 A previously stopped app stays stopped. Explicit later operator action is
 separate from automatic recovery. Native failure acceptance remains open.
 Preserve all historical reports and the supplied frozen recovery archive.
+
+## 7 November — accept recovery separately from native controller shutdown
+
+Record the organizer-run targeted recovery as passed, preserving the original
+failed-cleanup report and backup. Source/data, images and all 46 stopped club
+containers remain untouched. Do not rerun the completed recovery or six
+functional service operations. Next validate only native graceful shutdown of
+the corrected controller before persistent deployment; keep reset-fault and
+full participant acceptance separate. Historical stop-event wording refers to
+the corrected daemon's lock-free boolean stop flag.

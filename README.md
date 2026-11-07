@@ -29,10 +29,11 @@ removal. Real service-worker results are recorded below; both earlier failed
 transport runs are retained in the evidence history.
 The [real service-worker/clean-reset package](infra/pilot/NATIVE_SERVICE_CONTROLS.md)
 passed all six native functional checks in revision 2, including live reset pause
-and data retention. Controller shutdown timed out; the run remains failed-cleanup
-with zero containers running and temporary configuration retained. A locally
-verified shutdown fix and [targeted recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md)
-are prepared; native recovery/graceful-stop acceptance is pending.
+and data retention. Controller shutdown timed out; the original run remains
+failed-cleanup in history. Subsequent [targeted recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md)
+passed: temporary configuration removed, all 46 stopped originals preserved,
+zero containers running and source/data volumes/images unchanged. The locally
+verified shutdown fix still requires a targeted native graceful-stop check.
 
 [Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
 uncertain critical operations. A failed reset now leaves a stopped app stopped;

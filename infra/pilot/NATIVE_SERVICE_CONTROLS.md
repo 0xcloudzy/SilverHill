@@ -4,8 +4,10 @@ Prepared for the existing two-team ARM64 pilot on `hack0n2025-vm`. Native files/
 persistence and transport have already passed; they do not establish these real
 service operations. The initial package failed at its helper execution probe;
 revision 2 then passed all six functional checks but failed controller drain/
-cleanup. Temporary state remains with zero containers running. Use the
-[targeted recovery](SERVICE_CONTROL_RECOVERY.md), not another full pilot run.
+cleanup. Subsequent [targeted recovery](SERVICE_CONTROL_RECOVERY.md) passed with
+temporary state removed, originals preserved and zero containers running.
+The original failed-cleanup report stays unchanged. Native patched-controller
+graceful-stop acceptance is next; do not repeat the full service workload.
 
 ## What this package does
 
@@ -88,19 +90,20 @@ temporary configuration removed. Its report/archive/image remain retained.
 Revision 2's [native result](../evidence/azure-arm-service-controls-20261107-2.json)
 has six passed functional checks, empty operation failures and one daemon-drain
 cleanup error. Originals are preserved and zero containers remain running;
-temporary code/config remains. The status is failed-cleanup, not an overall pass.
-The locally corrected daemon uses a stop event because selectors consumes the
-old InterruptedError. Real idle/repeated SIGTERM regressions pass. Recovery and
-a targeted native graceful-stop test remain pending before persistent deployment.
+temporary code/config was retained. The original status is failed-cleanup, not
+an overall pass. Subsequent targeted recovery passed as recorded above.
+The locally corrected daemon uses a stop flag because selectors consumes the
+old InterruptedError. Real idle/repeated SIGTERM regressions pass. A targeted
+native graceful-stop test remains pending before persistent deployment.
 
-Current offline suite: 188 tests pass on Linux; 182 pass and six Linux-only tests
+Current offline suite: 191 tests pass on Linux; 185 pass and six Linux-only tests
 skip on Windows. Preparation cases cover actual child invocation, broker policy boundaries, reset image
 contract, cleanup identity/order, changed-file preservation/partial installation,
 helper manifest integrity, exact seed bytes, request pacing and wrong-host refusal.
 These are preparation checks, not a destination-runtime result.
 
 The following original execution is retained as reference only. **Do not rerun**
-while recovering the failed-cleanup state; use the recovery guide above.
+the completed functional workload or targeted recovery.
 
 ```sh
 sudo python3 -I -B "$HOME/silverhill/setup/native-service-controls-20261107-2/native_service_controls.py" \

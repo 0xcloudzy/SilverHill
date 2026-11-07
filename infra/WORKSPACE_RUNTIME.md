@@ -63,8 +63,10 @@ ordinary application runsc refusal and retained restrictions, with clean removal
 and zero running containers. [Transport evidence](evidence/azure-arm-native-transport-20261107-3.json).
 Its worker emits synthetic status replies; production service actions are not
 verified by that transport result. A later real-worker run passed six functional
-checks, then failed controller drain/cleanup; [recovery](pilot/SERVICE_CONTROL_RECOVERY.md)
-and native graceful-stop acceptance remain pending. Common-shell SSH is separate.
+checks, then failed controller drain/cleanup; [targeted recovery](pilot/SERVICE_CONTROL_RECOVERY.md)
+subsequently passed with clean temporary state and all 46 stopped originals
+preserved. Native patched-controller graceful-stop acceptance remains pending.
+Common-shell SSH is separate.
 
 ## Manual use
 
@@ -79,8 +81,9 @@ sudo python3 -I "$HOME/silverhill/setup/workspace_runtime_20261107.py" \
 Installer success reports `registered-not-transport-tested`. The separate native
 transport probe has since passed its assigned-socket, application-refusal and
 invalid-request cases. It mounted no source/data. Later real service-control and
-live clean-reset functional checks passed, but controller cleanup failed; targeted
-state recovery, native graceful-stop and remaining fault/SSH acceptance are open.
+live clean-reset functional checks passed, but controller cleanup failed. Targeted
+state recovery has now passed; native patched-controller graceful-stop and
+remaining fault/SSH acceptance are open.
 The installer and transport probe need not be repeated.
 
 Sources: [gVisor release flags](https://raw.githubusercontent.com/google/gvisor/release-20261102.0/runsc/config/flags.go),
