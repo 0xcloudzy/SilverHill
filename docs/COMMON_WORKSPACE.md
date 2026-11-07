@@ -9,6 +9,14 @@ control socket. The earlier local runc socket fixture also remains limited to it
 scope; production worker/bind mounts, live pause/reset and final network controls
 still need approved host validation.
 
+7 November update: production transport, native service controls and reset-fault
+recovery subsequently passed. The actual native common SSH pilot now passes four
+checks: two authenticated common shells, identity/command/forwarding refusal,
+scoped source edit with stopped-app workspace access, and retained-data reset.
+Temporary access/configuration was removed and all originals preserved.
+[Native SSH evidence](../infra/evidence/azure-arm-common-ssh-20261107-1.json).
+External participant VPN/network and complete game acceptance remain open.
+
 ## Participant experience
 
 After importing the assigned VPN profile and preparing the supplied team key:

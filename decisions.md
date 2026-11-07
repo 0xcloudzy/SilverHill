@@ -797,3 +797,11 @@ Consider separate AWS control/game services only after link/budget review.
 They relieve some Azure work but do not divide its challenge-container load.
 Do not enable a new cloud resource or inter-cloud network from this proposal.
 Keep final capacity and complete participant game gates open.
+
+## 7 November - accept scoped common SSH, advance to private network/game
+
+Accept four native common-SSH checks with complete cleanup from organizer output.
+Close only the two-team/one-service loopback gate. Preserve frozen archive and
+report; no redundant rerun or VM power-state claim from later SSH disconnect.
+Keep final participant-device VPN, guarded networking and scored game separate.
+Disconnect other device tunnels during event VPN tests to avoid route/DNS changes.

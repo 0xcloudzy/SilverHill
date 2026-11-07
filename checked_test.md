@@ -17,13 +17,14 @@ passes with normal exits and clean socket removal. Native reset error, timeout,
 TERM and direct-worker KILL recovery plus cooldown/excess-request rejection now
 pass with complete cleanup. RPC-parent inherited-pipe acceptance also passed:
 explicit failure returned in 0.059 seconds, owned attach exited, and recovery/
-cleanup completed. Common SSH entry is next.
+cleanup completed. Native two-team common SSH now passes all four checks with
+complete cleanup; external participant VPN/network and the full game remain open.
 
 | Order | Remaining gate | Completion evidence needed | Detailed references |
 | --- | --- | --- | --- |
 | 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
 | 2 — complete for the pilot | Reset failure and control limits | Six native fault/limit checks and B27 RPC-pipe recovery passed with complete cleanup. The failed-worker response returned in 0.059 seconds. | B17, B22, B25–B28 |
-| 3 — next | Common team SSH entry | Actual SSH opens only the team's challenge folders; shell survives stopped apps; editing and permitted controls work without host/Docker privileges. | B07, B11, A13, C13, W01–W03, P12 |
+| 3 — next | Common team SSH entry | Four native loopback SSH checks passed: assigned common folders, restricted commands/forwarding, scoped editing, stopped-app shell access and retained-data source reset. External VPN/device acceptance stays separate. | B07, B11, A13, C13, W01–W03, P12 |
 | 4 | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
 | 5 | Native game/controller/checker stack | Freeze ARM64 artifacts and final platform lock; real engine/checker/storage/scoreboard work together on the target deployment. Verify flag-ID publication and recovery. | P11, D10, P14 |
 | 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
@@ -55,7 +56,7 @@ Maintenance rules:
 - [x] B04: Organizer-run storage bootstrap verified four filesystems (each 61,820,928 filesystem bytes/4096 inodes), preserved 46 originals and ended with zero containers running.
 - [x] B05: Organizer-run native files/persistence pilot passed all seven checks, including shared edits, matching-team isolation, app replacement and source restoration with retained account/paste. Cleanup errors empty; original inventory restored and zero running containers. No participant RPC/SSH claim.
 - [x] B06: Files-pilot ownership/mount/native-construction/client parsing guards pass; full suite 147/147 on Windows and Ubuntu WSL.
-- [ ] B07: Production host-socket controls and live pause/reset recovery passed under B13/B16/B17. Actual common-shell SSH is still pending; RPC-parent descendant-pipe acceptance remains B27.
+- [x] B07: Native host-socket controls/live pause/reset, RPC pipe recovery and actual loopback common SSH now pass under B13/B16/B17/B27/B33. Final routed network and external-device participant acceptance remain open.
 - [x] B08: Destination inspection confirms default runc, /usr/bin/runsc with no arguments, and host-UDS none/open/create/all with default none. Corrected runsc flags output supplied; original empty --help filter retained as history.
 - [x] B09: Prepared separate workspace-only runtime, generator/entry guards, protected backup/atomic update and conditional rollback; all 156 offline tests pass on Windows/Linux, plus a local Linux atomic-write roundtrip.
 - [x] B10: Organizer-run installer verified checksum, loaded runsc-workspace registration, unchanged application/default profiles, all 46 original containers preserved and zero running containers. [Evidence](infra/evidence/azure-arm-workspace-runtime-20261107.json).
@@ -82,12 +83,13 @@ Maintenance rules:
 - [x] B27: Organizer-run [RPC-pipe native case](infra/pilot/NATIVE_RPC_PIPE.md) passed both checks: explicit signal/pipe error in 0.059 seconds, owned attach exit, stopped app/live helper/pause observed, then explicit reset/start restored source and both teams' data. Failures/cleanup errors empty, originals preserved, zero running containers and temporary config removed. Duplicate surrounding shell paste errors are separate; do not rerun the passed test. [Native evidence](infra/evidence/azure-arm-rpc-pipe-20261107-1.json).
 - [x] B28: Reproduced inherited-pipe delays for killed and zero-exit workers; collector now observes exit without reaping, bounds/drains output, stops its owned group before reap, and refuses unsafe wait ownership. Eight collector regressions plus three B27-package guards pass. Full suite: 229 Linux/root passes; 210 Windows passes plus 19 skips. Old accepted archives unchanged. [Preparation evidence](infra/evidence/native-rpc-pipe-preparation-20261107.json).
 - [x] B29: Raised and tested roster, credentials/download portal, broker, storage, workspace, startup and network bounds to 99 teams. Synthetic 90-team / 206-device plan, private last-team HTTP download, submission identity, 99-team/two-service boundaries and 100-team refusal passed. Full suite: 247 Linux/root passes; Windows 223 passes and 24 skips. This is local code support only; current VM disk rejects even minimum full-roster storage. [Evidence](infra/evidence/registration-99-preparation-20261107.json).
-- [x] B30: Prepared loopback-only real common-SSH pilot, independently timed listener, temporary key-only accounts, broker-only sudo and guarded account/key cleanup. Local suite: 242 Linux/root passes; Windows 218 passes and 24 skips. Native execution and participant device/VPN acceptance remain pending. [Guide](infra/pilot/NATIVE_COMMON_SSH.md), [preparation evidence](infra/evidence/native-common-ssh-preparation-20261107.json).
+- [x] B30: Prepared loopback-only real common-SSH pilot, independently timed listener, temporary key-only accounts, broker-only sudo and guarded account/key cleanup. Local suite: 242 Linux/root passes; Windows 218 passes and 24 skips. Subsequent native SSH execution passed under B33; participant device/VPN acceptance remains pending. [Guide](infra/pilot/NATIVE_COMMON_SSH.md), [preparation evidence](infra/evidence/native-common-ssh-preparation-20261107.json).
 - [x] B31: Recovered local Docker engine and passed bounded non-root/container execution with all 21 recovered containers, 36 images and three volumes preserved. Normal Desktop restart reproduced the socket fault; guarded startup helper restored operation and healthy no-op passed. This is a local workaround, not a permanent vendor fix or native deployment result. [Evidence](infra/evidence/local-docker-recovery-20261107.json).
 - [x] B32: Updated latest planning to 110 teams / 233 people and six final challenges (only SecretBin finished today). Code accepts IDs 1..250 and 1..6 services; three-digit SSH/VPN/submission identities, 110 private package downloads/233 synthetic actual-device profiles and 251/seventh-service refusal tested. Full six-service configuration: 660 apps, 110 shells, 1320 bounded volumes; no containers launched. Full suite: 249 Linux/root passes, Windows 225 passes and 24 skips. Capacity remains open: default storage alone 123.75 GiB, plus host reserve/images/OS/backups. [Evidence](infra/evidence/registration-six-services-preparation-20261107.json), [capacity and possible hybrid plan](docs/EVENT_CAPACITY_PLAN.md).
+- [x] B33: Organizer-run native common SSH passed all four checks with no failures/cleanup errors. Temporary accounts/keys/sudo rule/listener/config removed, 46 stopped originals preserved, zero running containers and bounded storage retained. Subsequent client disconnect does not invalidate completed test or prove VM power state. No rerun. [Evidence](infra/evidence/azure-arm-common-ssh-20261107-1.json).
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md), [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [six reset-fault/request-limit checks](infra/pilot/NATIVE_RESET_FAULTS.md) and [B27 RPC-pipe recovery](infra/pilot/NATIVE_RPC_PIPE.md). Next: actual common SSH entry, then VPN/gameplay. Do not rerun completed pilots. Today's immediate test uses SecretBin; final release targets 110 teams and six challenges and still needs native end-to-end and measured fleet acceptance.
+Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md), [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [six reset-fault/request-limit checks](infra/pilot/NATIVE_RESET_FAULTS.md) and [B27 RPC-pipe recovery](infra/pilot/NATIVE_RPC_PIPE.md). Next: final private VPN/network access and native game integration; common SSH passed under B33. Do not rerun completed pilots. Today's immediate test uses SecretBin; final release targets 110 teams and six challenges and still needs native end-to-end and measured fleet acceptance.
 
 ### User-run Azure preflight, 6 November
 
@@ -127,7 +129,7 @@ No Azure/AWS access or cloud changes. Earlier failed trials are retained.
 - [x] C10: Opt-in team packages contain common SSH and in-shell controls; old packages unchanged.
 - [x] C11: Real checker/engine flags, accepted organizer diagnostic submission and public offense-score change pass.
 - [x] C12: After defensive patch/restart, the next real checker round passes with historical flags/data.
-- [ ] C13: Validate actual common-shell SSH on native ARM/gVisor. Production worker/bind socket and scoped reset-pause/fault recovery passed under B13/B16/B17; B27's RPC-parent pipe path remains separate.
+- [x] C13: Native ARM/gVisor loopback common SSH passed four checks under B33, with own-source edit, stopped-app workspace access and real retained-data source reset. Final device/VPN/game flow remains open.
 - [ ] C14: Complete a participant solve over final VPN and see its accepted capture on the leaderboard.
 - [x] C15: Workspace-only gVisor host-socket transport passed the organizer-run revision-3 native probe, including ordinary application runsc refusal. Synthetic worker scope only; subsequent production service/fault results are recorded under B16/B17.
 
@@ -156,7 +158,7 @@ No cloud access or new cloud spend in this phase.
 - [x] P09: Offline reset of a stopped service preserves its stopped state and never mounts application data in the helper.
 - [x] P10: Restore local Docker startup without factory reset or deleting images/volumes; bounded execution succeeds.
 - [ ] P11: Build/freeze native ARM control-stack artifacts and verify a complete target-host platform lock.
-- [ ] P12: Native ARM/gVisor, SSH and start/stop/reset acceptance after explicit Azure permission.
+- [x] P12: Organizer-run native ARM/gVisor common SSH/start/stop/reset accepted under B33 after explicit Azure permission; limited to the two-team loopback pilot, not final routed deployment.
 - [ ] P13: Diagnose pressure failure, then verify final limits and existing-workload preservation.
 - [ ] P14: Complete real engine-issued flag, opponent capture, accepted submission, scoreboard and defensive-patch rehearsal.
 
@@ -184,9 +186,9 @@ isolation tests do not mark these event acceptance gates passed.
 
 Agreed direction and pending tests: [workspace plan](docs/PARTICIPANT_WORKSPACE_PLAN.md).
 
-- [ ] W01: Common team SSH workspace exposes all and only own challenge sources.
-- [ ] W02: Workspace remains available while all application services are stopped.
-- [ ] W03: Controlled start/stop/status/logs/restart/reset preserve broker boundaries and persistence.
+- [x] W01: Two-team native common SSH exposes only assigned SecretBin source folders; six-challenge fleet acceptance remains separate (B33).
+- [x] W02: Native common SSH remains usable with its application stopped and starts with applications stopped (two-team/one-service pilot, B33).
+- [x] W03: Native broker controls/persistence pass B16/B17; actual SSH start/stop/status/reset and identity/forwarding rejection pass B33. Final external-device game flow remains separate.
 - [ ] W04: Freeze initial service state, shared setup period and scoring start; test round-boundary SLA behavior.
 - [ ] W05: Real engine flags -> opponent capture -> accepted submission -> visible leaderboard change -> valid defensive patch.
 - [ ] W06: Publish and verify a tie-break policy; manual startup does not guarantee different SLA scores.

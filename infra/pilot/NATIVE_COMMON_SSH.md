@@ -1,8 +1,15 @@
 # Native common-workspace SSH pilot
 
-Prepared locally; **not yet executed on Azure**. This closes only the next
-common-SSH gate after the passed B27 recovery test. No VPN, public access,
-scoreboard or event-capacity acceptance is implied.
+**Organizer-run native test passed all four checks on 7 November.** Failures and
+cleanup errors are empty; temporary SSH accounts, keys, sudo rule, listener and
+configuration were removed. All 46 stopped originals were preserved; zero
+containers running, bounded storage retained. Do not rerun the passed test.
+[Native evidence](../evidence/azure-arm-common-ssh-20261107-1.json).
+
+This closes only the two-team loopback common-SSH gate. No VPN/public access,
+external participant device, scoreboard or event-capacity acceptance is implied.
+A later client disconnect happened after the full report; it does not invalidate
+the test or establish VM power state.
 
 The package reuses the verified two-team bounded storage and ARM64 images.
 Applications start stopped. Two temporary key-authenticated accounts enter their
@@ -31,7 +38,7 @@ and cleanup errors, `native_common_ssh_tested: true`, original inventory preserv
 zero running containers, temporary configuration removed, and temporary SSH
 accounts/keys/rule removed. A participant device and routed VPN remain untested.
 
-## Frozen package
+## Frozen package and completed commands (reference only)
 
 `native-common-ssh-20261107-1.tar.gz`, 42,393 bytes, 12 reviewed members including
 manifest; no challenge source, solutions or credentials.

@@ -1485,3 +1485,21 @@ correct submission identity, latency/recovery checks and transfer-budget review.
 Moving control services alone does not split Azure challenge load. A separate
 team-host placement can do that but requires additional approved hardware and
 routing validation. No Azure/AWS access, resource resize or spend performed.
+
+## 7 November - native common SSH acceptance passed
+
+Organizer supplied passed-native-common-ssh report0e2cecc08956b816, four checks,
+empty failures/cleanup errors. Both actual key-authenticated default terminals
+entered own UID1000 common source workspace; wrong-team key, host/injection/team
+override/SFTP and forwarding requests rejected. Own edit, app stop/start with
+workspace retained, and exact source reset preserving both teams data passed.
+Temporary accounts/keys/sudo rule/listener/config removed; 46 stopped originals
+preserved, zero running containers and bounded storage retained. No image built.
+Closed only two-team loopback native SSH scope; final routed access/device/game
+and six-service fleet acceptance remain open. Do not rerun passed package.
+
+Direct automated key login was refused; no direct apply occurred. Organizer
+executed via existing password login. Subsequent connection reset followed the
+complete report; organizer enabled Cloudflare One, but cause is not verified.
+No VM power-state inference. Record output provenance rather than claiming a
+downloaded/authenticated private report.
