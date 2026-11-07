@@ -761,3 +761,12 @@ cleanup; close item 2 for the two-team pilot. Preserve surrounding paste errors
 without reclassifying the successful run or asking for a redundant rerun. Item 3
 is actual restricted common-shell SSH; final VPN/game flow and 90-team capacity
 remain separate. An SSH disconnection is not evidence of a VM power change.
+
+## 7 November — validate common SSH independently of routed access
+
+Use a dedicated loopback-only SSH pilot with fresh key-only identities and a
+five-minute listener deadline. Preserve normal SSH, cloud firewall and VPN.
+Require actual authenticated common shells and brokered edit/stop/start/reset
+results before closing item 3; preparation tests alone do not close it. Preserve
+old archives and original club workloads. Use a single-line launcher to reduce
+paste mistakes. External-device VPN/game and event capacity remain separate.

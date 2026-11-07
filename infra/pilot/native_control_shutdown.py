@@ -20,7 +20,7 @@ from pathlib import Path
 DEPLOY = Path('/opt/silverhill-pilots/arm-workspace-20261107')
 HASHES = {
     'workspace_control.py': '4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4',
-    'team_access.py': '11bbe9f62ac06e9ff196868b2055055db9b89ebcfe63089729ce1613e2e4409e',
+    'team_access.py': 'f969501581c97b9d358f81f9090ea2e615087c158ad19792c687cab39edf0953',
     'workspace_shell.py': 'e3762f6b64106e45ca97b9170ce61756aba10826730df68539723d41f90f25bd',
 }
 ENV = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'}

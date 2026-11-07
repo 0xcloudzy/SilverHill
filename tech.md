@@ -1406,3 +1406,20 @@ closing ); syntax errors occurred around the successful test. Do not rerun.
 The SSH connection then closed; no VM power-state claim is made. Recorded actual
 report/provenance in infra/evidence/azure-arm-rpc-pipe-20261107-1.json. No direct
 Azure session or code change occurred while recording this supplied result.
+
+## 7 November — common SSH pilot prepared locally
+
+Prepared frozen native-common-ssh-20261107-1.tar.gz (42393 bytes; SHA256
+6b23868491e829ad9e6f85d154879ab46db91eb0c722914197ff73d196981e38).
+Dedicated loopback SSH listener with independent 300-second deadline, fresh
+key-only accounts/group, empty root-owned homes, forced gate and scoped sudo.
+Four checks cover real default common terminal, authentication/command/forward
+refusal, own-source edit with stopped-app workspace access, and source reset
+retaining both teams data. Original reset bytes, no diagnostic fault prefix.
+Owned identity/file guards remove temporary keys/accounts/rule and preserve
+unknown changes. Direct broker disables helper bytecode to keep exact cleanup.
+
+242 Linux/root tests pass; Windows 218 pass and 24 platform skips. Local Linux
+has no sshd, so actual SSH acceptance remains pending on native VM. Single-line
+launcher avoids duplicate multi-line paste; guide documents exact bounds and
+expected report. Old archives retained unchanged; no Azure access performed.

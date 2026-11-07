@@ -1,0 +1,28 @@
+{
+  "archive": "native-common-ssh-20261107-1.tar.gz",
+  "archive_sha256": "6b23868491e829ad9e6f85d154879ab46db91eb0c722914197ff73d196981e38",
+  "archive_bytes": 42393,
+  "files": {
+    "team_access.py": "f969501581c97b9d358f81f9090ea2e615087c158ad19792c687cab39edf0953",
+    "workspace_control.py": "4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4",
+    "workspace_shell.py": "e3762f6b64106e45ca97b9170ce61756aba10826730df68539723d41f90f25bd",
+    "workspace_runtime.py": "c3e2202d2a49463c6020b882d1570397d1bc5208e822e113cb3aea02dead8089",
+    "storage.py": "46f1edb4222664613fece2afbbb54ce74f5e87210dd1165d25466c8a68e0763c",
+    "reset_source.py": "fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c",
+    "native_workspace_files.py": "159a647339c1b733329ed83b871083da40fa178134eaae0e048bc23df22e685c",
+    "native_service_controls.py": "761b36006bd145a5cc780e97b7162e800ed3f4b54fe195fa91440b7ca76f156f",
+    "native_reset_faults.py": "163c139850cbc6ed33dbdaf3c0ed7932f25f09f8b6d363f3a9f34123d003ad3f",
+    "native_common_ssh.py": "3b01c02378cf4a2bc8e94b544e713097d804a482c533f308821e44a3e69a9565",
+    "ssh_gate.py": "b7c4cbde136579ee443cd10bb22bfd481144b9ecb91fa5897db263a34cfc1e2f",
+    "manifest.json": "f4f9e7447ca1342de220facda7fa30846f0fb4a8be55f72a8dd4a03a39ef6535"
+  },
+  "native_execution": false,
+  "validation": {
+    "linux_root_passed": 242,
+    "windows_passed": 218,
+    "windows_skipped": 24,
+    "ssh_component_after_cleanup_guards_passed": 13
+  },
+  "local_sshd_available": false,
+  "scope": "local preparation; native SSH execution pending"
+}

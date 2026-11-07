@@ -23,7 +23,7 @@ BASE_HASH = '761b36006bd145a5cc780e97b7162e800ed3f4b54fe195fa91440b7ca76f156f'
 RESET_IMAGE = 'sha256:ef8b7b8b6fe9000b5aa2f1182e08dc4d62a8cf65993e68ffbc18f89504f29327'
 RESET_IMAGE_ATTEMPT = '5e490b34d4634a79'
 CORE_HASHES = {
-    'team_access.py': '11bbe9f62ac06e9ff196868b2055055db9b89ebcfe63089729ce1613e2e4409e',
+    'team_access.py': 'f969501581c97b9d358f81f9090ea2e615087c158ad19792c687cab39edf0953',
     'workspace_control.py': '4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4',
     'reset_source.py': 'fc3ea24b28befa5e6a41fddcd5a5319f5354d29db6aa6e9d0f5fd45f6a04012c',
 }
@@ -394,10 +394,12 @@ def make_pilot_class(base):
 
 
 def main(*, pilot_factory=None, report_prefix='native-reset-faults',
-        success_status='passed-native-reset-faults-and-cooldown', entry_path=None):
+        success_status='passed-native-reset-faults-and-cooldown', entry_path=None,
+        diagnostic_reset=True):
     if (report_prefix,success_status) not in {
             ('native-reset-faults','passed-native-reset-faults-and-cooldown'),
-            ('native-rpc-pipe','passed-native-rpc-pipe-recovery')}:
+            ('native-rpc-pipe','passed-native-rpc-pipe-recovery'),
+            ('native-common-ssh','passed-native-common-ssh')}:
         raise ValueError('Unexpected fixed native acceptance mode')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--expected-host', required=True)
@@ -426,7 +428,7 @@ def main(*, pilot_factory=None, report_prefix='native-reset-faults',
         raise ValueError('Existing bounded two-team pilot storage differs')
     store.verify();store.no_containers()
     FaultPilot = make_pilot_class(base) if pilot_factory is None else pilot_factory(base)
-    raw['reset_source.py'] = diagnostic_source(raw['reset_source.py'])
+    if diagnostic_reset:raw['reset_source.py'] = diagnostic_source(raw['reset_source.py'])
     probe = FaultPilot('preflight', base.DEPLOY, raw, store)
     original = set(probe.command(['ps', '-aq', '--no-trunc']).stdout.split())
     if len(original) != 46 or probe.command(['ps', '-q']).stdout.strip():

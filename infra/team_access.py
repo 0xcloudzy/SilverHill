@@ -11,6 +11,8 @@ import sys
 import time
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
 POLICY = Path('/opt/silverhill/access-policy.json')
 DOCKER = ['/usr/bin/docker','--host','unix:///var/run/docker.sock','--config','/etc/silverhill/docker-client']
 ACTIONS = {'shell', 'status', 'logs', 'start', 'stop', 'restart', 'reset-source'}
