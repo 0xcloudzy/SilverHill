@@ -753,3 +753,11 @@ Raise the existing 80-team validation limit as B29 before full provisioning, wit
 appropriate compatibility checks for frozen pilot storage. A code limit change
 must not be represented as measured CPU/RAM/disk capacity. No provider resize,
 additional resource purchase or direct Azure access is implied by these inputs.
+
+## 7 November — accept B27 and advance to actual common SSH
+
+Accept the separately supplied native RPC-pipe/recovery result with complete
+cleanup; close item 2 for the two-team pilot. Preserve surrounding paste errors
+without reclassifying the successful run or asking for a redundant rerun. Item 3
+is actual restricted common-shell SSH; final VPN/game flow and 90-team capacity
+remain separate. An SSH disconnection is not evidence of a VM power change.

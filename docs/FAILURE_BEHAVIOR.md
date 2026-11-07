@@ -15,7 +15,7 @@ be retained as evidence, but must not be presented as a complete success.
   Only confirmed helper success followed by successful helper cleanup may restore
   the application's prior running state. A previously stopped app stays stopped.
   Errors still propagate. Native error/timeout/TERM/direct-worker KILL acceptance
-  passed; RPC-parent inherited-pipe coverage remains separately required as B27.
+  passed; the separate RPC-parent inherited-pipe case B27 subsequently passed too.
 - Retry only a known transient operation within explicit bounds. Never blindly
   repeat a mutating operation with an unknown outcome. Report exhausted retries.
 - A worker killed by a signal must report its exit status even if it printed
@@ -39,11 +39,12 @@ to exercise partial source, error, timeout and interruption paths. These injecte
 faults are not production behavior. Local worker-error and preparation tests pass;
 the subsequent native package also passed its six declared checks with complete
 cleanup. The hard-kill case directly owns a production worker; it does not close
-B27's RPC-parent inherited-pipe gate. Previously accepted recovery/shutdown
+B27's RPC-parent inherited-pipe gate, which later passed separately. Accepted recovery/shutdown
 archives and their reports remain unchanged.
 
 B27 preparation now detects worker exit independently of pipe EOF. An inherited
 pipe after leader exit fails explicitly, including a zero-exit leader. The
 collector drains bounded buffered output, stops its owned group before reaping
 the waitable leader, and refuses missing wait support or lost ownership. Local
-real-process regressions pass; the B27 target-host run remains pending.
+real-process regressions pass; the B27 target-host run also passed with explicit
+failure returned in 0.059 seconds and complete source/pause/data recovery/cleanup.

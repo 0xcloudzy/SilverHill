@@ -15,13 +15,15 @@ The original service pilot's cleanup failure remains in history. Recovery passed
 separately; the patched controller's native idle/in-flight-request shutdown now
 passes with normal exits and clean socket removal. Native reset error, timeout,
 TERM and direct-worker KILL recovery plus cooldown/excess-request rejection now
-pass with complete cleanup. RPC-parent inherited-pipe acceptance remains B27.
+pass with complete cleanup. RPC-parent inherited-pipe acceptance also passed:
+explicit failure returned in 0.059 seconds, owned attach exited, and recovery/
+cleanup completed. Common SSH entry is next.
 
 | Order | Remaining gate | Completion evidence needed | Detailed references |
 | --- | --- | --- | --- |
 | 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
-| 2 — B27 package ready | Reset failure and control limits | Six native fault/limit checks passed. RPC-parent inherited-pipe bug reproduced/fixed locally; run the single prepared B27 case next, then proceed to common SSH. | B17, B22, B25–B28 |
-| 3 | Common team SSH entry | Actual SSH opens only the team's challenge folders; shell survives stopped apps; editing and permitted controls work without host/Docker privileges. | B07, B11, A13, C13, W01–W03, P12 |
+| 2 — complete for the pilot | Reset failure and control limits | Six native fault/limit checks and B27 RPC-pipe recovery passed with complete cleanup. The failed-worker response returned in 0.059 seconds. | B17, B22, B25–B28 |
+| 3 — next | Common team SSH entry | Actual SSH opens only the team's challenge folders; shell survives stopped apps; editing and permitted controls work without host/Docker privileges. | B07, B11, A13, C13, W01–W03, P12 |
 | 4 | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
 | 5 | Native game/controller/checker stack | Freeze ARM64 artifacts and final platform lock; real engine/checker/storage/scoreboard work together on the target deployment. Verify flag-ID publication and recovery. | P11, D10, P14 |
 | 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
@@ -31,7 +33,7 @@ pass with complete cleanup. RPC-parent inherited-pipe acceptance remains B27.
 
 Challenge authoring, roster preparation, rule drafts and local artifact preparation
 can continue alongside the native tests. Final acceptance still uses the actual
-deployment. The current small two-team pilot is not proof of 70-team capacity.
+deployment. The current small two-team pilot is not proof of 90-team capacity.
 
 Maintenance rules:
 
@@ -75,14 +77,14 @@ Maintenance rules:
 - [x] B22: Audited critical failure paths and documented explicit failure policy. Reset helper failure/timeout no longer automatically restarts a stopped app; helper cleanup must also succeed. Errors propagate, successful prior-state behavior remains. Suite at preparation: 191 Linux passes, 185 Windows passes and six Linux-only skips. Subsequent native fault acceptance passed under B17; B27 is separate. Supplied recovery archive unchanged. [Policy](docs/FAILURE_BEHAVIOR.md).
 - [x] B23: Organizer-run targeted recovery passed: 25 verified temporary entries removed after backup; all 46 stopped originals preserved, zero running containers, no bounded-volume/image actions and no cleanup errors. Temporary configuration removed; empty client parent, backup/images and original failed report retained. Patched-controller native stop remains separate. [Recovery evidence](infra/evidence/azure-arm-service-control-recovery-20261107-1.json).
 - [x] B24: Prepared shutdown-only native package using real production main/trust/selector/handler with disabled service actions. Ten new tests verify real local idle/in-flight shutdown, explicit broken-loop failure, independent child deadline, scoped queries and refusal guards. Suite at preparation: 201 Linux/root passes; 191 Windows passes and 10 skips. Subsequent native result passed under B21. [Guide](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [preparation evidence](infra/evidence/native-control-shutdown-preparation-20261107.json).
-- [x] B25: Worker failure reporting now supplies an explicit exit-status error for empty failures and signal-killed workers, preserving existing context and success behavior. Three added tests include real local SIGKILL with/without prior output. The revised controller was included in B17's passed package, but its RPC killed-worker output branch remains native-unverified under B27. Historical accepted archives remain unchanged.
+- [x] B25: Worker failure reporting supplies an explicit exit-status error for empty failures and signal-killed workers, preserving context and success behavior. Three tests include real local SIGKILL with/without prior output. Subsequent B27 verified the native RPC signal/pipe error branch with the corrected collector. Historical accepted archives remain unchanged.
 - [x] B26: Prepared targeted native error/60-second timeout/TERM/direct-worker KILL recovery, real cooldown and one-excess-request rejection package. Fourteen preparation tests cover source/process/cleanup guards and real local pidfd/listener behavior. Full suite at preparation: 218 Linux/root passes; 204 Windows passes plus 14 skips. Subsequent native acceptance passed under B17. [Run guide](infra/pilot/NATIVE_RESET_FAULTS.md), [preparation evidence](infra/evidence/native-reset-faults-preparation-20261107.json).
-- [ ] B27: Run the [single RPC-pipe native case](infra/pilot/NATIVE_RPC_PIPE.md): timely explicit worker-exit error, owned attach-child exit and subsequent helper/pause/source/data recovery. The completed B17/B26 directly owned-worker hard-kill case does not close this gate. Local bug reproduced/fixed under B28; native execution pending.
+- [x] B27: Organizer-run [RPC-pipe native case](infra/pilot/NATIVE_RPC_PIPE.md) passed both checks: explicit signal/pipe error in 0.059 seconds, owned attach exit, stopped app/live helper/pause observed, then explicit reset/start restored source and both teams' data. Failures/cleanup errors empty, originals preserved, zero running containers and temporary config removed. Duplicate surrounding shell paste errors are separate; do not rerun the passed test. [Native evidence](infra/evidence/azure-arm-rpc-pipe-20261107-1.json).
 - [x] B28: Reproduced inherited-pipe delays for killed and zero-exit workers; collector now observes exit without reaping, bounds/drains output, stops its owned group before reap, and refuses unsafe wait ownership. Eight collector regressions plus three B27-package guards pass. Full suite: 229 Linux/root passes; 210 Windows passes plus 19 skips. Old accepted archives unchanged. [Preparation evidence](infra/evidence/native-rpc-pipe-preparation-20261107.json).
 - [ ] B29: Registration is now 90 teams / 206 people, SecretBin only for today's deployment. Raise/validate the current 80-team limit across roster, credentials, storage, workspace and network checks before event provisioning. Plan for all registrations; actual CPU/RAM/disk capacity is separate from a code-limit increase.
 
 Guide: [native storage preparation](infra/pilot/ARM_WORKSPACE_STORAGE.md).
-Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md), [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) and [six reset-fault/request-limit checks](infra/pilot/NATIVE_RESET_FAULTS.md). Next: run [B27 only](infra/pilot/NATIVE_RPC_PIPE.md); common SSH/VPN/gameplay remain separate. Do not rerun the completed fault package. Today's target is SecretBin's complete participant flow; B29/capacity still block a 90-team release.
+Passed: native transport, six service functional checks, [targeted state recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md), [native controller shutdown](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md), [six reset-fault/request-limit checks](infra/pilot/NATIVE_RESET_FAULTS.md) and [B27 RPC-pipe recovery](infra/pilot/NATIVE_RPC_PIPE.md). Next: actual common SSH entry, then VPN/gameplay. Do not rerun completed pilots. Today's target is SecretBin's complete participant flow; B29/capacity still block a 90-team release.
 
 ### User-run Azure preflight, 6 November
 

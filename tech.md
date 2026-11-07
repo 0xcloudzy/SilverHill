@@ -1388,3 +1388,21 @@ assumed smaller offline turnout. B29 tracks raising the current distributed
 80-team code limit; this is distinct from actual capacity/resource approval.
 Today's immediate target is the full SecretBin participant flow after B27/common
 SSH/VPN/game wiring. No claim that a two-team pilot is a 90-team event release.
+
+## 7 November — native RPC-parent inherited-pipe acceptance passed
+
+Organizer-supplied native-rpc-pipe-d4f23ca7e93fc193 output reports
+passed-native-rpc-pipe-recovery, both checks passed. Worker SIGKILL produced
+explicit status -9/pipe error in 0.059 seconds, owned attach exited, app stayed
+stopped and live helper/workspace pause were observed. Next explicit reset/start
+recovered helper/pause/source and both teams' data. Failures/cleanup_errors empty;
+original inventory preserved, zero running containers and temporary config removed.
+Preflight confirmed 46 stopped originals. No image built or prior fault suite repeated.
+
+Closed B27 and moved priority to common SSH. Native hardware: 2 logical CPUs,
+7916 MiB RAM, root available 9449226240 bytes. This is pilot capacity evidence,
+not proof for 90 teams. Duplicate shell paste included adjacent )( and unmatched
+closing ); syntax errors occurred around the successful test. Do not rerun.
+The SSH connection then closed; no VM power-state claim is made. Recorded actual
+report/provenance in infra/evidence/azure-arm-rpc-pipe-20261107-1.json. No direct
+Azure session or code change occurred while recording this supplied result.

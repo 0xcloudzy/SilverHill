@@ -1,7 +1,11 @@
 # B27: RPC worker exit and inherited response pipe
 
-**Prepared and locally tested; native execution is pending.** Run only this
-remaining control case, not the completed four-fault or shutdown packages.
+**Organizer-run native execution passed.** Both checks succeeded: explicit RPC
+failure returned in 0.059 seconds, owned attach exited, and explicit source/
+pause/data recovery completed. Failures/cleanup errors are empty, originals
+preserved, zero containers running and temporary configuration removed.
+[Native evidence](../evidence/azure-arm-rpc-pipe-20261107-1.json).
+Do not repeat this completed control case. Common SSH entry is next.
 
 The old collector waited for pipe EOF after its worker exited. A local worker
 whose child retained stdout delayed the response for about four seconds in the
@@ -48,7 +52,7 @@ containers and temporary configuration removed. Reports stay under
 `/opt/silverhill-pilots/arm-workspace-20261107/reports/native-rpc-pipe-TOKEN/`.
 On failure, retain output/state for review; do not blindly rerun or broadly delete.
 
-## Package and execution
+## Frozen package and completed execution — reference only
 
 `native-rpc-pipe-20261107-1.tar.gz` — 38,757 bytes. Eleven reviewed infrastructure
 files/manifest; no challenge source, solutions or credentials. Old accepted

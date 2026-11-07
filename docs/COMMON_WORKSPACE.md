@@ -189,11 +189,12 @@ and directly owned-worker KILL recovery. Failed resets left the application
 stopped; explicit reset/start restored source and retained both teams' data.
 Failures/cleanup errors are empty; original inventory is preserved, zero
 containers run and temporary configuration is removed. [Native fault evidence](../infra/evidence/azure-arm-reset-faults-20261107-1.json).
-[Failure policy](FAILURE_BEHAVIOR.md). B27 RPC-parent inherited-pipe coverage remains
-separate, as do common-shell SSH/VPN/gameplay. The completed shutdown archive
+[Failure policy](FAILURE_BEHAVIOR.md). The separate B27 RPC-parent inherited-pipe
+case also passed with a 0.059-second error response and complete recovery/cleanup.
+Common-shell SSH/VPN/gameplay remain open. The completed shutdown archive
 remains unchanged.
-The B27 inherited-pipe issue is now reproduced/fixed locally and its
-[single native test package](../infra/pilot/NATIVE_RPC_PIPE.md) is prepared.
+The B27 inherited-pipe issue is now fixed and its
+[single native test](../infra/pilot/NATIVE_RPC_PIPE.md) passed.
 The current offline suite has 229 tests: all pass on Linux/root; 210 pass and 19
 Linux/root-specific cases skip on Windows.
 

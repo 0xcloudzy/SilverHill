@@ -61,13 +61,13 @@ Ten added tests include actual local root processes and the independent deadline
 the suite at that checkpoint passed 201 tests on Linux/root and 191 plus 10
 Linux/root-specific skips on Windows. The newer current suite is recorded below.
 B16 is functionally satisfied; B23 recovery, B21 graceful-stop and B17's scoped
-native interruption/rejection checks passed. B27 remains open. SSH/VPN, networking and
+native interruption/rejection checks and B27 passed. SSH/VPN, networking and
 game stages are separate.
 An [explicit failure-policy audit](../docs/FAILURE_BEHAVIOR.md) additionally changed
 reset failure handling locally: a stopped application restarts only after the
 helper succeeds and cleanup succeeds. Timeout/error stays visible and leaves it
 stopped. Native reset-fault acceptance has now passed within the package's stated
-scope; the separate RPC-parent pipe path remains B27. The supplied recovery
+scope; the separate B27 RPC-parent pipe case subsequently passed too. The supplied recovery
 archive and retained Azure state were not changed by this source correction.
 No new direct cloud session was used by the local tooling.
 [Evidence](evidence/azure-arm-workspace-files-20261107.json).
@@ -93,9 +93,8 @@ owned-child pidfd signalling, listener rejection/recovery and killed-worker erro
 the native result above separately establishes the stated Docker/gVisor fault
 scope. These local tests were not rerun for this documentation-only result.
 [Preparation evidence](evidence/native-reset-faults-preparation-20261107.json).
-The direct-worker hard-kill fixture does not test an RPC parent with a surviving
-attach descendant holding its pipe; B27 separately tracks deadline, descendant
-exit and recovery acceptance before this fault coverage is called complete.
+The direct-worker hard-kill fixture did not test the RPC-parent inherited-pipe
+case; the separate B27 result below now establishes that additional scope.
 
 The inherited-pipe delay was subsequently reproduced locally for killed and
 zero-exit workers (about four seconds in the controlled fixture). The collector
@@ -105,8 +104,19 @@ than signalling a potentially reused process-group number. The
 [B27-only native package](pilot/NATIVE_RPC_PIPE.md) is prepared with existing
 images/storage and one RPC fault/recovery, not a repeat of the four-fault suite.
 Current full suite: 229 Linux/root passes; Windows 210 passes plus 19 skips.
-No cloud session occurred; B27 native execution is still pending.
+No cloud session was used by local tooling to prepare it. Organizer-run B27 now
+passed both checks: signal/pipe error returned in 0.059 seconds, attach exited,
+live helper/pause recovered, both teams' data retained, zero containers running
+and temporary configuration removed, with no failures/cleanup errors.
+[Native evidence](evidence/azure-arm-rpc-pipe-20261107-1.json).
+The surrounding duplicated shell paste produced syntax errors but does not
+invalidate the completed report. Do not rerun the passed package.
 [Preparation evidence](evidence/native-rpc-pipe-preparation-20261107.json).
+
+The native report measures 2 logical CPUs, 7916 MiB RAM and 9,449,226,240 free
+root bytes (about 8.8 GiB). This supports current small-pilot planning only;
+the 90-team release still requires B29 and an agreed/measured capacity plan.
+No VM power-state change or verification is implied by an SSH disconnection.
 
 **ARM host prerequisites, 6 November:** organizer-supplied output confirms runsc
 20261102.0 and WireGuard tools installed, default runc unchanged, and all 46 old

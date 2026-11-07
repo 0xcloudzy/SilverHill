@@ -24,7 +24,7 @@ The [common team workspace](docs/COMMON_WORKSPACE.md) is implemented locally.
 A two-team runc fixture passed source sharing, stopped-service access and scoped
 controls. Separate engine/checker/submission/scoreboard wiring passed using an
 organizer test flag. Native ARM source sharing and persistence also passed. New
-SSH, the separate B27 RPC-parent pipe path and a participant solve remain open.
+Common-shell SSH and a participant solve remain open.
 Native service controls and scoped reset-fault recovery have passed. The workspace
 runtime is registered; all four [native transport checks](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
 passed with synthetic status replies, retained restrictions and clean fixture
@@ -41,16 +41,16 @@ idle and in-flight disabled-request cases exited normally, removed their sockets
 and preserved the 46 stopped originals. The subsequent
 [native reset-fault/request-limit run](infra/pilot/NATIVE_RESET_FAULTS.md) passed
 six checks with complete cleanup, including explicit error/timeout/TERM and
-direct-worker KILL recovery. RPC-parent inherited-pipe acceptance remains B27.
+direct-worker KILL recovery. The later B27 RPC-parent inherited-pipe/recovery
+case also passed, returning explicit failure in 0.059 seconds with complete cleanup.
 
 [Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
 uncertain critical operations. A failed reset now leaves a stopped app stopped;
 restart requires confirmed helper success and successful cleanup. Native fault
 acceptance passed within the package's declared two-team scope. The revised
-controller was included, but its RPC signal-killed-worker output branch remains
-separate under B27; the direct-worker KILL fixture does not test that pipe path.
-That pipe bug is now reproduced/fixed locally; the [single B27 native package](infra/pilot/NATIVE_RPC_PIPE.md)
-is ready. Native execution remains pending, followed by common SSH entry.
+controller's signal-killed-worker/pipe path was separately validated by the
+[passed B27 native case](infra/pilot/NATIVE_RPC_PIPE.md). Common SSH entry is next;
+do not rerun the completed fault or pipe packages.
 
 ## Components
 

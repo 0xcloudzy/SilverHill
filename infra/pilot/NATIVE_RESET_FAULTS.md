@@ -4,8 +4,9 @@ Organizer-run native execution **passed**: all six checks and four fault cases,
 with empty failures/cleanup errors, preserved original inventory, zero running
 containers and temporary configuration removed. The preflight confirmed all 46
 originals stopped. [Native evidence](../evidence/azure-arm-reset-faults-20261107-1.json).
-Do not repeat this completed package. B27 RPC-parent inherited-pipe acceptance
-is next; shutdown, transport and ordinary clean-reset tests also stay completed.
+Do not repeat this completed package. The separate B27 RPC-parent inherited-pipe
+case has now also passed; common SSH is next. Shutdown, transport and ordinary
+clean-reset tests stay completed.
 
 ## What this tests
 
