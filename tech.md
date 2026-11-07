@@ -1531,3 +1531,16 @@ Temporary local builder/container/cache volume removed; 21 original containers
 and states, original images and three volumes preserved. No cloud deployment or spend.
 Native game stack, real flags/checkers/scoring and participant network remain
 separate gates. Existing frozen native pilot archives/images untouched.
+
+## 8 November - guarded ARM image import prepared
+
+Prepared a four-role import-only stage with exact archive/metadata/helper hashes,
+native ARM host checks, fresh tag/stage requirements and verified backing-disk
+reserve. All 34 unique layers decompressed and diff-ID verified locally, totaling
+828445184 bytes. Imports preserve original container states, image content and
+named tags; freeze actual native image identities after profile verification.
+Driver has a 240-second deadline, load client 180 seconds. Failure retains images
+and report for review; no automatic retry/prune. No containers or network start.
+Nine new guards tested: full suite 258 Linux/root passes; Windows 233 passes and
+25 platform skips. Actual export/local profiles and launcher syntax validated.
+User-run native report remains pending. B35 records preparation; B36 acceptance.

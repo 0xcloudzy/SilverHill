@@ -92,3 +92,16 @@ Do not weaken isolation, silently truncate the roster or substitute synthetic
 passes when resources or connectivity are unavailable.
 
 The authoritative progress record is [checked_test.md](../checked_test.md).
+
+## Participant connection option raised 8 November
+
+Giving only the leader an SSH shell reduces interactive session and command load;
+it does not remove the team's challenge containers or checker work. Teammates can
+review a source package locally and return patches for the leader to deploy.
+Members who directly test game endpoints still need their own VPN profiles.
+
+An alternative is VPN access per device with one or two simultaneous SSH shells
+per team. This is a proposed operating policy, not an implemented aggregate team
+limit: SSH MaxSessions is per connection. The accepted common-SSH pilot rejects
+SFTP/SCP, so a supported source download/upload path must be provided and tested
+before relying on local editing. Neither option establishes fleet capacity.

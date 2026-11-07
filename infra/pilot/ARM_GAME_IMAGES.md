@@ -70,7 +70,9 @@ actual loaded native IDs with `platform_images.py`. Preserve original images.
 
 ## Next native step
 
-Prepare/import only these artifacts into the organized VM folders after checking
+The [guarded import package and run instructions](ARM_GAME_IMPORT.md) are prepared;
+target import is awaiting the organizer's report. Import only these artifacts
+into the organized VM folders after checking
 free disk space, stopped original inventory, fresh tags and absence of conflicting
 deployment state. Import is not permission to start the game stack or change
 networking. Keep final platform-lock generation and native service startup as

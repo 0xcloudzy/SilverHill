@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-08",
+  "scope": "local preparation of guarded ARM64 image import; target execution pending",
+  "archive": {
+    "file": "game-platform-arm64-20261108-1.tar",
+    "bytes": 278343168,
+    "sha256": "3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58",
+    "roles": 4,
+    "unique_layers_decompressed_and_verified": 34,
+    "unpacked_bytes": 828445184
+  },
+  "validation": {
+    "new_refusal_and_content_tests": 9,
+    "linux_root_passed": 258,
+    "windows_passed": 233,
+    "windows_platform_skipped": 25,
+    "real_archive_and_local_image_profiles_verified": true,
+    "launcher_bash_syntax_passed": true
+  },
+  "import_guards": {
+    "exact_reviewed_host_and_native_arm_daemon": true,
+    "frozen_archive_metadata_and_helper_hashes": true,
+    "original_stopped_containers_required": 46,
+    "fresh_tags_and_stage_required": true,
+    "disk_requirement": "twice verified unpacked bytes plus max(2 GiB, ten percent backing disk)",
+    "original_container_states_images_and_named_tags_preserved": true,
+    "driver_deadline_seconds": 240,
+    "docker_load_client_deadline_seconds": 180,
+    "failure_retains_partial_images_and_report_for_review": true
+  },
+  "native_import_observed": false,
+  "containers_started": false,
+  "network_or_daemon_settings_changed": false,
+  "azure_commands_executed_by_agent": false,
+  "game_stack_accepted": false
+}

@@ -815,3 +815,17 @@ or version fallbacks. Build-time emulation proves assembly only, not target
 performance or native game correctness. Remove only the owned local builder.
 Preserve original images and native pilot versions; freeze actual loaded target
 IDs after verified import instead of assuming Docker stores expose identical IDs.
+
+## 8 November - verify native import before game startup
+
+Keep ARM import distinct from service execution: import only the four frozen
+roles, preserve all originals and record target-native immutable IDs. Refuse
+insufficient disk, old target tags, unknown identities or existing stage state.
+Do not conceal a failed or disconnected import with automatic retry or cleanup.
+Source/game integration remains a separate native acceptance gate.
+
+Record the leader-only SSH suggestion as a capacity option, not a decided rule.
+Reducing terminal count does not reduce challenge/checker count. Per-device VPN
+and aggregate per-team shell limits are separate controls; current MaxSessions
+is not a per-team total. Provide and test source transfer before local-edit
+workflow, because the accepted SSH pilot rejects SFTP/SCP.
