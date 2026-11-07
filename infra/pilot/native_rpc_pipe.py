@@ -12,7 +12,7 @@ import time
 import types
 from pathlib import Path
 
-FAULT_HARNESS_HASH = '163c139850cbc6ed33dbdaf3c0ed7932f25f09f8b6d363f3a9f34123d003ad3f'
+FAULT_HARNESS_HASH = '3f12d6abbac01d4549f6ef9e378c11d5fcbfb7f868331e2dbbc9a6f3b3ee2186'
 
 
 def load_faults(directory):

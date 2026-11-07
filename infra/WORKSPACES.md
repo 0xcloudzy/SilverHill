@@ -10,7 +10,7 @@ Local generators prepare the event deployment; a disposable three-team SSH/gViso
 
 ## Enrollment
 
-Shared `roster.py` bounds are 2..80 teams and 1..6 actual devices per team. Internal team network numbers are consecutive, starting at 1. `examples/roster.example.json` shows the input format; it is not registration data. The organizer's reported total is 70 teams/144 people; the actual per-team device distribution is still needed.
+Shared `roster.py` bounds are 2..99 teams and 1..6 actual devices per team. Internal team network numbers are consecutive, starting at 1. `examples/roster.example.json` shows the input format; it is not registration data. The organizer's reported total is 90 teams/206 people; the actual per-team device distribution is still needed.
 
 On the Linux preparation host, after permission to use that host:
 
@@ -18,7 +18,7 @@ On the Linux preparation host, after permission to use that host:
 python3 peers.py --roster actual-roster.json --endpoint CURRENT_DNS:51820 --out PRIVATE_UNUSED_DIRECTORY
 ```
 
-This enrolls only the listed device counts. Keep private outputs outside OneDrive/shared source. Existing 50-team peer bundles remain unchanged. The new upper bounds are locally checked, not evidence of 80-team live capacity. The separate synthetic scoring benchmark intentionally remains capped at its previously tested 50 teams until a larger run is approved.
+This enrolls only the listed device counts. Keep private outputs outside OneDrive/shared source. Existing 50-team peer bundles remain unchanged. The new upper bounds are locally checked, not evidence of 90-team live capacity. The separate synthetic scoring benchmark intentionally remains capped at its previously tested 50 teams until a larger run is approved.
 
 ## Container plans
 
@@ -145,6 +145,6 @@ retain their historical policies; they are not final participant deployments.
 python -B -m unittest discover -s infra/tests -v
 ```
 
-These tests use synthetic enrollment and mocked Docker/key generation: they check 70 teams/144 devices, the 80-team ceiling, six-device enrollment, separate storage, input/ownership/runtime guards, disabled-by-default access, source reset/data separation and restart rate limiting. They do not validate real SSH/sudo/gVisor, host firewall, disk quotas, or live multi-host behaviour.
+These tests use synthetic enrollment and mocked Docker/key generation: they include historical 70-team/144-device cases plus the new 90-team/206-device plan, the 99-team ceiling, six-device enrollment, separate storage, input/ownership/runtime guards, disabled-by-default access, source reset/data separation and restart rate limiting. They do not validate real SSH/sudo/gVisor, host firewall, disk quotas, or live multi-host behaviour.
 
 Design references: [gVisor Docker setup](https://gvisor.dev/docs/user_guide/quick_start/docker/), [OpenSSH forced commands and key restrictions](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT).

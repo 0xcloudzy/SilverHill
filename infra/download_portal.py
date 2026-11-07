@@ -15,11 +15,11 @@ MAX_CONNECTIONS = 16
 def load_packages(directory):
     root=Path(directory).resolve()
     raw=json.loads((root/'downloads.json').read_text(encoding='utf-8'))
-    if set(raw)!={'schema_version','downloads'} or raw['schema_version']!=1 or not 2<=len(raw['downloads'])<=80:
+    if set(raw)!={'schema_version','downloads'} or raw['schema_version']!=1 or not 2<=len(raw['downloads'])<=99:
         raise ValueError('Expected a bounded team-download index')
     packages={};teams=set()
     for row in raw['downloads']:
-        if set(row)!={'team','token_sha256','file','sha256'} or type(row['team'])!=int or not 1<=row['team']<=80:
+        if set(row)!={'team','token_sha256','file','sha256'} or type(row['team'])!=int or not 1<=row['team']<=99:
             raise ValueError('Invalid team download mapping')
         team=row['team'];token=row['token_sha256']
         if team in teams or token in packages or not re.fullmatch(r'[0-9a-f]{64}',token) or not re.fullmatch(r'[0-9a-f]{64}',row['sha256']):

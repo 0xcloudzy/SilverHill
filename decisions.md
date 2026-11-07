@@ -770,3 +770,17 @@ Require actual authenticated common shells and brokered edit/stop/start/reset
 results before closing item 3; preparation tests alone do not close it. Preserve
 old archives and original club workloads. Use a single-line launcher to reduce
 paste mistakes. External-device VPN/game and event capacity remain separate.
+
+## 7 November — support full registrations without assuming capacity
+
+Support 99 consecutive internal team IDs, covering all 90 registrations while
+retaining current two-digit network identity and three-digit account naming.
+Keep explicit volume/endpoint ceilings, participant/device validation and host
+reserve checks. Local generation and package tests are not a live fleet load
+test. Require disk/resources approval and native measured capacity before full
+provisioning; never assume lower attendance or silently shrink limits.
+
+Retain frozen installed pilot helpers and old archives; separately pin new
+candidate bundle bytes. No automatic old/new fallback. Native common-SSH v1
+remains the prepared two-team version. Keep Docker recovery local and reversible;
+use the guarded startup helper instead of factory reset or data deletion.

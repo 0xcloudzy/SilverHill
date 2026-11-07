@@ -10,7 +10,7 @@ import time
 import types
 from pathlib import Path
 
-HARNESS_HASH='163c139850cbc6ed33dbdaf3c0ed7932f25f09f8b6d363f3a9f34123d003ad3f'
+HARNESS_HASH='3f12d6abbac01d4549f6ef9e378c11d5fcbfb7f868331e2dbbc9a6f3b3ee2186'
 GATE_HASH='b7c4cbde136579ee443cd10bb22bfd481144b9ecb91fa5897db263a34cfc1e2f'
 KEYS=Path('/etc/ssh/silverhill')
 SUDOERS=Path('/etc/sudoers.d/silverhill-common-ssh-pilot')

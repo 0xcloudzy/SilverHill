@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-07",
+  "scope": "local configuration, identity and onboarding acceptance; no event containers or cloud deployment",
+  "code_maximum_teams": 99,
+  "registration": {
+    "teams": 90,
+    "people": 206
+  },
+  "synthetic_test_distribution": {
+    "three_device_teams": 26,
+    "two_device_teams": 64
+  },
+  "checks": {
+    "ninety_team_startup_policy": 90,
+    "ninety_team_source_only_workspaces": 90,
+    "actual_device_profiles": 206,
+    "private_team_packages": 90,
+    "reserved_slots_not_actual_enrollment": 540,
+    "last_team_http_archive_download": true,
+    "upper_boundary_teams": 99,
+    "upper_boundary_service_endpoints": 198,
+    "upper_boundary_paired_volumes": 396,
+    "one_hundred_refused": true,
+    "old_two_team_storage_pin_retained": true,
+    "fresh_packaged_storage_single_pin": true
+  },
+  "validation": {
+    "linux_root_passed": 247,
+    "windows_passed": 223,
+    "windows_skipped": 24
+  },
+  "capacity": {
+    "native_host_tested": false,
+    "measured_previous_pilot_free_bytes": 9449226240,
+    "minimum_single_service_source_data_mib_for_90_teams": 11520,
+    "existing_free_disk_rejected_before_allocation": true,
+    "hardware_resize_or_spend": false
+  },
+  "frozen_archives_rebuilt": false,
+  "native_common_ssh_execution": false
+}

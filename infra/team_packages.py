@@ -31,8 +31,8 @@ def teams_from_csv(path, id_column='team_id', name_column='team_name'):
                 if seen[identifier]!=name:raise ValueError('Conflicting names for the same team ID')
                 continue
             seen[identifier]=name;teams.append({'number':len(teams)+1,'registration_id':identifier,'name':name})
-            if len(teams)>MAX_TEAMS:raise ValueError('Use at most 80 registered teams')
-    if not 2<=len(teams)<=MAX_TEAMS:raise ValueError('Use 2..80 distinct registered teams')
+            if len(teams)>MAX_TEAMS:raise ValueError(f'Use at most {MAX_TEAMS} registered teams')
+    if not 2<=len(teams)<=MAX_TEAMS:raise ValueError(f'Use 2..{MAX_TEAMS} distinct registered teams')
     return teams
 
 

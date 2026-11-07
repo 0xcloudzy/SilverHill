@@ -1,38 +1,28 @@
-# Local Docker startup recovery, 5 November 2026
+# Local Windows Docker startup recovery
 
-6 November: the same startup socket error recurred. Preserving the two exact
-runtime directories under new timestamped names again recovered Engine 29.1.2.
-This remains a workaround; the cause of failed socket cleanup on this PC is not
-established. No upgrade, factory reset or security-setting change was made.
+7 November: Docker Desktop 4.54.0 failed while reopening temporary Windows
+Unix socket endpoints. This is separate from the Azure runtime and application
+code. A normal Desktop restart reproduced the error after initial recovery.
 
-The Windows Docker Desktop backend failed before exposing its Linux engine.
-Its log identified an inaccessible leftover `Docker/run/dockerInference` socket;
-after that was cleared, startup reached the same problem with
-`docker-secrets-engine/engine.sock`. This was not an Azure problem or a failed
-SecretBin application. Similar reports exist in the
-[Docker issue tracker](https://github.com/docker/desktop-feedback/issues/460).
+The local `Docker Desktop (Safe Start)` desktop shortcut runs the guarded helper
+at `C:\Users\sidsh\Documents\DockerRecovery\Start-DockerSafely.ps1`.
+Use it for the next launch. If the engine already responds, it changes nothing.
 
-The normal Desktop start/stop commands could not recover the failed backend.
-After confirming the engine was unavailable, only Docker Desktop's own failed
-processes were stopped. The two exact runtime directories were renamed to
-timestamped `*-stale-*` siblings, preserving their contents. Desktop recreated
-its runtime sockets and started Linux Engine 29.1.2 successfully.
+For the observed startup failure it checks process ownership, executable paths
+and the current crash log, then moves only inspected temporary socket folders
+to unique backup names. It starts Desktop and checks the engine within a bounded
+wait. Unknown files, another failure or a currently starting instance cause an
+explicit stop. Saved containers, images, volumes and data disks are not reset.
+Recovery records and retained backup paths stay in the local helper directory.
 
-No factory reset, reinstall, image/volume pruning, data-disk deletion, WSL
-unregister, global WSL shutdown or Windows security change was performed.
-Saved images and volumes remained present. Previously configured containers
-resumed according to their existing restart policies. An unrelated old CTFd
-Nginx container was restarting after startup; its application configuration was
-not altered during this repair.
+Verified: engine 29.1.2 responds; a non-root, read-only, network-disabled,
+resource-limited test container ran and was removed; all 21 recovered containers,
+36 images and three volumes remained. Healthy-helper no-op also passed.
+No cloud access, factory reset, prune, VHDX reset or machine reboot occurred.
 
-Verification: the engine answered version/container/image queries; a bounded
-non-root, read-only, no-network Python container executed; both the old service
-image and a freshly rebuilt amd64 service passed six container/checker/patch/
-persistence checkpoints with no cleanup errors. Existing running containers
-were preserved by those trials.
+This is a startup workaround, not a permanent vendor fix. Docker's normal
+Restart button can recreate the fault. No guarantee is made about future vendor
+versions or Windows shutdowns. Preserve the retained backups for diagnosis.
 
-This repairs this observed startup failure; it is not a fix to Docker Desktop's
-underlying Windows socket implementation. If it recurs, inspect the fresh error
-first. Never apply this procedure to a working engine, rename other directories,
-delete the Docker data disk or factory-reset the installation. A reboot may need
-to be scheduled if a future stale object cannot be recovered safely.
+[Execution evidence](../infra/evidence/local-docker-recovery-20261107.json).
+Related upstream report: [stale Windows sockets during startup](https://github.com/docker/desktop-feedback/issues/554).

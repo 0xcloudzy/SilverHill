@@ -25,7 +25,7 @@ required for the restricted access pilot. Source and application data are separa
 Participants receive no host administrator role or Docker socket.
 
 Tools support 2–80 teams and actual device counts of 1–6 per team. Those input
-bounds are locally tested; they are not proof of 80-team event capacity. A proposed
+bounds are locally tested; they are not proof of 90-team event capacity. A proposed
 two-host challenge layout and separate control/VPN roles remain unprovisioned.
 
 ## Current boundaries

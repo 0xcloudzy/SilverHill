@@ -1423,3 +1423,35 @@ unknown changes. Direct broker disables helper bytecode to keep exact cleanup.
 has no sshd, so actual SSH acceptance remains pending on native VM. Single-line
 launcher avoids duplicate multi-line paste; guide documents exact bounds and
 expected report. Old archives retained unchanged; no Azure access performed.
+
+## 7 November — 90-registration tooling and local Docker recovery
+
+Raised team validation from 80 to 99 across roster, check-in packages/downloads,
+broker, startup, bounded storage, common workspace and network endpoints.
+Maximum paired volumes 396 and service destinations 198 support 99 teams with
+two services; no change to runtime, network isolation or allocation reserves.
+Five new end-to-end preparation cases cover 90 teams/206 synthetic devices,
+99-team/two-service boundaries, team100 refusal, final submission source identity,
+206 distinct VPN profiles and a real token-gated download of team090's archive.
+540 reserved check-in slots are not reported as 206 active device assignments.
+Full suite: 247 Linux/root passes; Windows 223 pass plus 24 platform skips.
+
+Keep the installed two-team storage helper pin frozen. Candidate bundle storage
+has one separate exact pin; no fallback or alternate-version acceptance. The
+historical storage bootstrap explicitly refuses the newer helper. Existing
+common-SSH archive v1 and all accepted archives remain byte-identical; they
+retain their reviewed two-team versions, not a native 99-team certification.
+Even minimum 64+64 MiB per team requires 11520 MiB for 90 single-service teams,
+more than the measured 9449226240 free bytes before host reserve or game images.
+Capacity checks reject it. No allocation or provider upgrade performed.
+
+Local Docker Desktop 4.54.0 startup failed on stale Windows temporary sockets.
+Moved only inspected socket directories to unique retained backups, without
+resetting VHDX/images/volumes. Engine29.1.2 and a network-none UID1000/read-only
+limited container passed. Normal Desktop restart reproduced the vendor fault.
+A guarded local startup helper verifies an unresponsive engine/current socket
+crash before process recovery, preserves unknown state, rotates only allowlisted
+temporary endpoint directories and probes the engine with a bounded wait.
+Actual helper startup and already-healthy no-op passed; 21 recovered containers,
+36 images and three volumes preserved. Desktop Safe Start shortcut supplied;
+normal vendor restart is still affected. No Azure/AWS access or cloud spend.

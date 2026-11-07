@@ -31,6 +31,8 @@ APP='sha256:cd070b40d2d86aba2ff94a61dac99ae426809828c023fdeedf5c643a06a14d57'
 SHELL='sha256:f0a15faa275ad9aa4110fe89820f8f17abf8235b80042ee8cd97bc8504ac1953'
 SOURCE_HASH='e5b8315b60fc235782748ba0e581a1c31ea2549dbb2b8425ec42b6696be0ba1a'
 STORAGE_HASH='46f1edb4222664613fece2afbbb54ce74f5e87210dd1165d25466c8a68e0763c'
+# Installed two-team pilot state retains its frozen helper; new bundles have one exact candidate pin.
+PACKAGED_STORAGE_HASH='2ec6123956d4e639fd43373aadec6a745774ce1d86d76d8b55c84f4854ec7755'
 FILES={'team_access.py','workspace_control.py','workspace_shell.py','workspace_runtime.py',
        'storage.py','reset_source.py','native_workspace_files.py'}
 DOCKER=['/usr/bin/docker','--host','unix:///var/run/docker.sock']
@@ -65,7 +67,7 @@ def bundle(directory):
         raw=(directory/name).read_bytes()
         if digest(raw)!=document['files'][name]:raise ValueError('Frozen helper changed: '+name)
         result[name]=raw
-    if digest(result['storage.py'])!=STORAGE_HASH:raise ValueError('Pilot storage helper differs')
+    if digest(result['storage.py'])!=PACKAGED_STORAGE_HASH:raise ValueError('Pilot storage helper differs')
     return result
 
 

@@ -24,7 +24,7 @@ def verify_runtime(broker):
 
 
 def selection(policy, team):
-    if not isinstance(team, str) or not re.fullmatch(r'[1-9][0-9]?', team) or not 1 <= int(team) <= 80:
+    if not isinstance(team, str) or not re.fullmatch(r'[1-9][0-9]?', team) or not 1 <= int(team) <= 99:
         raise ValueError('Invalid workspace team')
     item = policy.get('workspaces', {}).get(team)
     if not isinstance(item, dict) or set(item) != {'container', 'image', 'control_directory'} \
@@ -50,8 +50,8 @@ def mounts(policy, team):
 def prepare(policy, image):
     if not isinstance(image, str) or not IMAGE.fullmatch(image):
         raise ValueError('Workspace image must be an approved loaded SHA256 image ID')
-    if policy.get('architecture') not in ('amd64','arm64') or not policy.get('teams') or len(policy['teams'])>80:
-        raise ValueError('Expected a native platform and 1..80 assigned teams')
+    if policy.get('architecture') not in ('amd64','arm64') or not policy.get('teams') or len(policy['teams'])>99:
+        raise ValueError('Expected a native platform and 1..99 assigned teams')
     policy = copy.deepcopy(policy)
     policy.update(workspace_access_enabled=False, workspaces={})
     services, volumes = {}, {}
@@ -136,7 +136,7 @@ def execute(policy, team, broker):
 
 
 def pause_journal(team):
-    if not re.fullmatch(r'[1-9][0-9]?',team) or not 1<=int(team)<=80:raise ValueError('Invalid pause team')
+    if not re.fullmatch(r'[1-9][0-9]?',team) or not 1<=int(team)<=99:raise ValueError('Invalid pause team')
     return PAUSE_ROOT/f'team{int(team):03}-workspace-pause.json'
 
 

@@ -172,9 +172,9 @@ see [orchestration comparison](../docs/orchestration_comparison.md).
 
 Latest organizer update, 7 November: **90 teams and 206 people**, variable team
 sizes; SecretBin is the only finished challenge for today's deployment. Plan for
-all registrations rather than assuming lower attendance. Current tooling still
-caps roster/workspace/storage/network checks at 80 teams: B29 must raise and
-validate that limit before full provisioning. Neither 70-team nor 90-team final
+all registrations rather than assuming lower attendance. Local roster/workspace/storage/network and package checks now support up to
+99 teams (B29). Synthetic 90-team/206-device planning, 99-team boundaries and
+100-team refusal pass; this does not establish runtime capacity. Neither 70-team nor 90-team final
 real-service load has been validated. Actual roster counts, agreed CPU/RAM/disk
 and budget remain required for capacity acceptance. Maintain the detailed
 [test checklist](../checked_test.md) after every run.

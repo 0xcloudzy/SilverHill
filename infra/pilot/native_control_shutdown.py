@@ -20,8 +20,8 @@ from pathlib import Path
 DEPLOY = Path('/opt/silverhill-pilots/arm-workspace-20261107')
 HASHES = {
     'workspace_control.py': '4ba9815bde6f9c6e4b0ae7749f7592a12dceef5d3ca29495e3d9769902aa8ce4',
-    'team_access.py': 'f969501581c97b9d358f81f9090ea2e615087c158ad19792c687cab39edf0953',
-    'workspace_shell.py': 'e3762f6b64106e45ca97b9170ce61756aba10826730df68539723d41f90f25bd',
+    'team_access.py': '75f286706b11b64949d8877d720d5331a9758ab949c874c98c72ef417b3ce71f',
+    'workspace_shell.py': '682a329f62a7e75646879cabf94ab200ef3f59479b736bc3cf62a0b6edf35316',
 }
 ENV = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'}
 DOCKER = ['/usr/bin/docker', '--host', 'unix:///var/run/docker.sock']

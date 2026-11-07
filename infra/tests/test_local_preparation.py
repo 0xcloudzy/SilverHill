@@ -72,7 +72,7 @@ class LocalPreparation(unittest.TestCase):
                      [{'team':1,'devices':1},{'team':3,'devices':2}],
                      [{'team':1,'devices':True},{'team':2,'devices':1}],
                      [{'team':1,'devices':7},{'team':2,'devices':1}],
-                     [{'team':n,'devices':1} for n in range(1,82)]]:
+                     [{'team':n,'devices':1} for n in range(1,101)]]:
             with self.subTest(rows=rows[:2]),self.assertRaises(ValueError): roster.normalize(rows)
 
     def test_eighty_teams_and_submission_identity(self):
@@ -82,11 +82,12 @@ class LocalPreparation(unittest.TestCase):
         identity=re.compile(command[command.index('--teamregex')+1])
         self.assertEqual(identity.fullmatch('10.78.80.254').group(1),'80')
         self.assertIsNone(identity.fullmatch('10.78.81.254'))
-        with self.assertRaises(ValueError): generate.compose(81,'bad',19091)
+        with self.assertRaises(ValueError): generate.compose(100,'bad',19091)
 
-    def test_gateway_bounds_include_eighty_not_eighty_one(self):
+    def test_gateway_bounds_include_eighty_and_ninety_nine_not_one_hundred(self):
         self.assertEqual(roster.gateway_namespace('sh-gateway-80'),'sh-gateway-80')
-        for value in ['sh-gateway-81','sh-gateway-080','sh-gateway-0','other-70']:
+        self.assertEqual(roster.gateway_namespace('sh-gateway-99'),'sh-gateway-99')
+        for value in ['sh-gateway-100','sh-gateway-080','sh-gateway-0','other-70']:
             with self.assertRaises(ValueError): roster.gateway_namespace(value)
 
     def test_only_actual_device_configs_created_and_no_overwrite(self):

@@ -57,7 +57,7 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--endpoint', required=True)
     source = parser.add_mutually_exclusive_group()
-    source.add_argument('--teams', type=int, help='Uniform diagnostic enrollment, 2..80 teams')
+    source.add_argument('--teams', type=int, help='Uniform diagnostic enrollment, 2..99 teams')
     source.add_argument('--roster', type=Path, help='Actual variable-device enrollment JSON')
     parser.add_argument('--devices', type=int, help='Uniform devices per team, 1..6')
     args = parser.parse_args()

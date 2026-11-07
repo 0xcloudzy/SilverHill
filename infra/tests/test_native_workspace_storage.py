@@ -31,7 +31,11 @@ class NativeWorkspaceStorage(unittest.TestCase):
             helper.write_text('raise RuntimeError("unreviewed code executed")\n')
             with self.assertRaisesRegex(ValueError,'frozen version'):
                 setup.load_helper(helper)
-        self.assertTrue(callable(setup.load_helper(ROOT/'storage.py').provision))
+        # This historical bootstrap belongs to the immutable two-team archive.
+        # The newer 99-team helper must not silently replace its installed version.
+        self.assertEqual(setup.STORAGE_SHA256,'46f1edb4222664613fece2afbbb54ce74f5e87210dd1165d25466c8a68e0763c')
+        with self.assertRaisesRegex(ValueError,'frozen version'):
+            setup.load_helper(ROOT/'storage.py')
 
     def test_wrong_host_prevents_helper_load_or_commands(self):
         with patch.object(sys,'argv',['setup','--expected-host','expected','--apply']), \

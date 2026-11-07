@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-07",
+  "scope": "local Windows Docker Desktop recovery, no cloud access",
+  "desktop_version": "4.54.0",
+  "engine_version": "29.1.2",
+  "fault": "stale Windows Unix sockets block Desktop startup",
+  "original_normal_restart_reproduced_fault": true,
+  "guarded_helper_start_verified": true,
+  "already_healthy_helper_no_op_verified": true,
+  "bounded_network_none_nonroot_readonly_container_passed": true,
+  "temporary_fixture_removed": true,
+  "preserved_recovered_inventory": {
+    "containers": 21,
+    "images": 36,
+    "volumes": 3
+  },
+  "factory_reset_prune_disk_reset_or_reboot": false,
+  "remaining_limitation": "vendor normal restart can reproduce fault; use guarded startup helper; not a permanent vendor fix"
+}

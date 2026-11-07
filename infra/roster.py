@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-MAX_TEAMS = 80
+MAX_TEAMS = 99
 MAX_DEVICES = 6
 
 
