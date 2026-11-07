@@ -1,6 +1,6 @@
 # SilverHill test checklist
 
-## Current priorities — updated 7 November 2026
+## Current priorities - updated 8 November 2026
 
 This is the master checklist. Use this section for the current order of work;
 the dated sections below retain detailed results, failures and evidence. Older
@@ -24,8 +24,8 @@ complete cleanup; external participant VPN/network and the full game remain open
 | --- | --- | --- | --- |
 | 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
 | 2 — complete for the pilot | Reset failure and control limits | Six native fault/limit checks and B27 RPC-pipe recovery passed with complete cleanup. The failed-worker response returned in 0.059 seconds. | B17, B22, B25–B28 |
-| 3 — next | Common team SSH entry | Four native loopback SSH checks passed: assigned common folders, restricted commands/forwarding, scoped editing, stopped-app shell access and retained-data source reset. External VPN/device acceptance stays separate. | B07, B11, A13, C13, W01–W03, P12 |
-| 4 | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
+| 3 - complete for the two-team pilot | Common team SSH entry | Four native loopback SSH checks passed: assigned common folders, restricted commands/forwarding, scoped editing, stopped-app shell access and retained-data source reset. External VPN/device acceptance stays separate. | B07, B11, A13, C13, W01-W03, P12, B33 |
+| 4 - next | Final private network and access | Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15 |
 | 5 | Native game/controller/checker stack | Freeze ARM64 artifacts and final platform lock; real engine/checker/storage/scoreboard work together on the target deployment. Verify flag-ID publication and recovery. | P11, D10, P14 |
 | 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
 | 7 | Final challenge acceptance | Validate every final challenge's image, checker, intended capture/patch, persistence and measured resource limits on the target runtime; keep author material private. | F01–F06 |
