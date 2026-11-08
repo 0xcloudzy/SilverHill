@@ -1,0 +1,50 @@
+{
+  "status": "prepared-native-run-pending",
+  "native_executed": false,
+  "azure_access_by_agent": false,
+  "local_linux_root_suite": {
+    "tests": 362,
+    "failures": 0,
+    "errors": 0
+  },
+  "private_input_composition": {
+    "status": "passed-read-only-private-input-composition",
+    "accepted_inner_pins_verified": true,
+    "canonical_source_sharing": true,
+    "service_roles": [
+      "checker",
+      "controller",
+      "db",
+      "init",
+      "participant-web",
+      "submission",
+      "team1",
+      "team2",
+      "web",
+      "workspace1",
+      "workspace2"
+    ],
+    "public_ports": 0,
+    "native_ownership_and_installed_storage_substituted_only_in_local_input_check": true
+  },
+  "package": {
+    "package": "native-participant-stack-20261108-3",
+    "bytes": 124366,
+    "archive_sha256": "5da4bac7bb35430e975f53a72f61dcf88b06105864a9fc67debb310251ffbf00",
+    "manifest_sha256": "3b1ca1e8093c86f9973882ba867bd6c1797f03c882303b3811a3e2b7727f7c96",
+    "members": 39,
+    "worker_deadline_seconds": 480,
+    "stop_grace_seconds": 180,
+    "cleanup_grace_seconds": 180,
+    "native_executed": false,
+    "image_builds": 0,
+    "image_downloads": 0,
+    "source_sha256": "be25a9fac02e49b2fbe7a9f3ca8a26595780b437600843ddea824effd73ba732"
+  },
+  "scope": "organizer-operated combined encrypted workspace/client/SSH/SFTP and real diagnostic game",
+  "limitations": [
+    "No combined native runtime or independent combined cleanup acceptance yet.",
+    "Diagnostic engine flag is not an intended participant solve.",
+    "External device, traffic limits, persistent revocation, aggregate connection budget and event capacity remain open."
+  ]
+}

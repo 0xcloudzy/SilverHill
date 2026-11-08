@@ -1,0 +1,140 @@
+# Combined private participant-path rehearsal
+
+8 November: **prepared, not approved or executed on Azure**. Native N19 guarded
+packets, N21 encrypted peers, N22a actual gateway lifecycle/relay, common SSH/SFTP
+and separate game wiring have passed their individual scopes. This new package
+joins the actual paths around the **same two SecretBin applications**. It does
+not close N22 until an actual run and complete cleanup pass.
+
+## What the organizer-run check exercises
+
+1. Two real encrypted peer identities authenticate with the corresponding team
+   SSH key into the common source-only workspace. SFTP downloads the starter;
+   a wrong-team SSH key fails authentication. Applications initially stay stopped.
+2. Team1 uploads and renames edited source using SFTP. Both teams start their
+   assigned service through the installed `silverhill` workspace client over SSH; only team1's application sees the edit. With
+   team1's application stopped, its workspace/SFTP remains usable. Explicit start
+   preserves its edited source and stored account/paste.
+3. The actual native database, controller and checker place flags in those same
+   services. Both teams must pass. The participant proxy serves real public
+   routes; an organizer administration request through the VPN must return 403.
+4. An organizer-reconstructed, engine-issued diagnostic flag for team2 is
+   submitted through team1's real encrypted source identity. The capture must be
+   accepted; the HTTP participant scoreboard must show increased offense and the
+   completed-round opponent flag ID must appear in its actual public feed.
+5. Team2 uploads the private reference patch over SFTP and restarts through SSH.
+   Later legitimate checks and historical flag reads must pass for both teams.
+6. After stopping the game clock/checker, both teams use source-only reset through
+   SSH. Starter downloads must match the frozen source; both teams' own stored
+   account/paste data and all four bounded filesystem identities must survive.
+
+No intended exploit runs here. A real participant solve, external laptop/venue
+connectivity and final release remain separate gates. This also does not close
+active-transfer/reset overlap (W09), aggregate shell/transfer budget and peak
+memory (W10), rate limits, live IPv6, durable revocation or event-sized capacity.
+
+## Shared mappings and retained storage
+
+Canonical services: `silverhill-team001-secretbin` and `silverhill-team002-secretbin`;
+common workspaces use the corresponding `-workspace` names. Application source
+and the workspace's `secretbin/` folder mount the same assigned external source
+volume. The application alone mounts its matching data volume. Existing source
+must match the frozen starter; unexpected edits/files are preserved and fail.
+
+The existing four **64-MiB** source/data filesystems are verified and retained.
+The test adds synthetic accounts/pastes and engine flag data. It does not clear
+existing data. On normal success, source resets return both sources to starter.
+On failure, source changes are retained for review rather than silently reverted.
+
+The guard owns one new internal game bridge, `10.189.0.0/16`. Applications use
+`.1.2`/`.2.2`; the actual checker uses `.0.12`. The translated participant sources
+end in `.N.254`. Only the participant proxy `.0.11:8080` and submission endpoint
+`.0.10:6666` are additional participant roles. The database and organizer web
+stay on a separate new internal backend `10.190.0.0/24`.
+
+Two private WireGuard clients use a private namespace underlay. The gateway's
+encrypted socket is born there, never on the host's public UDP port. The actual
+root-only relay connects the VPN control address `.0.254:2222` to a dedicated
+loopback SSH listener on `127.0.0.1:22222`. The normal SSH service and public/cloud
+rules are untouched. SSH keys are checked against the generated exact host key;
+host-key checking is never disabled. No participant Internet forwarding is added.
+
+## Bounds and independent cleanup
+
+One transient systemd service has an **eight-minute worker maximum** and
+`KillMode=control-group`. It stops the worker and all host descendants before
+running `ExecStopPost`. Stop grace and cleanup grace are each at most three
+minutes. The terminal-side waiter allows up to fifteen minutes; typical execution
+should be much shorter, but this is not a measured native duration yet.
+
+The host worker group has a 512-MiB memory ceiling, 256-task ceiling, two-MiB
+per-file output ceiling and no core files. Docker containers have their own
+individual ceilings outside this worker group's budget. Existing validated
+service/workspace profiles retain runsc/runsc-workspace, non-root execution,
+read-only root, removed capabilities, no Docker socket, restricted mounts and
+128-MiB / 0.25-CPU / 64-PID limits. Native platform roles retain the prior capped
+profiles. Only database/static platform volumes are new bounded RAM storage:
+**512 + 128 MiB**. A small capped, networkless keeper preserves those RAM mounts
+across one-shot initialization. Team storage remains external persistent storage.
+Preflight requires at least four GiB available RAM and existing disk reserve.
+Resource samples are recorded as **samples, not peaks or capacity approval**.
+
+All images are already imported/pinned. Reuse the exact previously accepted
+ARM64 Compose 2.40.3 binary by verified content hash from the prior retained
+game bundle; copy it privately. No image pull/build, package install, Docker
+restart, new VM, resize, reboot, shutdown or deallocation.
+
+Cleanup journals root-owned paths, directory inodes, file hashes, SSH accounts/
+keys and namespace identities. It removes only labelled newly created fixtures;
+canonical application/workspace removal also requires their full existing
+broker/profile validation. Original container IDs cannot be removed. Only the
+two new platform RAM volumes can be deleted; the four team filesystems stay.
+Unchanged owned rule prefixes may be retired after their bridge is empty.
+Changed/foreign state is retained and reported, never broadly flushed or deleted.
+
+After container/network/access removal, cleanup verifies the original **46 stopped
+containers**, images, filtering, bridge flags, host interface identities/routes,
+named namespaces, planned WireGuard dependencies, storage and private-key
+retirement. Only newly loaded installed kernel dependencies may be unloaded;
+global bridge-flag drift prevents module removal. Runtime failure and cleanup
+failure remain distinct. Systemd timeout/terminal-loss recovery for this combined
+composition is itself unverified until native acceptance; configured deadlines
+and unit tests do not constitute a fault-injection pass.
+
+## Local validation and frozen delivery
+
+All **362 Linux/root tests pass**. The actual private input set was compiled and
+composed read-only: original access/transfer/core pins verified, eleven roles,
+canonical source sharing, matching app/checker addresses and no host-published
+ports. Host ownership and installed storage were substituted only in that local
+input check. No combined runtime or Azure result is claimed.
+
+Private package `native-participant-stack-20261108-3`: **124,366 bytes**, 39 archive
+members. The private challenge/checker/reference patch and generated credentials
+are excluded from the public repository. Archive SHA256:
+
+```text
+5da4bac7bb35430e975f53a72f61dcf88b06105864a9fc67debb310251ffbf00
+```
+
+Outer lock SHA256:
+
+```text
+3b1ca1e8093c86f9973882ba867bd6c1797f03c882303b3811a3e2b7727f7c96
+```
+
+Only after separate organizer approval, upload in Windows PowerShell:
+
+```powershell
+scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-3" "hackon0013@4.187.169.60:silverhill/artifacts/"
+```
+
+In the existing VM terminal:
+
+```bash
+bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-3/run-native-participant-stack-20261108-3.sh"
+```
+
+Root-private reports: `arm-game-20261108/participant-TOKEN/worker-report.json`,
+independent `cleanup-report.json`, and merged `report.json`. Preserve output on
+failure or disconnect; do not blindly rerun or apply a broad cleanup command.

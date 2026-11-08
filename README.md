@@ -18,8 +18,10 @@ remain in the evidence record.
 
 The next integration work joins the actual gateway lifecycle and relay to the
 accepted common workspace and game stack. The
-[private gateway lifecycle package](infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) is
-prepared and locally checked; it has **not run on Azure**. External participant
+[private gateway lifecycle package](infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) has
+passed all three native checkpoints, including verified shutdown and restored host state.
+The [combined participant rehearsal](infra/pilot/NATIVE_PARTICIPANT_STACK.md) is
+prepared and awaits separate Azure approval. External participant
 access, complete intended solve/patch rehearsal, traffic limits, persistent
 revocation, final challenge resource measurements, event-sized concurrency and
 release/recovery acceptance remain open. The current small shared VM is not a

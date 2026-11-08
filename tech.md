@@ -1872,3 +1872,27 @@ no containers and opens no public ports. Native execution still needs separate
 Azure approval. N22 stays open; SSH/SFTP/game and external-device integration are
 not established by this component. All 349 Linux/root tests pass.
 See infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md and checked_test.md N22a.
+
+
+8 November - native gateway lifecycle accepted (N22a)
+Organizer-approved lifecycle-80f007a2f948 passed all three real gateway/private
+transport/relay/shutdown checks. Failures and cleanup errors are empty; original
+inventory, host network state and planned kernel modules restored; keys retired.
+No actual SSH/platform or Docker guard exercised by this component. N22 remains
+open for the combined encrypted SSH/SFTP/checker/submission/scoreboard path.
+Evidence: infra/evidence/azure-arm-gateway-lifecycle-20261108-1.json.
+
+
+8 November - combined participant rehearsal prepared, native execution pending
+The new two-peer private composition joins actual gateway, source-only common
+SSH/SFTP workspaces, installed silverhill control-client RPC, matching bounded
+SecretBin sources/data and real controller/checker/submission/public scoreboard.
+It tests an organizer diagnostic engine flag, not an intended participant solve.
+All 362 local Linux/root tests pass; actual private input composition/pins match.
+Eight-minute worker maximum; independent systemd group stop and ExecStopPost
+cleanup have separate three-minute bounds. No image downloads/builds or public
+ports/cloud rules/VM power changes. Preserve all 46 originals and existing team
+filesystems. Source edits are preserved on failure; never silently reset them.
+Azure execution and combined cleanup remain unverified and require new approval.
+Current package: native-participant-stack-20261108-3, 124366 bytes.
+See infra/pilot/NATIVE_PARTICIPANT_STACK.md and checked_test.md N22.
