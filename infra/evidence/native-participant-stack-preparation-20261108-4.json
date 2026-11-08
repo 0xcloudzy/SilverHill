@@ -1,0 +1,57 @@
+{
+  "status": "prepared-native-run-pending",
+  "native_executed": false,
+  "azure_access_by_agent": false,
+  "local_linux_root_suite": {
+    "tests": 365,
+    "failures": 0,
+    "errors": 0
+  },
+  "private_input_composition": {
+    "status": "passed-read-only-private-input-composition",
+    "accepted_inner_pins_verified": true,
+    "canonical_source_sharing": true,
+    "service_roles": [
+      "checker",
+      "controller",
+      "db",
+      "init",
+      "participant-web",
+      "submission",
+      "team1",
+      "team2",
+      "web",
+      "workspace1",
+      "workspace2"
+    ],
+    "public_ports": 0,
+    "native_ownership_and_installed_storage_substituted_only_in_local_input_check": true
+  },
+  "package": {
+    "package": "native-participant-stack-20261108-4",
+    "bytes": 124813,
+    "archive_sha256": "3f8449495e226bc590b171c5cb6f260bc35ac4f514b09ec122f9351e29b3928f",
+    "manifest_sha256": "bcfbc1acfae21f8a46fe2c462052faac7343c7a21027226800d861f1801d00a9",
+    "members": 39,
+    "worker_deadline_seconds": 480,
+    "stop_grace_seconds": 180,
+    "cleanup_grace_seconds": 180,
+    "native_executed": false,
+    "image_builds": 0,
+    "image_downloads": 0,
+    "source_sha256": "47cac3fc890001f5b2808c65ec5b0693f4417d863d2d9a9fd4def5319f8dd25e",
+    "change": "Strict ID/name/stopped-state inventory contract and explicit pre-worker failure report"
+  },
+  "scope": "organizer-operated combined encrypted workspace/client/SSH/SFTP and real diagnostic game",
+  "limitations": [
+    "No combined native runtime or independent combined cleanup acceptance yet.",
+    "Diagnostic engine flag is not an intended participant solve.",
+    "External device, traffic limits, persistent revocation, aggregate connection budget and event capacity remain open."
+  ],
+  "regressions": [
+    "Real native_game_stack.inventory producer output validates and reaches the launch boundary",
+    "Invalid two-column inventory saves an explicit failure and never launches systemd",
+    "Duplicate IDs/names and active states are rejected"
+  ],
+  "supersedes_failed_attempt": "azure-arm-participant-stack-20261108-3.json"
+}

@@ -19,7 +19,7 @@ trial=importlib.util.module_from_spec(spec);spec.loader.exec_module(trial)
 class ParticipantStack(unittest.TestCase):
     def state(self):
         return dict(token='012345abcdef',project='silverhill-rehearsal-native-012345abcdef',
-            unit='silverhill-participant-012345abcdef',originals=[f'{n:064x} exited' for n in range(46)],
+            unit='silverhill-participant-012345abcdef',originals=[f'{n:064x} old-container-{n} exited' for n in range(46)],
             names={r:'sh-p-012345abcdef-'+r for r in ('gw','under','c1','c2')})
 
     def test_stage_identity_cannot_select_foreign_unit_or_original_inventory(self):
@@ -48,6 +48,41 @@ class ParticipantStack(unittest.TestCase):
         parts=dict(game=SimpleNamespace(owned=Mock()))
         with self.assertRaisesRegex(ValueError,'Original'):trial.owned_container(row,state,parts,{})
         parts['game'].owned.assert_not_called()
+
+    def test_real_inventory_helper_output_round_trips_into_launcher_without_format_substitution(self):
+        spec=importlib.util.spec_from_file_location('participant_real_game_inventory',INFRA/'pilot/native_game_stack.py')
+        game=importlib.util.module_from_spec(spec);spec.loader.exec_module(game)
+        output='\n'.join(reversed(self.state()['originals']))+'\n'
+        with patch.object(game,'docker',return_value=SimpleNamespace(stdout=output)):
+            rows=game.inventory()
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);stage=root/'participant-012345abcdef';stage.mkdir()
+            state=self.state();state['originals']=rows;(stage/'state.json').write_text(json.dumps(state))
+            with patch.object(trial,'ROOT',root),patch.object(trial,'trusted'), \
+                    patch.object(trial.subprocess,'run',return_value=SimpleNamespace(returncode=0)) as run:
+                trial.launch_service(stage)
+            self.assertEqual(run.call_args.args[0][0],'/usr/bin/systemd-run')
+
+    @unittest.skipUnless(hasattr(os,'O_NOFOLLOW'),'Linux no-follow report files')
+    def test_bad_inventory_records_failure_before_worker_and_never_launches_service(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);stage=root/'participant-012345abcdef';stage.mkdir();state=self.state()
+            state['originals']=[f'{n:064x} exited' for n in range(46)]
+            (stage/'state.json').write_text(json.dumps(state))
+            with patch.object(trial,'ROOT',root),patch.object(trial,'trusted'),patch.object(trial.subprocess,'run') as run:
+                with self.assertRaisesRegex(ValueError,'ID/name/stopped-state'):trial.launch_service(stage)
+            run.assert_not_called();report=json.loads((stage/'report.json').read_text())
+            self.assertEqual(report['status'],'failed-before-worker');self.assertFalse(report['worker_started'])
+            self.assertFalse(report['service_launch_attempted'])
+
+    def test_duplicate_ids_names_and_active_original_states_are_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);stage=root/'participant-012345abcdef';stage.mkdir()
+            for row in (self.state()['originals'][1], '0'*64+' old-container-1 exited',
+                        '0'*64+' old-container-0 running'):
+                state=self.state();state['originals'][0]=row;(stage/'state.json').write_text(json.dumps(state))
+                with patch.object(trial,'ROOT',root),patch.object(trial,'trusted'):
+                    with self.assertRaises(ValueError):trial.state_at(stage)
 
     def test_canonical_name_requires_exact_project_label_before_validation(self):
         state=self.state();row=dict(Id='f'*64,Name='/silverhill-team001-secretbin',Config={'Labels':{

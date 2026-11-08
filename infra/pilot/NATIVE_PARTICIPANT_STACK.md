@@ -1,6 +1,6 @@
 # Combined private participant-path rehearsal
 
-8 November: **prepared, not approved or executed on Azure**. Native N19 guarded
+8 November: **revision3 stopped before worker launch; corrected revision4 prepared**. The organizer has already approved the bounded combined rehearsal; the retry keeps that exact scope. No combined runtime or cleanup acceptance exists yet. Native N19 guarded
 packets, N21 encrypted peers, N22a actual gateway lifecycle/relay, common SSH/SFTP
 and separate game wiring have passed their individual scopes. This new package
 joins the actual paths around the **same two SecretBin applications**. It does
@@ -101,38 +101,61 @@ failure remain distinct. Systemd timeout/terminal-loss recovery for this combine
 composition is itself unverified until native acceptance; configured deadlines
 and unit tests do not constitute a fault-injection pass.
 
+## Revision3 prelaunch failure and correction
+
+The native preflight passed, then the parent rejected its own saved inventory.
+The accepted game helper returns `ID NAME STATE` rows. The new validator wrongly
+expected `ID STATE`; the unit tests had repeated that invented format. A local
+reproduction using the actual game inventory helper raises the identical error
+before the service launch call. The worker never started along this path: no
+fixture containers, networks, accounts or module changes were initiated. Prepared
+root-private files remain for diagnosis. The printed report path was advertised
+before the failure; revision3 had not written a report there.
+
+[Terminal evidence and code-path inference](../evidence/azure-arm-participant-stack-20261108-3.json).
+Remote post-failure inventory has not been independently read. This is a failed
+attempt, not a cleanup or combined-game pass.
+
+Revision4 requires exactly 46 unique full ID/name/stopped-state rows. It continues
+to reject the old two-column shape, active originals, duplicate IDs/names, changed
+project/unit and foreign namespace mappings. New regressions call the real
+inventory producer and the actual launcher boundary. Prelaunch validation failure
+now writes `failed-before-worker` with launch flags false. Other runtime inputs,
+images, policies, resource limits and service/cleanup deadlines are unchanged.
+Earlier frozen archives and the failed attempt remain preserved.
+
 ## Local validation and frozen delivery
 
-All **362 Linux/root tests pass**. The actual private input set was compiled and
+All **365 Linux/root tests pass**. The actual private input set was compiled and
 composed read-only: original access/transfer/core pins verified, eleven roles,
 canonical source sharing, matching app/checker addresses and no host-published
 ports. Host ownership and installed storage were substituted only in that local
 input check. No combined runtime or Azure result is claimed.
 
-Private package `native-participant-stack-20261108-3`: **124,366 bytes**, 39 archive
+Private package `native-participant-stack-20261108-4`: **124,813 bytes**, 39 archive
 members. The private challenge/checker/reference patch and generated credentials
 are excluded from the public repository. Archive SHA256:
 
 ```text
-5da4bac7bb35430e975f53a72f61dcf88b06105864a9fc67debb310251ffbf00
+3f8449495e226bc590b171c5cb6f260bc35ac4f514b09ec122f9351e29b3928f
 ```
 
 Outer lock SHA256:
 
 ```text
-3b1ca1e8093c86f9973882ba867bd6c1797f03c882303b3811a3e2b7727f7c96
+bcfbc1acfae21f8a46fe2c462052faac7343c7a21027226800d861f1801d00a9
 ```
 
-Only after separate organizer approval, upload in Windows PowerShell:
+Within the existing approved rehearsal scope, upload the corrected package in Windows PowerShell:
 
 ```powershell
-scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-3" "hackon0013@4.187.169.60:silverhill/artifacts/"
+scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-4" "hackon0013@4.187.169.60:silverhill/artifacts/"
 ```
 
 In the existing VM terminal:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-3/run-native-participant-stack-20261108-3.sh"
+bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-4/run-native-participant-stack-20261108-4.sh"
 ```
 
 Root-private reports: `arm-game-20261108/participant-TOKEN/worker-report.json`,

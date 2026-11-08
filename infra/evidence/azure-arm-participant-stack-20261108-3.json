@@ -1,0 +1,23 @@
+{
+  "status": "stopped-before-service-launch",
+  "scope": "combined rehearsal parent preflight/state validation only",
+  "terminal_error": "ValueError: Unexpected integration ownership",
+  "preflight_passed": true,
+  "worker_started": false,
+  "service_launch_attempted": false,
+  "advertised_report_path": "/opt/silverhill-pilots/arm-game-20261108/participant-85562a8050ab/report.json",
+  "prepared_files_retained": true,
+  "workload_cleanup_tested": false,
+  "combined_game_tested": false,
+  "provenance": {
+    "source": "organizer-pasted terminal output; frozen-source control flow inspected and same failure reproduced locally",
+    "remote_post_failure_inventory_independently_read": false
+  },
+  "cause": "native_game_stack.inventory writes ID/name/state rows; revision3 state validator incorrectly accepted only ID/state rows",
+  "local_reproduction": {
+    "actual_inventory_producer_used": true,
+    "same_error_observed": true,
+    "service_launch_mock_never_called": true
+  },
+  "correction": "Require the exact three-column contract and unique original IDs/names. Reject old two-column/active/duplicate rows. Save failed-before-worker reports on prelaunch validation errors."
+}

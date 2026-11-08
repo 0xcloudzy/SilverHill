@@ -65,10 +65,19 @@ def state_at(stage):
     trusted(stage);trusted(stage/'state.json');state=json.loads((stage/'state.json').read_text())
     token=stage.name.removeprefix('participant-')
     if state['token']!=token or state['project']!='silverhill-rehearsal-native-'+token \
-            or state['unit']!='silverhill-participant-'+token or len(state['originals'])!=46 \
-            or not all(re.fullmatch('[0-9a-f]{64} (exited|created)',s) for s in state['originals']) \
-            or state['names']!={r:'sh-p-'+token+'-'+r for r in ('gw','under','c1','c2')}:
-        raise ValueError('Unexpected integration ownership')
+            or state['unit']!='silverhill-participant-'+token:
+        raise ValueError('Unexpected integration ownership: stage/project/unit identity')
+    # Use the exact ID/name/state contract returned by native_game_stack.inventory.
+    # Keep names and states in the baseline; accepting the older two-column
+    # format would conceal a broken producer/consumer boundary.
+    rows=state['originals']
+    if not isinstance(rows,list) or len(rows)!=46 or not all(isinstance(row,str) and
+            re.fullmatch(r'[0-9a-f]{64} [a-zA-Z0-9][a-zA-Z0-9_.-]* (exited|created)',row) for row in rows):
+        raise ValueError('Unexpected integration ownership: require 46 ID/name/stopped-state rows')
+    if len({row.split()[0] for row in rows})!=46 or len({row.split()[1] for row in rows})!=46:
+        raise ValueError('Unexpected integration ownership: duplicate original ID/name')
+    if state['names']!={r:'sh-p-'+token+'-'+r for r in ('gw','under','c1','c2')}:
+        raise ValueError('Unexpected integration ownership: namespace mapping')
     return state
 
 
@@ -572,6 +581,18 @@ def service_command(stage):
         '/usr/bin/python3','-I','-B',str(stage/'bundle/native_participant_stack.py'),'--worker-stage',str(stage)]
 
 
+def launch_service(stage):
+    # Validate the saved producer output before calling systemd. If that boundary
+    # fails, preserve an explicit report instead of printing a nonexistent path.
+    try:command=service_command(stage)
+    except Exception as error:
+        write(stage/'report.json',dict(status='failed-before-worker',checks=[],
+            failures=[type(error).__name__+': '+str(error)],worker_started=False,
+            service_launch_attempted=False,containers_started=False,network_changes_started=False))
+        raise
+    return subprocess.run(command,capture_output=True,text=True,timeout=900,env=ENV)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--expected-host')
     parser.add_argument('--bundle',type=Path);parser.add_argument('--manifest-sha');parser.add_argument('--apply',action='store_true')
@@ -629,7 +650,7 @@ def main():
         host_links=host_links(),host_routes=call(['/usr/sbin/ip','-j','route','show','table','all']).stdout,
         names={r:'sh-p-'+token+'-'+r for r in ('gw','under','c1','c2')})
     write(stage/'state.json',state);print('Private report: '+str(stage/'report.json'),flush=True)
-    result=subprocess.run(service_command(stage),capture_output=True,text=True,timeout=900,env=ENV)
+    result=launch_service(stage)
     report=json.loads((stage/'worker-report.json').read_text()) if (stage/'worker-report.json').exists() else dict(status='failed',checks=[],failures=['Worker produced no final report'])
     final=json.loads((stage/'cleanup-report.json').read_text()) if (stage/'cleanup-report.json').exists() else dict(cleanup_errors=['Missing independent cleanup report'])
     report.update({k:v for k,v in final.items() if k!='status'})

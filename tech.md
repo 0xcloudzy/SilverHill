@@ -1896,3 +1896,19 @@ filesystems. Source edits are preserved on failure; never silently reset them.
 Azure execution and combined cleanup remain unverified and require new approval.
 Current package: native-participant-stack-20261108-3, 124366 bytes.
 See infra/pilot/NATIVE_PARTICIPANT_STACK.md and checked_test.md N22.
+
+
+8 November - combined revision3 stopped before service launch
+Preflight passed; the parent state validator rejected the game helper's actual
+ID/name/state inventory because it incorrectly expected ID/state. Reproduced with
+the actual producer; no service launch call occurred. The native terminal path
+stopped before fixture creation, accounts, networking or module activation.
+Prepared root-private files remain; post-failure inventory is not independently
+read and this is not a cleanup/game pass. Original failed archive retained.
+Revision4 requires the exact three-column contract and unique original IDs/names;
+reject old/active/duplicate shapes and keep all ownership checks. It records
+pre-worker validation failures explicitly. All 365 Linux/root tests pass.
+Same already approved test scope, images, policies and deadlines; no renewed
+approval needed for the corrected retry. Native retry remains pending.
+See infra/evidence/azure-arm-participant-stack-20261108-3.json and
+infra/pilot/NATIVE_PARTICIPANT_STACK.md.
