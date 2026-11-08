@@ -84,3 +84,23 @@ and names are sufficient. Keep reserved slots separate from actual device counts
 The generator and loopback-only download backend have local validation; public
 HTTPS delivery, final roster cards and venue onboarding remain pending. See
 [local package evidence](evidence/team-packages-local-20261103.json).
+
+## Current Azure integration preparation, 8 November
+
+[Read-only prerequisites](evidence/azure-arm-network-preflight-20261108-2.json)
+passed with originals stopped and unchanged. The next [bridge-filter trial](pilot/NATIVE_NETWORK_TRIAL.md)
+is prepared, not run. It does not create a public WireGuard listener or change
+Azure cloud rules. The older bounded AWS poweroff procedure above is historical
+and must not be applied to the shared Azure VM.
+
+The gateway now supports explicit participant-only scoreboard/submission
+endpoints in addition to challenge services and private SSH. These remain
+separate from admin/backend access; native allow/deny and actual encrypted
+peer/source translation must be tested. Local unit tests do not close N08–N12.
+
+`team_packages.py --common-workspace --source-transfer` includes instructions
+for local-editor download/upload/restart and SFTP. This changes only newly
+generated instructions; it does not enable server access or modify old ZIPs.
+The generator refuses transfer instructions with the older named-service entry.
+Actual credential delivery, final roster, endpoint/domain and peer revocation
+remain deployment gates.

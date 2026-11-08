@@ -22,6 +22,51 @@ class NetworkGuard(unittest.TestCase):
         self.state=net.configuration(self.policy,self.network,['10.183.0.10'])
         self.guard=net.Guard(self.state)
 
+    def participant_policy(self):
+        policy=copy.deepcopy(self.policy)
+        policy['participant_endpoints']={
+            'submission':{'address':'10.182.0.10','port':6666},
+            'scoreboard':{'address':'10.182.0.11','port':8080}}
+        return policy
+
+    def test_only_gateway_team_sources_get_control_endpoints_apps_keep_challenge_only_chain(self):
+        state=net.configuration(self.participant_policy(),self.network,[]);prefix=state['prefix'];rules=net.rules(state)
+        self.assertEqual(state['participant_sources'],['10.182.1.254','10.182.2.254'])
+        self.assertEqual(rules['iptables',prefix+'F'][1:3],[
+            ['-i',state['bridge'],'-s',source+'/32','-j',prefix+'P'] for source in state['participant_sources']])
+        self.assertEqual(rules['iptables',prefix+'F'][3],['-i',state['bridge'],'-j',prefix+'G'])
+        controls=rules['iptables',prefix+'P']
+        self.assertEqual(controls[-1],['-j',prefix+'G'])
+        self.assertEqual(len(controls),3)
+        self.assertIn(['-d','10.182.0.10/32','-p','tcp','-m','tcp','--dport','6666','-j','ACCEPT'],controls)
+        self.assertNotIn('10.182.0.10/32',str(rules['iptables',prefix+'G']))
+        self.assertNotIn('5432',str(controls));self.assertNotIn('--dport 22',str(controls))
+        self.assertNotIn('participant_endpoints',self.state)
+        self.assertNotIn(('iptables',self.state['prefix']+'P'),net.rules(self.state))
+
+    def test_control_roles_reject_host_metadata_admin_ports_overlap_and_extra_fields(self):
+        for value in (None,[],{'admin':{'address':'10.182.0.11','port':8080}},
+                {'scoreboard':{'address':'169.254.169.254','port':8080}},
+                {'scoreboard':{'address':'10.182.0.1','port':8080}},
+                {'scoreboard':{'address':'10.182.0.254','port':8080}},
+                {'scoreboard':{'address':'10.182.1.2','port':8080}},
+                {'scoreboard':{'address':'10.182.0.11','port':22}},
+                {'submission':{'address':'10.182.0.10','port':5432}},
+                {'scoreboard':{'address':'10.182.0.11','port':True}},
+                {'scoreboard':{'address':'10.182.0.11','port':8080,'forward':'admin'}}):
+            policy=copy.deepcopy(self.policy);policy['participant_endpoints']=value
+            with self.subTest(value=value),self.assertRaises(ValueError):net.configuration(policy,self.network,[])
+        policy=self.participant_policy();policy['participant_endpoints']['scoreboard']['address']='10.182.0.10'
+        with self.assertRaises(ValueError):net.configuration(policy,self.network,[])
+
+    def test_control_mapping_change_invalidates_installed_network_state(self):
+        policy=self.participant_policy();state=net.configuration(policy,self.network,[])
+        guard=net.Guard(state)
+        with patch.object(net,'command',return_value=SimpleNamespace(stdout=json.dumps([self.network]))):
+            guard.identity(policy)
+            policy['participant_endpoints']['scoreboard']['address']='10.182.0.12'
+            with self.assertRaisesRegex(ValueError,'identity'):guard.identity(policy)
+
     def test_reject_changed_network_and_unbounded_checker_access(self):
         for key,value in [('Driver','host'),('Internal',False),('EnableIPv6',True),('Name','other'),('Labels',{})]:
             bad=copy.deepcopy(self.network);bad[key]=value

@@ -5,6 +5,12 @@ SSH entry and in-shell service controls. Use only after that deployment is
 validated. The option is off by default and existing ZIPs/keys stay unchanged.
 See [common workspace](COMMON_WORKSPACE.md).
 
+8 November: native two-team SFTP/modern-SCP passed seven checks. New packages
+can opt into `--common-workspace --source-transfer` to include local-editor
+download, upload, restart and SFTP instructions. Both flags are explicit; old
+ZIPs and server permissions remain unchanged. Final VPN/deployment validation
+is still required before issuing event packages.
+
 Decision, 3 November: use the existing Unstop team ID/name list. Do not require
 pre-event contact, member SSH-key submissions, device forms or individual setup
 at the organizer desk.

@@ -25,7 +25,7 @@ class TeamPackageTests(unittest.TestCase):
         self.addCleanup(self.scratch.cleanup);self.root=Path(self.scratch.name)
         self.roster=self.root/'teams.csv';self.roster.write_text('team_id,team_name\nU-27,Team Alpha\nU-91,Team Beta\n',encoding='utf-8')
 
-    def build(self, common_workspace=False):
+    def build(self, common_workspace=False, source_transfer=False):
         counter=iter(range(1,100))
         def keys(_):
             n=next(counter);return tuple(base64.b64encode(bytes([v])*32).decode() for v in (n,n+100))
@@ -35,7 +35,7 @@ class TeamPackageTests(unittest.TestCase):
             return HOST_KEY
         out=self.root/'private'
         with patch.object(bundles,'wg_keypair',side_effect=keys),patch.object(bundles,'wg_psk',return_value=base64.b64encode(b'p'*32).decode()),patch.object(bundles,'ssh_keypair',side_effect=ssh):
-            report=bundles.generate(self.roster,out,'vpn.example.invalid:51820','https://join.example.invalid','10.78.0.254',HOST_KEY,slots=6,common_workspace=common_workspace)
+            report=bundles.generate(self.roster,out,'vpn.example.invalid:51820','https://join.example.invalid','10.78.0.254',HOST_KEY,slots=6,common_workspace=common_workspace,source_transfer=source_transfer)
         return out,report
 
     def test_common_workspace_package_has_correct_entry_and_service_controls(self):
@@ -67,6 +67,27 @@ class TeamPackageTests(unittest.TestCase):
             self.assertNotIn('checkin_cards.csv',archive.namelist())
             self.assertIn('User silverhill-team001',archive.read('ssh_config').decode())
             self.assertNotIn('TEST ONLY NOT A REAL PRIVATE KEY',(out/'portal/downloads.json').read_text())
+
+    def test_opted_in_transfer_zip_documents_local_download_edit_upload_restart(self):
+        out,report=self.build(common_workspace=True,source_transfer=True)
+        with zipfile.ZipFile(out/'portal/packages/team001.zip') as archive:
+            guide=archive.read('START_HERE.md').decode()
+        self.assertIn('second terminal on your laptop',guide)
+        self.assertIn('scp -F ssh_config silverhill-team:secretbin/server.py ./server.py',guide)
+        self.assertIn('scp -F ssh_config ./server.py silverhill-team:secretbin/server.py',guide)
+        self.assertIn('ssh -F ssh_config silverhill-team restart secretbin',guide)
+        self.assertIn('sftp -F ssh_config silverhill-team',guide)
+        self.assertIn('Close file transfers before resetting',guide)
+        self.assertNotIn('so edits cannot race',guide)
+        self.assertTrue(report['source_transfer_instructions'])
+
+    def test_transfer_instructions_refuse_named_service_entry_before_creating_keys(self):
+        out=self.root/'bad'
+        with patch.object(bundles,'wg_keypair') as wg,patch.object(bundles,'ssh_keypair') as ssh:
+            with self.assertRaisesRegex(ValueError,'common-workspace'):
+                bundles.generate(self.roster,out,'vpn.example.invalid:51820','https://join.example.invalid',
+                    '10.78.0.254',HOST_KEY,source_transfer=True)
+        self.assertFalse(out.exists());wg.assert_not_called();ssh.assert_not_called()
 
     def test_real_local_download_requires_private_team_link_and_serves_only_its_zip(self):
         out,_=self.build()

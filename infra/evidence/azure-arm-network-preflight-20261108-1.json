@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-08",
+  "provenance": "organizer-supplied terminal report; private file not downloaded",
+  "status": "failed-preflight",
+  "report_path": "/opt/silverhill-pilots/arm-network-20261108/preflight-e0eaa514ac9f993c.json",
+  "script_sha256": "a6a1fdcd3ebb1bbef0ed401bf0d25148ba9c607c10d06de886eb5ca7dcd7d455",
+  "failure": "Resolved xtables-nft-multi was invoked without its iptables command alias",
+  "network_guard_tested": false,
+  "vpn_tested": false,
+  "host_network_settings_changed": false,
+  "containers_started": false,
+  "original_container_count": 46,
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "correction": "Invoke the named tool alias; keep the resolved executable path informational only"
+}

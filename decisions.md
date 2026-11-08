@@ -919,3 +919,20 @@ inherited native_common_ssh_tested false flag instead of changing raw evidence;
 its first checkpoint and the earlier dedicated common-SSH report state exactly
 what was exercised. Resume final private-network preparation next, with provider
 access/network changes still subject to the organizer's existing approval limits.
+
+
+## 8 November - stage shared-host network changes after read-only inspection
+
+Accept native prerequisite inspection only; it does not close network/VPN
+acceptance. Preserve the multicall diagnostic failure and corrected result.
+Use the actual daemon version, preserve existing bridge behavior and original
+workloads, and require explicit approval for temporary br_netfilter/filter
+changes. Use independent fixture cleanup; never reuse AWS host shutdown on
+this shared Azure VM. Refuse ambiguous cleanup instead of flushing policies.
+
+Allow only named participant-only scoreboard/submission endpoints from exact
+gateway team sources, while applications retain challenge-only access. Do not
+open admin/backend addresses to fix participant routing. Test real packets,
+final proxy identity/HTTP paths, encrypted peer mapping and traffic limits before
+release. Source-transfer instructions may be generated explicitly after the
+accepted native transfer gate, without implying permanent deployment.

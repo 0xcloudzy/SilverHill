@@ -76,7 +76,10 @@ def safe_csv(value):
 
 
 def generate(csv_path,out,vpn_endpoint,download_origin,ssh_address,ssh_host_key,
-             slots=MAX_DEVICES,game_subnet='10.78.0.0/16',wg='wg',id_column='team_id',name_column='team_name',common_workspace=False):
+             slots=MAX_DEVICES,game_subnet='10.78.0.0/16',wg='wg',id_column='team_id',name_column='team_name',common_workspace=False,
+             source_transfer=False):
+    if source_transfer and not common_workspace:
+        raise ValueError('Source transfer instructions require the validated common-workspace entry')
     teams=teams_from_csv(csv_path,id_column,name_column)
     if type(slots)!=int or not 1<=slots<=MAX_DEVICES:raise ValueError('Reserve 1..6 device slots per team')
     if not re.fullmatch(r'[a-zA-Z0-9.-]+:[0-9]{1,5}',vpn_endpoint) or not 1<=int(vpn_endpoint.rsplit(':',1)[1])<=65535:
@@ -186,6 +189,46 @@ VPN target list; this editing workspace has no general network access.
 All members share their team's sources, service data and controls. Exit SSH and
 deactivate WireGuard after the event.
 '''
+        if source_transfer:
+            guide=guide.replace('and `vi server.py` to edit source.',
+                'and optionally use `vi server.py` to edit source. You can also use your own editor as below.')
+            guide=guide.replace('shell may briefly pause during reset so edits cannot race the reset.',
+                'shell may briefly pause during reset. Close file transfers before resetting source.')
+            guide+='''
+## Edit files with your own editor
+
+Open a second terminal on your laptop, in this extracted package folder. Keep
+WireGuard active. The examples below use SecretBin's `server.py`; for another
+challenge, use its folder and filename from the challenge README.
+
+Download a copy:
+
+```text
+scp -F ssh_config silverhill-team:secretbin/server.py ./server.py
+```
+
+Edit the downloaded `server.py` locally, save it, then upload and restart:
+
+```text
+scp -F ssh_config ./server.py silverhill-team:secretbin/server.py
+ssh -F ssh_config silverhill-team restart secretbin
+```
+
+Check the service status afterward. Wait 15 seconds between service changes.
+Uploading changes the running source files; restarting loads your edited code.
+Coordinate with teammates so you do not overwrite each other's edits.
+
+You may also use an SFTP client. From this same local terminal:
+
+```text
+sftp -F ssh_config silverhill-team
+```
+
+At its `sftp>` prompt, use `ls`, `get secretbin/server.py server.py`,
+`put server.py secretbin/server.py`, then `bye`. Close it when finished; the
+team has two simultaneous file-transfer slots. These share your team's files.
+Source reset discards uploaded edits and keeps the application's separate data.
+'''
         write_private(folder/'START_HERE.md',guide)
         archive=out/'portal/packages'/f'team{number:03}.zip'
         with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as destination:
@@ -208,7 +251,8 @@ deactivate WireGuard after the event.
         writer.writerow(['internal_team','registration_id','team_name','private_download_url','reserved_device_slots']);writer.writerows(cards)
     return {'teams':len(teams),'reserved_slots':len(teams)*slots,'actual_assigned_devices':None,
             'private_output':str(out),'keys_printed':False,'cloud_actions':False,
-            'ssh_entry':'common-workspace' if common_workspace else 'named-service'}
+            'ssh_entry':'common-workspace' if common_workspace else 'named-service',
+            'source_transfer_instructions':source_transfer}
 
 
 if __name__=='__main__':
@@ -220,6 +264,7 @@ if __name__=='__main__':
     parser.add_argument('--wg',default=shutil.which('wg') or 'C:/Program Files/WireGuard/wg.exe')
     parser.add_argument('--id-column',default='team_id');parser.add_argument('--name-column',default='team_name')
     parser.add_argument('--common-workspace',action='store_true',help='Generate common-shell instructions only after that deployment is validated')
+    parser.add_argument('--source-transfer',action='store_true',help='Include SFTP/modern-SCP instructions for a validated common-workspace transfer deployment')
     args=parser.parse_args()
     print(json.dumps(generate(args.teams,args.out,args.vpn_endpoint,args.download_origin,args.ssh_address,
-        args.ssh_host_public_key.read_text(encoding='utf-8'),args.slots_per_team,args.game_subnet,args.wg,args.id_column,args.name_column,args.common_workspace)))
+        args.ssh_host_public_key.read_text(encoding='utf-8'),args.slots_per_team,args.game_subnet,args.wg,args.id_column,args.name_column,args.common_workspace,args.source_transfer)))

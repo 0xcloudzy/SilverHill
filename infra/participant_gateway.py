@@ -31,9 +31,12 @@ def layout(policy, subnet, namespace='sh-participant-vpn'):
     reserved = {f'{base}.0.254', *(f'{base}.{team}.254' for team in teams)}
     if any(ipaddress.IPv4Address(ip) not in network or ip in reserved for ip, _ in endpoints):
         raise ValueError('Challenge address is outside the subnet or reserved for the gateway')
-    return dict(namespace=namespace, subnet=str(network), control_address=f'{base}.0.254',
+    result=dict(namespace=namespace, subnet=str(network), control_address=f'{base}.0.254',
                 ssh_port=2222, endpoints=endpoints,
                 team_sources={str(team):f'{base}.{team}.254' for team in teams})
+    controls=network_guard.participant_endpoints(policy,network,endpoints)
+    if controls:result['participant_endpoints']=controls
+    return result
 
 
 def filter_text(config):
@@ -42,7 +45,7 @@ def filter_text(config):
         '-A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT',
         f'-A INPUT -i wg0 -s 10.79.0.0/16 -d {config["control_address"]}/32 '
         f'-p tcp --dport {config["ssh_port"]} -j ACCEPT']
-    for address, port in config['endpoints']:
+    for address, port in config['endpoints']+config.get('participant_endpoints',[]):
         rules.append(f'-A FORWARD -i wg0 -o game -d {address}/32 -p tcp --dport {port} -j ACCEPT')
     rules.extend(['-A FORWARD -i game -o wg0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT',
         'COMMIT', '*nat', ':PREROUTING ACCEPT [0:0]', ':INPUT ACCEPT [0:0]',

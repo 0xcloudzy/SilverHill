@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-08",
+  "provenance": "summary of complete organizer-supplied terminal report; private file not downloaded",
+  "status": "passed-read-only-network-preflight",
+  "report_path": "/opt/silverhill-pilots/arm-network-20261108/preflight-5ca1f919d4acd80b.json",
+  "script_sha256": "0d0fbe6b4dffb18b8669574ebdb10aa28961be27262ce9d8fef39447579857b5",
+  "failures": [],
+  "network_guard_tested": false,
+  "vpn_tested": false,
+  "public_cloud_rules_changed": false,
+  "host_network_settings_changed": false,
+  "containers_started": false,
+  "original_container_count": 46,
+  "original_inventory_preserved": true,
+  "zero_running_containers": true,
+  "docker": {
+    "ServerVersion": "27.5.1",
+    "OSType": "linux",
+    "Architecture": "aarch64",
+    "CgroupVersion": "2",
+    "CgroupDriver": "systemd",
+    "DefaultRuntime": "runc",
+    "runtime_names": [
+      "io.containerd.runc.v2",
+      "runc",
+      "runsc",
+      "runsc-workspace"
+    ]
+  },
+  "firewall_backend": "iptables",
+  "iptables_version": "iptables v1.8.10 (nf_tables)",
+  "ip6tables_version": "ip6tables v1.8.10 (nf_tables)",
+  "first_ipv4_forward_rule": [
+    "-A",
+    "FORWARD",
+    "-j",
+    "DOCKER-USER"
+  ],
+  "ipv4_forward_rule_count": 23,
+  "docker_user_chain_present": true,
+  "bridge_filtering": {
+    "module_loaded": false,
+    "global_flags": {},
+    "existing_bridge_count": 6,
+    "all_existing_bridge_call_flags_zero": true
+  },
+  "proposed_private_subnets": [
+    "10.189.0.0/16",
+    "10.190.0.0/24"
+  ],
+  "subnet_collisions": [],
+  "existing_namespace_count": 0,
+  "native_image_ids_verified": [
+    "sha256:cd070b40d2d86aba2ff94a61dac99ae426809828c023fdeedf5c643a06a14d57",
+    "sha256:c5f12e3dd4a73e8954816518f6a5c8b780cc48701d6fe5ec36155a9aa864011d"
+  ],
+  "host_resources": {
+    "available_memory_bytes": 7676973056,
+    "docker_disk_free_bytes": 7960174592
+  },
+  "independent_cleanup_supported": true
+}

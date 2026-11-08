@@ -42,6 +42,30 @@ def endpoints(policy):
     return sorted(result)
 
 
+def participant_endpoints(policy, subnet, challenge_endpoints):
+    """Only the private participant HTTP proxy and submission listener, never admin/DB."""
+    declared=policy.get('participant_endpoints',{})
+    if not isinstance(declared,dict) or set(declared)-{'scoreboard','submission'}:
+        raise ValueError('Unknown participant control endpoint')
+    if not declared:return []
+    if subnet.prefixlen!=16:raise ValueError('Participant control endpoints require the VPN /16 layout')
+    expected_ports={'scoreboard':8080,'submission':6666};result=[]
+    for role,entry in declared.items():
+        if not isinstance(entry,dict) or set(entry)!={'address','port'}:
+            raise ValueError('Unexpected participant endpoint fields')
+        address=ipaddress.IPv4Address(entry['address']);port=entry['port']
+        # Reserve .0.10..200 for platform containers, distinct from the host's
+        # .0.1, VPN .0.254, team .N.254 identities and all declared challenges.
+        if address not in subnet or address.packed[2]!=0 or not 10<=address.packed[3]<=200 \
+                or str(address) in {ip for ip,_ in challenge_endpoints} \
+                or type(port)!=int or port!=expected_ports[role]:
+            raise ValueError('Participant endpoint is outside its reserved role/address/port')
+        result.append([str(address),port])
+    if len({address for address,_ in result})!=len(result):
+        raise ValueError('Participant control endpoints must have distinct addresses')
+    return sorted(result)
+
+
 def configuration(policy, network, checkers):
     identifier=network['Id'];bridge=network['Options'].get('com.docker.network.bridge.name','br-'+identifier[:12])
     if not re.fullmatch(r'[0-9a-f]{64}',identifier) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,15}',bridge):
@@ -65,9 +89,16 @@ def configuration(policy, network, checkers):
         if not any(ip in ipaddress.IPv4Network(net) for net in ['10.0.0.0/8','172.16.0.0/12','192.168.0.0/16']) \
                 or ip in subnet:raise ValueError('Checker must be an explicit private address outside game bridge')
         allowed.append(str(ip))
-    return dict(schema_version=1,network=network['Name'],network_id=identifier,bridge=bridge,
+    state=dict(schema_version=1,network=network['Name'],network_id=identifier,bridge=bridge,
         subnet=str(subnet),endpoints=peers,checker_sources=sorted(set(allowed)),
         prefix='SH'+hashlib.sha256(identifier.encode()).hexdigest()[:10].upper())
+    controls=participant_endpoints(policy,subnet,peers)
+    if controls:
+        base=str(subnet.network_address).rsplit('.',2)[0]
+        sources=sorted(f'{base}.{int(team)}.254' for team in policy['teams'])
+        if {ip for ip,_ in peers}&set(sources):raise ValueError('Challenge uses a reserved participant source')
+        state.update(participant_endpoints=controls,participant_sources=sources)
+    return state
 
 
 def rules(state):
@@ -76,14 +107,20 @@ def rules(state):
     for ip,port in state['endpoints']:
         destinations.append(['-d',ip+'/32','-p','tcp','-m','tcp','--dport',str(port),'-j','ACCEPT'])
     destinations.append(['-j','DROP'])
-    forward=[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT'],
-             ['-i',bridge,'-j',prefix+'G']]
+    forward=[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT']]
+    for source in state.get('participant_sources',[]):
+        forward.append(['-i',bridge,'-s',source+'/32','-j',prefix+'P'])
+    forward.append(['-i',bridge,'-j',prefix+'G'])
     for checker in state['checker_sources']:
         forward.append(['-o',bridge,'-s',checker+'/32','-j',prefix+'G'])
     forward.append(['-j','DROP'])
-    return {('iptables',prefix+'G'):destinations,('iptables',prefix+'F'):forward,
+    result={('iptables',prefix+'G'):destinations,('iptables',prefix+'F'):forward,
         ('iptables',prefix+'H'):[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT'],['-j','DROP']],
         ('ip6tables',prefix+'6'):[['-j','DROP']]}
+    if state.get('participant_endpoints'):
+        result['iptables',prefix+'P']=[['-d',ip+'/32','-p','tcp','-m','tcp','--dport',str(port),'-j','ACCEPT']
+            for ip,port in state['participant_endpoints']]+[['-j',prefix+'G']]
+    return result
 
 
 def hooks(state):

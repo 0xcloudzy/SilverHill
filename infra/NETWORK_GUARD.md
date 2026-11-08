@@ -5,7 +5,7 @@ It allows only declared challenge TCP destinations for service-origin traffic,
 established responses, and explicit private checker source addresses. It drops
 other forwarded traffic, new connections from services to the host, and IPv6
 traffic through the guarded bridge. Host-origin checker traffic remains usable.
-The first release supports the existing one-or-two-TCP-service contract.
+Current planning supports up to six declared TCP services per team; native fleet acceptance remains separate.
 
 Rules use a unique network-ID-derived set of chains, bridge-specific hooks at
 the start of `DOCKER-USER`/INPUT, and IPv6 INPUT/FORWARD hooks. Verification checks
@@ -50,7 +50,7 @@ sudo python3 -I /opt/silverhill/startup.py start --project /opt/silverhill
 `network-state.json` records network identity and the rule contract. Partial
 installation is non-ready and requires review. Generated policies require this
 state; startup checks/restores the guard before Compose starts apps, and the team
-broker verifies it before any access action. If all volatile chains are absent,
+service-control broker verifies it before application access/actions. If all volatile chains are absent,
 startup can restore them only after removing stopped own containers and verifying
 an empty network after the explicitly opted-in preparation above. Existing/partial/changed
 chains are refused, not overwritten. A real three-team host reboot now verifies module preparation, storage attachment
@@ -125,3 +125,25 @@ controls; actual team fixtures continue using `runsc`. All four controlled UDP/T
 queries reached the responder; guarded queries reached neither it nor host DNS
 forwarding. Both sessions preserved the ten original containers and ended with
 independently verified EC2 Stopped. See [analysis and provenance](evidence/guarded-boot-dns-20261102-analysis.md).
+
+## Azure preparation and participant control routes, 8 November
+
+The native read-only preflight passed; the bridge-filter module is absent and
+all six old bridges request no filtering. No new packet guard or VPN has run.
+The [scoped trial](pilot/NATIVE_NETWORK_TRIAL.md) is prepared for explicit
+approval and uses shared-host cleanup instead of the historical AWS shutdown.
+
+Optional policy `participant_endpoints` declares only `scoreboard` TCP8080 and
+`submission` TCP6666 at distinct `.0.10..200` platform addresses. The gateway
+permits these destinations; a separate bridge branch admits them only for exact
+declared `.N.254` participant source identities. Service-origin traffic retains
+the challenge-only chain. Policies without the field keep their previous rules.
+State verification includes the new mapping; modifying it does not silently
+expand an installed guard. Final platform roles must be checked against the
+participant-only HTTP proxy and submission containers, including denied admin
+HTTP paths. Route/unit validation is not native packet acceptance.
+
+The source-only common workspace has network-none isolation and remains
+available independently; the service-control broker verifies a required network
+guard before application operations. Final runtime monitoring, traffic limits
+and actual participant/VPN/IPv6 acceptance remain open.

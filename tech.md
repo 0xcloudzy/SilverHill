@@ -1700,3 +1700,37 @@ peak guest/host connection overhead. Do not repeat accepted tests without a
 relevant change. Next master gate is final private VPN/network access, followed
 by real participant flag/submission/leaderboard/patch rehearsal. No native final
 network, external participant, fleet or permanent production deployment claimed.
+
+
+## 8 November - native network prerequisites and bounded trial prepared
+
+Organizer-run preflight revision1 stopped after resolved multicall dispatch lost
+iptables argv[0]. No settings/containers changed. Revision2 preserves named
+command aliases, records resolved targets separately, and passed native checks.
+Actual Docker ServerVersion is 27.5.1; earlier 29.1.3 was CLI output. Native ARM
+runsc, nft-compatible iptables and first DOCKER-USER rule verified; 46 stopped
+originals preserved, no named namespaces or proposed range collisions. Available
+memory 7,676,973,056 bytes; Docker backing disk free 7,960,174,592 bytes. Module
+br_netfilter absent; all six old bridges' call flags zero. Not packet/VPN proof.
+
+Added explicit participant scoreboard/submission destinations shared by gateway
+and guard configuration, allowed only from exact translated team identities.
+Applications keep the challenge-only chain; unknown roles, metadata/host/team
+addresses, wrong ports and changed installed mappings are refused. Defaults
+without optional control endpoints retain legacy rules. Native packet behavior
+and final participant-only proxy/container mapping remain pending.
+
+Prepared native-network-trial-20261108-1, 24,656 bytes, SHA256
+b36a7237038d672d8fd34e1f8ad31739509025f61b262edf3a5bb78c0974831d.
+Five synthetic bounded native listeners (640MiB total ceilings), two post-VPN
+identity namespaces, live positive controls, app-versus-participant allow/deny,
+source spoof restriction and missing-rule broker refusal. Temporary module and
+owned bridge hooks only; four-minute main/six-minute systemd cleanup; exact
+original filter/module/container/image checks. No public VPN, cloud rules,
+reboot, host shutdown, source/data volumes or image import. Approval pending.
+
+Participant generator gains explicit --source-transfer with --common-workspace,
+for newly generated local-editor/SFTP/SCP instructions only. Eight package tests
+pass, including no generation on incompatible entry. A real executable symlink
+regression verifies the preflight correction. Full Linux/root suite: 304 pass.
+No native packet test or direct Azure session was performed by the agent.

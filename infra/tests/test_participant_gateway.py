@@ -33,6 +33,18 @@ class ParticipantGatewayTests(unittest.TestCase):
         with self.assertRaises(ValueError):layout(policy,'10.187.0.0/16')
         with self.assertRaises(ValueError):layout(self.policy(),'10.187.0.0/16','unsafe;id')
 
+    def test_explicit_participant_scoreboard_submission_and_identity_translation(self):
+        policy=self.policy();policy['participant_endpoints']={
+            'submission':{'address':'10.187.0.10','port':6666},
+            'scoreboard':{'address':'10.187.0.11','port':8080}}
+        config=layout(policy,'10.187.0.0/16');text=filter_text(config)
+        self.assertIn('-i wg0 -o game -d 10.187.0.10/32 -p tcp --dport 6666 -j ACCEPT',text)
+        self.assertIn('-i wg0 -o game -d 10.187.0.11/32 -p tcp --dport 8080 -j ACCEPT',text)
+        self.assertIn('-s 10.79.1.0/24 -d 10.187.0.0/16 -o game -j SNAT --to-source 10.187.1.254',text)
+        self.assertIn(':FORWARD DROP',text);self.assertNotIn('--dport 5432',text)
+        policy['participant_endpoints']['scoreboard']['port']=22
+        with self.assertRaises(ValueError):layout(policy,'10.187.0.0/16')
+
     def test_relay_preserves_bytes_and_half_close(self):
         client,left=socket.socketpair();right,server=socket.socketpair()
         thread=threading.Thread(target=relay,args=(left,right,3));thread.start()
