@@ -951,3 +951,12 @@ VM. Native recovery must pass before revision2 trial. Read-only follow-up shows
 zero running containers and unchanged old bridge flags, not full restoration.
 Native preflight/trial gates N18/N19 replace the duplicate new N16/N17 labels;
 historical DNS N16 stays unchanged. Ten new tests and all 314 Linux tests pass.
+
+
+## 8 November - accept scoped native network recovery only
+
+Accept organizer-run recovery-a73a9030e617 as exact original-state restoration
+(N20). All 46 originals stopped/preserved, images and filter/module state
+restored, zero running containers, no workload/public-access/power actions.
+Keep original trial failed; N19 remains open for corrected revision2 packets.
+Continue the same approved bounded private trial without broadening its scope.

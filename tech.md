@@ -1764,3 +1764,17 @@ e88fa8e26a90d44af83b1fe1de50a58ac7cbfe57f3a0f0c7d0d4b15a071958df.
 Fresh trial native-network-trial-20261108-2: 25,079 bytes, archive SHA256
 4e4867a3796b86e7a072937551850aefd8aa5dc006b6142402b69995fa8276bb.
 No old frozen delivery is overwritten; neither new package is native-accepted.
+
+
+## 8 November - native network cleanup recovery accepted
+
+Organizer supplied complete recovered-owned-network-only report with no failures:
+trial-4b2e0fd95915/recovery-a73a9030e617/report.json. Exact empty network/rules,
+inactive processes, saved originals and old flags passed preflight. Cleanup timer
+retired; owned rules/bridge removed; exact original filter/module state restored.
+All 46 original stopped containers and original images preserved; zero running.
+No containers started/stopped/deleted, images/public access/host power unchanged.
+Original failed report retained; packet_test_passed and vpn_tested remain false.
+N20 recovery closed; N19 corrected private packet acceptance still open.
+Revision2 frozen package verified against reviewed sources before handoff; same
+four-minute main/six-minute cleanup and five capped fixtures, no public ports.
