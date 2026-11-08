@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-08",
+  "status": "passed-local-preparation",
+  "scope": "offline boundaries and fixed local socket check; no native encrypted packet acceptance",
+  "full_suite": {"environment": "local Ubuntu WSL root", "tests": 327, "seconds": 33.452, "result": "OK"},
+  "focused_suite": {"tests": 13, "linux_skips": 0, "windows_skips": 4},
+  "checks": [
+    "four fresh namespace names and exact production endpoint/source layout",
+    "one explicit private-underlay exception; remaining production filter text identical",
+    "changed renderer refuses instead of silently adapting",
+    "installed module plan restricted to running kernel and resolved trusted paths",
+    "foreign namespace/process/key-file/module state refuses cleanup ownership",
+    "reused PID is not signalled",
+    "key retirement metadata precedes private config creation without private key in state",
+    "cleanup never unloads pre-existing dependencies or mutates Docker",
+    "inventory drift refuses before module/network creation",
+    "busy module retained; no forced removal",
+    "new dependencies removed only in reverse planned order",
+    "actual local non-root fixed listener/probe protocol and owned-process retirement"
+  ],
+  "local_wireguard_and_iptables_tools_available": false,
+  "native_result": "pending organizer execution",
+  "azure_changes_by_agent": false,
+  "archive_sha256": "d5036490e91be9838326328f15e6782be0c3e039e3b671784aa745bdbffa3c04",
+  "manifest_sha256": "cd1069e9f724d6d665138d51ca82b27b052f94e6400f2b0f3c5f125409f3bb8f",
+  "driver_sha256": "b4549fa549c4394e78715de7805dab4d78a09b8a83bed2756550537f435cf82e"
+}

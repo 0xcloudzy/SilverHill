@@ -88,15 +88,23 @@ HTTPS delivery, final roster cards and venue onboarding remain pending. See
 ## Current Azure integration preparation, 8 November
 
 [Read-only prerequisites](evidence/azure-arm-network-preflight-20261108-2.json)
-passed with originals stopped and unchanged. The next [bridge-filter trial](pilot/NATIVE_NETWORK_TRIAL.md)
-is prepared, not run. It does not create a public WireGuard listener or change
+passed with originals stopped and unchanged. The corrected [bridge-filter trial](pilot/NATIVE_NETWORK_TRIAL.md)
+now passed nine controlled native packet checks and clean restoration. It did not create a public WireGuard listener or change
 Azure cloud rules. The older bounded AWS poweroff procedure above is historical
 and must not be applied to the shared Azure VM.
 
 The gateway now supports explicit participant-only scoreboard/submission
 endpoints in addition to challenge services and private SSH. These remain
-separate from admin/backend access; native allow/deny and actual encrypted
-peer/source translation must be tested. Local unit tests do not close N08–N12.
+separate from admin/backend access. Controlled native allow/deny now passes;
+actual encrypted peer/source translation and final external-device integration
+must still be tested. Local unit tests do not close N08–N12.
+
+The [isolated native encrypted-peer trial](pilot/NATIVE_PRIVATE_WIREGUARD.md)
+is prepared and approved, with native result pending. It reuses the production
+rule/source renderer but isolates encrypted UDP entirely inside disposable
+namespaces. It does not exercise the production gateway lifecycle, real SSH
+authentication/platform or public ingress. No additional cloud rule is needed
+for that trial; later actual participant access requires separate ingress review.
 
 `team_packages.py --common-workspace --source-transfer` includes instructions
 for local-editor download/upload/restart and SFTP. This changes only newly

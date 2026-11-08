@@ -17,10 +17,18 @@ ran the temporary bridge-filter trial: it failed rule serialization verification
 and retained its empty bridge/rules/module during cleanup (N19). Scoped native
 recovery now passed (N20): exact original filter/module state restored, all 46
 stopped originals/images preserved, zero running containers, original failed
-report retained. Corrected revision2 packet trial is next; restoration does not
-establish packet/VPN acceptance. [Trial/recovery scope](pilot/NATIVE_NETWORK_TRIAL.md),
+report retained. Corrected revision2 then passed all nine native controlled
+packet checks with empty failure/cleanup lists and exact restoration (N19).
+This accepts the controlled bridge and simulated post-VPN identities, not real
+encrypted peers or external devices. [Trial/recovery scope](pilot/NATIVE_NETWORK_TRIAL.md),
 [failed evidence](evidence/azure-arm-network-trial-20261108-1.json),
-[recovery evidence](evidence/azure-arm-network-recovery-20261108-1.json).
+[recovery evidence](evidence/azure-arm-network-recovery-20261108-1.json),
+[accepted packet trial](evidence/azure-arm-network-trial-20261108-2.json).
+Next isolated encrypted-peer trial (N21) is prepared, locally tested and approved;
+native result pending. It tests key-bound routing, distinct team source
+translation and live revocation without public UDP or containers. Actual gateway
+lifecycle, SSH/platform integration and external devices remain separate.
+[Private WireGuard scope](pilot/NATIVE_PRIVATE_WIREGUARD.md).
 The authoritative current order is the [master checklist](../checked_test.md).
 Earlier dated checkpoint notes below retain their original historical scope.
 

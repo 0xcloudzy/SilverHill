@@ -4,11 +4,13 @@ Status, 8 November: read-only native preflight passed (N18). The organizer
 approved and ran packet trial revision1. It passed three setup/positive-control
 checks, then **failed rule verification and cleanup** (N19). Scoped native
 recovery subsequently passed (N20), restoring original state. Corrected
-revision2 packet trial is next. Final VPN, external devices, traffic limits
+revision2 then passed all nine native controlled packet checks with clean
+restoration (N19). Final encrypted VPN, external devices, traffic limits
 and the full participant game remain open.
 [Preflight](../evidence/azure-arm-network-preflight-20261108-2.json),
 [failure and follow-up](../evidence/azure-arm-network-trial-20261108-1.json),
-[recovery](../evidence/azure-arm-network-recovery-20261108-1.json).
+[recovery](../evidence/azure-arm-network-recovery-20261108-1.json),
+[accepted revision2](../evidence/azure-arm-network-trial-20261108-2.json).
 
 The existing host has Docker Engine 27.5.1, Linux ARM64, the iptables backend
 with nft-compatible tools, correct DOCKER-USER ordering, and registered runsc
@@ -33,8 +35,15 @@ hook priority checks. It does not ignore a failure or widen any permission.
 Ten focused regression tests replay the organizer's actual IPv4/IPv6 listings,
 reproduce the old failure, verify the fixed comparison, and retain refusal for
 missing/weakened rules and changed ownership/state. All 314 local Linux/root
-tests pass. Native recovery now passed its exact restoration checks; corrected
-Docker packet behavior remains unverified.
+tests pass. Native recovery and corrected controlled-bridge Docker packet
+behavior now passed their stated scopes. Do not repeat either unchanged test.
+
+Revision2 private report: `trial-df048f8343c8/report.json`. Nine checks, no
+failures/cleanup errors, original container/image inventories preserved, zero
+running containers and exact original filter/module state restored. Metadata
+TCP did not connect and no metadata HTTP was requested. This does not prove
+real encrypted peers, actual platform/SSH sessions, live IPv6, WAN throughput,
+traffic limits, source/data mounts or the final fleet.
 
 The prepared `native-network-recovery-20261108-1` package (8,498 bytes) contains
 the reviewed recovery driver and corrected guard. Archive SHA256:
@@ -138,7 +147,7 @@ Full real-platform routing and WireGuard source translation are later checks.
 
 ## Frozen trial deliveries
 
-Revision2 is prepared locally, and revision1 recovery is now accepted. It keeps
+Revision2 is native-accepted within its controlled scope, after accepted recovery. It keeps
 the same approved resource/deadline/private-network scope, corrects
 source/interface rendering and distinguishes a retained owned bridge from an
 actual old-bridge flag change in cleanup errors. No old bundle is rewritten.

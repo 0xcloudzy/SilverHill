@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-08",
+  "provenance": "complete organizer-supplied read-only terminal output",
+  "wireguard_tools_version": "v1.0.20210914",
+  "installed_module_path": "/lib/modules/6.11.0-1018-azure/kernel/drivers/net/wireguard/wireguard.ko.zst",
+  "module_loaded_at_inspection": false,
+  "udp_51820_listener_reported": false,
+  "settings_changed": false,
+  "encrypted_peer_tested": false,
+  "external_device_tested": false
+}

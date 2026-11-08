@@ -960,3 +960,18 @@ Accept organizer-run recovery-a73a9030e617 as exact original-state restoration
 restored, zero running containers, no workload/public-access/power actions.
 Keep original trial failed; N19 remains open for corrected revision2 packets.
 Continue the same approved bounded private trial without broadening its scope.
+
+
+## 8 November - accept native packet scope and stage encrypted peers
+
+Accept revision2 trial-df048f8343c8 (N19): nine native controlled bridge checks,
+empty failures/cleanup, original inventories and filter/module state restored.
+Do not repeat the unchanged bridge/recovery trials. Encrypted/public VPN, real
+platform/SSH sessions, traffic limits, IPv6 packets and fleet remain separate.
+
+Prepare and accept organizer approval for isolated native WireGuard trial N21.
+Installed module exists but is inactive; host UDP51820 has no listener. Load only
+the installed kernel dependency plan and use private temporary namespaces. No
+public UDP, Docker workload, cloud rule, persistent boot or VM power changes.
+Keep lab's production-renderer proof distinct from actual gateway lifecycle,
+SSH authentication and participant platform. Native crypto result is pending.

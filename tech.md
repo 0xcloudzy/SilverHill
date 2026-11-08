@@ -1778,3 +1778,33 @@ Original failed report retained; packet_test_passed and vpn_tested remain false.
 N20 recovery closed; N19 corrected private packet acceptance still open.
 Revision2 frozen package verified against reviewed sources before handoff; same
 four-minute main/six-minute cleanup and five capped fixtures, no public ports.
+
+
+## 8 November - nine native network checks passed; encrypted trial prepared
+
+Organizer report /opt/silverhill-pilots/arm-network-20261108/trial-df048f8343c8/report.json
+is passed-native-network-trial, nine checks, empty failures/cleanup errors.
+Declared opponent paths work; live host/backend/API/unlisted/control/UDP targets
+are denied from apps; simulated participant identities reach declared control
+roles; non-root source/raw-socket spoofing fails; actual broker refuses missing
+rules. Original filter/module state and container/image inventories restored;
+zero running containers. Metadata TCP did not connect; no HTTP was requested.
+N19 closes only controlled native packets, not encrypted/external participants.
+
+Read-only WireGuard inspection: tools v1.0.20210914; installed loadable module
+for kernel6.11.0-1018-azure, inactive; no UDP51820 listener. Prepared and explicitly
+approved native-wireguard-trial-20261108-1, 22,580 bytes, archive SHA256
+d5036490e91be9838326328f15e6782be0c3e039e3b671784aa745bdbffa3c04.
+Four private namespaces, two ephemeral exact-/32 peers, three fixed UID1000
+listeners with 96MiB address-space caps. Actual production layout/filter renderer
+plus one documented private-underlay UDP exception, because socket birthplace
+differs from production. Six checkpoint groups: live positives; team NAT and
+private SSH-port routing; forbidden paths; key-bound spoof rejection; exact
+handshakes; live revocation. No actual SSH/platform/gateway lifecycle acceptance.
+
+Three-minute main/four-minute independent cleanup. Only owned PID/namespace/key
+state and newly loaded planned dependencies may be retired; busy/foreign state
+refuses. No container actions, public UDP, Azure cloud rule or VM power changes.
+All 327 local Linux/root tests passed in33.452s; 13 new prep cases include real
+local non-root listener/probe and PID retirement. Local WSL lacks WG/iptables,
+so no local encrypted packet success is claimed. Native result pending.

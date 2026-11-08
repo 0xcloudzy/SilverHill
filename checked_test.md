@@ -28,14 +28,14 @@ all seven SSH/SFTP/modern-SCP checks, including team-only editing, two transfer
 slots, stopped-app access and retained-data source reset, with complete cleanup.
 The older OpenSSH trailing-space correction is now validated through the real
 native broker. W08 is closed within that scope; W09/W10 retain overlap, combined
-connection-budget and memory checks. Final private networking remains next. Native read-only prerequisite checks passed (N18). The first bridge-filter trial failed exact rule serialization/cleanup (N19); scoped recovery now restored original state (N20). Corrected revision2 packet trial is next.
+connection-budget and memory checks. Native read-only prerequisites (N18), first-trial recovery (N20) and all nine corrected native packet checks with clean restoration (N19) now pass. The next isolated encrypted-peer trial is prepared and approved (N21); native execution/result pending. External-device integration remains open.
 
 | Order | Remaining gate | Completion evidence needed | Detailed references |
 | --- | --- | --- | --- |
 | 1 — complete | Native controller shutdown | Idle and in-flight disabled-request cases exited zero in about 1.1 seconds each, removed sockets, preserved all 46 stopped originals and left zero running containers. | B21; B23 recovery is also complete |
 | 2 — complete for the pilot | Reset failure and control limits | Six native fault/limit checks and B27 RPC-pipe recovery passed with complete cleanup. The failed-worker response returned in 0.059 seconds. | B17, B22, B25–B28 |
 | 3 - complete for the two-team pilot | Common team SSH entry | Four native common-SSH checks and seven native SSH/SFTP/modern-SCP checks passed, with scoped editing, stopped-app access and retained-data reset. External VPN/device acceptance stays separate. | B07, B11, A13, C13, W01-W03, W08-W10, P12, B33 |
-| 4 - next | Final private network and access | Scoped trial recovery passed; run the corrected private packet trial next. Final VPN routes and device credentials work; verify egress/metadata/management restrictions, traffic limits, revocation and campus connectivity. Network changes require review. | I01–I04, I07–I08, N08–N12, N15–N20 |
+| 4 - next | Final private network and access | Native controlled packet trial passed. Run approved isolated encrypted-peer trial, then integrate actual private SSH/platform and external devices, traffic limits, revocation and campus connectivity. | I01–I04, I07–I08, N08–N12, N15–N21 |
 | 5 - complete for private two-team wiring | Native game/controller/checker stack | Six native ARM checks passed with complete cleanup, real engine/checker/flag IDs, diagnostic accepted capture/leaderboard and patch/history. Final durable storage, restart/recovery and participant solve remain separate. | P11, B34-B38, P14 |
 | 6 | Complete participant game | Participant connects over final VPN/SSH, captures a real opponent flag, gets an accepted submission and leaderboard change, then patches while legitimate checks/history remain valid. | C14, W05, P14 |
 | 7 | Final challenge acceptance | Validate every final challenge's image, checker, intended capture/patch, persistence and measured resource limits on the target runtime; keep author material private. | F01–F06 |
@@ -514,8 +514,9 @@ All completed VPN tests used private local/namespace transport, not venue Intern
 - [x] N07 — Stop rehearsal gateway/remove owned namespaces without leaving its
   temporary namespace routing/firewall state; no public VPN ingress was configured.
 - [x] N18 — Native read-only network preflight passed: Docker Engine 27.5.1 ARM64, nft-compatible iptables, correct DOCKER-USER ordering, free planned subnets, native images and resource reserve. All 46 originals stopped/preserved at preflight. Module was absent then; all six old bridges' call flags were zero. This is not a packet/VPN test. [Evidence](infra/evidence/azure-arm-network-preflight-20261108-2.json). Revision-1 multicall diagnostic error is retained separately. Renumbered from the duplicate N16; historical DNS N16 remains below.
-- [ ] N19 — **CORRECTED PACKET RETRY PENDING:** first approved native trial failed exact source/interface serialization after three setup/positive-control checks. Keep that report failed. Scoped recovery now passed separately (N20); revision2 uses corrected canonical ordering with unchanged permission boundaries and deadlines. Packet allow/deny, public VPN and external-device acceptance remain open. [Failure evidence](infra/evidence/azure-arm-network-trial-20261108-1.json), [scope/recovery](infra/pilot/NATIVE_NETWORK_TRIAL.md). Renumbered from the newly added N17 to keep network gate IDs distinct.
+- [x] N19 — **PASSED, native controlled packet scope:** corrected revision2 passed nine checks: live forbidden-target baselines, declared opponent access, app/control-source separation, backend/host/UDP denial, source/raw-socket restrictions and real broker refusal for incomplete rules. Empty failures/cleanup errors; exact filter/module state restored, original containers/images preserved, zero running. Simulated post-VPN sources only; encrypted/public VPN, real platform endpoints, external devices, traffic limits and IPv6 packets remain open. [Accepted evidence](infra/evidence/azure-arm-network-trial-20261108-2.json). Keep [first failure](infra/evidence/azure-arm-network-trial-20261108-1.json) and N20 recovery separate.
 - [x] N20 — Native recovery removed only the first trial's owned rules and empty bridge, retired its cleanup timer, and restored exact original filter/module state. All 46 original stopped containers and images preserved; zero running containers. No container actions, public access or host power changes. Original failed report retained. This restores state; it does not pass N19 or VPN. [Recovery evidence](infra/evidence/azure-arm-network-recovery-20261108-1.json).
+- [ ] N21 — **PREPARED AND APPROVED; NATIVE RESULT PENDING:** two real encrypted peers, production gateway rule/source renderer, live sentinels, key-bound source spoof denial, exact handshakes and live revocation in four temporary private namespaces. Three-minute main/four-minute cleanup; no containers or public UDP. This does not test actual SSH/platform/public WAN or production gateway lifecycle. [Scope](infra/pilot/NATIVE_PRIVATE_WIREGUARD.md), [local preparation](infra/evidence/native-wireguard-preparation-20261108-1.json).
 
 - [ ] N08 — **PENDING:** real Windows/macOS/Linux participant devices connect over
   the approved public VPN endpoint and reach intended game services only.
@@ -527,7 +528,8 @@ All completed VPN tests used private local/namespace transport, not venue Intern
   management, Docker, cloud metadata, database/backend or participant laptops;
   intended attacks on opponent challenge services must still work.
   The owned single-host neutral gVisor fixture now passes 19 checks (N13);
-  actual laptop/backend routes and final hosts remain open; N16 records focused DNS.
+  native ARM controlled bridge now also passes nine checks (N19). Actual
+  laptop/backend routes and final hosts remain open; N16 records focused DNS.
 - [ ] N12 — **PENDING:** real enrollment/distribution/revocation with the actual
   roster, reconnect after final gateway restart, and lost-device replacement.
 - [x] N13 — **PASSED, 2 November:** before/after live sentinels establish six
