@@ -7,6 +7,7 @@ import ipaddress
 import json
 import re
 import socket
+import stat
 import subprocess
 from pathlib import Path
 
@@ -68,7 +69,7 @@ class Gateway:
     def ns(self, *args, **kwargs):
         return command(['ip','netns','exec',self.config['namespace'],*args], **kwargs)
 
-    def start(self, policy, guard):
+    def start(self, policy, guard, *, transport_namespace=None):
         guard.verify(policy)
         config = self.config
         if config != layout(policy, guard.state['subnet'], config['namespace']):
@@ -80,14 +81,35 @@ class Gateway:
         links = json.loads(command(['ip','-j','link']).stdout)
         if any(item['ifname'] in (HOST_LINK, GAME_LINK, WG_LINK) for item in links):
             raise ValueError('Gateway interface already exists')
-        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
-            probe.bind(('0.0.0.0', 51820))
+        # Explicit organizer-only private transport placement allows an actual
+        # gateway lifecycle test without ever binding UDP in the host namespace.
+        # The default public deployment transport remains the host namespace.
+        transport=None
+        if transport_namespace is not None:
+            if not isinstance(transport_namespace,str) or not re.fullmatch(r'sh-[a-z0-9-]{1,24}',transport_namespace) \
+                    or transport_namespace==config['namespace']:
+                raise ValueError('Invalid private transport namespace')
+            parent=Path('/run/netns');network_guard.trusted(parent)
+            path=parent/transport_namespace;info=path.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_mode&0o022:
+                raise ValueError('Untrusted private transport namespace')
+            transport=dict(namespace=transport_namespace,inode=path.stat().st_ino)
+            entries=json.loads(command(['ip','-n',transport_namespace,'-j','link']).stdout)
+            if any(item['ifname']==WG_LINK for item in entries):
+                raise ValueError('Private transport WireGuard interface already exists')
+            command(['ip','netns','exec',transport_namespace,'/usr/bin/python3','-I','-B','-c',
+                "import socket;s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.bind(('0.0.0.0',51820));s.close()"])
+        else:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+                probe.bind(('0.0.0.0', 51820))
         keyfile = self.private/'server.wg.conf'
         network_guard.trusted(keyfile)
-        created = False
+        created = False;host_index=None;namespace_inode=None;wg_index=None
         try:
             command(['ip','netns','add',config['namespace']]); created=True
+            namespace_inode=Path('/var/run/netns',config['namespace']).stat().st_ino
             command(['ip','link','add',HOST_LINK,'type','veth','peer','name',GAME_LINK])
+            host_index=json.loads(command(['ip','-j','link','show',HOST_LINK]).stdout)[0]['ifindex']
             command(['ip','link','set',HOST_LINK,'master',guard.state['bridge']])
             command(['ip','link','set',HOST_LINK,'up'])
             command(['ip','link','set',GAME_LINK,'netns',config['namespace']])
@@ -96,9 +118,13 @@ class Gateway:
                 command(['ip','-n',config['namespace'],'link','set',interface,'up'])
             for address in [config['control_address'], *config['team_sources'].values()]:
                 command(['ip','-n',config['namespace'],'addr','add',address+'/16','dev','game'])
-            # The encrypted UDP transport retains the host's existing Internet route.
-            command(['ip','link','add',WG_LINK,'type','wireguard'])
-            command(['ip','link','set',WG_LINK,'netns',config['namespace']])
+            # A WireGuard UDP socket retains the route of its creation namespace.
+            birth=['ip','-n',transport_namespace] if transport else ['ip']
+            if transport and Path('/run/netns',transport_namespace).stat().st_ino!=transport['inode']:
+                raise ValueError('Private transport namespace identity changed')
+            command([*birth,'link','add',WG_LINK,'type','wireguard'])
+            wg_index=json.loads(command([*birth,'-j','link','show',WG_LINK]).stdout)[0]['ifindex']
+            command([*birth,'link','set',WG_LINK,'netns',config['namespace']])
             command(['ip','-n',config['namespace'],'link','set',WG_LINK,'name','wg0'])
             self.ns('wg','setconf','wg0',keyfile)
             command(['ip','-n',config['namespace'],'addr','add','10.79.0.1/16','dev','wg0'])
@@ -110,16 +136,33 @@ class Gateway:
             public = self.ns('wg','show','wg0','public-key').stdout.strip()
             state = dict(config=config, server_public_key=public,
                 namespace_inode=Path('/var/run/netns',config['namespace']).stat().st_ino,
-                public_cloud_ingress_configured=False, host_routes_or_firewall_changed=False)
+                host_link_ifindex=host_index,transport=transport,
+                public_cloud_ingress_configured=False, host_routes_or_firewall_changed=False,
+                host_udp_transport=transport is None)
             path=self.private/'gateway-runtime.json'
             with path.open('x',encoding='utf-8') as out:
                 path.chmod(0o600); json.dump(state,out,indent=2)
             return state
-        except BaseException:
-            if created:
-                subprocess.run(['ip','netns','delete',config['namespace']],capture_output=True,timeout=10)
-            for candidate in (HOST_LINK, WG_LINK):
-                subprocess.run(['ip','link','delete',candidate],capture_output=True,timeout=10)
+        except BaseException as original:
+            cleanup_errors=[]
+            try:
+                if created:
+                    path=Path('/var/run/netns',config['namespace'])
+                    if path.stat().st_ino!=namespace_inode:raise ValueError('Gateway inode changed; preserve namespace')
+                    command(['ip','netns','delete',config['namespace']])
+                # Only recorded ifindices; a reused fixed name is never enough.
+                for candidate,index,scope in ((HOST_LINK,host_index,['ip']),
+                        (WG_LINK,wg_index,['ip','-n',transport_namespace] if transport else ['ip'])):
+                    if index is None:continue
+                    if len(scope)>1 and Path('/run/netns',transport_namespace).stat().st_ino!=transport['inode']:
+                        raise ValueError('Transport inode changed; preserve interface')
+                    found=subprocess.run([*scope,'-j','link','show',candidate],capture_output=True,text=True,timeout=10)
+                    if found.returncode==1:continue  # Peer deletion normally removes this device.
+                    if found.returncode or json.loads(found.stdout)[0]['ifindex']!=index:
+                        raise ValueError('Interface identity changed; preserve '+candidate)
+                    command([*scope,'link','delete',candidate])
+            except Exception as error:cleanup_errors.append(str(error))
+            if cleanup_errors:raise RuntimeError(str(original)+'; gateway rollback refused: '+'; '.join(cleanup_errors)) from original
             raise
 
     def stop(self):
@@ -129,6 +172,9 @@ class Gateway:
         namespace=self.config['namespace']
         if state['config']!=self.config or Path('/var/run/netns',namespace).stat().st_ino!=state['namespace_inode']:
             raise ValueError('Gateway namespace ownership changed')
+        link=json.loads(command(['ip','-j','link','show',HOST_LINK]).stdout)[0]
+        if link['ifindex']!=state['host_link_ifindex']:
+            raise ValueError('Gateway host veth identity changed')
         if self.ns('wg','show','wg0','public-key').stdout.strip()!=state['server_public_key']:
             raise ValueError('Gateway key changed; refusing removal')
         # Stop the SSH relay before deletion; no process may retain this namespace.
