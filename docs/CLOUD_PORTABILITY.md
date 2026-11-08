@@ -129,7 +129,7 @@ controls/reset recovery, guarded packets, isolated encrypted peers and separate
 native game wiring have passed. The current gate combines these paths; standalone
 passes do not establish a complete participant solve. Actual gateway lifecycle
 has passed a local kernel component check; its
-[native package](../infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) remains unrun.
+[native lifecycle package](../infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) now passes all three native checks with clean restoration.
 Final participant/public/campus access, traffic limits, persistent revocation,
 challenge resource measurements, event-sized capacity and full recovery/release
 remain open. [Master checklist](../checked_test.md). Current credit balance and

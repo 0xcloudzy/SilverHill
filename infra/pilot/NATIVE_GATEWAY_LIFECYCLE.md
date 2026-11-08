@@ -1,11 +1,11 @@
 # Private gateway lifecycle preparation
 
-8 November: **prepared; native run not approved or executed**. The preceding
+8 November: **all three native private lifecycle checkpoints passed**, after explicit organizer approval. The preceding
 [encrypted-peer trial](NATIVE_PRIVATE_WIREGUARD.md) passed natively, but tested
 the gateway's rule renderer rather than its actual startup and shutdown.
 This package covers that missing component before the combined N22 rehearsal.
 
-Local Linux kernel execution passed three checkpoints:
+Native and local kernel execution passed three checkpoints:
 
 1. Actual `Gateway.start` creates the WireGuard socket in a separate private
    transport namespace, then moves its interface into the gateway. Both encrypted
@@ -25,7 +25,7 @@ native preflight/module activation; it does not prove the Azure service lifecycl
 
 ## Native bounds
 
-The proposed worker runs under one transient systemd service with a **180-second
+The accepted worker runs under one transient systemd service with a **180-second
 maximum**, 15-second stop grace, control-group termination, 384-MiB group memory
 ceiling, 96-task ceiling, one-MiB per-file output ceiling and no core files.
 These are test limits, not measured event capacity or total host-memory bounds.
@@ -92,4 +92,4 @@ Reports are root-private under
 `/opt/silverhill-pilots/arm-network-20261108/lifecycle-TOKEN/`:
 `worker-report.json`, independent `cleanup-report.json`, merged `report.json`.
 If disconnected, preserve the output and inspect those reports; do not blindly
-rerun. No native result exists yet.
+rerun. Native result: `lifecycle-80f007a2f948/report.json`, with empty failures and cleanup errors. Original inventory, host network and planned-module state restored; keys retired. [Accepted report](../evidence/azure-arm-gateway-lifecycle-20261108-1.json). This closes N22a only.

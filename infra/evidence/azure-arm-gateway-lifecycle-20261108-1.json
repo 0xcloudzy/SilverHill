@@ -1,0 +1,32 @@
+{
+  "status": "passed-private-gateway-lifecycle",
+  "checks": [
+    "actual gateway startup uses a private encrypted transport and preserves both team source identities",
+    "encrypted peer reaches the real namespace-to-loopback relay; synthetic payload preserved",
+    "actual gateway shutdown removes only its recorded namespace and paired interface"
+  ],
+  "failures": [],
+  "cleanup_errors": [],
+  "scope": "private actual gateway lifecycle and relay bytes; synthetic services, no authenticated SSH or game",
+  "actual_ssh_tested": false,
+  "actual_platform_tested": false,
+  "production_network_guard_tested": false,
+  "external_participant_device_tested": false,
+  "public_ports_opened": false,
+  "containers_started": false,
+  "production_gateway_lifecycle_tested": true,
+  "relay_bytes_tested": true,
+  "original_inventory_preserved": true,
+  "host_network_state_restored": true,
+  "planned_kernel_module_state_restored": true,
+  "private_keys_retired": true,
+  "host_network_deletion_attempted": false,
+  "worker_hard_deadline_seconds": 180,
+  "worker_group_memory_limit_mib": 384,
+  "fixture_only": true,
+  "provenance": {
+    "source": "organizer-pasted complete terminal JSON",
+    "private_report": "/opt/silverhill-pilots/arm-network-20261108/lifecycle-80f007a2f948/report.json",
+    "direct_agent_azure_access": false
+  }
+}

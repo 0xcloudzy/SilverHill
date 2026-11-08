@@ -222,6 +222,6 @@ passed. A real participant solve over VPN/SSH remains open.
 separate encrypted-peer scopes have passed. Actual gateway startup/stop and real
 relay bytes now pass a local kernel component check; the
 [native lifecycle package](../infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md)
-is prepared but has not run on Azure. Full combined VPN/workspace/game acceptance,
+now passes all three native checks with clean restoration. Full combined VPN/workspace/game acceptance,
 external devices and the aggregate connection/memory budget remain open. The
 current Linux/root offline suite passes all 349 tests.
