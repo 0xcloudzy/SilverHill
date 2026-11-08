@@ -975,3 +975,29 @@ the installed kernel dependency plan and use private temporary namespaces. No
 public UDP, Docker workload, cloud rule, persistent boot or VM power changes.
 Keep lab's production-renderer proof distinct from actual gateway lifecycle,
 SSH authentication and participant platform. Native crypto result is pending.
+
+
+## 8 November - fix encrypted trial sequencing without weakening policy
+
+Keep native crypto-9f899074304f failed: no positive checkpoint passed, but all
+cleanup/original-state/key-retirement checks passed. The generic error omitted
+its destination and listener stderr was empty. Do not infer VPN acceptance.
+
+A local real-kernel reproduction of the original source reaches seven witnesses
+but cannot reach the silent second peer. Initiate both authenticated own-service
+paths before testing cross-peer positives. The correction passes all six real
+local encrypted groups; firewall/key/source boundaries are unchanged. Ship a
+fresh revision2 in the same approved scope; keep N21 open pending Azure result.
+Preserve failures and add bounded credential-free diagnostics before cleanup.
+
+
+## 8 November - accept native isolated encrypted peer checks
+
+Accept organizer-run crypto-684260c113f0 (N21), six groups with empty failures/
+cleanup errors and complete original-state/key retirement. Preserve the first
+failed report. No need to repeat the standalone bridge/encrypted checkpoints.
+
+N22 is the next combined gate: actual gateway lifecycle/transport, relay into
+common SSH/SFTP, actual participant HTTP proxy/submission and checker identity.
+Keep isolated synthetic probes distinct from real SSH/platform and external
+participant acceptance; traffic limits, persistent revocation and fleet stay open.

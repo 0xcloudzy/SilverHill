@@ -1808,3 +1808,53 @@ refuses. No container actions, public UDP, Azure cloud rule or VM power changes.
 All 327 local Linux/root tests passed in33.452s; 13 new prep cases include real
 local non-root listener/probe and PID retirement. Local WSL lacks WG/iptables,
 so no local encrypted packet success is claimed. Native result pending.
+
+
+## 8 November - encrypted positive-control failure reproduced and corrected
+
+Organizer report crypto-9f899074304f: failed at generic Encrypted positive control
+failed, zero checks, empty cleanup errors. All original containers/images/filter/
+bridge/planned-module state restored, zero running containers, keys retired.
+Read-only svc/gw/c2 listener stderr files empty. No manual recovery needed.
+
+Privately extracted seven official Ubuntu packages (654kB downloaded) in local
+WSL, without installing/upgrading packages. Disposable mount/network contexts
+with private /run reproduced the original driver: c1 reaches seven live witnesses
+but c2 laptop 10.79.2.1:4444 times out; c2 handshake/transfer counters stay zero.
+The server has not learned the silent roaming peer endpoint. Corrected sequence
+first makes both exact-key peers reach own service with expected source, then
+tests all positive controls. Six real local encrypted groups pass, including
+team NAT, forbidden destinations, wrong-key source spoofing, exact handshakes and
+live revocation. Local harness substitutes inventory/module activation and does
+not exercise native main/watchdog/Azure lifecycle. Private helpers retire owned
+processes/namespaces/keys. Kernel6.6.87.2 WSL differs from Azure6.11 ARM.
+
+Added target/socket-specific failures and a four-second, credential-free snapshot
+of peer handshake/transfer counters and routes before cleanup; keys hashed, no
+private WG dump/showconf. Original failure remains authoritative if diagnostics
+fail. Three regressions cover sequencing, explicit errors and secret-free reads.
+All 330 Linux/root tests passed in33.135s; 16 focused tests, Windows4/Linux0skips.
+
+Frozen native-wireguard-trial-20261108-2: 23,479 bytes; archive SHA256
+4a9a0350bf68fcbb507b74fd2d86bb2e43bcb9a95c97913c16ca4f5ffa5d1c94.
+Driver SHA256 fea6b6e5a4054f39bcc4b940dbb1725c2c75d6c9026d610b4587ecb91e88c5e1.
+No permission widening or deadline/resource changes. Native revision2 pending;
+old archive/report/preparation evidence retained. No direct Azure action by agent.
+
+
+## 8 November - six native encrypted groups accepted
+
+Organizer report /opt/silverhill-pilots/arm-network-20261108/crypto-684260c113f0/report.json
+is passed-native-private-wireguard: six checks, empty failures/cleanup errors,
+two authenticated peers. Both peers initiate before live positives; distinct
+team NAT and private SSH-port source work; backend/unlisted/other-device paths
+blocked; wrong-key source spoof rejected; kernel handshakes match exact keys;
+live revocation blocks only selected peer. Production rule renderer exercised.
+
+Original containers/images preserved, zero running, exact original filter/bridge
+and planned kernel module state restored, keys retired. No public ports, host
+routes, containers, source/data mounts, actual SSH/platform, IPv6 or traffic
+limits exercised; production gateway lifecycle and persistent revocation false.
+N21 closes only native isolated encrypted scope. N22 combines actual gateway
+lifecycle/transport, relay/common SSH/SFTP and participant platform next.
+No direct Azure session or provider changes performed by the agent.

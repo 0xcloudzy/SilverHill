@@ -113,6 +113,47 @@ class NativeWireGuard(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'changed before setup'):trial.run_trial(None,state,None,dict(checks=[]))
         calls.assert_not_called()
 
+    def test_both_peers_must_initiate_before_the_laptop_positive_control(self):
+        names=trial.plan('012345abcdef');ready=set();seen=[]
+        endpoints=dict(svc=[['10.189.1.2',8080]],gw=[['10.189.0.254',2222]],c2=[['10.79.2.1',4444]])
+        def connect(client,address,port):
+            seen.append((client,address,port))
+            for team in (1,2):
+                if client==names['c'+str(team)] and address==f'10.189.{team}.2':
+                    ready.add(team);return dict(reachable=True,source=f'10.79.{team}.1')
+            if address=='10.79.2.1' and 2 not in ready:return dict(reachable=False,socket_error='TimeoutError',errno=None)
+            return dict(reachable=True,source='10.79.1.1')
+        with patch.object(trial,'connect',side_effect=connect),patch.object(trial.time,'sleep'):
+            # The original sequence contacts only c1, then asks it to reach the
+            # silent c2. This reproduces the real component failure condition.
+            for address,port in endpoints['svc']+endpoints['gw']:trial.positive(names['c1'],address,port)
+            with self.assertRaisesRegex(ValueError,'10.79.2.1:4444'):trial.positive(names['c1'],'10.79.2.1',4444)
+            ready.clear();seen.clear();trial.positive_controls(names,endpoints)
+        self.assertEqual(seen[:2],[(names['c1'],'10.189.1.2',8080),(names['c2'],'10.189.2.2',8080)])
+
+    def test_unreachable_positive_control_names_destination_and_does_not_mask_failure(self):
+        with patch.object(trial,'connect',return_value=dict(reachable=False,socket_error='TimeoutError',errno=None)) as probe, \
+             patch.object(trial.time,'sleep'):
+            with self.assertRaisesRegex(ValueError,'client -> 10.189.1.2:8080; TimeoutError'):
+                trial.positive('client','10.189.1.2',8080)
+        self.assertEqual(probe.call_count,3)
+        with patch.object(trial,'connect',return_value=dict(reachable=True,source='10.79.2.1')) as probe:
+            with self.assertRaisesRegex(ValueError,'source differs'):trial.positive('client','10.189.1.2',8080,'10.79.1.1')
+        self.assertEqual(probe.call_count,1)
+
+    def test_failure_diagnostics_never_request_private_wg_dump_or_store_peer_keys(self):
+        names=trial.plan('012345abcdef');public='synthetic-public-key'
+        def response(args,**kw):
+            field=args[-1]
+            text=public+'\t123\n' if field=='latest-handshakes' else public+'\t10\t20\n' if field=='transfer' else '[]'
+            return SimpleNamespace(returncode=0,stdout=text,stderr='')
+        with patch.object(trial.subprocess,'run',side_effect=response) as calls:
+            snapshot=trial.diagnostics(dict(names=names))
+        self.assertNotIn(public,json.dumps(snapshot));self.assertEqual(snapshot['errors'],[])
+        fields=[c.args[0][-1] for c in calls.call_args_list if 'wg' in c.args[0]]
+        self.assertEqual(fields,['latest-handshakes','transfer']*3)
+        self.assertNotIn('dump',fields);self.assertNotIn('showconf',fields)
+
     def test_busy_new_module_is_retained_without_forced_or_repeated_removal(self):
         state=dict(module_plan=['wireguard'],before_modules=[])
         with patch.object(Path,'exists',return_value=True),patch.object(Path,'is_file',return_value=True), \

@@ -24,10 +24,17 @@ encrypted peers or external devices. [Trial/recovery scope](pilot/NATIVE_NETWORK
 [failed evidence](evidence/azure-arm-network-trial-20261108-1.json),
 [recovery evidence](evidence/azure-arm-network-recovery-20261108-1.json),
 [accepted packet trial](evidence/azure-arm-network-trial-20261108-2.json).
-Next isolated encrypted-peer trial (N21) is prepared, locally tested and approved;
-native result pending. It tests key-bound routing, distinct team source
-translation and live revocation without public UDP or containers. Actual gateway
-lifecycle, SSH/platform integration and external devices remain separate.
+Isolated encrypted-peer revision1 (N21) failed a premature cross-peer positive
+control with clean restoration. Revision2 initiates both peers first; original
+failure and all six corrected groups were reproduced through real local kernel
+tunnels. All 330 local tests pass. Corrected revision2 now also passed all six
+groups on Azure with empty failures/cleanup errors, original inventories and
+filter/bridge/planned-module state restored, keys retired and zero running
+containers. [Native encrypted pass](evidence/azure-arm-private-wireguard-20261108-2.json).
+N21 accepts isolated key-bound routing, team NAT and live revocation without
+public UDP or containers. Next combined integration (N22) must exercise actual
+gateway lifecycle/transport, relay, SSH/SFTP and participant platform together.
+External devices and other final gates remain separate.
 [Private WireGuard scope](pilot/NATIVE_PRIVATE_WIREGUARD.md).
 The authoritative current order is the [master checklist](../checked_test.md).
 Earlier dated checkpoint notes below retain their original historical scope.

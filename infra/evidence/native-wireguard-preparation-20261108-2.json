@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-08",
+  "status": "passed-local-kernel-component-and-regressions",
+  "scope": "local WSL kernel WireGuard component; native Azure revision2 remains pending",
+  "full_suite": {"tests": 330, "seconds": 33.135, "environment": "local Ubuntu WSL root", "result": "OK"},
+  "focused_suite": {"tests": 16, "windows_skips": 4, "linux_skips": 0},
+  "local_kernel_component": {
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "userspace": "Ubuntu 26.04",
+    "tool_packages": {"wireguard-tools": "1.0.20250521-1ubuntu1", "iptables": "1.8.11-2ubuntu3"},
+    "tool_origin": "official Ubuntu APT packages downloaded and privately extracted; no packages installed or upgraded",
+    "isolation": "unshare creates private mount/network contexts; private tmpfs /run contains all named namespaces",
+    "original_case": {
+      "driver_sha256": "b4549fa549c4394e78715de7805dab4d78a09b8a83bed2756550537f435cf82e",
+      "private_stage": "/root/silverhill-local-wireguard-20261108/component-6b95d37ee428",
+      "result": "reproduced-positive-control-failure",
+      "team1_live_destinations_reached": 7,
+      "failed_destination": "10.79.2.1:4444",
+      "gateway_authenticated_peers": 1,
+      "team2_handshake_timestamp": 0,
+      "team2_receive_transmit_bytes": [0, 0]
+    },
+    "corrected_case": {
+      "driver_sha256": "fea6b6e5a4054f39bcc4b940dbb1725c2c75d6c9026d610b4587ecb91e88c5e1",
+      "private_stage": "/root/silverhill-local-wireguard-20261108/component-c448fd5e441c",
+      "result": "passed-all-six-real-encrypted-check-groups",
+      "authenticated_peers": 2,
+      "checkpoint_groups": [
+        "both peers initiate; all permitted/forbidden witnesses reachable before filtering",
+        "distinct team SNAT on declared roles and original peer identity on private SSH-port probe",
+        "backend, unlisted port and other device blocked",
+        "wrong-key source spoof rejected; rightful peer remains usable",
+        "handshakes match exactly two configured public keys",
+        "live revocation blocks selected peer only"
+      ],
+      "owned_processes_namespaces_and_private_keys_retired": true
+    },
+    "exclusions": [
+      "component runner calls run_trial directly, not the Azure main preflight/watchdog",
+      "Docker inventory/image reads replaced by local fixture lists; no Docker workloads used",
+      "module loading bypassed after separately proving the local kernel can create WireGuard interfaces",
+      "no validation of Azure module dependency lifecycle, provider identity, public ingress or WAN",
+      "no actual SSH authentication, application/platform or persistent revocation"
+    ]
+  },
+  "fix": "both exact-key client peers establish genuine own-service paths before cross-peer baseline; no firewall or identity relaxation",
+  "failure_diagnostics": "failed destination and socket error; bounded credential-free handshake/transfer/route snapshots before cleanup; private WG dumps never requested",
+  "native_azure_revision2_tested": false,
+  "archive_sha256": "4a9a0350bf68fcbb507b74fd2d86bb2e43bcb9a95c97913c16ca4f5ffa5d1c94",
+  "manifest_sha256": "fa47e68c9601fd5fc57fa91eea1b8980391c94145dfc1b9c27ad8f69514df9d2"
+}

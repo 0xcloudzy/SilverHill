@@ -47,7 +47,8 @@ s=socket.socket();s.settimeout(1)
 if sys.argv[3]:s.bind((sys.argv[3],0))
 try:
  s.connect((sys.argv[1],int(sys.argv[2])));s.sendall(b'x');raw=s.recv(512)
-except (TimeoutError,ConnectionError,OSError):print(json.dumps({'reachable':False}))
+except (TimeoutError,ConnectionError,OSError) as error:
+ print(json.dumps({'reachable':False,'socket_error':type(error).__name__,'errno':error.errno}))
 else:
  data=json.loads(raw);assert set(data)=={'source'};print(json.dumps({'reachable':True,**data}))
 finally:s.close()
@@ -249,6 +250,57 @@ def connect(client,address,port,source=''):
     return result
 
 
+def positive(client,address,port,expected_source=None):
+    for attempt in range(3):
+        answer=connect(client,address,port)
+        if answer['reachable']:
+            if expected_source is not None and answer.get('source')!=expected_source:
+                raise ValueError(f'Authenticated source differs for {address}:{port}')
+            return
+        if attempt<2:time.sleep(.2)
+    raise ValueError(f'Encrypted positive control failed: {client} -> {address}:{port}; '
+                     f'{answer.get("socket_error","unreachable")} errno={answer.get("errno")}')
+
+
+def positive_controls(names,endpoints):
+    # A server with roaming peers learns each endpoint from authenticated client
+    # traffic. A silent second client is not yet a reachable laptop witness.
+    # Establish both real tunnels before attempting any cross-peer baseline.
+    for team in (1,2):
+        positive(names['c'+str(team)],f'10.189.{team}.2',8080,f'10.79.{team}.1')
+    for address,port in endpoints['svc']+endpoints['gw']+endpoints['c2']:
+        positive(names['c1'],address,port)
+
+
+def diagnostics(state):
+    """Bounded, credential-free peer and route evidence before namespace cleanup."""
+    result={'peers':{},'routes':{},'errors':[]};deadline=time.monotonic()+4
+    def inspect(args):
+        remaining=deadline-time.monotonic()
+        if remaining<=0:raise TimeoutError('Diagnostic budget exhausted')
+        answer=subprocess.run(args,capture_output=True,text=True,env=ENV,timeout=min(.75,remaining))
+        if answer.returncode:raise ValueError('Diagnostic command refused: '+(answer.stderr or '')[:160])
+        return answer.stdout
+    for role in ('gw','c1','c2'):
+        try:
+            rows={}
+            for field in ('latest-handshakes','transfer'):
+                raw=inspect(['/usr/sbin/ip','netns','exec',state['names'][role],'wg','show','wg0',field])
+                values=[]
+                for line in raw.splitlines():
+                    words=line.split()
+                    if len(words)!=(2 if field=='latest-handshakes' else 3):raise ValueError('Unexpected peer diagnostic format')
+                    values.append(dict(peer_id=digest(words[0].encode())[:12],values=[int(value) for value in words[1:]]))
+                rows[field]=values
+            result['peers'][role]=rows
+        except Exception as error:result['errors'].append(role+': '+type(error).__name__+': '+str(error))
+    for role,name in state['names'].items():
+        try:
+            result['routes'][role]=json.loads(inspect(['/usr/sbin/ip','-n',name,'-j','-4','route','show','table','all']))
+        except Exception as error:result['errors'].append(role+' routes: '+type(error).__name__+': '+str(error))
+    return result
+
+
 def filter_for_lab(gateway,config):
     text=gateway.filter_text(config)
     # Production sockets are born outside the gateway namespace. This isolated
@@ -306,14 +358,8 @@ def run_trial(stage,state,gateway,report):
             stdout=subprocess.PIPE,stderr=(stage/(role+'-server.stderr')).open('w'),text=True,env=ENV)
         children.append(child);state['processes'].append(dict(pid=child.pid,start_ticks=start_ticks(child.pid)));write(stage/'state.json',state)
         if not select.select([child.stdout],[],[],4)[0] or child.stdout.readline()!='ready\n':raise ValueError('Synthetic listener startup failed')
-    for address_,port in endpoints['svc']+endpoints['gw']+endpoints['c2']:
-        answer=None
-        for _ in range(3):
-            answer=connect(names['c1'],address_,port)
-            if answer['reachable']:break
-            time.sleep(.2)
-        if not answer['reachable']:raise ValueError('Encrypted positive control failed')
-    passed('real encrypted peer reaches all live permitted and forbidden sentinels before gateway filtering')
+    positive_controls(names,endpoints)
+    passed('both peers establish real encrypted tunnels before all live permitted and forbidden positive controls')
     config=gateway.layout(policy(),'10.189.0.0/16',names['gw'])
     ns(names['gw'],'iptables-restore',input=filter_for_lab(gateway,config))
     for team in (1,2):
@@ -394,7 +440,13 @@ def main():
               '/usr/bin/python3','-I','-B',stage/'native_wireguard_trial.py','--expected-host',args.expected_host,'--cleanup-stage',stage])
         timer=True;call(['/usr/bin/systemctl','is-active',unit+'.timer']);signal.alarm(180)
         run_trial(stage,state,gateway,report)
-    except BaseException as error:report['status']='failed';report['failures'].append(type(error).__name__+': '+str(error))
+    except BaseException as error:
+        report['status']='failed';report['failures'].append(type(error).__name__+': '+str(error))
+        try:
+            snapshot=diagnostics(state);write(stage/'network-before-cleanup.json',snapshot)
+            report['diagnostics_file']=str(stage/'network-before-cleanup.json')
+            report['peer_diagnostics']=snapshot['peers']
+        except Exception as diagnostic_error:report['diagnostic_error']=type(diagnostic_error).__name__+': '+str(diagnostic_error)
     finally:
         signal.alarm(0)
         try:report['cleanup_errors']=cleanup(stage)

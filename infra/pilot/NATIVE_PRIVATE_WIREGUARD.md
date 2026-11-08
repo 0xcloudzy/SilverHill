@@ -1,14 +1,47 @@
 # Native private WireGuard trial
 
-Status, 8 November: prepared, locally tested and approved by the organizer for
-manual execution on the existing shared Azure host. **Native result pending.**
+Status, 8 November: revision1 failed its positive control, with complete cleanup
+and original state restored. A deterministic peer-initiation flaw was reproduced
+and corrected through real local kernel tunnels. Revision2 then **passed all six
+native Azure checkpoint groups with clean restoration**.
 The accepted [nine-check bridge trial](NATIVE_NETWORK_TRIAL.md) is separate;
 do not repeat it unchanged. This trial adds real kernel encryption, exact peer
 identity and team source translation without public VPN exposure.
+[Accepted native result](../evidence/azure-arm-private-wireguard-20261108-2.json).
+
+Private report: `crypto-684260c113f0/report.json`. Two authenticated peers; no
+failures or cleanup errors. Original container/image inventories and host
+filter/bridge/planned-module state restored, temporary keys retired, zero running
+containers. This closes only N21's isolated encrypted scope. N22 must combine the
+actual gateway lifecycle/transport placement, relay, SSH/SFTP and platform.
+Do not repeat these standalone passes unchanged.
 
 Read-only organizer output verified wireguard-tools v1.0.20210914 and installed
 `wireguard.ko.zst` for kernel 6.11.0-1018-azure. The module was not loaded and
 no host UDP51820 listener was reported. [Prerequisites](../evidence/azure-arm-wireguard-prerequisites-20261108.json).
+
+## Revision1 failure and corrected ordering
+
+The original sequence sent traffic from client1 only, then attempted to reach
+client2's laptop witness. A WireGuard server learns a roaming client's endpoint
+from authenticated traffic. Client2 had sent none, so that positive control was
+premature. The native report did not name the failed destination; all three
+listener stderr logs were empty. Keep its [failed report](../evidence/azure-arm-private-wireguard-20261108-1.json)
+unchanged. Clean removal restored container/image/filter/bridge/module state and
+retired private keys; no manual recovery is required for that attempt.
+
+Local WSL kernel reproduction with the original source reached seven service/
+gateway witnesses, then failed `10.79.2.1:4444`. Gateway/client2 records showed
+no client2 handshake or traffic. The corrected sequence first makes **both**
+real peers reach their own service with the expected authenticated source.
+All six real encrypted checkpoint groups then passed locally, including live
+revocation. Firewall text, key/address assignments and permission boundaries
+are unchanged. [Local comparison and limitations](../evidence/native-wireguard-preparation-20261108-2.json).
+
+Revision2 names failed destinations/socket errors and captures bounded peer
+handshake/transfer and route diagnostics before cleanup. Peer keys are hashed
+in diagnostics; private-key dumps/showconf are never requested. Diagnostic
+failure cannot replace the original test failure or turn it into a pass.
 
 ## Changes and bounds
 
@@ -34,8 +67,9 @@ no host UDP51820 listener was reported. [Prerequisites](../evidence/azure-arm-wi
 
 Six checkpoints are required:
 
-1. Real encrypted peer reaches all live permitted and forbidden sentinels before
-   filtering. No blocked-result acceptance without the live positive controls.
+1. Both real encrypted peers first initiate their own service paths; client1
+   then reaches all live permitted/forbidden sentinels before filtering. No
+   blocked-result acceptance without the live positive controls.
 2. Both peers reach challenge/public-scoreboard/submission roles, each arriving
    with its own `.N.254` translated source. The private SSH-port probe sees the
    authenticated `10.79.N.1` peer source.
@@ -79,6 +113,20 @@ stop/reboot/deallocate the host. Abrupt-failure watchdog acceptance remains open
 
 ## Frozen delivery
 
+Current revision2: `native-wireguard-trial-20261108-2`, 23,479 bytes; same
+resource/deadline/network scope. Original revision1 remains frozen below.
+Archive SHA256:
+
+```text
+4a9a0350bf68fcbb507b74fd2d86bb2e43bcb9a95c97913c16ca4f5ffa5d1c94
+```
+
+Manifest SHA256:
+
+```text
+fa47e68c9601fd5fc57fa91eea1b8980391c94145dfc1b9c27ad8f69514df9d2
+```
+
 Private package: `native-wireguard-trial-20261108-1`, 22,580 bytes, six archive
 members (five reviewed Python files and manifest). Archive SHA256:
 
@@ -96,7 +144,12 @@ The historical AWS network pilot is pinned and imported only for snapshot
 functions; its old shutdown procedure is never called. No host shutdown timer
 is used on the shared Azure VM. Keep failed reports and frozen bundles.
 
-Local validation: all 327 Linux/root tests passed, including 13 new preparation
-checks. A real local non-root listener/probe and PID-safe retirement were tested.
-WireGuard/iptables tools are unavailable in local WSL, so local tests do not
-claim encrypted packet acceptance. [Local results](../evidence/native-wireguard-preparation-20261108-1.json).
+Initial local validation: 327 Linux/root tests passed, including 13 preparation
+checks, with a real local non-root listener/probe and PID-safe retirement. Tools
+were initially unavailable: [original preparation](../evidence/native-wireguard-preparation-20261108-1.json).
+For revision2, official Ubuntu tools were privately extracted without system
+installation/upgrades. Fresh local mount/network contexts reproduced the old
+failure and passed all six corrected real encrypted groups. All **330** local
+Linux/root tests pass, including three new sequence/error/diagnostic regressions.
+The local component harness substitutes Docker inventory and module activation;
+it does not prove native main/watchdog/module lifecycle or Azure acceptance.

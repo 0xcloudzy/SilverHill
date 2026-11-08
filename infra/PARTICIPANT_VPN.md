@@ -100,7 +100,9 @@ actual encrypted peer/source translation and final external-device integration
 must still be tested. Local unit tests do not close N08–N12.
 
 The [isolated native encrypted-peer trial](pilot/NATIVE_PRIVATE_WIREGUARD.md)
-is prepared and approved, with native result pending. It reuses the production
+is approved. Revision1 failed a premature cross-peer baseline and fully cleaned
+up; revision2 initiates both peers first and passed all six real encrypted
+groups locally and on Azure, with clean restoration and key retirement. It reuses the production
 rule/source renderer but isolates encrypted UDP entirely inside disposable
 namespaces. It does not exercise the production gateway lifecycle, real SSH
 authentication/platform or public ingress. No additional cloud rule is needed
