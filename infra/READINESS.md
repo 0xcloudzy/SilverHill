@@ -12,9 +12,13 @@ complete cleanup, all 46 originals/images preserved and zero running containers.
 Next: final private VPN/routed network restrictions, external participant game,
 durable deployment/recovery, final challenge and fleet acceptance. Source-transfer
 reset overlap, combined connection budget and memory peaks remain W09/W10.
-Native read-only network prerequisites have passed; a temporary bridge-filter
-trial is prepared and awaits approval. Bridge filtering has not been enabled by
-this preparation. [Trial scope](pilot/NATIVE_NETWORK_TRIAL.md).
+Native read-only network prerequisites passed (N18). The organizer approved and
+ran the temporary bridge-filter trial: it failed rule serialization verification
+and retained its empty bridge/rules/module during cleanup (N19). Follow-up shows
+zero running containers and all original bridge flags unchanged. Recover this
+owned state before retrying. Exact recovery is locally tested but not yet native
+accepted. [Trial/recovery scope](pilot/NATIVE_NETWORK_TRIAL.md),
+[failed evidence](evidence/azure-arm-network-trial-20261108-1.json).
 The authoritative current order is the [master checklist](../checked_test.md).
 Earlier dated checkpoint notes below retain their original historical scope.
 

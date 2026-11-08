@@ -109,10 +109,12 @@ def rules(state):
     destinations.append(['-j','DROP'])
     forward=[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT']]
     for source in state.get('participant_sources',[]):
-        forward.append(['-i',bridge,'-s',source+'/32','-j',prefix+'P'])
+        # iptables -S prints source before interface, regardless of insertion
+        # argument order. Generate that exact representation for strict review.
+        forward.append(['-s',source+'/32','-i',bridge,'-j',prefix+'P'])
     forward.append(['-i',bridge,'-j',prefix+'G'])
     for checker in state['checker_sources']:
-        forward.append(['-o',bridge,'-s',checker+'/32','-j',prefix+'G'])
+        forward.append(['-s',checker+'/32','-o',bridge,'-j',prefix+'G'])
     forward.append(['-j','DROP'])
     result={('iptables',prefix+'G'):destinations,('iptables',prefix+'F'):forward,
         ('iptables',prefix+'H'):[['-m','conntrack','--ctstate','ESTABLISHED','-j','ACCEPT'],['-j','DROP']],
@@ -202,7 +204,7 @@ class Guard:
         for (tool,chain),expected in rules(self.state).items():
             lines=[shlex.split(line) for line in firewall(tool,'-S',chain).stdout.splitlines()]
             if lines!=[['-N',chain]]+[['-A',chain,*rule] for rule in expected]:
-                raise ValueError('Network guard rules changed or are incomplete')
+                raise ValueError('Network guard rules changed or are incomplete: '+tool+' '+chain)
         grouped={}
         for tool,parent,rule in hooks(self.state):grouped.setdefault((tool,parent),[]).append(rule)
         for (tool,parent),expected in grouped.items():

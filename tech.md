@@ -1734,3 +1734,33 @@ for newly generated local-editor/SFTP/SCP instructions only. Eight package tests
 pass, including no generation on incompatible entry. A real executable symlink
 regression verifies the preflight correction. Full Linux/root suite: 304 pass.
 No native packet test or direct Azure session was performed by the agent.
+
+
+## 8 November - native network rule-order failure and recovery preparation
+
+Trial-4b2e0fd95915 is failed-cleanup, not network acceptance. Three setup/positive
+control checks passed. Native iptables serializes source before interface; exact
+comparison generated interface first. Both verification and cleanup rejected it.
+Follow-up shows zero running containers, all original bridge/global flags zero
+and retained owned rules/bridge/module. Watchdog report absent at inspection;
+original container IDs/images require saved baseline comparison during recovery.
+
+Guard now renders source first, retains strict rule/order/hook checks and names
+the failing tool/chain. Ten new tests replay native IPv4/IPv6 listings, reproduce
+old failure, accept the correction and refuse weakened/missing/foreign state.
+All 314 Linux/root tests passed in 34.074 seconds; focused Windows tests pass.
+No actual local Docker packet run and no direct Azure access by the agent.
+
+Prepared exact empty-network recovery verifies root/frozen source ownership,
+recorded bridge ID/labels/IPAM/rules, inactive processes, absent namespace/veths,
+46 stopped originals, images and unchanged old flags. It saves private snapshots
+and original report, retires only the original timer, removes only owned chains
+and empty bridge, unloads the previously absent module and compares all saved
+baselines. No container actions, image changes, public rules or VM power actions.
+Native recovery remains pending, and must pass before a fresh packet trial.
+
+Recovery native-network-recovery-20261108-1: 8,498 bytes, archive SHA256
+e88fa8e26a90d44af83b1fe1de50a58ac7cbfe57f3a0f0c7d0d4b15a071958df.
+Fresh trial native-network-trial-20261108-2: 25,079 bytes, archive SHA256
+4e4867a3796b86e7a072937551850aefd8aa5dc006b6142402b69995fa8276bb.
+No old frozen delivery is overwritten; neither new package is native-accepted.

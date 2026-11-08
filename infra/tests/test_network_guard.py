@@ -33,7 +33,7 @@ class NetworkGuard(unittest.TestCase):
         state=net.configuration(self.participant_policy(),self.network,[]);prefix=state['prefix'];rules=net.rules(state)
         self.assertEqual(state['participant_sources'],['10.182.1.254','10.182.2.254'])
         self.assertEqual(rules['iptables',prefix+'F'][1:3],[
-            ['-i',state['bridge'],'-s',source+'/32','-j',prefix+'P'] for source in state['participant_sources']])
+            ['-s',source+'/32','-i',state['bridge'],'-j',prefix+'P'] for source in state['participant_sources']])
         self.assertEqual(rules['iptables',prefix+'F'][3],['-i',state['bridge'],'-j',prefix+'G'])
         controls=rules['iptables',prefix+'P']
         self.assertEqual(controls[-1],['-j',prefix+'G'])

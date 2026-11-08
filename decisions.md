@@ -936,3 +936,18 @@ open admin/backend addresses to fix participant routing. Test real packets,
 final proxy identity/HTTP paths, encrypted peer mapping and traffic limits before
 release. Source-transfer instructions may be generated explicitly after the
 accepted native transfer gate, without implying permanent deployment.
+
+
+## 8 November - recover failed native network trial before retry
+
+Preserve trial-4b2e0fd95915 as failed-cleanup, not network acceptance. Render
+source before interface to match iptables output; keep exact rule contents,
+order and hook-priority checks. No ignored failure or widened permission.
+
+Recover only the verified empty owned network, comparing saved original
+46-container/image/filter/module baselines. Keep the original report and old
+frozen deliveries. Never flush host policy, restart Docker or stop the shared
+VM. Native recovery must pass before revision2 trial. Read-only follow-up shows
+zero running containers and unchanged old bridge flags, not full restoration.
+Native preflight/trial gates N18/N19 replace the duplicate new N16/N17 labels;
+historical DNS N16 stays unchanged. Ten new tests and all 314 Linux tests pass.

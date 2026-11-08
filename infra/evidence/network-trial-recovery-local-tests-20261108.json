@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-08",
+  "scope": "local regression and refusal tests; no Azure recovery or firewall packet acceptance",
+  "full_suite": {
+    "environment": "local Ubuntu WSL, root, Python3",
+    "command": "python3 -B -m unittest discover -s infra/tests -v",
+    "tests": 314,
+    "elapsed_seconds": 34.074,
+    "result": "OK"
+  },
+  "focused_windows": {
+    "recovery_tests": 10,
+    "network_guard_tests": 11,
+    "native_trial_ownership_tests": 8,
+    "result": "OK"
+  },
+  "actual_native_listings_replayed": [
+    "../tests/fixtures/native-network-20261108-1-iptables.txt",
+    "../tests/fixtures/native-network-20261108-1-ip6tables.txt"
+  ],
+  "regressions": [
+    "old interface-before-source expectation rejects captured native rules; corrected source-before-interface expectation accepts",
+    "missing or weakened rules still refuse strict verification",
+    "unexpected ACCEPT rule refuses cleanup before any edit",
+    "fixed comparator permits removal of exactly six owned hooks and five owned chains",
+    "unchanged old bridge flags are distinguished from retained owned bridge flags",
+    "changed old flags, active recorded processes, mismatched inventories or guard identity refuse recovery",
+    "recovery mutation plan contains only original timer retirement, owned rule/empty bridge removal and previously absent module unload"
+  ],
+  "native_recovery_run": false,
+  "native_packet_test_passed": false,
+  "docker_engine_available_locally": false,
+  "source_sha256": {
+    "network_guard.py": "92bd11fa81d2f73aec6a2115cab494818f4517316546096f417f74b8c08788e2",
+    "recover_native_network.py": "cbb4ebf9c026caa4048ee315e0cd914106157538836c4fc63e64d86d3c453ece",
+    "native_network_trial.py": "200e8a24939da3938ef5d03fd17753d9bfc624bd3d771fbb4766b443d758a530"
+  }
+}

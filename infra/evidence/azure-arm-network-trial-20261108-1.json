@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-08",
+  "provenance": "complete organizer-supplied terminal report plus read-only follow-up; private report not downloaded",
+  "report_path": "/opt/silverhill-pilots/arm-network-20261108/trial-4b2e0fd95915/report.json",
+  "report": {
+    "status": "failed-cleanup",
+    "checks": [
+      "bridge filtering enabled only for the new owned bridge; old bridge flags retained",
+      "all eight forbidden TCP targets and the UDP sentinel are live before filtering",
+      "two isolated kernel probes reach a live control listener using the planned post-VPN team identities"
+    ],
+    "failures": ["ValueError: Network guard rules changed or are incomplete"],
+    "cleanup_errors": [
+      "Network/rules: Owned chain contains unexpected rules; retain it",
+      "Temporary module: Other bridge state changed; retain loaded module",
+      "Bridge module/settings differ"
+    ],
+    "vpn_tested": false,
+    "scope": "native controlled bridge and simulated post-VPN team sources only",
+    "external_participant_device_tested": false,
+    "packet_ipv6_tested": false,
+    "traffic_limits_tested": false,
+    "public_ports_opened": false,
+    "source_data_mounts_used": false
+  },
+  "read_only_followup": {
+    "zero_running_containers": true,
+    "owned_bridge": "sh-n4b2e0fd9",
+    "owned_rule_prefix": "SHB8F6E5EB25",
+    "all_six_original_bridges_call_flags_zero": true,
+    "all_global_bridge_call_flags_zero": true,
+    "owned_bridge_flags": {"iptables": "1", "ip6tables": "1", "arptables": "0"},
+    "watchdog_report_exists_at_inspection": false,
+    "ipv4_rule_listing": "../tests/fixtures/native-network-20261108-1-iptables.txt",
+    "ipv6_rule_listing": "../tests/fixtures/native-network-20261108-1-ip6tables.txt"
+  },
+  "analysis": {
+    "cause": "iptables serializes source before interface; exact comparison generated interface before source",
+    "cleanup_module_warning": "the retained owned bridge appeared as an extra bridge in the whole-map comparison; follow-up does not show an original bridge flag change",
+    "native_guard_acceptance": false,
+    "native_recovery_acceptance": false,
+    "original_container_ids_and_image_inventory": "not established by the failed report or the follow-up; recovery must compare saved baselines"
+  }
+}

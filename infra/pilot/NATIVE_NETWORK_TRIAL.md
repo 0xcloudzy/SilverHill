@@ -1,16 +1,54 @@
 # Shared-host private network trial
 
-Status, 8 November: read-only native preflight passed. The packet trial is
-prepared and locally tested at its validation/ownership boundaries; **not run
-on Azure**. Final VPN, external devices, traffic limits and the full participant
-game remain open. [Preflight evidence](../evidence/azure-arm-network-preflight-20261108-2.json).
+Status, 8 November: read-only native preflight passed (N18). The organizer
+approved and ran packet trial revision1. It passed three setup/positive-control
+checks, then **failed rule verification and cleanup** (N19). Recover the retained
+empty trial network before retrying. Final VPN, external devices, traffic limits
+and the full participant game remain open.
+[Preflight](../evidence/azure-arm-network-preflight-20261108-2.json),
+[failure and follow-up](../evidence/azure-arm-network-trial-20261108-1.json).
 
 The existing host has Docker Engine 27.5.1, Linux ARM64, the iptables backend
 with nft-compatible tools, correct DOCKER-USER ordering, and registered runsc
 profiles. The earlier 29.1.3 output identified the Docker CLI, not this server
 version. All 46 originals are stopped. The proposed private ranges are free;
 about 7.1 GiB memory and 7.4 GiB Docker backing-disk space were available.
-Bridge filtering is absent and all six existing bridge flag sets are zero.
+At preflight bridge filtering was absent and all six existing bridge flag sets
+were zero. Follow-up after the failed trial confirms those original flags and
+global call flags remain zero; only the retained owned bridge requests filtering.
+
+## Failed trial and exact recovery
+
+`iptables -S` prints source before interface. The generator used interface before
+source for participant and checker rules, so its strict byte comparison rejected
+equivalent native rules. Cleanup used the same expected representation and
+retained the owned chains/bridge. Its subsequent whole-map module comparison
+included that retained bridge; the read-only output shows no old bridge change.
+The correction renders source first and retains exact rule contents, order and
+hook priority checks. It does not ignore a failure or widen any permission.
+
+Ten focused regression tests replay the organizer's actual IPv4/IPv6 listings,
+reproduce the old failure, verify the fixed comparison, and retain refusal for
+missing/weakened rules and changed ownership/state. All 314 local Linux/root
+tests pass. Docker packet behavior and native recovery remain unverified.
+
+The prepared `native-network-recovery-20261108-1` package (8,498 bytes) contains
+the reviewed recovery driver and corrected guard. Archive SHA256:
+
+```text
+e88fa8e26a90d44af83b1fe1de50a58ac7cbfe57f3a0f0c7d0d4b15a071958df
+```
+
+The driver targets only `trial-4b2e0fd95915`. It checks original frozen-source
+hashes and root ownership; exact recorded bridge ID/labels/IPAM, complete rules
+and hook priority; absent trial processes/namespaces/veths; all 46 recorded
+originals stopped; unchanged images and old bridge flags. It refuses changed or
+active state before edits. It saves the old state/report and filter/module
+snapshots privately, retires the original cleanup timer, removes only the owned
+hooks/chains and empty bridge, and unloads only the previously absent module.
+Success requires exact saved filter/module/container/image baselines afterward.
+It neither starts/stops/deletes containers nor changes public access or VM power.
+The original failure report and frozen first trial are never rewritten.
 
 ## Exact change proposed
 
@@ -87,7 +125,19 @@ for verifying final platform container identities: the scoreboard must map to
 the participant-only HTTP proxy, whose admin/unlisted paths remain forbidden.
 Full real-platform routing and WireGuard source translation are later checks.
 
-## Prepared delivery
+## Frozen trial deliveries
+
+Revision2 is prepared locally but must not run until revision1 recovery is
+accepted. It keeps the same resource/deadline/private-network scope, corrects
+source/interface rendering and distinguishes a retained owned bridge from an
+actual old-bridge flag change in cleanup errors. No old bundle is rewritten.
+Package: `native-network-trial-20261108-2`, 25,079 bytes. SHA256:
+
+```text
+4e4867a3796b86e7a072937551850aefd8aa5dc006b6142402b69995fa8276bb
+```
+
+The original revision1 delivery, which produced the failed evidence, follows:
 
 Private folder: `native-network-trial-20261108-1`, containing a guarded launcher
 and a 24,656-byte archive. SHA256:

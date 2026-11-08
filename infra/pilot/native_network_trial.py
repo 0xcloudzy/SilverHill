@@ -227,8 +227,12 @@ def cleanup(stage):
         if state.get('module_requested') and not state['before_module']['loaded']:
             try:
                 current=old.module_state()
-                if current['bridge_settings']!=state['before_module']['bridge_settings']:
+                own_prefix=plan['bridge']+'/bridge/'
+                old_flags={k:v for k,v in current['bridge_settings'].items() if not k.startswith(own_prefix)}
+                if old_flags!=state['before_module']['bridge_settings']:
                     raise ValueError('Other bridge state changed; retain loaded module')
+                if any(k.startswith(own_prefix) for k in current['bridge_settings']):
+                    raise ValueError('Owned bridge was retained; retain loaded module')
                 if current['loaded']:call(['/usr/sbin/rmmod','br_netfilter'])
             except Exception as error:errors.append('Temporary module: '+str(error))
         try:
