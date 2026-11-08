@@ -1,6 +1,6 @@
 # Combined private participant-path rehearsal
 
-8 November: **revision3 stopped before worker launch; corrected revision4 prepared**. The organizer has already approved the bounded combined rehearsal; the retry keeps that exact scope. No combined runtime or cleanup acceptance exists yet. Native N19 guarded
+8 November: **revision4 failed during account creation with clean restoration; corrected revision5 prepared**. The organizer has already approved the bounded combined rehearsal; the retry keeps that exact scope. No combined runtime or cleanup acceptance exists yet. Native N19 guarded
 packets, N21 encrypted peers, N22a actual gateway lifecycle/relay, common SSH/SFTP
 and separate game wiring have passed their individual scopes. This new package
 joins the actual paths around the **same two SecretBin applications**. It does
@@ -67,8 +67,11 @@ running `ExecStopPost`. Stop grace and cleanup grace are each at most three
 minutes. The terminal-side waiter allows up to fifteen minutes; typical execution
 should be much shorter, but this is not a measured native duration yet.
 
-The host worker group has a 512-MiB memory ceiling, 256-task ceiling, two-MiB
-per-file output ceiling and no core files. Docker containers have their own
+The host worker group has a 512-MiB memory ceiling, 256-task ceiling, no core files. Trusted host account-management tools run without a process-wide
+file-size ceiling; UID-indexed host log/database writes must not inherit a tiny
+fixture-output limit. Host diagnostic files have no enforced two-MiB ceiling. The
+worker lifetime/private peer scope still bounds this fixture, and Docker log
+rotation and all guest filesystem/cgroup limits are unchanged. Docker containers have their own
 individual ceilings outside this worker group's budget. Existing validated
 service/workspace profiles retain runsc/runsc-workspace, non-root execution,
 read-only root, removed capabilities, no Docker socket, restricted mounts and
@@ -124,38 +127,64 @@ now writes `failed-before-worker` with launch flags false. Other runtime inputs,
 images, policies, resource limits and service/cleanup deadlines are unchanged.
 Earlier frozen archives and the failed attempt remain preserved.
 
+## Revision4 account-helper failure and correction
+
+Revision4 passed preflight and reached temporary account creation. `useradd`
+received SIGXFSZ under the orchestration unit's inherited two-MiB `RLIMIT_FSIZE`.
+Account tools can write sparse records indexed by UID beyond that offset; the
+exact native target file was not traced. The native report records a failed run,
+empty cleanup errors, all original containers/images preserved, zero running
+containers, restored networking, retired keys and removed temporary access.
+[Native failure and successful cleanup](../evidence/azure-arm-participant-stack-20261108-4.json).
+This is not a combined functional pass.
+
+Revision5 sets `LimitFSIZE=infinity` only on the trusted orchestration unit and
+prechecks the inherited soft/hard limits before mutations. Applying a tiny
+process-wide limit to shared host administration was the wrong scope. Keep the
+eight-minute worker, three-minute stop/cleanup grace, 512-MiB worker memory,
+256-task ceiling, no core files, and every existing team CPU/memory/PID/disk and
+Docker log-rotation limit. It does not add privileged participant access or
+change images/guest profiles. Host diagnostic files no longer have that numerical
+file-size ceiling; source/data allocations remain enforced separately.
+
+A Linux regression reproduces SIGXFSZ with a disposable UID-indexed sparse write
+under two MiB, then succeeds under normal host limits. No actual passwd/shadow/
+login files or host accounts are used. The successful file allocates at most
+16 KiB of disk blocks, despite its larger logical offset. The original failed
+archive/report remain intact. Revision5 has not run natively.
+
 ## Local validation and frozen delivery
 
-All **365 Linux/root tests pass**. The actual private input set was compiled and
+All **367 Linux/root tests pass**. The actual private input set was compiled and
 composed read-only: original access/transfer/core pins verified, eleven roles,
 canonical source sharing, matching app/checker addresses and no host-published
 ports. Host ownership and installed storage were substituted only in that local
 input check. No combined runtime or Azure result is claimed.
 
-Private package `native-participant-stack-20261108-4`: **124,813 bytes**, 39 archive
+Private package `native-participant-stack-20261108-5`: **125,076 bytes**, 39 archive
 members. The private challenge/checker/reference patch and generated credentials
 are excluded from the public repository. Archive SHA256:
 
 ```text
-3f8449495e226bc590b171c5cb6f260bc35ac4f514b09ec122f9351e29b3928f
+e82e11c81faf8cc8e50e295a4f4d070b404a40ef17534b6e14ff9cb5f6f442cf
 ```
 
 Outer lock SHA256:
 
 ```text
-bcfbc1acfae21f8a46fe2c462052faac7343c7a21027226800d861f1801d00a9
+71c894869963e1c502431f2337166f57824a7a1d76129bf8e3ee377dc266b630
 ```
 
 Within the existing approved rehearsal scope, upload the corrected package in Windows PowerShell:
 
 ```powershell
-scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-4" "hackon0013@4.187.169.60:silverhill/artifacts/"
+scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-5" "hackon0013@4.187.169.60:silverhill/artifacts/"
 ```
 
 In the existing VM terminal:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-4/run-native-participant-stack-20261108-4.sh"
+bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-5/run-native-participant-stack-20261108-5.sh"
 ```
 
 Root-private reports: `arm-game-20261108/participant-TOKEN/worker-report.json`,

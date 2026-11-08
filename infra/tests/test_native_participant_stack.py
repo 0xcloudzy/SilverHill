@@ -4,6 +4,8 @@ import copy
 import importlib.util
 import json
 import os
+import signal
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -40,6 +42,8 @@ class ParticipantStack(unittest.TestCase):
         self.assertIn('--property=KillMode=control-group',words)
         self.assertIn('--property=MemoryMax=512M',words)
         self.assertIn('--property=TasksMax=256',words)
+        self.assertIn('--property=LimitFSIZE=infinity',words)
+        self.assertFalse(any(v.startswith('--property=LimitFSIZE=') and v!='--property=LimitFSIZE=infinity' for v in words))
         self.assertEqual(len([a for a in words if a.startswith('--property=ExecStopPost=')]),1)
         self.assertFalse(any(word in words for word in ('shutdown','reboot','poweroff','sh','bash')))
 
@@ -140,6 +144,36 @@ class ParticipantStack(unittest.TestCase):
         with patch.object(trial.time,'monotonic',return_value=20),self.assertRaisesRegex(RuntimeError,'real control error'):
             trial.workspace_action(access,2,'reset-source',last)
         self.assertEqual(last[2],20)
+
+    @unittest.skipUnless(sys.platform=='linux','Linux resource limits')
+    def test_host_admin_precheck_refuses_finite_soft_or_hard_file_limit(self):
+        import resource
+        for limits in ((2097152,2097152),(2097152,resource.RLIM_INFINITY)):
+            with patch.object(resource,'getrlimit',return_value=limits):
+                with self.assertRaisesRegex(ValueError,'account-management'):trial.host_admin_file_limit()
+        with patch.object(resource,'getrlimit',return_value=(resource.RLIM_INFINITY,resource.RLIM_INFINITY)):
+            self.assertEqual(trial.host_admin_file_limit(),'unlimited-for-trusted-host-administration')
+
+    @unittest.skipUnless(sys.platform=='linux','Linux SIGXFSZ and sparse files')
+    def test_uid_indexed_host_write_reproduces_sigxfsz_and_succeeds_without_shared_cap(self):
+        # Use only disposable files, never the host passwd/shadow/login records.
+        code=r'''import os,resource,signal,sys
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+signal.signal(signal.SIGXFSZ,signal.SIG_DFL)
+if sys.argv[2]=='capped':resource.setrlimit(resource.RLIMIT_FSIZE,(2097152,2097152))
+else:
+ assert resource.getrlimit(resource.RLIMIT_FSIZE)==(resource.RLIM_INFINITY,resource.RLIM_INFINITY)
+with open(sys.argv[1],'wb',buffering=0) as out:
+ out.seek(18001*292);out.write(bytes(292))
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'synthetic-account-records'
+            failed=subprocess.run([sys.executable,'-I','-B','-c',code,str(path),'capped'],capture_output=True,timeout=5)
+            self.assertEqual(failed.returncode,-signal.SIGXFSZ)
+            succeeded=subprocess.run([sys.executable,'-I','-B','-c',code,str(path),'normal'],capture_output=True,timeout=5)
+            self.assertEqual(succeeded.returncode,0,succeeded.stderr.decode())
+            self.assertEqual(path.stat().st_size,18002*292)
+            self.assertLessEqual(path.stat().st_blocks*512,16384)
 
     def test_preflight_checks_all_loaded_platform_content_before_worker_mutations(self):
         with tempfile.TemporaryDirectory() as directory:

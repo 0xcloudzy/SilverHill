@@ -1055,3 +1055,20 @@ Same already approved test scope, images, policies and deadlines; no renewed
 approval needed for the corrected retry. Native retry remains pending.
 See infra/evidence/azure-arm-participant-stack-20261108-3.json and
 infra/pilot/NATIVE_PARTICIPANT_STACK.md.
+
+
+8 November - combined revision4 account-helper file limit failure
+Native preflight passed; useradd died with SIGXFSZ under the unit's inherited
+2 MiB RLIMIT_FSIZE. Exact native target file was not traced. Native report has
+empty cleanup errors: originals/images preserved, zero running, network restored,
+keys retired and temporary access removed. Keep the failed run and archive.
+Revision5 explicitly uses unlimited FSIZE for trusted host orchestration and
+checks the inherited limits before mutations. A small process-wide output cap
+must not constrain host account-management database/log writes. Host diagnostic
+files no longer have the 2 MiB ceiling; all guest CPU/memory/PID/disk and Docker
+log-rotation limits, worker lifetime, stop/cleanup grace and images stay unchanged.
+Real Linux synthetic UID-indexed sparse writes reproduce SIGXFSZ under the old
+cap and succeed without it; no host account or log files touched. All 367 local
+Linux/root tests pass. Same approved rehearsal scope; native retry pending.
+See infra/evidence/azure-arm-participant-stack-20261108-4.json and
+infra/pilot/NATIVE_PARTICIPANT_STACK.md.

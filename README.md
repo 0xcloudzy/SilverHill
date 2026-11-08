@@ -21,7 +21,7 @@ accepted common workspace and game stack. The
 [private gateway lifecycle package](infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) has
 passed all three native checkpoints, including verified shutdown and restored host state.
 The [combined participant rehearsal](infra/pilot/NATIVE_PARTICIPANT_STACK.md) is
-corrected after a prelaunch inventory-format failure; the same bounded rehearsal
+corrected after inventory-format and host file-limit failures; the same bounded rehearsal
 is approved and its native retry remains pending. External participant
 access, complete intended solve/patch rehearsal, traffic limits, persistent
 revocation, final challenge resource measurements, event-sized concurrency and

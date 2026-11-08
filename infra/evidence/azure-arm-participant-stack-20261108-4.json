@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "checks": [],
+  "failures": [
+    "CalledProcessError: Command '['/usr/sbin/useradd', '--uid', '18001', '--gid', '18000', '--no-create-home', '--home-dir', '/opt/silverhill/ssh-homes/silverhill-team001', '--shell', '/bin/sh', '--password', '*', 'silverhill-team001']' died with <Signals.SIGXFSZ: 25>."
+  ],
+  "scope": "organizer two-peer combined VPN/SSH/SFTP and diagnostic scored game",
+  "participant_solve_tested": false,
+  "external_participant_device_tested": false,
+  "public_ports_opened": false,
+  "storage_retained": true,
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_images_preserved": true,
+  "zero_running_containers": true,
+  "original_network_state_restored": true,
+  "private_keys_retired": true,
+  "temporary_access_removed": true,
+  "provenance": {
+    "source": "organizer-pasted complete terminal report",
+    "private_report": "/opt/silverhill-pilots/arm-game-20261108/participant-b412d9abc45d/report.json",
+    "direct_agent_azure_access": false
+  }
+}

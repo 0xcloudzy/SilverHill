@@ -1,0 +1,62 @@
+{
+  "status": "prepared-native-run-pending",
+  "native_executed": false,
+  "azure_access_by_agent": false,
+  "local_linux_root_suite": {
+    "tests": 367,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 27.61
+  },
+  "private_input_composition": {
+    "status": "passed-read-only-private-input-composition",
+    "accepted_inner_pins_verified": true,
+    "canonical_source_sharing": true,
+    "service_roles": [
+      "checker",
+      "controller",
+      "db",
+      "init",
+      "participant-web",
+      "submission",
+      "team1",
+      "team2",
+      "web",
+      "workspace1",
+      "workspace2"
+    ],
+    "public_ports": 0,
+    "native_ownership_and_installed_storage_substituted_only_in_local_input_check": true
+  },
+  "package": {
+    "package": "native-participant-stack-20261108-5",
+    "bytes": 125076,
+    "archive_sha256": "e82e11c81faf8cc8e50e295a4f4d070b404a40ef17534b6e14ff9cb5f6f442cf",
+    "manifest_sha256": "71c894869963e1c502431f2337166f57824a7a1d76129bf8e3ee377dc266b630",
+    "members": 39,
+    "worker_deadline_seconds": 480,
+    "stop_grace_seconds": 180,
+    "cleanup_grace_seconds": 180,
+    "native_executed": false,
+    "image_builds": 0,
+    "image_downloads": 0,
+    "source_sha256": "7982181e492c6216a9be78dbb27b50790ed5d5c5272b102ec2b0682a18a27c53",
+    "change": "Remove process-wide file-size ceiling from trusted host account management; precheck inherited limits before mutations",
+    "guest_resource_limits_changed": false
+  },
+  "scope": "organizer-operated combined encrypted workspace/client/SSH/SFTP and real diagnostic game",
+  "limitations": [
+    "No combined native runtime or independent combined cleanup acceptance yet.",
+    "Diagnostic engine flag is not an intended participant solve.",
+    "External device, traffic limits, persistent revocation, aggregate connection budget and event capacity remain open."
+  ],
+  "regressions": [
+    "Real native_game_stack.inventory producer output validates and reaches the launch boundary",
+    "Invalid two-column inventory saves an explicit failure and never launches systemd",
+    "Duplicate IDs/names and active states are rejected",
+    "Linux disposable UID-indexed sparse write dies with SIGXFSZ under 2 MiB cap and succeeds without it; no host account/log files used",
+    "Host precheck rejects finite soft/hard RLIMIT_FSIZE before mutations; trusted orchestration explicitly requests infinity"
+  ],
+  "supersedes_failed_attempt": "azure-arm-participant-stack-20261108-4.json",
+  "cause_scope": "Process-wide 2 MiB file ceiling inherited by host account management. Exact native destination file was not traced; synthetic sparse-file regression verifies the mechanism."
+}

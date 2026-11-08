@@ -402,6 +402,14 @@ def verify_platform_images(game,bundle):
             raise ValueError('Imported native platform content differs: '+role)
 
 
+def host_admin_file_limit():
+    import resource
+    soft,hard=resource.getrlimit(resource.RLIMIT_FSIZE)
+    if soft!=resource.RLIM_INFINITY or hard!=resource.RLIM_INFINITY:
+        raise ValueError('Host account-management helpers must not inherit a file-size cap')
+    return 'unlimited-for-trusted-host-administration'
+
+
 def worker(stage):
     state=state_at(stage);parts=helpers(stage/'bundle',state['project']);base=parts['base'];game=parts['game']
     report=dict(status='failed',checks=[],failures=[],scope='organizer two-peer combined VPN/SSH/SFTP and diagnostic scored game',
@@ -415,6 +423,7 @@ def worker(stage):
     def interrupted(signum,frame):raise InterruptedError('Combined participant worker deadline/interruption')
     for sig in (signal.SIGTERM,signal.SIGHUP,signal.SIGINT):signal.signal(sig,interrupted)
     try:
+        report['host_admin_file_limit']=host_admin_file_limit()
         if game.inventory()!=state['originals'] or parts['old'].images()!=state['images'] \
                 or docker(['ps','-q']).stdout.strip():raise ValueError('Inventory changed after preflight')
         if parts['snapshot'].module_state()!=state['bridge'] or parts['snapshot'].firewall_snapshot()!=state['firewall']:
@@ -576,7 +585,10 @@ def service_command(stage):
     return ['/usr/bin/systemd-run','--unit='+state['unit'],'--wait','--pipe',
         '--property=Type=exec','--property=RuntimeMaxSec=480s','--property=TimeoutStopSec=180s',
         '--property=KillMode=control-group','--property=UMask=0077','--property=MemoryMax=512M','--property=TasksMax=256',
-        '--property=LimitCORE=0','--property=LimitFSIZE=2097152',
+        # This trusted unit runs useradd/userdel and SSH host accounting. A
+        # process-wide file cap can kill sparse UID-indexed database writes.
+        # Team disks/cgroups and Docker log rotation retain their own bounds.
+        '--property=LimitCORE=0','--property=LimitFSIZE=infinity',
         '--property=ExecStopPost=/usr/bin/python3 -I -B '+str(stage/'bundle/native_participant_stack.py')+' --cleanup-stage '+str(stage),
         '/usr/bin/python3','-I','-B',str(stage/'bundle/native_participant_stack.py'),'--worker-stage',str(stage)]
 
