@@ -1,0 +1,53 @@
+{
+  "status": "passed-local-kernel-component-only",
+  "native_host_run": false,
+  "systemd_lifetime_and_cleanup_tested": false,
+  "local_linux_root_suite": {
+    "tests": 349,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 27.23
+  },
+  "limitations": [
+    "Local harness substitutes the installed-module activation and native host prerequisite state; actual kernel tunnels, gateway start/stop and relay bytes execute.",
+    "No authenticated SSH/SFTP, game stack, Docker bridge guard, public ingress or external device tested.",
+    "Native systemd process-group lifetime, ExecStopPost and installed dependency retirement remain unverified."
+  ],
+  "initial_local_result": {
+    "status": "failed",
+    "checks": [
+      "actual gateway startup uses a private encrypted transport and preserves both team source identities",
+      "encrypted peer reaches the real namespace-to-loopback relay; synthetic payload preserved"
+    ],
+    "failures": [
+      "ValueError: Actual gateway stop did not retire its namespace and host veth"
+    ],
+    "cleanup_errors": [],
+    "scope": "private actual gateway lifecycle and relay bytes; synthetic services, no authenticated SSH or game",
+    "actual_ssh_tested": false,
+    "actual_platform_tested": false,
+    "production_network_guard_tested": false,
+    "external_participant_device_tested": false,
+    "public_ports_opened": false,
+    "containers_started": false
+  },
+  "corrected_local_result": {
+    "status": "passed-private-gateway-lifecycle",
+    "checks": [
+      "actual gateway startup uses a private encrypted transport and preserves both team source identities",
+      "encrypted peer reaches the real namespace-to-loopback relay; synthetic payload preserved",
+      "actual gateway shutdown removes only its recorded namespace and paired interface"
+    ],
+    "failures": [],
+    "cleanup_errors": [],
+    "scope": "private actual gateway lifecycle and relay bytes; synthetic services, no authenticated SSH or game",
+    "actual_ssh_tested": false,
+    "actual_platform_tested": false,
+    "production_network_guard_tested": false,
+    "external_participant_device_tested": false,
+    "public_ports_opened": false,
+    "containers_started": false,
+    "production_gateway_lifecycle_tested": true,
+    "relay_bytes_tested": true
+  }
+}

@@ -3,54 +3,32 @@
 Attack–defence CTF infrastructure built around the
 [FAUST Gameserver](https://github.com/fausecteam/ctf-gameserver).
 
-SilverHill provides isolated diagnostic deployments, WireGuard team identities,
-restricted application access, backup/recovery and measured rehearsal tooling.
-Latest registration is **90 teams and 206 participants**. Today's deployment
-target is SecretBin's full participant flow. The current 80-team tooling limit
-must be raised and capacity verified before provisioning the event roster.
+SilverHill provides isolated team applications, common source workspaces,
+WireGuard device identities, restricted service controls and rehearsal tooling.
+Latest confirmed registration is **104 teams / 233 participants**; resource
+planning uses **110 teams and up to six challenges**. Tooling can represent up to
+250 team IDs; this is input headroom, not verified live capacity.
 
-**Status: under development.** A short 50-team synthetic rehearsal passed; final
-challenge capacity and a complete five-hour event have not been validated.
-The corrected reset helper passed all six resets across three teams and two
-cycles. Three-team bounded disk, storage-aware SSH and controlled host reboot
-have passed; final isolation, real-service storage/recovery and scale remain open.
+**Status: under development.** The native ARM64/gVisor two-team pilots have passed
+bounded storage and source sharing, real service controls/reset and fault recovery,
+common SSH/SFTP/modern SCP, guarded packets, encrypted peer identity/revocation,
+and separate real checker/submission/public-scoreboard wiring. The game wiring
+used an organizer diagnostic flag, not a participant solve. Historical failures
+remain in the evidence record.
 
-Local AWS-to-Azure preparation now supports explicit amd64/arm64 image locks,
-native-platform startup refusal, read-only host checks and private stdlib-service
-builds. Native ARM/gVisor smoke and bounded files/persistence probes have passed;
-final Azure deployment remains open. See [portability and access gates](docs/CLOUD_PORTABILITY.md).
+The next integration work joins the actual gateway lifecycle and relay to the
+accepted common workspace and game stack. The
+[private gateway lifecycle package](infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) is
+prepared and locally checked; it has **not run on Azure**. External participant
+access, complete intended solve/patch rehearsal, traffic limits, persistent
+revocation, final challenge resource measurements, event-sized concurrency and
+release/recovery acceptance remain open. The current small shared VM is not a
+validated 110-team host.
 
-The [common team workspace](docs/COMMON_WORKSPACE.md) is implemented locally.
-A two-team runc fixture passed source sharing, stopped-service access and scoped
-controls. Separate engine/checker/submission/scoreboard wiring passed using an
-organizer test flag. Native ARM source sharing and persistence also passed. New
-Common-shell SSH and a participant solve remain open.
-Native service controls and scoped reset-fault recovery have passed. The workspace
-runtime is registered; all four [native transport checks](infra/pilot/NATIVE_CONTROL_TRANSPORT.md)
-passed with synthetic status replies, retained restrictions and clean fixture
-removal. Real service-worker results are recorded below; both earlier failed
-transport runs are retained in the evidence history.
-The [real service-worker/clean-reset package](infra/pilot/NATIVE_SERVICE_CONTROLS.md)
-passed all six native functional checks in revision 2, including live reset pause
-and data retention. Controller shutdown timed out; the original run remains
-failed-cleanup in history. Subsequent [targeted recovery](infra/pilot/SERVICE_CONTROL_RECOVERY.md)
-passed: temporary configuration removed, all 46 stopped originals preserved,
-zero containers running and source/data volumes/images unchanged. The subsequent
-[shutdown-only check](infra/pilot/NATIVE_CONTROL_SHUTDOWN.md) passed natively:
-idle and in-flight disabled-request cases exited normally, removed their sockets
-and preserved the 46 stopped originals. The subsequent
-[native reset-fault/request-limit run](infra/pilot/NATIVE_RESET_FAULTS.md) passed
-six checks with complete cleanup, including explicit error/timeout/TERM and
-direct-worker KILL recovery. The later B27 RPC-parent inherited-pipe/recovery
-case also passed, returning explicit failure in 0.059 seconds with complete cleanup.
-
-[Failure behavior](docs/FAILURE_BEHAVIOR.md) requires explicit errors for failed or
-uncertain critical operations. A failed reset now leaves a stopped app stopped;
-restart requires confirmed helper success and successful cleanup. Native fault
-acceptance passed within the package's declared two-team scope. The revised
-controller's signal-killed-worker/pipe path was separately validated by the
-[passed B27 native case](infra/pilot/NATIVE_RPC_PIPE.md). Common SSH entry is next;
-do not rerun the completed fault or pipe packages.
+Use [checked_test.md](checked_test.md) for the current execution order and exact
+scope of each result. See [cloud portability](docs/CLOUD_PORTABILITY.md) and the
+[common workspace](docs/COMMON_WORKSPACE.md) for architecture and historical
+checkpoints. Preserve shared workloads and get approval before Azure changes.
 
 ## Components
 

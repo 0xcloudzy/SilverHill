@@ -124,12 +124,16 @@ services and requires its own approval and rollback plan.
 
 ## Acceptance still required
 
-Native ARM/gVisor execution, persistent disks and pressure-failure diagnosis;
-real SSH/broker start-stop-reset; final VPN/egress/rate controls and existing
-workload preservation; the actual challenge flag/checker/submission/leaderboard
-flow; common workspace native/SSH acceptance; final roster/rules, event-sized
-capacity and full recovery/venue rehearsal. The earlier local protocol tests do
-not close these gates. Current credit balance and Azure charges are unverified.
+Native ARM/gVisor two-team application/storage, common SSH/SFTP, scoped service
+controls/reset recovery, guarded packets, isolated encrypted peers and separate
+native game wiring have passed. The current gate combines these paths; standalone
+passes do not establish a complete participant solve. Actual gateway lifecycle
+has passed a local kernel component check; its
+[native package](../infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) remains unrun.
+Final participant/public/campus access, traffic limits, persistent revocation,
+challenge resource measurements, event-sized capacity and full recovery/release
+remain open. [Master checklist](../checked_test.md). Current credit balance and
+Azure charges are unverified.
 
 References: [gVisor supported platforms](https://gvisor.dev/docs/user_guide/install/),
 [Docker multi-platform builds](https://docs.docker.com/build/building/multi-platform/).

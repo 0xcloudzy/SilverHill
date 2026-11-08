@@ -216,3 +216,12 @@ public scoreboard offense change, and later successful checks/history after a
 defensive patch. It used an organizer-reconstructed engine flag, not a participant
 attack. One DOWN check during application restart was retained; the next round
 passed. A real participant solve over VPN/SSH remains open.
+
+
+8 November gateway integration preparation: the native common SSH/SFTP and
+separate encrypted-peer scopes have passed. Actual gateway startup/stop and real
+relay bytes now pass a local kernel component check; the
+[native lifecycle package](../infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md)
+is prepared but has not run on Azure. Full combined VPN/workspace/game acceptance,
+external devices and the aggregate connection/memory budget remain open. The
+current Linux/root offline suite passes all 349 tests.

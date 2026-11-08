@@ -64,3 +64,12 @@ The namespace design follows [WireGuard's documented UDP-socket behaviour](https
 ## Pending event gates
 
 Real services/checkers and their resource profiles; final defensive-access model; current AWS credit/quota confirmation; multi-host placement; public VPN endpoint and real-device onboarding; persistent service recovery; full five-hour rehearsal; venue failover; final rules and release freeze. The existing host shutdown timer must not be silently extended to fit a test.
+
+
+8 November gateway integration preparation: the native common SSH/SFTP and
+separate encrypted-peer scopes have passed. Actual gateway startup/stop and real
+relay bytes now pass a local kernel component check; the
+[native lifecycle package](pilot/NATIVE_GATEWAY_LIFECYCLE.md)
+is prepared but has not run on Azure. Full combined VPN/workspace/game acceptance,
+external devices and the aggregate connection/memory budget remain open. The
+current Linux/root offline suite passes all 349 tests.

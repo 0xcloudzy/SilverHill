@@ -1858,3 +1858,17 @@ limits exercised; production gateway lifecycle and persistent revocation false.
 N21 closes only native isolated encrypted scope. N22 combines actual gateway
 lifecycle/transport, relay/common SSH/SFTP and participant platform next.
 No direct Azure session or provider changes performed by the agent.
+
+
+8 November 2026 - Gateway lifecycle preparation (not native acceptance)
+Use explicit private transport placement for a real Gateway.start/stop check.
+Record namespace inode and host-veth ifindex; refuse changed ownership. Default
+host-born public transport remains explicit and unchanged. Local kernel tunnels,
+real relay bytes and observed gateway/interface retirement pass. A bounded wait
+requires actual kernel retirement; it never treats an inspection error as success.
+The native package uses a disposable mount/network context under one 180-second
+systemd service, group termination and ExecStopPost key/module cleanup. It starts
+no containers and opens no public ports. Native execution still needs separate
+Azure approval. N22 stays open; SSH/SFTP/game and external-device integration are
+not established by this component. All 349 Linux/root tests pass.
+See infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md and checked_test.md N22a.
