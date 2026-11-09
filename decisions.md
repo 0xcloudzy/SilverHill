@@ -1158,3 +1158,8 @@ or serve a substitute success page. Log Django request errors with DEBUG off and
 retain bounded private diagnostics. All 388 local Linux/root and 13 focused
 Windows tests pass. No new Azure changes, image build or corrected native pass.
 See infra/evidence/azure-arm-laptop-session-20261109-1.json and N23 retry guide.
+
+
+## 9 November 2026 - Artifact organization and paused laptop rehearsal
+
+Keep failed reports and frozen packages as history. Archive only exact reviewed obsolete staging entries with original paths and SHA-256 manifests; preserve current builders, package dependencies, native tools, bounded storage and shared workloads. Local archive: 20 entries / 39 files, all hashes verified; no deletion and no Downloads/server changes. Server archive awaits inventory and dependency review. External basic laptop flow worked but intended capture, accepted submission/offense change and external defensive patch remain open. Access keys retired and fixture removed; temporary Azure UDP rule removal confirmed by organizer.

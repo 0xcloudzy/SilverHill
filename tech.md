@@ -2015,3 +2015,8 @@ or serve a substitute success page. Log Django request errors with DEBUG off and
 retain bounded private diagnostics. All 388 local Linux/root and 13 focused
 Windows tests pass. No new Azure changes, image build or corrected native pass.
 See infra/evidence/azure-arm-laptop-session-20261109-1.json and N23 retry guide.
+
+
+## 9 November 2026 - External basic flow and local archive
+
+Native laptop session revision2 ended by session timer. Actual Windows VPN/common SSH/source download/start/health/scoreboard were observed; game reached tick11 with zero captures. Recorded result: infra/evidence/azure-arm-laptop-session-20261109-2.json. Retain false participant/full-device acceptance fields and scope manual observations separately. Cleanup: no errors, zero running containers, originals/images/network restored, keys/access retired. Cloud UDP rule removal confirmed by organizer; final client tunnel deactivation confirmation pending. Local archive moved 20 reviewed entries (39 files / 44717572 bytes), every checksum verified, protected dependencies/current code unchanged. Manifest remains private; no Docker or Azure changes.

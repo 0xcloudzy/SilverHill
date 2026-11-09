@@ -1,3 +1,14 @@
+## Current checkpoint - 9 November 2026
+
+Use checked_test.md and docs/PROJECT_LAYOUT_AND_CLEANUP.md for current state.
+Private combined native integration passed; the external laptop basic flow
+worked and ended with clean cleanup. Intended participant capture/scoring/patch
+acceptance remains open. The deployment target is Azure; old AWS-only details
+below are historical. Local obsolete packages were reversibly archived; server
+cleanup is pending inventory. Preserve all 46 old shared-VM containers/images.
+
+## Historical handoff
+
 # SilverHill: challenge-author and infrastructure handover
 
 Prepared 1 November 2026 IST; author contract refreshed 2 November. Forward the self-contained [Challenge Author Guide](challenges/CHALLENGE_AUTHOR_GUIDE.md) or its [PDF](challenges/SilverHill_Challenge_Author_Guide.pdf) to authors. Those specify the current runtime, source/data layout and deliverables. Read `decisions.md` and `tech.md` for the living project record. Challenge implementation belongs to the organizer/other author; infrastructure work continues here. This document contains no credentials or live flags.

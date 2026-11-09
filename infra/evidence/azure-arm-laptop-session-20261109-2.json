@@ -1,0 +1,92 @@
+{
+  "operational_outcome": "partial-external-basic-flow-cleanup-passed-no-capture",
+  "reported_final_status": {
+    "status": "manual-session-ended",
+    "checks": [],
+    "failures": [],
+    "participant_solve_tested": false,
+    "external_participant_device_tested": false,
+    "diagnostic_flag_generated": false,
+    "public_udp_port": 51820,
+    "expected_cloud_source_cidr": "[redacted operator IPv4]/32",
+    "cloud_rule_modified_by_package": false,
+    "source_changes_retained_on_end": true,
+    "storage_retained": true,
+    "host_admin_file_limit": "unlimited-for-trusted-host-administration",
+    "network_guard_checkpoints": [
+      "after application/workspace setup",
+      "after manual database startup",
+      "after manual platform startup",
+      "after manual game startup"
+    ],
+    "participant_web_checks": [
+      {"path": "/", "status": 200, "content_type": "text/html", "bytes": 3556},
+      {"path": "/competition/scoreboard/", "status": 200, "content_type": "text/html", "bytes": 7540},
+      {"path": "/competition/scoreboard.json", "status": 200, "content_type": "application/json", "bytes": 644},
+      {"path": "/competition/teams.json", "status": 200, "content_type": "application/json", "bytes": 362}
+    ],
+    "platform_liveness": [
+      {"role": "checker", "running": true, "health": "healthy"},
+      {"role": "controller", "running": true, "health": "healthy"},
+      {"role": "db", "running": true, "health": "healthy"},
+      {"role": "participant-web", "running": true, "health": null},
+      {"role": "submission", "running": true, "health": "healthy"},
+      {"role": "web", "running": true, "health": "healthy"}
+    ],
+    "expires_unix": 1794225000,
+    "pickup": {
+      "file": "/home/hackon0013/silverhill/artifacts/SilverHill-Laptop-30aa18d2c714.tar.gz",
+      "sha256": "8db022310ea06c7b0a376caae7b580f6e72502c04144ed24487521d7be3fbb42"
+    },
+    "game_started": true,
+    "external_wireguard_handshake_observed": true,
+    "team1_scored_capture_observed": false,
+    "last_tick": 11,
+    "capture_count": 0,
+    "last_team_checks": [
+      {"task__tick": 7, "task__team__net_number": 2, "status": 0},
+      {"task__tick": 8, "task__team__net_number": 2, "status": 0},
+      {"task__tick": 8, "task__team__net_number": 1, "status": 0},
+      {"task__tick": 9, "task__team__net_number": 2, "status": 0},
+      {"task__tick": 9, "task__team__net_number": 1, "status": 0},
+      {"task__tick": 10, "task__team__net_number": 1, "status": 0},
+      {"task__tick": 10, "task__team__net_number": 2, "status": 0},
+      {"task__tick": 11, "task__team__net_number": 2, "status": 0}
+    ],
+    "end_reason": "session-timer-expired",
+    "cleanup_errors": [],
+    "original_inventory_preserved": true,
+    "original_images_preserved": true,
+    "zero_running_containers": true,
+    "original_network_state_restored": true,
+    "private_keys_retired": true,
+    "temporary_access_removed": true
+  },
+  "external_observations": {
+    "source": "organizer screenshots and step-by-step replies during actual Windows laptop use",
+    "homepage_and_scoreboard_rendered_through_vpn": true,
+    "default_common_ssh_uid_gid": "1000:1000",
+    "own_source_visible": "/workspace/challenges/secretbin/server.py",
+    "explicit_start_and_own_health_ok_confirmed": true,
+    "modern_scp_source_download_confirmed": true,
+    "intended_opponent_capture_performed": false,
+    "accepted_submission_and_offense_change_observed": false,
+    "external_defensive_patch_performed": false,
+    "temporary_azure_udp_rule_removal_confirmed_by_organizer": true,
+    "final_client_tunnel_deactivation_confirmation_pending": true
+  },
+  "interpretation": {
+    "full_participant_acceptance_passed": false,
+    "testing_paused_at_organizer_request": true,
+    "liveness_is_last_observation_before_cleanup": true,
+    "cleanup_zero_running_containers_is_final_state": true,
+    "original_report_boolean_fields_preserved": true,
+    "not_event_capacity_evidence": true
+  },
+  "provenance": {
+    "source": "organizer-pasted final status, browser/terminal screenshots and participant replies",
+    "private_report": "/opt/silverhill-pilots/arm-game-20261108/participant-30aa18d2c714/report.json",
+    "direct_agent_azure_access": false,
+    "redactions": ["operator public IP"]
+  }
+}

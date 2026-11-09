@@ -16,20 +16,21 @@ and separate real checker/submission/public-scoreboard wiring. The game wiring
 used an organizer diagnostic flag, not a participant solve. Historical failures
 remain in the evidence record.
 
-The next integration work joins the actual gateway lifecycle and relay to the
-accepted common workspace and game stack. The
-[private gateway lifecycle package](infra/pilot/NATIVE_GATEWAY_LIFECYCLE.md) has
-passed all three native checkpoints, including verified shutdown and restored host state.
-The [combined participant rehearsal](infra/pilot/NATIVE_PARTICIPANT_STACK.md) is
-corrected after inventory-format and host file-limit failures; the same bounded rehearsal
-is approved and its native retry remains pending. External participant
-access, complete intended solve/patch rehearsal, traffic limits, persistent
-revocation, final challenge resource measurements, event-sized concurrency and
-release/recovery acceptance remain open. The current small shared VM is not a
-validated 110-team host.
+The [combined participant rehearsal](infra/pilot/NATIVE_PARTICIPANT_STACK.md)
+passed all seven private two-team groups with clean cleanup. The subsequent
+actual Windows laptop session demonstrated VPN, common SSH, source download,
+application start/health and scoreboard access; it ended on its timer with
+clean fixture removal and retired access. A participant opponent solve,
+accepted submission/offense change and external defensive patch remain open.
+See the [partial external result](infra/evidence/azure-arm-laptop-session-20261109-2.json).
+Traffic limits, persistent revocation, final challenge resource measurements,
+event-sized concurrency and release/recovery acceptance also remain open.
+The current small shared VM is not a validated 110-team host.
 
 Use [checked_test.md](checked_test.md) for the current execution order and exact
-scope of each result. See [cloud portability](docs/CLOUD_PORTABILITY.md) and the
+scope of each result. Use the [file layout and cleanup guide](docs/PROJECT_LAYOUT_AND_CLEANUP.md)
+to distinguish current source, private delivery packages and archived history.
+See [cloud portability](docs/CLOUD_PORTABILITY.md) and the
 [common workspace](docs/COMMON_WORKSPACE.md) for architecture and historical
 checkpoints. Preserve shared workloads and get approval before Azure changes.
 
