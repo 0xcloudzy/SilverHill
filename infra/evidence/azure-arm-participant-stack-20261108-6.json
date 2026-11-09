@@ -1,0 +1,99 @@
+{
+  "status": "passed-native-participant-stack",
+  "checks": [
+    "known source edits from the failed rehearsal backed up and restored; application data not mounted",
+    "both encrypted peers authenticate into their own common SSH/SFTP workspace; wrong-team key rejected and applications begin stopped",
+    "VPN source upload changes only the matching application; stopped-app SFTP remains usable and explicit start retains source/data",
+    "actual controller and checker place real flags into the same two participant-edited applications; both teams pass and organizer HTTP is blocked",
+    "diagnostic engine flag submitted through team1 encrypted identity is accepted; the real participant scoreboard and opponent flag-ID feed reflect it",
+    "defensive source patch uploaded over encrypted SFTP and restarted through SSH retains later legitimate and historical flag checks",
+    "both brokered source resets through the encrypted path restore starter code while retaining both teams application data and bounded storage"
+  ],
+  "failures": [],
+  "scope": "organizer two-peer combined VPN/SSH/SFTP and diagnostic scored game",
+  "participant_solve_tested": false,
+  "external_participant_device_tested": false,
+  "public_ports_opened": false,
+  "storage_retained": true,
+  "host_admin_file_limit": "unlimited-for-trusted-host-administration",
+  "source_recovery": [
+    {
+      "team": 1,
+      "before_sha256": "a994d0b8cba1337783416c57277b73f9857df533cacc80f99ca2f493a00ff891",
+      "starter_sha256": "e5b8315b60fc235782748ba0e581a1c31ea2549dbb2b8425ec42b6696be0ba1a",
+      "backup": "/opt/silverhill-pilots/arm-game-20261108/participant-6644634cf68d/access/prior-team1-source.py",
+      "prior_run": "participant-67716fb3c461",
+      "restored": true
+    },
+    {
+      "team": 2,
+      "before_sha256": "c2f8cb39e79f5ef55bf1db6a6b86248c23de36f8a1daa12aeafb1bba1ed344d0",
+      "starter_sha256": "e5b8315b60fc235782748ba0e581a1c31ea2549dbb2b8425ec42b6696be0ba1a",
+      "backup": "/opt/silverhill-pilots/arm-game-20261108/participant-6644634cf68d/access/prior-team2-source.py",
+      "prior_run": "participant-67716fb3c461",
+      "restored": true
+    }
+  ],
+  "network_guard_checkpoints": [
+    "after application/workspace setup",
+    "after database startup",
+    "after database initialization",
+    "after participant web startup",
+    "after controller/checker/submission startup",
+    "before patched application restart"
+  ],
+  "resource_samples_not_peaks": [
+    [
+      "silverhill-rehearsal-native-6644634cf68d-submission-1 32.03MiB / 256MiB 0.07% 4",
+      "silverhill-rehearsal-native-6644634cf68d-checker-1 43.66MiB / 512MiB 0.10% 7",
+      "silverhill-rehearsal-native-6644634cf68d-controller-1 33.77MiB / 256MiB 1.92% 5",
+      "silverhill-rehearsal-native-6644634cf68d-participant-web-1 3.414MiB / 32MiB 0.00% 4",
+      "silverhill-rehearsal-native-6644634cf68d-web-1 70.84MiB / 256MiB 0.08% 5",
+      "silverhill-rehearsal-native-6644634cf68d-db-1 74.94MiB / 512MiB 0.02% 12",
+      "silverhill-team002-secretbin 40.04MiB / 128MiB 0.64% 45",
+      "silverhill-team001-secretbin 49.47MiB / 128MiB 6.56% 44",
+      "silverhill-team002-workspace 15.57MiB / 128MiB 0.03% 39",
+      "silverhill-team001-workspace 16.72MiB / 128MiB 0.04% 39",
+      "silverhill-rehearsal-native-6644634cf68d-keeper 12.97MiB / 128MiB 0.00% 30"
+    ],
+    [
+      "silverhill-rehearsal-native-6644634cf68d-submission-1 32.05MiB / 256MiB 0.08% 4",
+      "silverhill-rehearsal-native-6644634cf68d-checker-1 44.27MiB / 512MiB 21.23% 7",
+      "silverhill-rehearsal-native-6644634cf68d-controller-1 30.1MiB / 256MiB 0.06% 4",
+      "silverhill-rehearsal-native-6644634cf68d-participant-web-1 3.43MiB / 32MiB 0.00% 4",
+      "silverhill-rehearsal-native-6644634cf68d-web-1 70.99MiB / 256MiB 0.07% 5",
+      "silverhill-rehearsal-native-6644634cf68d-db-1 78.31MiB / 512MiB 0.01% 12",
+      "silverhill-team002-secretbin 49.07MiB / 128MiB 7.88% 42",
+      "silverhill-team001-secretbin 40.81MiB / 128MiB 0.65% 44",
+      "silverhill-team002-workspace 15.58MiB / 128MiB 0.03% 39",
+      "silverhill-team001-workspace 16.86MiB / 128MiB 0.03% 39",
+      "silverhill-rehearsal-native-6644634cf68d-keeper 13.06MiB / 128MiB 0.00% 30"
+    ]
+  ],
+  "submission_code": "OK",
+  "patch_tick": 1,
+  "actual_ssh_tested": true,
+  "actual_sftp_tested": true,
+  "actual_platform_tested": true,
+  "production_network_guard_tested": true,
+  "ssh_vpn_game_tested": true,
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_images_preserved": true,
+  "zero_running_containers": true,
+  "original_network_state_restored": true,
+  "private_keys_retired": true,
+  "temporary_access_removed": true,
+  "provenance": {
+    "source": "organizer-pasted complete terminal report, unchanged report fields",
+    "attachment_sha256": "b42ecb20a2b6fc31c3f7c4fb4119ccf02f89a94a8018ed5fa15edf7ce2b86515",
+    "private_report": "/opt/silverhill-pilots/arm-game-20261108/participant-6644634cf68d/report.json",
+    "direct_agent_azure_access": false
+  },
+  "acceptance_limits": [
+    "Two synthetic encrypted peers and one challenge; not external participant connectivity.",
+    "Engine-issued diagnostic flag, not an intended participant exploit or solve.",
+    "Resource values are samples, not peaks or final fleet capacity.",
+    "Does not establish traffic limits, persistent revocation, final durability/recovery or event readiness."
+  ]
+}

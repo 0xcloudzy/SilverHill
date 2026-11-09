@@ -123,3 +123,11 @@ fleet and external participant acceptance remain separate.
 Bring this plan back into discussion when implementing participant access,
 preparing friend rehearsals or finalizing event rules. Do not mark items complete
 from source review, screenshots of a shell, or a previous service-only pilot.
+
+9 November native integration result: two synthetic encrypted peers exercised
+the actual gateway/common SSH/SFTP, own-source editing, service controls,
+controller/checker flags, diagnostic accepted capture/scoreboard, patch/history
+and retained-data resets together; all seven groups and cleanup passed.
+[Evidence](../infra/evidence/azure-arm-participant-stack-20261108-6.json).
+The unchecked real participant game row above stays open: the flag was obtained
+through an organizer diagnostic, not an external participant's intended solve.

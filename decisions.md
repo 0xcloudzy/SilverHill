@@ -1093,3 +1093,20 @@ UID1000 temp-file restoration components pass within stated limits. The kernel
 test substitutes topology/preflight and has no Docker daemon. Native revision6
 is pending; retain N22 open. Same approval, deadlines, images, guest limits and
 public access. See infra/pilot/NATIVE_PARTICIPANT_STACK.md and revision5 evidence.
+
+
+9 November - combined native revision6 acceptance
+Organizer-pasted complete report participant-6644634cf68d passes all seven
+groups: known-source backup/recovery, encrypted common SSH/SFTP and wrong-key
+rejection, own-source edit/stop/start, actual controller/checker flags,
+diagnostic accepted capture/scoreboard/feed, defensive patch/history and both
+source resets retaining data/bounded storage. Six strict guard checkpoints pass.
+Empty failures and cleanup errors; original 46 containers/images preserved,
+zero running containers, networking restored, keys retired and access removed.
+Mark N22 complete for private two-peer/one-challenge scope only. The change to
+create both bridges before guard installation works in this composition; the
+previous drift actor/chain was not captured and remains unproven.
+External participant connectivity/intended solve, traffic/connection budgets,
+durable revocation/storage/recovery and final event capacity remain open.
+Resource lines are samples, not peaks. No Azure operations were made to record
+this result. See infra/evidence/azure-arm-participant-stack-20261108-6.json.

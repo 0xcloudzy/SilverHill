@@ -81,3 +81,10 @@ bridges created before strict guard installation, phase diagnostics and explicit
 backup/recovery of only known prior source edits. Combined patch/history/reset,
 external participant solve and event capacity remain open. See
 [the current rehearsal instructions](pilot/NATIVE_PARTICIPANT_STACK.md).
+
+9 November update: revision6 now passes all seven combined native groups and
+independent cleanup, including encrypted SSH/SFTP, actual controller/checker,
+diagnostic accepted capture/scoreboard, defensive patch/history and retained-data
+source resets. All six strict guard checkpoints pass. [Native evidence](evidence/azure-arm-participant-stack-20261108-6.json).
+The earlier preparation entry is historical. External-device intended solving,
+traffic/connection limits, durable recovery and final capacity remain open.

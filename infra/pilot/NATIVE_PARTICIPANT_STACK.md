@@ -1,12 +1,21 @@
 # Combined private participant-path rehearsal
 
-9 November: **revision5 passed the first four combined groups, then refused
-the patched application's restart because firewall hook priority changed**.
-Cleanup passed: original containers/images and networking preserved, zero running
-containers, keys retired and temporary access removed. Revision6 is prepared
-within the already approved bounded rehearsal scope. N22 stays open until all
-functional groups and independent cleanup pass together. Earlier N19, N21,
-N22a, common SSH/SFTP and game-wiring component passes remain scoped evidence.
+9 November: **revision6 passed all seven native groups and independent cleanup**.
+This joins the actual private encrypted gateway, common SSH/SFTP workspaces,
+controls, real controller/checker, diagnostic scored capture, defensive patch and
+retained-data source resets around the same two SecretBin applications. All six
+strict guard checkpoints passed. N22 is closed for this two-peer private scope.
+
+[Native result](../evidence/azure-arm-participant-stack-20261108-6.json), supplied
+by the organizer's terminal; no direct agent inspection of Azure occurred while
+recording it. There were no failures or cleanup errors. All 46 originals and
+images were preserved; zero containers remain running; networking was restored,
+keys retired and temporary access removed. Prior source backups were retained.
+
+This is not an external laptop test or an intended participant solve. Those
+remain next, alongside traffic/connection limits, durability and event capacity.
+The successful ordering correction supports this composition; the exact actor
+and parent chain in the prior failed run were never captured.
 
 ## What the organizer-run check exercises
 
@@ -68,7 +77,7 @@ One transient systemd service has an **eight-minute worker maximum** and
 `KillMode=control-group`. It stops the worker and all host descendants before
 running `ExecStopPost`. Stop grace and cleanup grace are each at most three
 minutes. The terminal-side waiter allows up to fifteen minutes; typical execution
-should be much shorter, but this is not a measured native duration yet.
+should be much shorter; the pasted result does not include a measured duration.
 
 The host worker group has a 512-MiB memory ceiling, 256-task ceiling, no core files. Trusted host account-management tools run without a process-wide
 file-size ceiling; UID-indexed host log/database writes must not inherit a tiny
@@ -104,8 +113,8 @@ named namespaces, planned WireGuard dependencies, storage and private-key
 retirement. Only newly loaded installed kernel dependencies may be unloaded;
 global bridge-flag drift prevents module removal. Runtime failure and cleanup
 failure remain distinct. Systemd timeout/terminal-loss recovery for this combined
-composition is itself unverified until native acceptance; configured deadlines
-and unit tests do not constitute a fault-injection pass.
+composition remains unverified for forced timeout/terminal loss; the normal
+completed-run cleanup passed, but is not a fault-injection pass.
 
 ## Revision3 prelaunch failure and correction
 
@@ -197,8 +206,8 @@ The exact private package compiles and composes read-only: accepted inner pins,
 eleven roles, canonical source sharing and no host-published ports. Host ownership
 and installed storage are substituted only for that local input check.
 [Preparation evidence](../evidence/native-participant-stack-preparation-20261108-6.json).
-Revision6 has not run natively. Patch/history, final source reset and complete
-combined cleanup acceptance remain pending.
+Revision6 subsequently passed patch/history, final source reset and complete
+combined cleanup in the native two-peer run recorded above.
 
 Private package `native-participant-stack-20261108-6`: **127,963 bytes**, 40 members.
 Challenge/checker/reference patch and credentials stay outside public Git.
@@ -214,7 +223,11 @@ Outer lock SHA256:
 1b8bc1ee3c62a6d0c3f38e329d37807ea61c96319395c3421a15a7250037ee48
 ```
 
-Within the existing approved rehearsal scope, upload in Windows PowerShell:
+Historical delivery commands for the now-completed run follow. No repeat is
+needed; the recovery argument specifically refers to the prior failed run.
+Future rehearsals require a fresh reviewed scope and current host checks.
+
+Windows PowerShell:
 
 ```powershell
 scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-6" "hackon0013@4.187.169.60:silverhill/artifacts/"
