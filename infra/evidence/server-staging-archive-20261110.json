@@ -1,0 +1,56 @@
+{
+  "operational_outcome": "reviewed-upload-archive-completed-with-separate-inventory-verification",
+  "scope": "eleven reviewed superseded upload entries only; no setup/storage/container/image mutations",
+  "archive_root": "/home/hackon0013/silverhill/archive/reviewed-uploads-20261109",
+  "raw_attempt": {
+    "script_sha256": "f9d2ca36dc9bc9fec1996e05a89e6b280493b8be7264a2aeb8df6a89dfc62ea3",
+    "result": "STOPPED: ValueError: Container/image inventory changed",
+    "manifest_status": "planned",
+    "failed_manifest_preserved": true,
+    "not_relabelled_as_success": true
+  },
+  "organizer_read_only_followup": {
+    "entries_recorded_moved": 11,
+    "entries_total": 11,
+    "original_upload_paths_absent": true,
+    "archive_destinations_present": true,
+    "container_count": 46,
+    "running_container_count": 0,
+    "repeated_full_inspection_equal": false,
+    "changed_top_level_inspection_fields": [
+      "Mounts"
+    ],
+    "equal_after_sorting_mounts_only": true,
+    "container_ids_names_states_match_saved_baseline": true,
+    "image_tags_ids_match_saved_baseline": true,
+    "baseline_state": "/opt/silverhill-pilots/arm-game-20261108/participant-30aa18d2c714/state.json"
+  },
+  "verified_execution_path": {
+    "basis": "reviewed exact script and terminal error reached after both file checks",
+    "per_entry_post_move_hashes_passed_before_moved_flag": true,
+    "retained_artifacts_setup_reports_hashes_passed_before_final_inventory_error": true,
+    "expected_file_count": 21,
+    "expected_bytes": 44418375,
+    "not_a_new_independent_hash_scan": true
+  },
+  "interpretation": {
+    "repeated_native_inspection_demonstrates_mount_order_instability": true,
+    "raw_before_inventory_not_persisted_so_cannot_reconstruct_every_pre_post_field": true,
+    "followup_baseline_comparison_confirms_ids_names_states_and_image_tags_ids": true,
+    "remaining_issue_is_raw_array_order_sensitive_verifier": true,
+    "no_rerun_or_restore_required_for_completed_moves": true,
+    "archive_does_not_reclaim_disk_space": true,
+    "followup_native_mount_order_instability_confirmed": true
+  },
+  "local_reproduction": {
+    "scope": "local simulated Docker replies; no host or Azure operations",
+    "reversed_mount_order_triggers_existing_false_inventory_error": true,
+    "mount_order_normalization_preserves_equivalence": true,
+    "normalization_still_detects_actual_changed_mount_source": true,
+    "native_cause_not_yet_confirmed": true
+  },
+  "provenance": {
+    "source": "organizer-pasted native command result and read-only diagnostic output; verified code-path interpretation",
+    "direct_agent_azure_access": false
+  }
+}

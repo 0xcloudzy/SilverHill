@@ -1,5 +1,11 @@
 # Project files and cleanup
 
+**Current status - 10 November:** local historical packages and eleven superseded
+VM uploads have been archived without deletion. Current code, setup, reports,
+images and team storage remain in place. The mover's final Docker comparison
+warning is preserved; separate read-only verification confirmed the original
+stopped containers and images. See the completed server checkpoint below.
+
 ## Where current work belongs
 
 | Location | Purpose | Cleanup rule |
@@ -98,3 +104,33 @@ Errors now include the affected path. The original failed command is preserved.
 All 17 local Linux checks pass, including a full temporary-file archive with a
 large retained image. This is preparation evidence; the actual VM retry remains
 pending. See the [failed attempt and retry preparation](../infra/evidence/server-staging-archive-retry-preparation-20261110.json).
+
+## 10 November: server staging archive completed
+
+All eleven reviewed upload entries are now archived. The organizer's read-only
+follow-up confirms 11/11 moved, original upload paths absent and archive
+locations present. Current uploads, extracted setup code, reports, installed
+pilot tools and bounded team storage stay in place. The archive itself frees no
+disk space.
+
+Revision2 completed every move and per-file checksum comparison, then passed the
+retained-upload/setup/report hash comparisons. Its final full-Docker-inspection
+comparison stopped: Docker returned Mounts arrays in varying order. Consecutive
+native inspections differed only in Mounts and matched after sorting that array.
+Independent comparison with the saved laptop-session baseline confirms all 46
+container IDs/names/stopped states and image tags/IDs. Local reproduction also
+shows that a real changed mount source remains detectable after sorting.
+
+The original full pre-move Docker snapshot was not persisted, so it cannot be
+reconstructed field-for-field. Keep the original manifest's `planned` status and
+failed-command output as historical evidence. The separate
+[archive and follow-up verification](../infra/evidence/server-staging-archive-20261110.json)
+records the scoped completed outcome; do not rerun the mover to change its label.
+Any future inventory verifier must normalize only order-insensitive mount lists,
+persist its before-state and continue to reject actual changes.
+
+For restoration, the private VM manifest remains at
+`~/silverhill/archive/reviewed-uploads-20261109/manifest.json`. It records every
+original path, archive destination and file checksum. Restore only an explicitly
+needed entry after confirming the original path is absent and reviewing current
+dependencies. Leave obsolete launchers archived.
