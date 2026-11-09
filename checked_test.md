@@ -896,3 +896,9 @@ remaining connection-budget/limits, durability and event-capacity gates. No VM
 or public/cloud access changes were made while recording this result.
 
 9 November - external laptop basic flow and pause recorded under N23; full solve acceptance stays open. Local organization moved 20 superseded package/tool entries (39 files) to a private hash-verified archive, with current code/build dependencies unchanged. Nothing deleted; Downloads/server unchanged. [Layout and cleanup record](docs/PROJECT_LAYOUT_AND_CLEANUP.md). Server staging archive waits for inventory/dependency review.
+
+## Artifact maintenance - 9 November
+
+- [x] MA01: Local reviewed historical staging archive completed: 20 entries / 39 files; every checksum verified, active code/dependencies unchanged, no deletion. Private original-path manifest retained.
+- [x] MA02: Organizer supplied read-only server staging/mount inventory: no running containers and no reported SilverHill staging mounts. This output does not print the full original container count.
+- [ ] MA03: Execute and verify the exact 11-entry server upload archive; command prepared, 12 local Linux temporary-file/refusal checks pass. Actual shared-host inventory, references, hashes and final archive outcome remain unverified. No server files moved by preparation. [Preparation evidence](infra/evidence/server-staging-archive-preparation-20261109.json), [scope and restore policy](docs/PROJECT_LAYOUT_AND_CLEANUP.md).

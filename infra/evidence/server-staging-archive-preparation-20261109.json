@@ -1,0 +1,35 @@
+{
+  "status": "prepared-server-archive-native-execution-pending",
+  "source": "organizer-pasted read-only VM file/container-mount inventory on 9 November",
+  "observed": {
+    "running_containers": 0,
+    "reported_mount_sources_overlap_silverhill_staging": false,
+    "original_container_count_not_printed_in_supplied_inventory": true
+  },
+  "plan": {
+    "reviewed_superseded_upload_entries": 11,
+    "scope": "upload staging only",
+    "destination": "/home/hackon0013/silverhill/archive/reviewed-uploads-20261109",
+    "expected_original_container_count_checked_at_execution": 46,
+    "every_candidate_compared_with_reviewed_file_hashes": true,
+    "setup_reports_current_uploads_kept_and_hash_checked": true,
+    "container_mount_and_process_service_references_refuse": true,
+    "deletion": false,
+    "docker_mutations": false,
+    "cloud_rule_changes": false,
+    "host_power_changes": false
+  },
+  "script": {
+    "name": "archive_superseded_uploads.py",
+    "bytes": 11401,
+    "sha256": "88a04e27d3fb4db73ce89040375cd06d6d2196013c60ee5189286c718c3150b1"
+  },
+  "local_validation": {
+    "tests": 12,
+    "failures": 0,
+    "seconds": 0.199,
+    "scope": "Linux temporary files plus simulated engine/process checks; no Azure access"
+  },
+  "server_archive_executed": false,
+  "direct_agent_azure_access": false
+}

@@ -40,8 +40,10 @@ Cleanup is not a reason to restart Docker or stop the shared VM.
 Twenty reviewed local entries (39 files, 44,717,572 bytes) were moved into a
 private dated archive. All file checksums passed after the move. Current code
 and protected package dependencies were unchanged; nothing was deleted.
-Downloads and server files were unchanged. Server staging cleanup remains
-pending its read-only inventory and dependency review.
+Downloads and server files were unchanged by the local archive. The organizer
+subsequently supplied a read-only VM inventory: zero running containers and no
+reported container mounts into SilverHill staging. A private, exact-hash archive
+command for 11 superseded upload entries is prepared; VM execution remains pending.
 
 Keep the latest laptop package revision 2, participant-stack revisions 5/6,
 their required payloads and native image/build inputs in their existing paths.
@@ -57,3 +59,24 @@ defensive patch remain pending; see the [recorded result](../infra/evidence/azur
 The downloaded challenge source stays available for offline study. A new manual
 session needs fresh reviewed credentials and timing; old access bundles do not
 authenticate after cleanup.
+
+## Prepared VM upload archive
+
+The first server pass archives superseded control-transport/service-control,
+game-stack, laptop, network, WireGuard, source-transfer and participant-stack
+uploads, plus the first network-preflight script. Only eleven exact reviewed
+entries are eligible; unexpected contents refuse before moving anything.
+Current uploads and extracted setup code stay in their original paths.
+
+The command checks the host, all 46 original containers, zero running containers,
+image identities, mount overlap and loaded process/service references. It saves
+a private restoration manifest before the first move, verifies each destination
+and records progress after every move. If interrupted, preserve the manifest and
+both locations for review; do not blindly rerun it. Unarchived uploads, setup and
+reports are checksum-checked afterward. It makes no Docker, cloud-rule, storage
+or power changes. The archive is private and does not reclaim disk space.
+
+[Preparation evidence](../infra/evidence/server-staging-archive-preparation-20261109.json)
+records the reviewed command checksum and local validation. Local filesystem
+checks used temporary files and simulated engine inspection; actual VM archive
+acceptance remains pending the operator's output.
