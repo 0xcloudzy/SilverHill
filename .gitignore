@@ -30,6 +30,8 @@ venv/
 # VPN/device configurations are private; reviewed server templates are allowed.
 *.conf
 !infra/templates/*.conf
+!infra/participant_ui/nginx.conf
+!infra/participant_ui/main.conf
 # Only these non-secret frozen fixtures are versioned from prepared output.
 /infra/pilot/prepared/*
 !/infra/pilot/prepared/compose.yaml

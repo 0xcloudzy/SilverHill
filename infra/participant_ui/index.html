@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>SilverHill · Attack &amp; Defense</title>
+  <link rel="stylesheet" href="/assets/silverhill.css"><script defer src="/assets/silverhill.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><a class="brand" href="/" aria-label="SilverHill home"><span class="mark" aria-hidden="true">S<span>H</span></span> SILVERHILL<span class="edition">ATTACK / DEFENSE</span></a>
+  <nav aria-label="Main navigation"><a href="/" id="home-link">Overview</a><a href="/competition/scoreboard/" id="board-link">Scoreboard</a><a href="/#playbook">How to play <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <section class="hero" id="overview">
+    <div><div class="eyebrow"><span class="dot"></span> THE ATTACK &amp; DEFENSE ARENA</div>
+      <h1>Hold your ground.<br><span>Take the hill.</span></h1>
+      <p class="intro">Keep your services alive. Find the weakness in theirs.<br>Every round is a new chance to change the board.</p>
+      <div class="actions"><a class="button" href="/competition/scoreboard/">View scoreboard <span>↗</span></a><a class="text-link" href="#playbook">Your first steps <span>↓</span></a></div>
+    </div>
+    <div class="arena" aria-label="Competition cycle"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hill"><span>SH</span></div><span class="arena-label label-one">01 / DEFEND</span><span class="arena-label label-two">02 / ATTACK</span><span class="arena-label label-three">03 / REPEAT</span><span class="coordinate">ONE ARENA. EVERY TEAM.</span></div>
+  </section>
+  <section class="stats" aria-label="Scoreboard summary"><div><span class="stat-label">LAST COMPLETED ROUND</span><strong id="round">—</strong></div><div><span class="stat-label">TEAMS ON THE BOARD</span><strong id="teams">—</strong></div><div><span class="stat-label">CHALLENGE SERVICES</span><strong id="services">—</strong></div><div class="feed-stat"><span class="stat-label">SCORE FEED</span><strong class="feed-label" id="feed-label">Connecting</strong><span id="updated">Waiting for the first update</span></div></section>
+  <section class="board" id="standings" aria-labelledby="standings-title"><div class="section-heading"><div><p class="eyebrow">THE CLIMB</p><h2 id="standings-title">Live standings<span class="accent">.</span></h2></div><div class="board-tools"><label class="search-label"><span class="sr-only">Find a team</span><input id="team-search" type="search" placeholder="Find your team" maxlength="100" autocomplete="off"></label><button id="refresh" type="button">Refresh <span aria-hidden="true">↻</span></button></div></div>
+    <p id="notice" class="notice" role="status" aria-live="polite">Connecting to the competition score feed…</p>
+    <div class="table-wrap"><table><caption class="sr-only">Scores from the latest available completed round</caption><thead><tr><th scope="col">RANK</th><th scope="col">TEAM</th><th scope="col">OFFENSE</th><th scope="col">DEFENSE</th><th scope="col">SLA</th><th scope="col">TOTAL</th><th scope="col">SERVICE STATUS</th></tr></thead><tbody id="standings-body"><tr><td colspan="7" class="empty">Waiting for competition data.</td></tr></tbody></table></div>
+    <div class="board-foot"><span>Scores update every 15 seconds while this page is visible.</span><span>Offense + defense + availability</span></div>
+  </section>
+  <section class="playbook" id="playbook" aria-labelledby="playbook-title"><div class="section-heading"><div><p class="eyebrow">GET YOUR BEARINGS</p><h2 id="playbook-title">Your first moves<span class="accent">.</span></h2></div><p class="muted">Your team access pack contains your<br>VPN configuration and SSH connection details.</p></div><div class="steps"><article><span class="step-number">01</span><h3>Connect to the arena</h3><p>Import your assigned configuration into WireGuard and activate it. Use the SSH details in your team pack to open your workspace.</p></article><article><span class="step-number">02</span><h3>Make it yours</h3><p>Find the challenge folders in <code>/workspace/challenges</code>. Edit there, or transfer source files with SFTP. Start each service with <code>silverhill start &lt;challenge&gt;</code>.</p></article><article><span class="step-number">03</span><h3>Defend. Attack. Repeat.</h3><p>Keep your services working, patch weaknesses and submit captured opponent flags using the instructions in your team pack. Watch the next completed round here.</p></article></div></section>
+  <footer><a class="footer-brand" href="/">SILVERHILL</a><p>Attack the challenge services. Respect the arena.</p><a href="#main">Back to top ↑</a></footer>
+</main>
+</body></html>

@@ -104,7 +104,7 @@ def compose(teams, project, port, platform_lock=None):
                           'game': {'internal': True, 'ipam': {'config': [{'subnet': '10.78.0.0/16'}]}}})
 
 
-def generate(out, teams, port=19091, platform_lock=None):
+def generate(out, teams, port=19091, platform_lock=None, participant_theme=False):
     project = out.name
     if not re.fullmatch(r'silverhill-rehearsal-[a-z0-9-]+', project):
         raise ValueError('Output directory must be named silverhill-rehearsal-<unique-label>')
@@ -120,6 +120,9 @@ def generate(out, teams, port=19091, platform_lock=None):
         if p.is_file():
             p.chmod(0o644)
     config.chmod(0o755)
+    if participant_theme:
+        from participant_theme import apply as apply_theme
+        configuration = apply_theme(configuration, config)
     manifest = dict(purpose='diagnostic-only', teams=teams, project=project,
                     tick_seconds=120, port=port, pinned_source='4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39',
                     architecture=platform_lock['architecture'] if platform_lock else 'amd64',
@@ -144,6 +147,7 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=19091)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--platform-lock', type=Path)
+    parser.add_argument('--participant-theme', action='store_true', help='Opt-in read-only static participant pages')
     args = parser.parse_args()
     generate(args.out.expanduser().resolve(), args.teams, args.port,
-             load_platform_lock(args.platform_lock) if args.platform_lock else None)
+             load_platform_lock(args.platform_lock) if args.platform_lock else None, args.participant_theme)

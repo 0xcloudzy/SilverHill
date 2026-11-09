@@ -122,6 +122,7 @@ No cloud provisioning or paid test workflow runs automatically from this reposit
 - [AWS credit/runtime budget](docs/aws_budget.md)
 - [Mumbai migration preparation](docs/MUMBAI_MIGRATION.md)
 - [Participant enrollment and private delivery](docs/PARTICIPANT_ONBOARDING.md)
+- [Next rehearsal preparation and participant theme](docs/NEXT_REHEARSAL_PREPARATION.md)
 - [Implementation/import stages](docs/implementation_stages.md)
 - [Infrastructure operations](infra/README.md)
 - [Team workspaces](infra/WORKSPACES.md)

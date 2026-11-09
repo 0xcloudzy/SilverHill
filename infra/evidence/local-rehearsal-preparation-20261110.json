@@ -1,0 +1,37 @@
+{
+  "status": "prepared-locally-not-deployed",
+  "scope": "multi-challenge offline input planning and opt-in read-only participant presentation",
+  "cloud_accessed": false,
+  "paid_resources_started": false,
+  "native_runner_modified": false,
+  "private_review_bundle": {
+    "teams": [3, 4],
+    "challenge_count": 2,
+    "application_containers_planned": 4,
+    "workspace_containers_planned": 2,
+    "bounded_storage_mib_planned": 768,
+    "storage_provisioned": false,
+    "participant_access_enabled": false,
+    "play_seconds_planned": 3600,
+    "fixture_deadline_seconds_planned": 4080,
+    "watchdog_installed": false,
+    "native_launch_approved": false
+  },
+  "python_validation": {"executed": 55, "passed": 54, "skipped": 1},
+  "javascript_validation": {"groups_passed": 3},
+  "browser_checks": [
+    "overview and scoreboard navigation",
+    "team search and empty results",
+    "narrow page has no horizontal overflow while table scrolls internally",
+    "HTTP 503 visibly marks previously loaded scores as stale"
+  ],
+  "participant_proxy_memory_sample": {"mib": 3.023, "processes": 3, "limit_mib": 64, "peak": false, "capacity_evidence": false},
+  "real_game_acceptance": false,
+  "pending": [
+    "multi-service native game/gateway adapter and independent cleanup",
+    "native image and new bounded storage verification",
+    "native two-challenge application/checker acceptance",
+    "participant solve, accepted submission, scoreboard and patch",
+    "traffic/session limits, durability/recovery and final hardware load"
+  ]
+}
