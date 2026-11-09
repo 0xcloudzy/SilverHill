@@ -1,6 +1,12 @@
 # Organizer setup for the manual laptop rehearsal
 
-This is the manual follow-up to the accepted private revision6 combined run.
+9 November: revision1 established an external Windows WireGuard handshake,
+but its homepage returned HTTP 500 and its web process hit an old 540-second
+container deadline. The organizer ended it and cleanup passed. It is not a
+participant-game pass. The original HTTP 500 has no captured application
+traceback; database/proxy expiry is a plausible related cause, not proven.
+
+Revision2 is the corrected manual follow-up to the accepted private revision6 combined run.
 The participant solves the challenge; no diagnostic flag signer, reference patch
 application or automatic capture is invoked by this session.
 
@@ -36,24 +42,33 @@ the recognized owned rule chain/jump. Other host ports/policies are untouched.
 
 ## Delivery and startup
 
-The private folder is `infra/private/native-laptop-session-20261109-1` in the
+The private folder is `infra/private/native-laptop-session-20261109-2` in the
 operational mirror. It includes the frozen archive and a launcher. Transfer it
 in Windows PowerShell:
 
 ```powershell
-scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-laptop-session-20261109-1" "hackon0013@4.187.169.60:silverhill/artifacts/"
+scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-laptop-session-20261109-2" "hackon0013@4.187.169.60:silverhill/artifacts/"
 ```
 
 Inside the existing **Azure administration SSH terminal**:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-1/run-native-laptop-session-20261109-1.sh" start
+bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-2/run-native-laptop-session-20261109-2.sh" start
 ```
 
 Paste only the current laptop IPv4 when prompted, then enter sudo's password in
 your terminal. Preflight requires the original 46 stopped containers, accepted
 images/runtime/Compose, bounded storage, starter source, fresh private paths and
 resource reserve. It refuses unknown retained source edits.
+
+Readiness now requires HTTP 200 for actual homepage/scoreboard HTML and the
+scoreboard/team JSON through the participant proxy. These checks repeat during
+the session and after begin. Trusted database/web/proxy processes, plus game
+roles after begin, must remain running and healthy. Team applications are not
+included in this platform-health assertion: participant service outages belong
+to game checks. A platform failure is recorded and ends the fixture. No restart
+or substituted page hides it. Django request errors go to stderr with DEBUG off;
+bounded private database/web/proxy logs are retained on failure.
 
 The launcher returns after readiness, normally within several minutes. It prints
 the root-private stage and a pickup file such as
@@ -75,7 +90,7 @@ opponent. The game clock is initially paused. Only when the participant is ready
 run this in the **Azure administration terminal**:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-1/run-native-laptop-session-20261109-1.sh" begin
+bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-2/run-native-laptop-session-20261109-2.sh" begin
 ```
 
 This refuses if Team 1 is stopped; it does not silently start it. A fresh clock
@@ -85,7 +100,7 @@ for the participant. The 20-minute practice window does not restart when scoring
 begins. After begin, status will show `game_started: true` once startup completes:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-1/run-native-laptop-session-20261109-1.sh" status
+bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-2/run-native-laptop-session-20261109-2.sh" status
 ```
 
 Status records current checker outcomes, observed handshake and a real Team 1
@@ -96,7 +111,7 @@ scoreboard change, file workflow, latency and patch/history observations too.
 To finish early:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-1/run-native-laptop-session-20261109-1.sh" finish
+bash "$HOME/silverhill/artifacts/native-laptop-session-20261109-2/run-native-laptop-session-20261109-2.sh" finish
 ```
 
 The worker sees the finish request, exits and triggers independent cleanup.
@@ -114,7 +129,13 @@ infinity. Team and platform image, disk, CPU, memory and PID limits are unchange
 Workspaces, keeper, controller watchdog and listener get finite 25-minute lives.
 Individual transfer/SSH connections retain their own existing shorter limits.
 
-The exact accepted runtime setup is reused through `prepare_runtime`; the old
+Revision2 verifies the actual nine-role generated configuration and replaces
+only its exact known 540-second Python supervisors and PostgreSQL/Nginx timeout
+entrypoints with finite 1500-second limits before the unit starts. Unknown role
+sets or wrappers are refused; source configuration is not partially rewritten.
+Every existing image, CPU/memory/PID/storage/network policy stays unchanged.
+
+The accepted runtime setup is reused through `prepare_runtime`; the old
 automated worker still uses its original 540-second fixture defaults. Both
 internal bridges precede guard installation. The public WireGuard transport is
 the already-supported host-born UDP mode; no application/SSH public port is
@@ -140,13 +161,13 @@ must be run on Azure and the actual laptop before claiming external acceptance.
 It does not establish final event capacity, rate-limit guarantees, durable
 revocation/reboot recovery or complete denial-of-service protection.
 
-Prepared package: 138,868 bytes / 42 archive members. SHA256:
+Prepared revision2 package: 140,601 bytes / 42 archive members. SHA256:
 
 ```text
-78a950375d9efa40fd09f9ead2f973c3eded9131fac10251780e146b3b795700
+3384d19e6d55ef93a3669d84f99979185dbf16d11505c63d0274365b761db793
 ```
 
-The 383-test Linux/root suite passes. An isolated kernel test used actual UDP
+All 388 Linux/root tests pass, including actual generated configuration and the pre-systemd launch boundary. Thirteen focused Windows tests pass. An isolated kernel test used actual UDP
 listeners to confirm the selected IPv4 source works, another IPv4 source and
 IPv6 are blocked, priority drift is refused and both firewall-family baselines
 are restored. Its guard prefix is synthetic; it is not an Azure/WireGuard test.
@@ -154,3 +175,20 @@ The packaged Windows key-permission script ran on a synthetic temporary key;
 the packaged submission client preserved actual loopback TCP `OK`, `OLD` and
 `DUP` replies without echoing the flag. Frozen private input composition and
 shell syntax checks passed. No cloud resource has been started by these checks.
+
+
+## Recorded first attempt and retry
+
+[First native attempt](../evidence/azure-arm-laptop-session-20261109-1.json): the
+assigned laptop authenticated WireGuard and reached the web endpoint, but the
+homepage returned 500 and the web supervisor later reported its 540-second
+timeout. Controller/scoring never began; no external SSH/SFTP/solve acceptance.
+The old worker did not detect this failure. Organizer finish produced empty
+cleanup errors, preserved all originals/images, restored networking, retired
+keys and removed access. The old tunnel was deactivated. Preserve this result.
+
+[Revision2 preparation](../evidence/native-laptop-session-preparation-20261109-2.json)
+aligns all independent container deadlines and adds rendered-page readiness,
+ongoing trusted-platform health and private failure logs. It keeps the same
+approved session/worker bounds and existing single-IP cloud rule. Native retry
+remains pending. Never rerun revision1 or extend its timer to work around this.

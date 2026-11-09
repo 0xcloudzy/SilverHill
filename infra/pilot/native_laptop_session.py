@@ -1,5 +1,6 @@
 """Timed organizer-started laptop rehearsal; no automatic solve or flag signing."""
 import argparse
+import copy
 import hashlib
 import importlib.util
 import io
@@ -19,6 +20,63 @@ from pathlib import Path
 POINTER='laptop-current.json'
 LIFETIME=1500
 PLAY_SECONDS=1200
+OLD_SUPERVISOR='import subprocess,sys;subprocess.run(sys.argv[1:],timeout=540,check=True)'
+WEB_PROBE=r'''import json,urllib.request,urllib.error
+client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+results=[]
+for path,kind in [('/', 'html'),('/competition/scoreboard/', 'html'),('/competition/scoreboard.json','json'),('/competition/teams.json','json')]:
+ try:response=client.open('http://participant-web:8080'+path,timeout=3)
+ except urllib.error.HTTPError as error:
+  error.close();raise
+ with response:
+  data=response.read(131073)
+  if response.status!=200 or len(data)>131072:raise ValueError('Participant page failed: '+path)
+  content_type=response.headers.get_content_type()
+  if kind=='html' and (content_type!='text/html' or b'<html' not in data.lower()):raise ValueError('Expected HTML: '+path)
+  if kind=='json' and not isinstance(json.loads(data),dict):raise ValueError('Expected JSON object: '+path)
+  results.append(dict(path=path,status=response.status,content_type=content_type,bytes=len(data)))
+print(json.dumps(results))
+'''
+
+
+def extend_platform_deadlines(config):
+    """Replace only the exact old fixture wrappers; retain every finite bound."""
+    expected={'db','init','web','participant-web','controller','submission','checker','team1','team2'}
+    if set(config['services'])!=expected:raise ValueError('Unexpected pre-workspace role set')
+    result=copy.deepcopy(config)
+    for role in expected-{'db','participant-web'}:
+        command=result['services'][role]['command']
+        if command[:5]!=['python','-I','-B','-c',OLD_SUPERVISOR]:raise ValueError('Unexpected fixture supervisor: '+role)
+        command[4]=f'import subprocess,sys;subprocess.run(sys.argv[1:],timeout={LIFETIME},check=True)'
+    for role,tail in [('db',['docker-entrypoint.sh']),('participant-web',['nginx','-g','daemon off;'])]:
+        expected_entry=['/usr/bin/timeout','-s','TERM','-k','15','540',*tail]
+        if result['services'][role]['entrypoint']!=expected_entry:raise ValueError('Unexpected entrypoint deadline: '+role)
+        result['services'][role]['entrypoint'][5]=str(LIFETIME)
+    return result
+
+
+def probe_web(engine):
+    observed=json.loads(engine.web(WEB_PROBE))
+    if not isinstance(observed,list) or [r['path'] for r in observed]!=['/','/competition/scoreboard/','/competition/scoreboard.json','/competition/teams.json'] \
+            or any(row['status']!=200 for row in observed):raise ValueError('Participant route readiness differs')
+    return observed
+
+
+def observe_platform(native,engine,state,started):
+    roles={'db','web','participant-web'}|({'controller','checker','submission'} if started else set())
+    ids=engine.compose('ps','--all','-q',*sorted(roles),timeout=15).split()
+    if len(ids)!=len(roles) or len(set(ids))!=len(ids):raise ValueError('Missing or ambiguous platform containers')
+    rows=json.loads(native.docker(['inspect',*ids],timeout=15).stdout);seen=set();result=[]
+    if len(rows)!=len(roles):raise ValueError('Platform inspection count differs')
+    for row in rows:
+        labels=row['Config'].get('Labels') or {};role=labels.get('com.docker.compose.service')
+        if role not in roles or role in seen or labels.get('com.docker.compose.project')!=state['project'] \
+                or labels.get(native.LABEL)!=state['project']:raise ValueError('Platform container identity differs')
+        seen.add(role);current=row['State'];health=current.get('Health',{}).get('Status')
+        if current.get('Running') is not True or health not in (None,'healthy'):
+            raise RuntimeError('Platform service '+role+' is not healthy/running; exit='+str(current.get('ExitCode'))+' health='+str(health))
+        result.append(dict(role=role,running=True,health=health))
+    return sorted(result,key=lambda row:row['role'])
 
 
 def native_module(path):
@@ -267,6 +325,8 @@ def worker(native,stage):
         engine.compose('run','--rm','-T','init',timeout=80)
         engine.compose('up','-d','--wait','web','participant-web',timeout=70)
         native.guard_checkpoint(guard,access.policy,stage,report,'after manual platform startup')
+        report['participant_web_checks']=probe_web(engine)
+        report['platform_liveness']=observe_platform(native,engine,state,False)
         ingress_install(native,stage,state,parts,guard)
         peer=start_public_vpn(native,stage,state,parts)
         files=participant_files(peer,access)
@@ -276,9 +336,13 @@ def worker(native,stage):
         expires=int(time.time())+PLAY_SECONDS
         report.update(status='ready-for-laptop',expires_unix=expires,pickup=pickup,game_started=False)
         native.write(stage/'worker-report.json',report);native.write(stage/'ready.json',dict(stage=str(stage),expires_unix=expires,pickup=pickup))
+        last_web_probe=time.monotonic()
         while time.time()<expires:
             if (stage/'finish-request.json').exists():report['end_reason']='organizer-finished';break
             guard.verify(access.policy);ingress_verify(native,state,parts,guard)
+            report['platform_liveness']=observe_platform(native,engine,state,report['game_started'])
+            if time.monotonic()-last_web_probe>=15:
+                report['participant_web_checks']=probe_web(engine);last_web_probe=time.monotonic()
             if not report['game_started'] and (stage/'begin-request.json').exists():
                 info=access.info('silverhill-team001-secretbin')
                 access.broker.validate_container(info,access.policy['teams']['1']['secretbin'],access.policy,'1','secretbin')
@@ -287,6 +351,8 @@ def worker(native,stage):
                 engine.compose('up','-d','--wait','controller','submission','checker',timeout=65)
                 native.guard_checkpoint(guard,access.policy,stage,report,'after manual game startup')
                 report['game_started']=True
+                report['platform_liveness']=observe_platform(native,engine,state,True)
+                report['participant_web_checks']=probe_web(engine);last_web_probe=time.monotonic()
             if report['game_started']:
                 snapshot=engine.snapshot();native.write(stage/'game-observation.json',snapshot)
                 report['team1_scored_capture_observed']=any(r['team__net_number']==1 and r['attack']>0 for r in snapshot['scores'])
@@ -304,6 +370,14 @@ def worker(native,stage):
     except BaseException as error:
         report['status']='failed';report['failures'].append(type(error).__name__+': '+str(error))
         if isinstance(error,subprocess.CalledProcessError):report['operation_stderr']=(error.stderr or '')[-4000:]
+        for role in ('db','web','participant-web'):
+            try:
+                result=native.docker(['logs','--tail','60',state['project']+'-'+role+'-1'],check=False,timeout=12)
+                data=(result.stdout+'\n'+result.stderr)[-6000:]
+                path=stage/('failure-'+role+'.log')
+                with path.open('x',encoding='utf-8') as out:path.chmod(0o600);out.write(data)
+                report.setdefault('diagnostic_files',[]).append(str(path))
+            except Exception as diagnostic_error:report.setdefault('diagnostic_errors',[]).append(role+': '+str(diagnostic_error))
     finally:native.write(stage/'worker-report.json',report)
     return bool(report['failures'])
 
@@ -323,7 +397,10 @@ class Detached(Exception):pass
 def launch(native,stage,config):
     pointer=native.ROOT/POINTER
     if pointer.exists() or pointer.is_symlink():raise ValueError('Existing laptop session record; use status/finish first')
-    native.state_at(stage);native.write(stage/'laptop-settings.json',config);native.write(pointer,dict(stage=str(stage)))
+    state=native.state_at(stage)
+    prepared=stage/state['project']/'compose.yaml';native.trusted(prepared)
+    native.write(prepared,extend_platform_deadlines(json.loads(prepared.read_text())))
+    native.write(stage/'laptop-settings.json',config);native.write(pointer,dict(stage=str(stage)))
     native.call(service_command(native,stage),timeout=15)
     end=time.monotonic()+240
     while time.monotonic()<end:

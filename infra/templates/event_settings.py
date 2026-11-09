@@ -17,3 +17,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL = 'rehearsal@example.invalid'
 CSP_POLICIES = {'base-uri': ["'self'"], 'object-src': ["'none'"],
     'script-src': ["'self'"], 'style-src': ["'self'", "'unsafe-inline'"], 'connect-src': ["'self'"]}
+
+# Preserve HTTP failure tracebacks in bounded container logs with DEBUG off.
+LOGGING = {'version': 1, 'disable_existing_loggers': False,
+    'handlers': {'request_errors': {'class': 'logging.StreamHandler'}},
+    'loggers': {'django.request': {'handlers': ['request_errors'], 'level': 'ERROR', 'propagate': False}}}

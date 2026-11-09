@@ -1,0 +1,59 @@
+{
+  "operational_outcome": "failed-participant-web-rehearsal-cleanup-passed",
+  "reported_final_status": {
+    "status": "manual-session-ended",
+    "checks": [],
+    "failures": [],
+    "participant_solve_tested": false,
+    "external_participant_device_tested": false,
+    "diagnostic_flag_generated": false,
+    "public_udp_port": 51820,
+    "expected_cloud_source_cidr": "[redacted operator IPv4]/32",
+    "cloud_rule_modified_by_package": false,
+    "source_changes_retained_on_end": true,
+    "storage_retained": true,
+    "host_admin_file_limit": "unlimited-for-trusted-host-administration",
+    "network_guard_checkpoints": [
+      "after application/workspace setup",
+      "after manual database startup",
+      "after manual platform startup"
+    ],
+    "expires_unix": 1794222815,
+    "pickup": {
+      "file": "/home/hackon0013/silverhill/artifacts/SilverHill-Laptop-a2a049878d26.tar.gz",
+      "sha256": "a1b7b397d407ab4c80f922bf0bf435f586cf8acf2a866050144f0bdd75508e0c"
+    },
+    "game_started": false,
+    "external_wireguard_handshake_observed": true,
+    "end_reason": "organizer-finished",
+    "cleanup_errors": [],
+    "original_inventory_preserved": true,
+    "original_images_preserved": true,
+    "zero_running_containers": true,
+    "original_network_state_restored": true,
+    "private_keys_retired": true,
+    "temporary_access_removed": true
+  },
+  "external_observations": {
+    "participant_homepage_http_status": 500,
+    "web_log": "subprocess.TimeoutExpired: Command '['gunicorn', 'ctf_gameserver.web.wsgi:application', '--bind=0.0.0.0:8000', '--workers=1', '--error-logfile=-']' timed out after 540 seconds",
+    "web_started_utc": "2026-11-09 10:53:29 UTC",
+    "old_client_tunnel_inactive_confirmed": true
+  },
+  "provenance": {
+    "source": "organizer-pasted final status and Docker web log, plus browser screenshot",
+    "private_report": "/opt/silverhill-pilots/arm-game-20261108/participant-a2a049878d26/report.json",
+    "direct_agent_azure_access": false,
+    "redactions": [
+      "operator public IP"
+    ]
+  },
+  "interpretation": {
+    "vpn_handshake_passed_only": true,
+    "participant_game_passed": false,
+    "runtime_detector_missed_web_process_expiry": true,
+    "application_500_traceback_not_captured": true,
+    "other_540_second_database_and_proxy_caps_found_in_exact_generated_configuration": true,
+    "database_expiry_causing_500_is_inference": true
+  }
+}

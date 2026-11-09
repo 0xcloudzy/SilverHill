@@ -1,0 +1,50 @@
+{
+  "status": "prepared-corrected-native-retry-pending",
+  "package": {
+    "package": "native-laptop-session-20261109-2",
+    "archive_sha256": "3384d19e6d55ef93a3669d84f99979185dbf16d11505c63d0274365b761db793",
+    "manifest_sha256": "04931f914fa8f333c62e75cba48aaf45876e920f5b5c18bcfa34032cca47dcfb",
+    "bytes": 140601,
+    "members": 42,
+    "participant_window_seconds": 1200,
+    "independent_worker_deadline_seconds": 1500,
+    "stop_grace_seconds": 180,
+    "cleanup_grace_seconds": 180,
+    "images_or_guest_resource_limits_changed": false,
+    "container_execution_deadline_seconds": 1500,
+    "cloud_operations_performed": false,
+    "native_executed": false,
+    "participant_solve_performed": false,
+    "temporary_endpoint": "UDP 51820, one IPv4 /32; host IPv6 UDP 51820 blocked",
+    "cloud_rule_changes_by_package": false,
+    "source_changes_retained": true,
+    "old_automated_bundle_preserved": true
+  },
+  "previous_failure": "azure-arm-laptop-session-20261109-1.json",
+  "azure_access_by_agent": false,
+  "local_linux_root_suite": {
+    "tests": 388,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 28.349
+  },
+  "focused_windows_suite": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "resource_warnings_are_errors": true
+  },
+  "validation": [
+    "Actual generator-to-launch-boundary test verifies all nine finite container deadlines become 1500 seconds before systemd starts.",
+    "Image/CPU/memory/PID/storage/restart settings unchanged; unknown wrapper or entrypoint is refused without partial rewrite.",
+    "Actual local HTTP server exercises packaged readiness probe: HTML/JSON succeed and HTTP 500 raises; failed response is closed.",
+    "Exited or unhealthy platform containers raise; team application downtime is excluded from platform-health assertions.",
+    "Private eleven-role composition and frozen input hashes verified; shell syntax checked."
+  ],
+  "limitations": [
+    "Corrected manual mode has not run natively and no new external acceptance is claimed.",
+    "Exact initial homepage 500 cause remains unproven until native response/traceback; old web supervisor expiry is directly observed.",
+    "No local 20-minute elapsed survival test or final event-capacity proof is claimed.",
+    "Azure NSG removal remains operator-managed; shared VM is never stopped."
+  ]
+}

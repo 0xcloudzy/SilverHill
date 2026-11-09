@@ -8,6 +8,11 @@ The earlier automated rehearsal finished and removed its containers. This guide
 needs the separate **manual laptop session** to be started first. An imported old
 WireGuard configuration will not reconnect to it.
 
+Each retry generates fresh credentials. Keep an earlier access folder separate
+rather than overwriting it. Deactivate the old tunnel and, if WireGuard reports
+that the tunnel name already exists, remove that inactive old entry before
+importing the new configuration. Use only the new session's files together.
+
 ## 1. Prepare your laptop
 
 Disconnect Cloudflare One/WARP and any old SilverHill/other VPN tunnel for this

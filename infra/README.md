@@ -90,3 +90,5 @@ The earlier preparation entry is historical. External-device intended solving,
 traffic/connection limits, durable recovery and final capacity remain open.
 
 Next: [manual laptop session](pilot/NATIVE_LAPTOP_SESSION.md), with the [participant walkthrough](../docs/LAPTOP_WALKTHROUGH.md). Prepared locally; actual external-device/participant solve remains pending.
+
+9 November: external laptop VPN handshake observed, but first manual web rehearsal failed on old nine-minute container limits; cleanup passed. [Corrected revision2](pilot/NATIVE_LAPTOP_SESSION.md) is prepared with aligned finite deadlines and rendered-page/process health checks. Participant play remains pending.

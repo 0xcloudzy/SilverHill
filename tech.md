@@ -1993,3 +1993,25 @@ tests pass. The packaged Windows key ACL helper and TCP submission replies were
 executed on synthetic local fixtures. Close the VPN transport before removing
 its single-IP host restriction; uncertain gateway ownership retains restrictions.
 Final archive and acceptance limits are in the laptop preparation evidence.
+
+
+9 November - manual revision1 web failure, clean end and revision2 correction
+The actual laptop completed a WireGuard handshake and reached the participant
+web endpoint, but homepage returned HTTP 500. Native web log directly reports
+its old 540-second supervisor timeout. Exact generated configuration also has
+540-second database/proxy and other service caps. Database expiry causing the
+earlier 500 is plausible but unproven; no original application traceback exists.
+The worker missed the web failure and reported an ordinary ended session; this
+is a failed rehearsal, not a pass. Game/scoring never began. Organizer finish
+and cleanup passed: originals/images/network preserved/restored, zero running,
+keys/access retired, old laptop tunnel inactive. Source/data retained.
+Revision2 strictly rewrites only the nine expected finite fixture deadlines to
+1500 seconds at the actual pre-systemd launch boundary. Unknown wrappers refuse;
+CPU/memory/PID/disk/image policies and 20-minute/25-minute outer bounds unchanged.
+Check real homepage/scoreboard HTML plus JSON before readiness and periodically;
+assert running/healthy trusted platform roles while allowing team application
+downtime to remain a game outcome. Fail visibly and clean up, never auto-restart
+or serve a substitute success page. Log Django request errors with DEBUG off and
+retain bounded private diagnostics. All 388 local Linux/root and 13 focused
+Windows tests pass. No new Azure changes, image build or corrected native pass.
+See infra/evidence/azure-arm-laptop-session-20261109-1.json and N23 retry guide.
