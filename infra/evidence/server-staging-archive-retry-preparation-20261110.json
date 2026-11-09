@@ -1,0 +1,38 @@
+{
+  "status": "failed-before-moves-corrected-retry-prepared",
+  "reported_attempt": {
+    "source": "organizer-pasted VM output and read-only follow-up",
+    "script_sha256": "88a04e27d3fb4db73ce89040375cd06d6d2196013c60ee5189286c718c3150b1",
+    "error": "STOPPED: ValueError: Unexpected large file",
+    "archive_directory_exists": false,
+    "oversized_file": "/home/hackon0013/silverhill/artifacts/game-platform-import-20261108-1/game-platform-arm64-20261108-1.tar",
+    "reported_mib": 265.4,
+    "files_moved": 0,
+    "interpretation": "128 MiB check also applied to the platform image archive being retained; failure occurs before archive directory creation or any move. Its current checksum has not yet been verified on the VM."
+  },
+  "corrected_preparation": {
+    "script_name": "archive_superseded_uploads_v2.py",
+    "sha256": "f9d2ca36dc9bc9fec1996e05a89e6b280493b8be7264a2aeb8df6a89dfc62ea3",
+    "bytes": 12306,
+    "reviewed_move_plan_unchanged": true,
+    "eligible_entries": 11,
+    "candidate_file_limit_bytes": 134217728,
+    "retained_large_file_exception": {
+      "bytes": 278343168,
+      "sha256": "3df512080f9c6d8a51f1abd17fd548110c3f203b94c8f47c4314c7dc43845e58",
+      "scope": "exact retained platform archive only; never a move candidate"
+    },
+    "unknown_or_changed_large_files_refused": true,
+    "errors_include_file_path": true,
+    "original_attempt_preserved": true
+  },
+  "local_validation": {
+    "tests": 17,
+    "failures": 0,
+    "seconds": 1.984,
+    "scope": "Linux temporary files, large sparse retained-file end-to-end case and simulated Docker/process inspection; no Azure access"
+  },
+  "native_retry_executed": false,
+  "server_archive_completed": false,
+  "direct_agent_azure_access": false
+}

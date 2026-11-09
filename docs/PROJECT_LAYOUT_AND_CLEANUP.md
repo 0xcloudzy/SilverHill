@@ -80,3 +80,21 @@ or power changes. The archive is private and does not reclaim disk space.
 records the reviewed command checksum and local validation. Local filesystem
 checks used temporary files and simulated engine inspection; actual VM archive
 acceptance remains pending the operator's output.
+
+## 10 November: initial archive refusal and corrected preparation
+
+The first VM attempt stopped before creating the archive directory or moving any
+files. Its generic 128 MiB file check also applied to the retained 265.4 MiB
+platform image archive. The organizer's read-only follow-up confirmed that file
+and an absent archive directory.
+
+Revision 2 leaves the eleven-entry move plan and candidate size limit unchanged.
+For retained files only, it accepts the exact previously frozen platform archive
+(278,343,168 bytes) after checking its known SHA-256. It hashes that file before
+and after archiving while keeping it in place. Other unexpected large files,
+changed size/checksum, active references and destination conflicts still refuse.
+Errors now include the affected path. The original failed command is preserved.
+
+All 17 local Linux checks pass, including a full temporary-file archive with a
+large retained image. This is preparation evidence; the actual VM retry remains
+pending. See the [failed attempt and retry preparation](../infra/evidence/server-staging-archive-retry-preparation-20261110.json).
