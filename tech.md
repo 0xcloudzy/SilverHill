@@ -1967,3 +1967,29 @@ External participant connectivity/intended solve, traffic/connection budgets,
 durable revocation/storage/recovery and final event capacity remain open.
 Resource lines are samples, not peaks. No Azure operations were made to record
 this result. See infra/evidence/azure-arm-participant-stack-20261108-6.json.
+
+
+9 November - manual laptop rehearsal prepared after native integration pass
+User approved temporary UDP 51820 on the existing VM restricted to the current
+laptop public IPv4. User operates the Azure rule and terminal; no direct cloud
+operation was made in preparation. Prepare a timed Team1/SecretBin workspace
+with synthetic Team2, real paused game until explicit begin, fresh pinned SSH
+and per-device VPN material, local-editor transfers and a submission-only client.
+No solve, reference-patch application, diagnostic signing or automatic capture.
+One 20-minute practice window after readiness; 25-minute overall systemd worker,
+three-minute stop/cleanup grace, existing guest limits. Manual source edits/data
+are retained; no silent resets. Same scoped independent cleanup checks original
+46 stopped containers/images/network and keys; changed state refuses deletion.
+Own host UDP rules allow the selected IPv4 /32 and deny IPv6 to the VPN port.
+Cloud NSG rule removal remains explicitly manual. Participant credentials stay
+private; only Team1 material is exported. Historical accepted archives untouched.
+All 382 Linux/root tests pass; isolated kernel UDP ingress and packaged Windows
+key-permission/submission TCP components pass. Eleven-role input composition and
+shell syntax pass. New mode and external laptop use remain unrun and unchecked.
+See docs/LAPTOP_WALKTHROUGH.md, infra/pilot/NATIVE_LAPTOP_SESSION.md and N23.
+
+Final manual-package validation: 383 Linux/root tests and eight focused Windows
+tests pass. The packaged Windows key ACL helper and TCP submission replies were
+executed on synthetic local fixtures. Close the VPN transport before removing
+its single-IP host restriction; uncertain gateway ownership retains restrictions.
+Final archive and acceptance limits are in the laptop preparation evidence.

@@ -88,3 +88,5 @@ diagnostic accepted capture/scoreboard, defensive patch/history and retained-dat
 source resets. All six strict guard checkpoints pass. [Native evidence](evidence/azure-arm-participant-stack-20261108-6.json).
 The earlier preparation entry is historical. External-device intended solving,
 traffic/connection limits, durable recovery and final capacity remain open.
+
+Next: [manual laptop session](pilot/NATIVE_LAPTOP_SESSION.md), with the [participant walkthrough](../docs/LAPTOP_WALKTHROUGH.md). Prepared locally; actual external-device/participant solve remains pending.

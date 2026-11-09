@@ -448,6 +448,76 @@ def guard_checkpoint(guard,policy,stage,report,label):
     report.setdefault('network_guard_checkpoints',[]).append(label)
 
 
+def prepare_runtime(stage,state,parts,report,*,fixture_seconds=540):
+    if fixture_seconds not in (540,1500):raise ValueError('Unreviewed fixture lifetime')
+    base=parts['base'];game=parts['game']
+    report['host_admin_file_limit']=host_admin_file_limit()
+    if game.inventory()!=state['originals'] or parts['old'].images()!=state['images'] \
+            or docker(['ps','-q']).stdout.strip():raise ValueError('Inventory changed after preflight')
+    if parts['snapshot'].module_state()!=state['bridge'] or parts['snapshot'].firewall_snapshot()!=state['firewall']:
+        raise ValueError('Host network state changed after preflight')
+    parts['store'].verify();parts['store'].no_containers()
+    Access=access_class(parts,stage,state);work=stage/'access';work.mkdir(mode=0o700)
+    access=Access(state['token'],work,parts['raw'],parts['store']);access.reset_image=parts['faults'].RESET_IMAGE
+    access.install();save_access(stage,access)
+    if state.get('recover_run'):
+        parts['recovery'].recover(access,parts,stage,ROOT/state['recover_run'],report,trusted,save_access)
+        message='known source edits from the failed rehearsal backed up and restored; application data not mounted'
+        report['checks'].append(message);write(stage/'worker-report.json',report);print('PASS: '+message,flush=True)
+    raw=None
+    for team in (1,2):
+        found=access.one_shot(access.create('seed',team),binary=True);save_access(stage,access)
+        if digest(found)!=base.SOURCE_HASH or raw is not None and found!=raw:raise ValueError('Existing starter differs; preserve edits')
+        raw=found
+    access.put(base.ROOT/'releases/secretbin/server.py',raw)
+    row=create_private_networks(parts,state)
+    guard_state=parts['guard'].configuration(access.policy,row,[]);guard_state.update(phase='installing',prepare_owned_bridge=True)
+    access.put(base.ROOT/'network-state.json',(json.dumps(guard_state)+'\n').encode())
+    guard=parts['guard'].Guard(guard_state);guard.prepare(access.policy);guard.install(access.policy)
+    guard_state['phase']='ready';new=(json.dumps(guard_state,indent=2)+'\n').encode()
+    (base.ROOT/'network-state.json').write_bytes(new);access.owned_files[base.ROOT/'network-state.json']=new;save_access(stage,access)
+    access.start_daemon();save_access(stage,access)
+    public_key_dir=parts['common'].create_public_keys_directory
+    def keys(path):
+        inode=public_key_dir(path);access.keys_inode=inode;save_access(stage,access);return inode
+    parts['common'].create_public_keys_directory=keys
+    access.install_ssh();save_access(stage,access)
+    key=(work/'host_key.pub').read_text().split()
+    access.put_ssh(work/'vpn_known_hosts',f'[10.189.0.254]:2222 {key[0]} {key[1]}\n'.encode(),0o600,True)
+    prepared=json.loads((stage/state['project']/'compose.yaml').read_text())
+    _,workspace=access.shell.prepare(access.policy,parts['mapping'].WORKSPACE)
+    config=parts['mapping'].compose(prepared,access.policy,workspace,state['project'],LABEL)
+    if fixture_seconds!=540:
+        for team in (1,2):config['services'][f'workspace{team}']['command'][-1]=f'import time;time.sleep({fixture_seconds})'
+    write(stage/state['project']/'compose.yaml',config)
+    engine=game.Pilot(stage,state['project'],config)
+    # Keep the platform RAM filesystems mounted across the one-shot init
+    # container's exit. Persistent team storage is external and never held
+    # or removed by this keeper.
+    mounts=[]
+    for name,spec in config['volumes'].items():
+        if name not in parts['mapping'].MANAGED_VOLUMES:continue
+        volume=state['project']+'_'+name
+        docker(['volume','create','--label',LABEL+'='+state['project'],
+            '--label','com.docker.compose.project='+state['project'],
+            '--label','com.docker.compose.volume='+name,'--driver','local',
+            '--opt','type=tmpfs','--opt','device=tmpfs','--opt','o='+spec['driver_opts']['o'],volume])
+        mounts+=['--mount',f'type=volume,src={volume},dst=/hold/{name}']
+    docker(['run','-d','--name',state['project']+'-keeper','--label',LABEL+'='+state['project'],
+        '--pull','never','--runtime','runsc','--network','none','--user','1000:1000','--read-only',
+        '--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','128m','--cpus','.1',
+        '--pids-limit','64','--restart','no','--log-opt','max-size=1m','--log-opt','max-file=1',*mounts,
+        base.APP,'python','-I','-B','-c',f'import time;time.sleep({fixture_seconds})'])
+    engine.compose('create','team1','team2','workspace1','workspace2',timeout=70)
+    engine.compose('up','-d','--no-deps','workspace1','workspace2',timeout=40)
+    for team in ('1','2'):
+        app=access.info(f'silverhill-team{int(team):03}-secretbin')
+        access.broker.validate_container(app,access.policy['teams'][team]['secretbin'],access.policy,team,'secretbin')
+        access.shell.validate(access.info(f'silverhill-team{int(team):03}-workspace'),access.policy,team)
+    guard_checkpoint(guard,access.policy,stage,report,'after application/workspace setup')
+    return access,engine,raw,guard
+
+
 def worker(stage):
     state=state_at(stage);parts=helpers(stage/'bundle',state['project']);base=parts['base'];game=parts['game']
     report=dict(status='failed',checks=[],failures=[],scope='organizer two-peer combined VPN/SSH/SFTP and diagnostic scored game',
@@ -461,67 +531,7 @@ def worker(stage):
     def interrupted(signum,frame):raise InterruptedError('Combined participant worker deadline/interruption')
     for sig in (signal.SIGTERM,signal.SIGHUP,signal.SIGINT):signal.signal(sig,interrupted)
     try:
-        report['host_admin_file_limit']=host_admin_file_limit()
-        if game.inventory()!=state['originals'] or parts['old'].images()!=state['images'] \
-                or docker(['ps','-q']).stdout.strip():raise ValueError('Inventory changed after preflight')
-        if parts['snapshot'].module_state()!=state['bridge'] or parts['snapshot'].firewall_snapshot()!=state['firewall']:
-            raise ValueError('Host network state changed after preflight')
-        parts['store'].verify();parts['store'].no_containers()
-        Access=access_class(parts,stage,state);work=stage/'access';work.mkdir(mode=0o700)
-        access=Access(state['token'],work,parts['raw'],parts['store']);access.reset_image=parts['faults'].RESET_IMAGE
-        access.install();save_access(stage,access)
-        if state.get('recover_run'):
-            parts['recovery'].recover(access,parts,stage,ROOT/state['recover_run'],report,trusted,save_access)
-            passed('known source edits from the failed rehearsal backed up and restored; application data not mounted')
-        raw=None
-        for team in (1,2):
-            found=access.one_shot(access.create('seed',team),binary=True);save_access(stage,access)
-            if digest(found)!=base.SOURCE_HASH or raw is not None and found!=raw:raise ValueError('Existing starter differs; preserve edits')
-            raw=found
-        access.put(base.ROOT/'releases/secretbin/server.py',raw)
-        row=create_private_networks(parts,state)
-        guard_state=parts['guard'].configuration(access.policy,row,[]);guard_state.update(phase='installing',prepare_owned_bridge=True)
-        access.put(base.ROOT/'network-state.json',(json.dumps(guard_state)+'\n').encode())
-        guard=parts['guard'].Guard(guard_state);guard.prepare(access.policy);guard.install(access.policy)
-        guard_state['phase']='ready';new=(json.dumps(guard_state,indent=2)+'\n').encode()
-        (base.ROOT/'network-state.json').write_bytes(new);access.owned_files[base.ROOT/'network-state.json']=new;save_access(stage,access)
-        access.start_daemon();save_access(stage,access)
-        public_key_dir=parts['common'].create_public_keys_directory
-        def keys(path):
-            inode=public_key_dir(path);access.keys_inode=inode;save_access(stage,access);return inode
-        parts['common'].create_public_keys_directory=keys
-        access.install_ssh();save_access(stage,access)
-        key=(work/'host_key.pub').read_text().split()
-        access.put_ssh(work/'vpn_known_hosts',f'[10.189.0.254]:2222 {key[0]} {key[1]}\n'.encode(),0o600,True)
-        prepared=json.loads((stage/state['project']/'compose.yaml').read_text())
-        _,workspace=access.shell.prepare(access.policy,parts['mapping'].WORKSPACE)
-        config=parts['mapping'].compose(prepared,access.policy,workspace,state['project'],LABEL)
-        write(stage/state['project']/'compose.yaml',config)
-        engine=game.Pilot(stage,state['project'],config)
-        # Keep the platform RAM filesystems mounted across the one-shot init
-        # container's exit. Persistent team storage is external and never held
-        # or removed by this keeper.
-        mounts=[]
-        for name,spec in config['volumes'].items():
-            if name not in parts['mapping'].MANAGED_VOLUMES:continue
-            volume=state['project']+'_'+name
-            docker(['volume','create','--label',LABEL+'='+state['project'],
-                '--label','com.docker.compose.project='+state['project'],
-                '--label','com.docker.compose.volume='+name,'--driver','local',
-                '--opt','type=tmpfs','--opt','device=tmpfs','--opt','o='+spec['driver_opts']['o'],volume])
-            mounts+=['--mount',f'type=volume,src={volume},dst=/hold/{name}']
-        docker(['run','-d','--name',state['project']+'-keeper','--label',LABEL+'='+state['project'],
-            '--pull','never','--runtime','runsc','--network','none','--user','1000:1000','--read-only',
-            '--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','128m','--cpus','.1',
-            '--pids-limit','64','--restart','no','--log-opt','max-size=1m','--log-opt','max-file=1',*mounts,
-            base.APP,'python','-I','-B','-c','import time;time.sleep(540)'])
-        engine.compose('create','team1','team2','workspace1','workspace2',timeout=70)
-        engine.compose('up','-d','--no-deps','workspace1','workspace2',timeout=40)
-        for team in ('1','2'):
-            app=access.info(f'silverhill-team{int(team):03}-secretbin')
-            access.broker.validate_container(app,access.policy['teams'][team]['secretbin'],access.policy,team,'secretbin')
-            access.shell.validate(access.info(f'silverhill-team{int(team):03}-workspace'),access.policy,team)
-        guard_checkpoint(guard,access.policy,stage,report,'after application/workspace setup')
+        access,engine,raw,guard=prepare_runtime(stage,state,parts,report)
         start_vpn(stage,state,parts)
         last_control={}
         def control(team,action):

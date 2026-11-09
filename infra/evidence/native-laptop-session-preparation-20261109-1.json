@@ -1,0 +1,66 @@
+{
+  "status": "prepared-native-and-external-run-pending",
+  "package": {
+    "package": "native-laptop-session-20261109-1",
+    "archive_sha256": "78a950375d9efa40fd09f9ead2f973c3eded9131fac10251780e146b3b795700",
+    "manifest_sha256": "24b58ed440146c13e228083b87fa36d0165be8fb109a4c1621d94cbf0e46cac3",
+    "bytes": 138868,
+    "members": 42,
+    "participant_window_seconds": 1200,
+    "independent_worker_deadline_seconds": 1500,
+    "stop_grace_seconds": 180,
+    "cleanup_grace_seconds": 180,
+    "images_or_guest_limits_changed": false,
+    "cloud_operations_performed": false,
+    "native_executed": false,
+    "participant_solve_performed": false,
+    "temporary_endpoint": "UDP 51820, one IPv4 /32; host IPv6 UDP 51820 blocked",
+    "cloud_rule_changes_by_package": false,
+    "source_changes_retained": true,
+    "old_automated_bundle_preserved": true
+  },
+  "user_approval": "Approve the restricted laptop test; user operates Azure terminal and temporary single-IP NSG rule",
+  "local_linux_root_suite": {
+    "tests": 383,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 34.113
+  },
+  "focused_windows_suite": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0
+  },
+  "isolated_kernel_ingress": {
+    "allowed_udp_source_reached_live_listener": true,
+    "other_ipv4_source_blocked": true,
+    "ipv6_udp_blocked": true,
+    "priority_drift_refused": true,
+    "exact_filter_baselines_restored": true,
+    "synthetic_game_guard_prefix": true,
+    "real_wireguard_or_azure_tested": false
+  },
+  "packaged_client_components": {
+    "windows_synthetic_key_acl_applied": true,
+    "actual_loopback_tcp_replies": [
+      "OK",
+      "OLD",
+      "DUP"
+    ],
+    "flag_not_echoed": true
+  },
+  "private_input_composition": {
+    "accepted_inner_pins_verified": true,
+    "roles": 11,
+    "source_sharing": true,
+    "host_published_application_ports": 0,
+    "native_root_ownership_and_installed_storage_substituted": true
+  },
+  "limits": [
+    "Manual mode has not run natively; setup, detached timeout and cleanup acceptance remain pending.",
+    "No participant solve is performed or inferred from readiness or session expiry.",
+    "Cloud rule removal is manual; automatic cleanup does not modify Azure APIs.",
+    "Resource samples/concurrency/fleet capacity and durable recovery remain separate."
+  ],
+  "cleanup_order": "Close authenticated gateway/UDP transport before removing source restrictions; retain restriction on uncertain gateway ownership"
+}
