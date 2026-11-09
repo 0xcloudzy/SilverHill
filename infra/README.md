@@ -72,4 +72,12 @@ relay bytes now pass a local kernel component check; the
 [native lifecycle package](pilot/NATIVE_GATEWAY_LIFECYCLE.md)
 now passes all three native checks with clean restoration. Full combined VPN/workspace/game acceptance,
 external devices and the aggregate connection/memory budget remain open. The
-current Linux/root offline suite passes all 349 tests.
+current Linux/root offline suite passes all 375 tests.
+
+9 November combined rehearsal: revision5 passed its first four groups, including
+real checker flags and diagnostic capture/scoreboard changes, then stopped on
+guard-priority drift. Cleanup restored the host. Revision6 is prepared with both
+bridges created before strict guard installation, phase diagnostics and explicit
+backup/recovery of only known prior source edits. Combined patch/history/reset,
+external participant solve and event capacity remain open. See
+[the current rehearsal instructions](pilot/NATIVE_PARTICIPANT_STACK.md).

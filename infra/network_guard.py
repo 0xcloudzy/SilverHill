@@ -213,8 +213,20 @@ class Guard:
             # Install in reverse order at position 1; our entire scoped prefix
             # must precede unrelated ACCEPT rules and Docker's forwarding rules.
             if actual[:len(expected)]!=[['-A',parent,*rule] for rule in expected]:
-                raise ValueError('Network guard hook priority changed or is incomplete')
+                raise ValueError('Network guard hook priority changed or is incomplete: '+tool+' '+parent)
         return {'status':'verified','endpoints':len(self.state['endpoints']),'ipv6':'blocked'}
+
+    def hook_diagnostics(self):
+        """Read-only bounded parent-chain context; never reorders or repairs rules."""
+        grouped={}
+        for tool,parent,rule in hooks(self.state):grouped.setdefault((tool,parent),[]).append(rule)
+        result=[]
+        for (tool,parent),expected in grouped.items():
+            raw=firewall(tool,'-S',parent).stdout
+            actual=[shlex.split(line) for line in raw.splitlines() if line.startswith('-A ')]
+            result.append(dict(tool=tool,parent=parent,expected_prefix=[['-A',parent,*r] for r in expected],
+                actual_prefix=actual[:16],actual_rule_count=len(actual)))
+        return result
 
     def preflight(self,policy):
         self.topology(policy,empty=True)

@@ -50,7 +50,7 @@ class ParticipantPlan(unittest.TestCase):
     def test_only_participant_roles_exposed_on_private_game_network_and_no_host_ports(self):
         result=self.configuration();services=result['services']
         self.assertEqual(result['networks']['game'],dict(external=True,name=self.project+'_game'))
-        self.assertTrue(result['networks']['backend']['internal'])
+        self.assertEqual(result['networks']['backend'],dict(external=True,name=self.project+'_backend'))
         for name in ('db','web','controller','init'):self.assertNotIn('game',services[name].get('networks',{}))
         self.assertFalse(any(s.get('ports') for s in services.values()))
         command=services['submission']['command']

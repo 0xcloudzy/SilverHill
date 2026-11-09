@@ -1,0 +1,62 @@
+{
+  "status": "prepared-native-retry-pending",
+  "native_executed": false,
+  "azure_access_by_agent": false,
+  "local_linux_root_suite": {
+    "tests": 375,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 39.829
+  },
+  "private_input_composition": {
+    "status": "passed-read-only-private-input-composition",
+    "accepted_inner_pins_verified": true,
+    "canonical_source_sharing": true,
+    "roles": 11,
+    "public_ports": 0,
+    "native_ownership_and_installed_storage_substituted": true
+  },
+  "isolated_kernel_component": {
+    "status": "passed-isolated-kernel-hook-order-component",
+    "later_dispatch_insertion_rejected": true,
+    "expected_error": "Network guard hook priority changed or is incomplete: ip6tables FORWARD",
+    "verification_did_not_modify_rules": true,
+    "dispatch_before_guard_install_passes": true,
+    "docker_daemon_tested": false,
+    "topology_preflight_substituted": true,
+    "native_azure": false
+  },
+  "package": {
+    "package": "native-participant-stack-20261108-6",
+    "bytes": 127963,
+    "archive_sha256": "74d04214594d1a75b6f1d5dd6e451adb712cf599a06bb2d59933dff2b3eb48c6",
+    "manifest_sha256": "1b8bc1ee3c62a6d0c3f38e329d37807ea61c96319395c3421a15a7250037ee48",
+    "members": 40,
+    "source_sha256": "cce73386521543e10399da5ac1ddb32a173e0c0b0b7182dc33ea0d44fbdf87eb",
+    "worker_deadline_seconds": 480,
+    "stop_grace_seconds": 180,
+    "cleanup_grace_seconds": 180,
+    "native_executed": false,
+    "image_builds": 0,
+    "image_downloads": 0,
+    "guest_resource_limits_changed": false,
+    "recovery_run": "participant-67716fb3c461",
+    "unchanged_accepted_inner_pins": true
+  },
+  "change": "Create/verify both internal bridges before guard; Compose attaches to external networks; checkpoint strict rules and retain private diagnostics on failure",
+  "cause_scope": "Later Docker backend network creation is a code-path hypothesis. Exact native tool/chain and actor were not captured in revision5.",
+  "explicit_source_recovery": {
+    "prior_run": "participant-67716fb3c461",
+    "backup_before_restore": true,
+    "only_two_known_team_specific_edits": true,
+    "unknown_edits_refused": true,
+    "data_volume_never_mounted": true,
+    "uid1000_atomic_restore_executed_locally": true
+  },
+  "supersedes_failed_attempt": "azure-arm-participant-stack-20261108-5.json",
+  "limitations": [
+    "Native combined patch/history/source-reset and cleanup still need a complete pass.",
+    "Diagnostic engine flag is not an intended participant solve.",
+    "External device, traffic limits, persistent revocation, aggregate connection budget and final event capacity remain open."
+  ]
+}

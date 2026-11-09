@@ -1,10 +1,12 @@
 # Combined private participant-path rehearsal
 
-8 November: **revision4 failed during account creation with clean restoration; corrected revision5 prepared**. The organizer has already approved the bounded combined rehearsal; the retry keeps that exact scope. No combined runtime or cleanup acceptance exists yet. Native N19 guarded
-packets, N21 encrypted peers, N22a actual gateway lifecycle/relay, common SSH/SFTP
-and separate game wiring have passed their individual scopes. This new package
-joins the actual paths around the **same two SecretBin applications**. It does
-not close N22 until an actual run and complete cleanup pass.
+9 November: **revision5 passed the first four combined groups, then refused
+the patched application's restart because firewall hook priority changed**.
+Cleanup passed: original containers/images and networking preserved, zero running
+containers, keys retired and temporary access removed. Revision6 is prepared
+within the already approved bounded rehearsal scope. N22 stays open until all
+functional groups and independent cleanup pass together. Earlier N19, N21,
+N22a, common SSH/SFTP and game-wiring component passes remain scoped evidence.
 
 ## What the organizer-run check exercises
 
@@ -46,7 +48,8 @@ The test adds synthetic accounts/pastes and engine flag data. It does not clear
 existing data. On normal success, source resets return both sources to starter.
 On failure, source changes are retained for review rather than silently reverted.
 
-The guard owns one new internal game bridge, `10.189.0.0/16`. Applications use
+Both internal bridges are created and verified before the guard is installed.
+Compose treats both as external and only attaches endpoints. The guard owns the new game bridge, `10.189.0.0/16`. Applications use
 `.1.2`/`.2.2`; the actual checker uses `.0.12`. The translated participant sources
 end in `.N.254`. Only the participant proxy `.0.11:8080` and submission endpoint
 `.0.10:6666` are additional participant roles. The database and organizer web
@@ -151,42 +154,82 @@ A Linux regression reproduces SIGXFSZ with a disposable UID-indexed sparse write
 under two MiB, then succeeds under normal host limits. No actual passwd/shadow/
 login files or host accounts are used. The successful file allocates at most
 16 KiB of disk blocks, despite its larger logical offset. The original failed
-archive/report remain intact. Revision5 has not run natively.
+archive/report remain intact. Revision5 subsequently reached the first four
+combined groups; its firewall-priority failure is recorded below.
+
+## Revision5 partial native result and revision6 correction
+
+The first four groups above passed, including a real checker round and an
+accepted diagnostic capture with scoreboard/feed updates. After team2's patch
+upload, its restart was refused by the strict hook-priority check. The native
+error did not identify the parent chain or capture its rules before cleanup.
+[Native partial result and successful cleanup](../evidence/azure-arm-participant-stack-20261108-5.json).
+
+The driver had installed its game guard before Compose created the backend
+bridge. Docker network setup changing hook order is a plausible cause, not a
+confirmed native diagnosis. Revision6 creates and validates both empty internal
+bridges first; Compose references both as external. Strict exact-rule and
+first-hook checks remain unchanged. Checkpoints follow each platform-start step;
+failure names the tool/parent and records bounded root-private rule snapshots
+before cleanup. It never silently reorders rules or continues after drift.
+
+Failure preserved team1's exact test comment and team2's exact reference patch.
+The new runner explicitly selects the prior failed run
+`participant-67716fb3c461` for recovery. It validates that run's frozen driver,
+four passed groups, guard failure and successful cleanup. Source-only helpers
+inspect each volume as UID1000; unknown edits, files or links stop recovery.
+Each recognized source is backed up and flushed to private disk before its exact
+known bytes are atomically restored to starter. Already-starter bytes are also
+accepted and backed up. Backup locations/hashes remain in the worker report.
+Application data volumes are never mounted by this recovery. No general reset
+fallback is introduced; all older archives and reports stay intact.
 
 ## Local validation and frozen delivery
 
-All **367 Linux/root tests pass**. The actual private input set was compiled and
-composed read-only: original access/transfer/core pins verified, eleven roles,
-canonical source sharing, matching app/checker addresses and no host-published
-ports. Host ownership and installed storage were substituted only in that local
-input check. No combined runtime or Azure result is claimed.
+All **375 Linux/root tests pass**. Actual UID1000 temporary-file execution checks
+that a changed digest is refused and only known bytes are atomically restored.
+An isolated real-kernel iptables/ip6tables component test confirms that a later
+dispatch insertion is rejected without rule repair, while creating dispatch
+before guard installation passes. That component substitutes topology/preflight
+and runs no Docker daemon; it does not prove the native actor or final runtime.
 
-Private package `native-participant-stack-20261108-5`: **125,076 bytes**, 39 archive
-members. The private challenge/checker/reference patch and generated credentials
-are excluded from the public repository. Archive SHA256:
+The exact private package compiles and composes read-only: accepted inner pins,
+eleven roles, canonical source sharing and no host-published ports. Host ownership
+and installed storage are substituted only for that local input check.
+[Preparation evidence](../evidence/native-participant-stack-preparation-20261108-6.json).
+Revision6 has not run natively. Patch/history, final source reset and complete
+combined cleanup acceptance remain pending.
+
+Private package `native-participant-stack-20261108-6`: **127,963 bytes**, 40 members.
+Challenge/checker/reference patch and credentials stay outside public Git.
+Archive SHA256:
 
 ```text
-e82e11c81faf8cc8e50e295a4f4d070b404a40ef17534b6e14ff9cb5f6f442cf
+74d04214594d1a75b6f1d5dd6e451adb712cf599a06bb2d59933dff2b3eb48c6
 ```
 
 Outer lock SHA256:
 
 ```text
-71c894869963e1c502431f2337166f57824a7a1d76129bf8e3ee377dc266b630
+1b8bc1ee3c62a6d0c3f38e329d37807ea61c96319395c3421a15a7250037ee48
 ```
 
-Within the existing approved rehearsal scope, upload the corrected package in Windows PowerShell:
+Within the existing approved rehearsal scope, upload in Windows PowerShell:
 
 ```powershell
-scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-5" "hackon0013@4.187.169.60:silverhill/artifacts/"
+scp -r -o ConnectTimeout=10 "C:\Users\sidsh\OneDrive\Documents\ChatGPT\D\infra\private\native-participant-stack-20261108-6" "hackon0013@4.187.169.60:silverhill/artifacts/"
 ```
 
 In the existing VM terminal:
 
 ```bash
-bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-5/run-native-participant-stack-20261108-5.sh"
+bash "$HOME/silverhill/artifacts/native-participant-stack-20261108-6/run-native-participant-stack-20261108-6.sh"
 ```
 
 Root-private reports: `arm-game-20261108/participant-TOKEN/worker-report.json`,
-independent `cleanup-report.json`, and merged `report.json`. Preserve output on
-failure or disconnect; do not blindly rerun or apply a broad cleanup command.
+independent `cleanup-report.json`, and merged `report.json`. Hook-drift snapshots
+are `guard-hooks-before-cleanup.json` / `guard-hooks-on-failure.json` in that same
+private run directory. Preserve output on failure or disconnect; do not blindly
+rerun or apply broad cleanup. Existing eight-minute worker and three-minute
+stop/cleanup bounds, image pins, guest limits and public/cloud access stay as
+documented above.

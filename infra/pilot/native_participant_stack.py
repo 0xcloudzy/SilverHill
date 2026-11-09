@@ -78,6 +78,9 @@ def state_at(stage):
         raise ValueError('Unexpected integration ownership: duplicate original ID/name')
     if state['names']!={r:'sh-p-'+token+'-'+r for r in ('gw','under','c1','c2')}:
         raise ValueError('Unexpected integration ownership: namespace mapping')
+    if state.get('recover_run') is not None and (not isinstance(state['recover_run'],str) or
+            not re.fullmatch('participant-[0-9a-f]{12}',state['recover_run']) or state['recover_run']==stage.name):
+        raise ValueError('Unexpected explicit source recovery identity')
     return state
 
 
@@ -92,6 +95,7 @@ def helpers(bundle,project):
     if digest(gate)!=common.GATE_HASH:raise ValueError('Accepted SSH gate differs')
     Parent=transfer.make_pilot_class(base,faults,common,gate,extra)
     mapping=load('participant_mapping',bundle/'participant_rehearsal_plan.py')
+    recovery=load('participant_recovery',bundle/'participant_source_recovery.py')
     prior=base.make_policy
     base.make_policy=lambda reset,shell:mapping.policy(prior(reset,shell),project)
     # Finite bounds explicitly selected for this combined fixture only.
@@ -111,7 +115,7 @@ def helpers(bundle,project):
     store=installed_store(base)
     return dict(transfer=transfer,common=common,faults=faults,base=base,raw=raw,Parent=Parent,
                 mapping=mapping,guard=guard,gateway=gateway,old=old,snapshot=snapshot,network_trial=network_trial,
-                game=game,generate=sys.modules['generate'],store=store)
+                game=game,generate=sys.modules['generate'],store=store,recovery=recovery,write_report=write)
 
 
 def installed_store(base):
@@ -410,6 +414,40 @@ def host_admin_file_limit():
     return 'unlimited-for-trusted-host-administration'
 
 
+def create_private_networks(parts,state):
+    mapping=parts['mapping'];project=state['project']
+    for role,subnet,gateway,bridge in (
+            ('backend',mapping.BACKEND,'10.190.0.1','sh-b'+state['token'][:10]),
+            ('game',mapping.GAME,'10.189.0.1','sh-p'+state['token'][:10])):
+        labels=[LABEL+'='+project,'com.docker.compose.project='+project,'com.docker.compose.network='+role]
+        if role=='game':labels.append('silverhill.kind=guarded-game')
+        args=['network','create','--internal','--subnet',subnet,'--gateway',gateway,
+              '--opt','com.docker.network.bridge.name='+bridge]
+        for label in labels:args+=['--label',label]
+        docker([*args,project+'_'+role])
+        row=json.loads(docker(['network','inspect',project+'_'+role]).stdout)[0]
+        if row['Name']!=project+'_'+role or row['Driver']!='bridge' or row['Internal'] is not True \
+                or row.get('EnableIPv6') or row.get('Containers') \
+                or len(row['IPAM']['Config'])!=1 or row['IPAM']['Config'][0].get('Subnet')!=subnet \
+                or row['IPAM']['Config'][0].get('Gateway')!=gateway \
+                or row['IPAM']['Config'][0].get('IPRange') or row['IPAM']['Config'][0].get('AuxiliaryAddresses') \
+                or row['Options'].get('com.docker.network.bridge.name')!=bridge \
+                or row['Labels'].get(LABEL)!=project:raise ValueError('New private network identity differs: '+role)
+    return row
+
+
+def guard_checkpoint(guard,policy,stage,report,label):
+    try:guard.verify(policy)
+    except Exception:
+        try:
+            path=stage/'guard-hooks-before-cleanup.json'
+            write(path,dict(checkpoint=label,parents=guard.hook_diagnostics()))
+            report['network_guard_diagnostic']=str(path)
+        except Exception as error:report['network_guard_diagnostic_error']=str(error)
+        raise
+    report.setdefault('network_guard_checkpoints',[]).append(label)
+
+
 def worker(stage):
     state=state_at(stage);parts=helpers(stage/'bundle',state['project']);base=parts['base'];game=parts['game']
     report=dict(status='failed',checks=[],failures=[],scope='organizer two-peer combined VPN/SSH/SFTP and diagnostic scored game',
@@ -432,16 +470,16 @@ def worker(stage):
         Access=access_class(parts,stage,state);work=stage/'access';work.mkdir(mode=0o700)
         access=Access(state['token'],work,parts['raw'],parts['store']);access.reset_image=parts['faults'].RESET_IMAGE
         access.install();save_access(stage,access)
+        if state.get('recover_run'):
+            parts['recovery'].recover(access,parts,stage,ROOT/state['recover_run'],report,trusted,save_access)
+            passed('known source edits from the failed rehearsal backed up and restored; application data not mounted')
         raw=None
         for team in (1,2):
             found=access.one_shot(access.create('seed',team),binary=True);save_access(stage,access)
             if digest(found)!=base.SOURCE_HASH or raw is not None and found!=raw:raise ValueError('Existing starter differs; preserve edits')
             raw=found
         access.put(base.ROOT/'releases/secretbin/server.py',raw)
-        docker(['network','create','--internal','--subnet',parts['mapping'].GAME,'--gateway','10.189.0.1',
-            '--opt','com.docker.network.bridge.name=sh-p'+state['token'][:10],
-            '--label','silverhill.kind=guarded-game','--label',LABEL+'='+state['project'],state['project']+'_game'])
-        row=json.loads(docker(['network','inspect',state['project']+'_game']).stdout)[0]
+        row=create_private_networks(parts,state)
         guard_state=parts['guard'].configuration(access.policy,row,[]);guard_state.update(phase='installing',prepare_owned_bridge=True)
         access.put(base.ROOT/'network-state.json',(json.dumps(guard_state)+'\n').encode())
         guard=parts['guard'].Guard(guard_state);guard.prepare(access.policy);guard.install(access.policy)
@@ -483,7 +521,7 @@ def worker(stage):
             app=access.info(f'silverhill-team{int(team):03}-secretbin')
             access.broker.validate_container(app,access.policy['teams'][team]['secretbin'],access.policy,team,'secretbin')
             access.shell.validate(access.info(f'silverhill-team{int(team):03}-workspace'),access.policy,team)
-        guard.verify(access.policy)
+        guard_checkpoint(guard,access.policy,stage,report,'after application/workspace setup')
         start_vpn(stage,state,parts)
         last_control={}
         def control(team,action):
@@ -508,8 +546,12 @@ def worker(stage):
         access.sftp(1,['get secretbin/server.py '+str(work/'stopped.py')])
         access.wait_cooldown(1);control(1,'start');access.api('silverhill-team001-secretbin',records[1],'read')
         passed('VPN source upload changes only the matching application; stopped-app SFTP remains usable and explicit start retains source/data')
-        engine.compose('up','-d','--wait','db',timeout=70);engine.compose('run','--rm','-T','init',timeout=80)
+        engine.compose('up','-d','--wait','db',timeout=70)
+        guard_checkpoint(guard,access.policy,stage,report,'after database startup')
+        engine.compose('run','--rm','-T','init',timeout=80)
+        guard_checkpoint(guard,access.policy,stage,report,'after database initialization')
         engine.compose('up','-d','--wait','web','participant-web',timeout=70)
+        guard_checkpoint(guard,access.policy,stage,report,'after participant web startup')
         # All participant HTTP/submission observations execute through real peers.
         def http(path,team=1):
             if path not in ('/health','/competition/scoreboard.json','/competition/teams.json','/admin/'):
@@ -524,6 +566,7 @@ def worker(stage):
         report['scoreboard_before']=board()
         engine.web("import django;django.setup();from datetime import timedelta;from django.utils import timezone;from ctf_gameserver.web.scoring.models import GameControl,CheckerTask;c=GameControl.get_instance();assert c.current_tick==-1 and not CheckerTask.objects.exists() and c.start is None;c.start=timezone.now()+timedelta(seconds=5);c.end=c.start+timedelta(seconds=240);c.valid_ticks=5;c.cancel_checks=False;c.save()")
         engine.compose('up','-d','--wait','controller','submission','checker',timeout=65)
+        guard_checkpoint(guard,access.policy,stage,report,'after controller/checker/submission startup')
         engine.wait(lambda s:{r['task__team__net_number'] for r in s['checks'] if r['task__tick']==0 and r['status']==0}=={1,2},85)
         passed('actual controller and checker place real flags into the same two participant-edited applications; both teams pass and organizer HTTP is blocked')
         sample()
@@ -557,6 +600,7 @@ with socket.create_connection(('10.189.0.10',6666),3) as s:
         passed('diagnostic engine flag submitted through team1 encrypted identity is accepted; the real participant scoreboard and opponent flag-ID feed reflect it')
         patched=stage/'bundle/challenge/patched_server.py'
         access.sftp(2,['put '+str(patched)+' secretbin/patch.py','rename secretbin/patch.py secretbin/server.py'])
+        guard_checkpoint(guard,access.policy,stage,report,'before patched application restart')
         access.wait_cooldown(2);control(2,'restart');tick=engine.snapshot()['tick']
         report['patch_tick']=tick
         engine.wait(lambda s:{r['task__team__net_number'] for r in s['checks'] if r['task__tick']>tick and r['status']==0}=={1,2},90)
@@ -575,6 +619,13 @@ with socket.create_connection(('10.189.0.10',6666),3) as s:
     except BaseException as error:
         report['status']='failed';report['failures'].append(type(error).__name__+': '+str(error))
         if isinstance(error,subprocess.CalledProcessError):report['operation_stderr']=(error.stderr or '')[-4000:]
+        try:
+            path=base.ROOT/'network-state.json'
+            if path.exists():
+                guard=parts['guard'].Guard.load(path)
+                diagnostic=stage/'guard-hooks-on-failure.json'
+                write(diagnostic,guard.hook_diagnostics());report['network_guard_failure_snapshot']=str(diagnostic)
+        except Exception as diagnostic_error:report['network_guard_snapshot_error']=str(diagnostic_error)
     finally:
         write(stage/'worker-report.json',report)
     return report['status']!='passed-native-participant-stack'
@@ -608,6 +659,7 @@ def launch_service(stage):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--expected-host')
     parser.add_argument('--bundle',type=Path);parser.add_argument('--manifest-sha');parser.add_argument('--apply',action='store_true')
+    parser.add_argument('--recover-own-sources',help='Explicit failed-run identity; only exact known source edits are backed up/restored')
     parser.add_argument('--worker-stage',type=Path);parser.add_argument('--cleanup-stage',type=Path);args=parser.parse_args()
     if sys.platform!='linux' or os.geteuid()!=0:raise ValueError('Linux root required')
     if args.worker_stage:return worker(args.worker_stage)
@@ -649,6 +701,9 @@ def main():
     runtime=base.load('workspace_runtime.py',parts['raw']['workspace_runtime.py'],bundle/'workspace_runtime.py');runtime.verify()
     if call(['/usr/sbin/ip','netns','list']).stdout.strip():raise ValueError('Existing named namespaces; review')
     if call(['ss','-H','-lun','sport = :51820']).stdout.strip():raise ValueError('Existing public VPN port')
+    if args.recover_own_sources:
+        if not re.fullmatch('participant-[0-9a-f]{12}',args.recover_own_sources):raise ValueError('Invalid explicit recovery run')
+        parts['recovery'].validate_prior(ROOT/args.recover_own_sources,trusted)
     modules=parts['old'].module_plan()
     print('Preflight passed: accepted native images/storage/access, exact Compose tool, 46 stopped originals and private subnets.',flush=True)
     if not args.apply:return 0
@@ -660,7 +715,7 @@ def main():
         modules=sorted(parts['old'].kernel_modules()),module_plan=modules,bridge=parts['snapshot'].module_state(),
         firewall=parts['snapshot'].firewall_snapshot(),host_namespaces=call(['/usr/sbin/ip','netns','list']).stdout,
         host_links=host_links(),host_routes=call(['/usr/sbin/ip','-j','route','show','table','all']).stdout,
-        names={r:'sh-p-'+token+'-'+r for r in ('gw','under','c1','c2')})
+        names={r:'sh-p-'+token+'-'+r for r in ('gw','under','c1','c2')},recover_run=args.recover_own_sources)
     write(stage/'state.json',state);print('Private report: '+str(stage/'report.json'),flush=True)
     result=launch_service(stage)
     report=json.loads((stage/'worker-report.json').read_text()) if (stage/'worker-report.json').exists() else dict(status='failed',checks=[],failures=['Worker produced no final report'])

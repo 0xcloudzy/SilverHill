@@ -1,0 +1,116 @@
+{
+  "status": "failed",
+  "checks": [
+    "both encrypted peers authenticate into their own common SSH/SFTP workspace; wrong-team key rejected and applications begin stopped",
+    "VPN source upload changes only the matching application; stopped-app SFTP remains usable and explicit start retains source/data",
+    "actual controller and checker place real flags into the same two participant-edited applications; both teams pass and organizer HTTP is blocked",
+    "diagnostic engine flag submitted through team1 encrypted identity is accepted; the real participant scoreboard and opponent flag-ID feed reflect it"
+  ],
+  "failures": [
+    "ValueError: Unexpected SSH result: Workspace control refused: Network guard hook priority changed or is incomplete\nAccess refused or operation failed: Command '['/usr/bin/docker', '--host', 'unix:///var/run/docker.sock', '--config', '/etc/silverhill/docker-client', 'exec', '-i', '--user', '1000:1000', '--workdir', '/workspace/challenges', 'silverhill-team002-workspace', '/bin/sh']' returned non-zero exit status 1.\n"
+  ],
+  "scope": "organizer two-peer combined VPN/SSH/SFTP and diagnostic scored game",
+  "participant_solve_tested": false,
+  "external_participant_device_tested": false,
+  "public_ports_opened": false,
+  "storage_retained": true,
+  "host_admin_file_limit": "unlimited-for-trusted-host-administration",
+  "submission_code": "OK",
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_images_preserved": true,
+  "zero_running_containers": true,
+  "original_network_state_restored": true,
+  "private_keys_retired": true,
+  "temporary_access_removed": true,
+  "resource_samples_not_peaks": [
+    {
+      "role": "submission",
+      "memory_mib": 34.07,
+      "limit_mib": 256,
+      "cpu_percent": 0.79,
+      "pids": 10
+    },
+    {
+      "role": "controller",
+      "memory_mib": 39.43,
+      "limit_mib": 256,
+      "cpu_percent": 5.57,
+      "pids": 5
+    },
+    {
+      "role": "checker",
+      "memory_mib": 54.8,
+      "limit_mib": 512,
+      "cpu_percent": 13.38,
+      "pids": 8
+    },
+    {
+      "role": "participant-web",
+      "memory_mib": 3.414,
+      "limit_mib": 32,
+      "cpu_percent": 0,
+      "pids": 4
+    },
+    {
+      "role": "web",
+      "memory_mib": 70.89,
+      "limit_mib": 256,
+      "cpu_percent": 0.06,
+      "pids": 5
+    },
+    {
+      "role": "db",
+      "memory_mib": 76.25,
+      "limit_mib": 512,
+      "cpu_percent": 1.26,
+      "pids": 14
+    },
+    {
+      "role": "team002-secretbin",
+      "memory_mib": 51.81,
+      "limit_mib": 128,
+      "cpu_percent": 19.73,
+      "pids": 44
+    },
+    {
+      "role": "team001-secretbin",
+      "memory_mib": 39.79,
+      "limit_mib": 128,
+      "cpu_percent": 0.57,
+      "pids": 44
+    },
+    {
+      "role": "team001-workspace",
+      "memory_mib": 16.57,
+      "limit_mib": 128,
+      "cpu_percent": 0.03,
+      "pids": 39
+    },
+    {
+      "role": "team002-workspace",
+      "memory_mib": 15.95,
+      "limit_mib": 128,
+      "cpu_percent": 0.03,
+      "pids": 41
+    },
+    {
+      "role": "keeper",
+      "memory_mib": 12.96,
+      "limit_mib": 128,
+      "cpu_percent": 0,
+      "pids": 30
+    }
+  ],
+  "provenance": {
+    "source": "organizer-pasted complete terminal report; resource lines normalized by role",
+    "private_report": "/opt/silverhill-pilots/arm-game-20261108/participant-67716fb3c461/report.json",
+    "direct_agent_azure_access": false
+  },
+  "interpretation": {
+    "failed_phase": "Team2 patched application restart; patch was uploaded before restart refusal",
+    "guard_change_actor_not_captured": true,
+    "combined_acceptance": false,
+    "edited_source_retained": true
+  }
+}

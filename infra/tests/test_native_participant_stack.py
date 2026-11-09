@@ -187,6 +187,37 @@ with open(sys.argv[1],'wb',buffering=0) as out:
                 with patch.object(trial,'docker',return_value=SimpleNamespace(stdout=json.dumps([bad]))):
                     with self.assertRaisesRegex(ValueError,'content differs'):trial.verify_platform_images(game,bundle)
 
+    def test_both_internal_bridges_are_created_before_guard_and_verified_empty(self):
+        state=self.state();mapping=SimpleNamespace(BACKEND='10.190.0.0/24',GAME='10.189.0.0/16')
+        calls=[]
+        def docker(words,**kw):
+            calls.append(words)
+            if words[:2]==['network','inspect']:
+                role=words[-1].removeprefix(state['project']+'_');backend=role=='backend'
+                row=dict(Name=words[-1],Driver='bridge',Internal=True,EnableIPv6=False,Containers={},
+                    IPAM={'Config':[dict(Subnet=mapping.BACKEND if backend else mapping.GAME,Gateway='10.190.0.1' if backend else '10.189.0.1')]},
+                    Options={'com.docker.network.bridge.name':('sh-b' if backend else 'sh-p')+state['token'][:10]},
+                    Labels={trial.LABEL:state['project']})
+                return SimpleNamespace(stdout=json.dumps([row]))
+            return SimpleNamespace(stdout='created')
+        with patch.object(trial,'docker',side_effect=docker):
+            result=trial.create_private_networks(dict(mapping=mapping),state)
+        created=[w for w in calls if w[:2]==['network','create']]
+        self.assertEqual([w[-1] for w in created],[state['project']+'_backend',state['project']+'_game'])
+        self.assertTrue(all('--internal' in w for w in created));self.assertEqual(result['Name'],state['project']+'_game')
+
+    def test_phase_guard_failure_is_logged_and_not_downgraded_or_repaired(self):
+        guard=SimpleNamespace(verify=Mock(side_effect=ValueError('priority: ip6tables FORWARD')),
+                              hook_diagnostics=Mock(return_value=[{'parent':'FORWARD'}]))
+        report={}
+        with tempfile.TemporaryDirectory() as directory,patch.object(trial,'write') as write:
+            stage=Path(directory)
+            with self.assertRaisesRegex(ValueError,'ip6tables FORWARD'):
+                trial.guard_checkpoint(guard,{},stage,report,'after database startup')
+        self.assertNotIn('network_guard_checkpoints',report)
+        self.assertEqual(write.call_args.args[1]['checkpoint'],'after database startup')
+        self.assertEqual(report['network_guard_diagnostic'],str(stage/'guard-hooks-before-cleanup.json'))
+
     def test_embedded_submission_program_parses_and_rejects_truncated_connection(self):
         tree=ast.parse((INFRA/'pilot/native_participant_stack.py').read_text())
         program=next(ast.literal_eval(n.value) for n in ast.walk(tree) if isinstance(n,ast.Assign)

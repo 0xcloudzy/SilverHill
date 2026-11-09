@@ -29,8 +29,9 @@ def compose(prepared,policy,workspace_config,project,label):
     config=copy.deepcopy(prepared);services=config['services']
     if set(services)!={'db','init','web','participant-web','controller','submission','checker','team1','team2'}:
         raise ValueError('Unexpected accepted game role set')
-    config['networks']={'backend':dict(internal=True,labels={label:project},
-                                     ipam=dict(config=[dict(subnet=BACKEND)])),
+    # Both bridges are created and verified before installing the guard. Compose
+    # must only attach endpoints, never create a later bridge and rewrite hooks.
+    config['networks']={'backend':dict(external=True,name=project+'_backend'),
                         'game':dict(external=True,name=policy['network'])}
     for team in (1,2):
         selected=policy['teams'][str(team)]['secretbin'];item=services[f'team{team}']

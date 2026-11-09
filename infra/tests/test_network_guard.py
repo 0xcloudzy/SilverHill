@@ -108,6 +108,21 @@ class NetworkGuard(unittest.TestCase):
         with patch.object(self.guard,'topology'),patch.object(net,'firewall',side_effect=bypass):
             with self.assertRaisesRegex(ValueError,'priority'):self.guard.verify(self.policy)
 
+    def test_ipv6_hook_movement_is_still_rejected_and_diagnostic_does_not_repair(self):
+        def output(tool,*args):
+            chain=args[-1];expected=net.rules(self.state).get((tool,chain))
+            lines=([['-N',chain]]+[['-A',chain,*r] for r in expected]) if expected is not None else \
+                [['-A',parent,*r] for candidate,parent,r in net.hooks(self.state) if (candidate,parent)==(tool,chain)]
+            if (tool,chain)==('ip6tables','FORWARD'):lines.insert(0,['-A','FORWARD','-j','NEW_DOCKER_DISPATCH'])
+            return SimpleNamespace(stdout='\n'.join(' '.join(row) for row in lines))
+        with patch.object(self.guard,'topology'),patch.object(net,'firewall',side_effect=output) as fw:
+            with self.assertRaisesRegex(ValueError,'ip6tables FORWARD'):self.guard.verify(self.policy)
+            rows=self.guard.hook_diagnostics()
+        entry=next(r for r in rows if (r['tool'],r['parent'])==('ip6tables','FORWARD'))
+        self.assertEqual(entry['actual_prefix'][0],['-A','FORWARD','-j','NEW_DOCKER_DISPATCH'])
+        self.assertNotEqual(entry['actual_prefix'][:2],entry['expected_prefix'])
+        self.assertTrue(all(c.args[1]=='-S' for c in fw.call_args_list))
+
     def test_install_checks_empty_network_and_existing_chains_before_mutations(self):
         with patch.object(self.guard,'topology',side_effect=ValueError('attached')),patch.object(net,'firewall') as fw:
             with self.assertRaises(ValueError):self.guard.install(self.policy)

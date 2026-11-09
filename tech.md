@@ -1929,3 +1929,24 @@ cap and succeed without it; no host account or log files touched. All 367 local
 Linux/root tests pass. Same approved rehearsal scope; native retry pending.
 See infra/evidence/azure-arm-participant-stack-20261108-4.json and
 infra/pilot/NATIVE_PARTICIPANT_STACK.md.
+
+
+9 November - combined revision5 partial result and revision6 retry
+The organizer-pasted native result passed four groups: encrypted SSH/SFTP,
+source edit/stop/start, real checker flags and diagnostic capture/scoreboard/feed.
+Patched-app restart then refused changed network guard hook priority. Cleanup
+passed, originals/images and networking restored, zero running containers,
+keys retired and temporary access removed. This is not complete acceptance.
+Later backend-bridge creation after guard installation is a plausible cause;
+exact native table/parent/actor was not captured. Create/verify both internal
+bridges first and let Compose attach only; keep strict hooks and refuse drift.
+Add per-phase verification and private bounded hook snapshots before cleanup.
+Revision6 explicitly backs up/restores only the failed run's two known source
+edits; verify old frozen driver/result/cleanup and exact per-team bytes, refuse
+unknown edits/files/links, run source helpers at UID1000 and never mount data.
+Backups are flushed before modification. No silent reset or guard repair.
+All 375 local Linux/root tests pass; actual isolated-kernel hook ordering and
+UID1000 temp-file restoration components pass within stated limits. The kernel
+test substitutes topology/preflight and has no Docker daemon. Native revision6
+is pending; retain N22 open. Same approval, deadlines, images, guest limits and
+public access. See infra/pilot/NATIVE_PARTICIPANT_STACK.md and revision5 evidence.
