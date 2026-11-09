@@ -26,3 +26,25 @@ versions or Windows shutdowns. Preserve the retained backups for diagnosis.
 
 [Execution evidence](../infra/evidence/local-docker-recovery-20261107.json).
 Related upstream report: [stale Windows sockets during startup](https://github.com/docker/desktop-feedback/issues/554).
+
+## 10 November follow-up
+
+The normal `docker desktop start` path reproduced the same current stale
+`dockerInference` endpoint error. The existing guarded helper recovered engine
+29.1.2, and calling it again while healthy correctly made no changes. This
+follow-up did not replace the helper, reset Docker or change Azure/AWS.
+
+All 21 saved container IDs, all 36 images from the earlier saved baseline and
+all three volumes remained. Pre-build identities were also checked after the
+new local image builds and disposable container checks. New legitimate image
+additions are distinguished from lost images. Container states can change when
+Docker honors their restart policies; this checkpoint verifies saved identities,
+not unchanged uptime.
+
+The private challenge's Windows build command now invokes the guarded helper
+before any build, and checks image binary architecture separately. Use the
+existing **Docker Desktop (Safe Start)** shortcut for manual launches; normal
+vendor start/restart can still recreate this Windows fault. The helper keeps
+unique socket-directory backups and refuses unknown failures.
+
+[Observed recovery evidence](../infra/evidence/local-docker-recovery-20261110.json).

@@ -35,3 +35,7 @@ venv/
 !/infra/pilot/prepared/compose.yaml
 !/infra/pilot/prepared/access-policy.json
 !/infra/pilot/prepared/plan.json
+
+/challenges/archiveroom/
+
+/Challenges/archiveroom/

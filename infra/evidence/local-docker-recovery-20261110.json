@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-10",
+  "scope": "local Windows Docker Desktop recovery; no Azure/AWS changes",
+  "fault": "known stale dockerInference Windows Unix socket prevents backend startup",
+  "normal_cli_start_reproduced_failure": true,
+  "guarded_helper_recovered_engine": true,
+  "engine_version": "29.1.2",
+  "helper_path": "Documents/DockerRecovery/Start-DockerSafely.ps1",
+  "helper_healthy_noop_verified": true,
+  "preserved_saved_baseline": {
+    "containers": {
+      "current_count": 21,
+      "saved_baseline_count": 21,
+      "all_saved_baseline_entries_present": true
+    },
+    "images": {
+      "current_count": 45,
+      "saved_baseline_count": 36,
+      "all_saved_baseline_entries_present": true
+    },
+    "volumes": {
+      "current_count": 3,
+      "saved_baseline_count": 3,
+      "all_saved_baseline_entries_present": true
+    }
+  },
+  "all_pre_build_container_ids_image_ids_and_volume_names_still_present_after_builds": true,
+  "current_container_count": 21,
+  "current_volume_count": 3,
+  "startup_workaround_not_permanent_vendor_fix": true,
+  "factory_reset_prune_vhdx_reset_or_reboot": false,
+  "challenge_build_command_now_invokes_safe_start_helper": true,
+  "temporary_architecture_and_smoke_containers_removed": true,
+  "local_native_amd64_readonly_nonroot_network_none_smoke_passed": true,
+  "failed_first_challenge_image_tag_removed_only_after_recording_rejection": true,
+  "source": "observed local backend log, reviewed helper execution report, actual engine calls and original identity comparisons"
+}
