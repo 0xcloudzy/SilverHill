@@ -964,3 +964,7 @@ or public/cloud access changes were made while recording this result.
 - [ ] READY03: Run representative full-roster/all-challenge checker, VPN/SSH/SFTP, submission and service-control load on intended final hardware; measure host gVisor overhead, memory, CPU, tick deadlines and storage growth, retaining organizer reserves.
 - [ ] READY04: Complete external participant intended solve, accepted flag submission, leaderboard change and defensive patch while legitimate/history checks continue to pass. Previous diagnostic capture and private encrypted peers do not close this gate.
 - [ ] READY05: Freeze and rehearse the event deployment, actual participant credential distribution, setup/scoring rules, monitoring, backup/recovery and end-of-event shutdown. The 15-minute temporary fixture is not a long-running event release.
+
+
+- [x] EVT01: Offline event inputs built/frozen for draft 50/104-team rosters using two real services. Disabled access, pinned images, five-hour UTC schedule, explicit budget, checker mappings/modes and checksum manifest verified. New tests Windows6 pass/1 POSIX skip, Linux7 pass; old rehearsal suite15 pass/5 skips. Synthetic104-team/six-service configuration checked, not load-tested.
+- [ ] EVT02: Integrate persistent game platform and guarded native start/status/stop operations. T02/R02 remain partial; no cloud deployment or credentials generated. See docs/EVENT_INPUT_BUILDER.md.

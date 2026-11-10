@@ -2060,3 +2060,6 @@ Preparation-day priority - User has one focused preparation day before graded wo
 
 
 Timeline clarification: event 14 November 12-5 pm; scaling and final hardware acceptance planned 13 November. Next 2-3 hours target offline event deployment/manifest, participant/operator handoff and focused validation with accepted services; not a promise to close final-host load, five-hour soak or missing challenge gates. docs/EVENT_TIMELINE.md tracks T01-T21; T01 records confirmed inputs and explicit unknowns in EVENT_SPECIFICATION.md. R01-R09 remain acceptance criteria. No cloud access, spending or destructive cleanup performed.
+
+
+Event preparation increment: new offline event_prepare.py reuses existing guarded workspaces/storage generator for 50/104-team candidates with two real private services. Explicit five-hour timezone-aware schedule, fixed workspace deadline, declared disk budget and frozen checker/source manifest; no Docker/cloud/credential operations. Seven new tests: Windows6 pass/1 skip, Linux7 pass. Old Windows rehearsal suite15 pass/5 skips. Actual roster/device counts and tick/grace values are unconfirmed; candidates clearly labelled draft. T02 remains partial until persistent platform/database and native lifecycle are integrated and accepted. See docs/EVENT_INPUT_BUILDER.md.

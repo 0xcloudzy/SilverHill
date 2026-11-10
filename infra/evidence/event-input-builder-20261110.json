@@ -1,0 +1,53 @@
+{
+  "status": "passed-offline-event-input-preparation",
+  "cloud_accessed": false,
+  "deployed": false,
+  "credentials_generated": false,
+  "new_tests": {
+    "windows_pass": 6,
+    "windows_skipped": 1,
+    "linux_pass": 7
+  },
+  "existing_windows_rehearsal_tests": {
+    "pass": 15,
+    "skipped": 5
+  },
+  "real_private_candidates": [
+    {
+      "teams": 50,
+      "services": 2,
+      "apps": 100,
+      "workspaces": 50,
+      "source_data_mib": 19200,
+      "roster": "draft placeholders"
+    },
+    {
+      "teams": 104,
+      "services": 2,
+      "apps": 208,
+      "workspaces": 104,
+      "source_data_mib": 39936,
+      "roster": "draft placeholders"
+    }
+  ],
+  "synthetic_six_service_validation": {
+    "teams": 104,
+    "apps": 624,
+    "workspaces": 104,
+    "planned_volumes": 1248,
+    "source_data_gib": 117,
+    "load_tested": false
+  },
+  "schedule": {
+    "event_date": "2026-11-14",
+    "local_start": "12:00+05:30",
+    "local_end": "17:00+05:30",
+    "duration_seconds": 18000,
+    "proposed_tick_seconds": 120
+  },
+  "remaining": [
+    "event platform/database and native lifecycle integration",
+    "actual roster, final services, rules and host confirmation",
+    "external player game, final-host load/soak/recovery"
+  ]
+}

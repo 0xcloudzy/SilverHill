@@ -33,6 +33,9 @@ boxes are priorities and targets, not promises to conceal unresolved failures.
 - [ ] T02: Prepare actual event manifest/deployment candidate. The 15-minute
   test package is not the event launcher. Preserve state on stop; no silent
   image/runtime fallback, unsupported roster truncation or deletion on rerun.
+  Partial: offline event input builder and hash-verified private 50/104-team
+  two-service candidates now pass configuration tests. Platform/database and
+  native lifecycle integration remain open; see EVENT_INPUT_BUILDER.md.
 - [ ] T03: Prepare distribution and instructions using team IDs/names, distinct
   VPN profiles per device, team-scoped SSH and known-host verification. Include
   source download/upload and per-challenge start/logs/restart/reset.
