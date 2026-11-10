@@ -118,6 +118,29 @@ def images():
     return sorted(docker('image','ls','--no-trunc','--format','{{.Repository}}:{{.Tag}} {{.ID}}').stdout.splitlines())
 
 
+def docker_subnets(networks):
+    """Built-in host/null networks have no allocated subnet; other drivers must declare it."""
+    import ipaddress
+    if not isinstance(networks,list):raise ValueError('Unexpected Docker network inspection response')
+    result=[]
+    for network in networks:
+        if not isinstance(network,dict):raise ValueError('Unexpected Docker network record')
+        name=network.get('Name','<unnamed>');driver=network.get('Driver')
+        ipam=network.get('IPAM')
+        if not isinstance(ipam,dict):raise ValueError('Missing Docker IPAM metadata: '+str(name))
+        configurations=ipam.get('Config')
+        if configurations is None or configurations==[]:
+            if driver not in ('host','null'):
+                raise ValueError('Missing subnet configuration for Docker network: '+str(name))
+            continue
+        if not isinstance(configurations,list):raise ValueError('Unexpected subnet configuration: '+str(name))
+        for row in configurations:
+            if not isinstance(row,dict) or not isinstance(row.get('Subnet'),str) or not row['Subnet']:
+                raise ValueError('Missing subnet entry for Docker network: '+str(name))
+            result.append(ipaddress.ip_network(row['Subnet']))
+    return result
+
+
 def compose(stage,state,*args,timeout=100):
     return call([state['compose'],'--project-directory',stage,'-p',state['project'],'-f',stage/'compose.yaml',*args],timeout=timeout)
 
@@ -188,7 +211,7 @@ def preflight(bundle,expected_host,compose_path):
     wanted=[ipaddress.ip_network(x) for x in ('10.78.0.0/16','10.190.0.0/24','192.0.2.0/24','10.79.0.0/16')]
     ids=docker('network','ls','-q').stdout.split()
     nets=json.loads(docker('network','inspect',*ids).stdout) if ids else []
-    occupied=[ipaddress.ip_network(c['Subnet']) for n in nets for c in n.get('IPAM',{}).get('Config',[]) if c.get('Subnet')]
+    occupied=docker_subnets(nets)
     for row in json.loads(call(['/usr/sbin/ip','-j','route','show','table','all']).stdout):
         if row.get('dst') and row['dst']!='default':occupied.append(ipaddress.ip_network(row['dst'],strict=False))
     if any(a.overlaps(b) for a in wanted for b in occupied if a.version==b.version):raise ValueError('Pilot subnet collision')

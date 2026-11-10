@@ -1,6 +1,7 @@
 # Two-challenge rehearsal
 
-10 November 2026. Prepared locally; no Azure/AWS access or native execution.
+10 November 2026. Local stack acceptance passes; native worker acceptance is pending.
+The first native attempt imported the verified challenge image and stopped in preflight.
 
 ## What is implemented
 
@@ -99,3 +100,19 @@ Only a challenge's `service/release/` belongs in a participant source workspace.
 Still open: native multi-service acceptance; the external-device participant
 solve/submission/leaderboard/defensive-patch rehearsal; connection/traffic and
 recovery limits; final 5-6-service load/capacity acceptance on the intended host.
+
+## Native preflight correction
+
+The organiser ran revision3. Image import reported the expected ARM64 ID and
+UID1000 default. Preflight then stopped on a null Docker IPAM Config value,
+before the worker, test disks or application containers were created. The old
+archive/extraction are preserved. No full native acceptance is claimed.
+
+Revision4 handles no-subnet metadata for built-in host/null drivers explicitly.
+A bridge or other ordinary network with missing/malformed subnet data still
+refuses, and every declared subnet remains included in collision checks. The
+11-test suite passes on Linux (Windows: 9 pass/2 POSIX skips); real local Docker
+inspection parsed 14 networks including the built-in null entries. The fresh
+private retry retains the same provisional storage, approved theme and deadlines.
+The already imported image/archive can be reused; upload only the small bundle
+and launcher. See infra/evidence/native-multi-preflight-null-ipam-20261110.json.

@@ -19,6 +19,20 @@ import test_rehearsal_prepare as previous
 
 
 class Stack(unittest.TestCase):
+    def test_docker_builtin_null_ipam_and_bridge_subnets_are_distinguished(self):
+        networks=[{'Name':'host','Driver':'host','IPAM':{'Config':None}},
+                  {'Name':'none','Driver':'null','IPAM':{'Config':None}},
+                  {'Name':'game','Driver':'bridge','IPAM':{'Config':[{'Subnet':'10.78.0.0/16'},{'Subnet':'fd00::/64'}]}}]
+        actual=native_multi_service.docker_subnets(networks)
+        self.assertEqual([str(n) for n in actual],['10.78.0.0/16','fd00::/64'])
+        import ipaddress
+        self.assertTrue(actual[0].overlaps(ipaddress.ip_network('10.78.3.0/24')))
+        for driver in ('bridge','overlay','macvlan','unknown'):
+            for configs in (None,[],{},[{}],[{'Subnet':'not-a-subnet'}]):
+                with self.subTest(driver=driver,configs=configs),self.assertRaises(ValueError):
+                    native_multi_service.docker_subnets([{'Name':'ordinary-network','Driver':driver,'IPAM':{'Config':configs}}])
+        with self.assertRaises(ValueError):native_multi_service.docker_subnets([{'Name':'host','Driver':'host','IPAM':None}])
+
     def review(self,root):
         inputs=previous.Preparation().inputs(root)
         services=json.loads(inputs[1].read_text())
