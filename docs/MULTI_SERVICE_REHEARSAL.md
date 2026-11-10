@@ -15,6 +15,12 @@ Applications begin stopped. Every team/service pair has its own bounded source
 and data volumes. The planned new disk allocation is **768 MiB across 8 volumes**.
 Accepted teams 1/2 and their existing disks are excluded.
 
+The organiser approved these sizes provisionally for this bounded two-team test.
+The 64 MiB source / 128 MiB data defaults are not measured service requirements.
+Before final deployment, measure source and database/WAL usage, growth across
+checker rounds and representative participant writes; review quotas per service
+and recheck disk-full behaviour. This approval does not approve fleet allocation.
+
 `infra/native_multi_service.py` is the separate operator-run native adapter. It
 checks the reviewed hostname, all 46 stopped original container identities,
 loaded native image identities, the existing pinned Compose binary, available

@@ -1187,3 +1187,5 @@ Keep failed reports and frozen packages as history. Archive only exact reviewed 
 
 
 10 November 2026 - Include the approved Terminal Home/Guide and CSS-only original FAUST scoreboard in the new two-service rehearsal. Use fresh teams 3/4 and separate per-service checkers/source/data, preserving accepted pilot teams 1/2. Source-only organiser ZIPs include private writeups/patches/checkers but exclude images, build caches, databases and credentials; keep them outside the public repository. Native shared-host changes still require scoped permission; local unit/runc success is not native or event-capacity acceptance.
+
+10 November 2026 - Organiser permits the bounded two-service native test with the current provisional 768 MiB storage plan. Keep storage minimisation/review open: 64 MiB source and 128 MiB data are generic planning defaults, not measured challenge requirements. This does not approve final event/fleet quotas. Execute through the organiser terminal using the already frozen private revision3; do not change its code or deadlines.
