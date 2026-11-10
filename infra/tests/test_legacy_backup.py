@@ -107,6 +107,25 @@ class BackupIntegrity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'runtime configuration'):
                 client.archive_contents(path, expected_images=[source])
 
+    def test_inspection_empty_defaults_need_exact_archived_config_hash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path, identities = self.make(Path(folder))
+            with tarfile.open(path, 'r:gz') as archive:
+                row = json.load(archive.extractfile('manifest.json'))[0]
+                config = json.load(archive.extractfile(row['Config']))
+            source = dict(Id=next(iter(identities)), Architecture=config['architecture'], Os=config['os'],
+                          Created=config['created'], Config={**config['config'], 'Tty': False, 'WorkingDir': ''},
+                          RootFS={'Type': 'layers', 'Layers': config['rootfs']['diff_ids']})
+            result = client.archive_contents(path, expected_images=[source])
+            self.assertEqual(result['empty_inspection_defaults_verified'], [source['Id']])
+            source['Id'] = 'sha256:' + 'f' * 64
+            with self.assertRaises(ValueError): client.archive_contents(path, expected_images=[source])
+            source['Id'] = next(iter(identities))
+            for field, value in (('Tty', True), ('WorkingDir', '/changed'), ('User', 'root')):
+                changed = {**source, 'Config': {**source['Config'], field: value}}
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    client.archive_contents(path, expected_images=[changed])
+
     def test_changed_layer_or_missing_image_refuses(self):
         with tempfile.TemporaryDirectory() as folder:
             path, identities = self.make(Path(folder), corrupt=True)

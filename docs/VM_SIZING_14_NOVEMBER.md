@@ -27,6 +27,11 @@ authorize a resize or new disk.
 
 ## Arithmetic with current provisional quotas
 
+Disk minimisation is open: [review and measurements](STORAGE_MINIMIZATION.md).
+The256-GiB candidate below reflects current generic quotas, not measured workload
+requirements. Recalculate after accepting smaller per-challenge quotas; do not
+treat it as a mandatory purchase. Current team disks are preallocated upfront.
+
 | Teams | Challenges | Apps + workspaces | Source/data allocation | Sum of 128-MiB team-container limits |
 |---|---|---:|---:|---:|
 | 50 | 5 | 300 | 46.875 GiB | 37.5 GiB |

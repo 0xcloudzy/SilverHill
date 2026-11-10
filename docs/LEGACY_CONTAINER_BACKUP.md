@@ -98,3 +98,25 @@ same inventoried session with no snapshots, pending snapshot or archive streams.
 It never recreates/overwrites the initial journal or resumes partial snapshot
 work. Other recovery states refuse for review. The actual backup/restore and
 old-resource deletion gates remain open.
+
+## Actual off-host archive verification
+
+The organizer completed both downloads in the existing session. Archives are
+1999359950 bytes for images and159246600 bytes for mounted data. Local inspection
+found all66 source configuration hashes:20 originals and46 stopped-container
+snapshots. Every filesystem layer hash passed. Five inspection records expand
+omitted empty/false fields; the raw archived configuration hashes still exactly
+equal their original image IDs. The comparison now accepts only the reviewed
+empty defaults when that exact hash proof exists, and rejects changed users,
+paths, true flags, other runtime differences or ambiguous normalized identities.
+
+infra/legacy_backup_verify.py completed without SSH or Docker: sender/receiver
+SHA-256/byte counts, all66 image configurations/layers, gzip integrity and exact
+mounted-data root coverage pass. It wrote a private backup-receipt.json and
+SHA256SUMS beside the existing archives. Nothing was transferred again, and
+archive files were not rewritten. Original VM resources remain undeleted.
+
+Actual engine restoration of this46-container backup remains pending. Local
+Docker was stopped; the existing guarded Safe Start helper brought it up without
+resetting saved Docker data. No backed-up applications were launched and no
+actual old-backup images have been imported by this checkpoint.

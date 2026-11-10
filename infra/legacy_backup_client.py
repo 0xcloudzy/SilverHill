@@ -28,12 +28,23 @@ def dump(path, value):
         json.dump(value, handle, indent=2); handle.write('\n')
 
 
-def image_signature(image, inspected=False):
+EMPTY_INSPECTION_DEFAULTS = {
+    'AttachStderr': False, 'AttachStdin': False, 'AttachStdout': False,
+    'Domainname': '', 'Hostname': '', 'Image': '', 'OpenStdin': False,
+    'StdinOnce': False, 'Tty': False, 'User': '', 'WorkingDir': '',
+}
+
+
+def image_signature(image, inspected=False, api_defaults=False):
     config = image.get('Config', {}) if inspected else image.get('config', {})
+    config = {k: v for k, v in config.items() if v is not None}
+    if api_defaults:
+        config = {k: v for k, v in config.items() if not (k in EMPTY_INSPECTION_DEFAULTS
+            and type(v) is type(EMPTY_INSPECTION_DEFAULTS[k]) and v == EMPTY_INSPECTION_DEFAULTS[k])}
     root = image.get('RootFS', {}) if inspected else image.get('rootfs', {})
-    return json.dumps(dict(config={k: v for k, v in config.items() if v is not None},
+    return json.dumps(dict(config=config,
         layers=root.get('Layers' if inspected else 'diff_ids'),
-        filesystem_type=root.get('Type' if inspected else 'type', 'layers'),
+        filesystem_type=root.get('Type' if inspected else 'type'),
         os=image.get('Os' if inspected else 'os'),
         architecture=image.get('Architecture' if inspected else 'architecture'),
         variant=image.get('Variant' if inspected else 'variant'),
@@ -106,7 +117,7 @@ def archive_contents(path, expected_configs=None, roots=None, expected_images=No
     manifest = documents.get('manifest.json')
     if not isinstance(manifest, list) or not manifest:
         raise ValueError('Expected Docker-save manifest; preserve unsupported archive for review')
-    configs = set(); signatures = {}
+    configs = set(); signatures = {}; image_configs = {}
     for row in manifest:
         config_path = str(PurePosixPath(row['Config']))
         config = documents.get(config_path)
@@ -114,7 +125,8 @@ def archive_contents(path, expected_configs=None, roots=None, expected_images=No
             raise ValueError('Missing image configuration')
         config_id = 'sha256:' + hashes[config_path]
         configs.add(config_id)
-        signatures[image_signature(config)] = config_id
+        image_configs[config_id] = config
+        signatures.setdefault(image_signature(config), set()).add(config_id)
         diffs = config.get('rootfs', {}).get('diff_ids')
         layers = row.get('Layers')
         if not isinstance(diffs, list) or not isinstance(layers, list) or len(diffs) != len(layers):
@@ -122,16 +134,34 @@ def archive_contents(path, expected_configs=None, roots=None, expected_images=No
         for layer, diff in zip(layers, diffs):
             if plain_hashes.get(str(PurePosixPath(layer))) != diff.removeprefix('sha256:'):
                 raise ValueError('Image filesystem layer checksum mismatch')
-    mappings = {}
+    mappings = {}; api_expansions = []; exact = 0
     if expected_images is not None:
-        expected_signatures = {image_signature(image, inspected=True) for image in expected_images}
-        if set(signatures) != expected_signatures:
-            raise ValueError('Archived runtime configuration/platform/filesystem differs from frozen image metadata')
-        mappings = {image['Id']: signatures[image_signature(image, inspected=True)] for image in expected_images}
+        for image in expected_images:
+            identity = image['Id']
+            if identity in image_configs:
+                config = image_configs[identity]
+                # The raw archived config SHA already equals the original image
+                # ID. Some Docker inspect APIs expand omitted empty/false fields.
+                # Accept only the exact reviewed defaults, with this hash proof;
+                # nonempty users/paths, true flags and all other changes refuse.
+                if image_signature(image, True, True) != image_signature(config, api_defaults=True):
+                    raise ValueError('Archived runtime configuration/platform/filesystem differs from frozen image metadata')
+                if image_signature(image, True) != image_signature(config):
+                    api_expansions.append(identity)
+                mappings[identity] = identity; exact += 1
+            else:
+                matched = signatures.get(image_signature(image, inspected=True), set())
+                if len(matched) != 1:
+                    raise ValueError('Archived runtime configuration/platform/filesystem is different or ambiguous')
+                mappings[identity] = next(iter(matched))
+        if set(mappings.values()) != configs:
+            raise ValueError('Archive contains missing or unassigned image configurations')
     elif configs != expected_configs:
         raise ValueError('Archived image configuration IDs differ from the frozen inventory')
     return dict(images=len(configs), members=len(found), bytes_unpacked=total,
                 source_to_archive_config_id=mappings,
+                exact_source_config_ids=exact,
+                empty_inspection_defaults_verified=api_expansions,
                 config_and_filesystem_layer_hashes_verified=True)
 
 

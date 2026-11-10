@@ -1,0 +1,21 @@
+{
+  "status": "off-host-backup-integrity-verified",
+  "containers": 46,
+  "original_images": 20,
+  "writable_snapshots": 46,
+  "images_archive_bytes": 1999359950,
+  "data_archive_bytes": 159246600,
+  "image_content_bytes": 4900583013,
+  "data_content_bytes": 384346492,
+  "exact_source_configuration_hashes": 66,
+  "empty_inspection_default_expansions_verified": 5,
+  "image_filesystem_layer_hashes_verified": true,
+  "gzip_and_mounted_data_coverage_verified": true,
+  "sender_receiver_hashes_verified": true,
+  "local_verification_used_network": false,
+  "actual_backup_engine_restore_tested": false,
+  "old_resources_deleted": false,
+  "local_docker_safe_start_succeeded": true,
+  "actual_backup_images_imported_locally": false,
+  "vm_resized_or_restarted": false
+}

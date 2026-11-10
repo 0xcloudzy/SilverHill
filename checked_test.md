@@ -985,3 +985,6 @@ or public/cloud access changes were made while recording this result.
 - [ ] BACKUP02: Run private streamed backup, verify actual archives, reconstruct against actual VM metadata/data, then remove only backed-up approved old resources and freeze the post-removal baseline before EVT09.
 
 - [x] BACKUP03: Initial inventory SSH cutoff reproduced/fixed; stdout EOF and late receipt handling verified by two actual loopback SSH regressions. Checked inventory-only resume prepared; Windows15 pass/one skip and Linux14 pass/two optional skips. Existing failed session preserved. Real backup/recovery still pending.
+
+- [x] BACKUP04: Actual downloaded archives verified locally:20 original images,46 snapshots,66 exact source configuration hashes, filesystem layers, sender SHA-256/bytes, mounted-data roots and gzip integrity. Corrected five hash-proven empty inspection-default expansions; no arbitrary config differences ignored. Private receipt saved on D:; actual engine restoration and original deletion remain open.
+- [ ] SIZE02: Measure/reduce per-challenge source/data disk reservations; current64+128 MiB values and256-GiB candidate are not measured requirements. See docs/STORAGE_MINIMIZATION.md. Frozen stores/live quotas stay unchanged.
