@@ -84,6 +84,8 @@ def validate_originals(bundle,originals):
 
 def prior_inventory_matches(bundle,old,before):
     proof=cleanup_baseline(bundle)
+    if old['originals']==before and old['images']==images():
+        return True
     if proof is None:
         return old['originals']==before and old['images']==images()
     metadata,receipt=proof

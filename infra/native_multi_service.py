@@ -119,6 +119,18 @@ def images():
     return sorted(docker('image','ls','--no-trunc','--format','{{.Repository}}:{{.Tag}} {{.ID}}').stdout.splitlines())
 
 
+def verify_ssh_port_free():
+    """Reject live sockets while allowing the owned SSH listener's TIME_WAIT."""
+    rows=call(['ss','-H','-tan','sport = :22222']).stdout.splitlines()
+    if any(row.split()[0].replace('_','-')!='TIME-WAIT' for row in rows if row.strip()):
+        raise ValueError('Active TCP socket remains on the private SSH port')
+    with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as probe:
+        # OpenSSH enables REUSEADDR. Its closing connections can otherwise
+        # prevent this check from binding for a minute after all access is gone.
+        if rows:probe.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+        probe.bind(('127.0.0.1',22222))
+
+
 def docker_subnets(networks):
     """Built-in host/null networks have no allocated subnet; other drivers must declare it."""
     import ipaddress
@@ -233,7 +245,7 @@ def preflight(bundle,expected_host,compose_path):
             try:lookup(arg)
             except KeyError:continue
             raise ValueError('Pilot account/UID exists')
-    with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as s:s.bind(('127.0.0.1',22222))
+    verify_ssh_port_free()
     if call(['ss','-H','-lun','sport = :51820']).stdout.strip():raise ValueError('Existing host UDP listener on 51820')
     if sha(compose_path)!=COMPOSE_SHA:raise ValueError('Pinned existing Compose binary differs')
     result=call([compose_path,'version','--short']).stdout.strip()
@@ -728,7 +740,7 @@ def cleanup(stage):
         if m['rehearsal_host'].snapshot()!=state['host']:raise ValueError('Original host networking/module state differs')
         if any(p.exists() or p.is_symlink() for p in (CORE,CLIENT,KEYS,SUDOERS,Path('/run/silverhill-access'),Path('/run/silverhill-control'))):
             raise ValueError('Temporary access/code path remains; preserve for review')
-        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as probe:probe.bind(('127.0.0.1',22222))
+        verify_ssh_port_free()
         if call(['ss','-H','-lun','sport = :51820']).stdout.strip():raise ValueError('Unexpected host UDP listener remains')
         storage_path=Path(read(stage/'access-policy.json')['storage_state'])
         if storage_path.exists():m['storage'].Store.load(storage_path).verify()

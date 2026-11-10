@@ -1,3 +1,15 @@
+## Six-service partial result and recovered cleanup - 11 November 2026
+
+The first six-service native trial (teams 5/6) completed six checkpoints: bounded stores, isolated workspaces, encrypted SSH/SFTP and wrong-team refusal, all six TCP listeners and themed scoreboard, all 12 real checker combinations OK, and all four new intended synthetic reads. It then failed on connection refusal during the first TelemetryHub post-patch retrieval immediately after restart. Reference-patch acceptance is incomplete; this is not an all-six pass.
+
+The original cleanup report is preserved. Later read-only checks showed no containers, TCP 22222 connections/listeners, UDP 51820 listener or namespaces. The reviewed cleanup recheck completed with no errors, restored original inventory/network state and retired temporary keys; the main test status correctly remains failed. The TCP preservation check now rejects live sockets while allowing harmless TIME_WAIT before its real bind check. Linux closed-socket/live-listener regression checks passed.
+
+The organizer's guarded source recovery restored only the known TelemetryHub reference patch to its frozen starter, with a private backup. Other candidate sources already matched. Application data and teams 1-4 were untouched; no containers started or new disks allocated.
+
+Corrected retry six-service-native-20261111-4 is prepared and locally Linux-validated, but has not yet run natively. It reuses the same 1536 MiB stores on teams 5/6 and allocates zero additional disk. A bounded listener wait now precedes each post-restart ownership/foreign-read check; delayed-start and permanent-refusal tests pass. Existing image, receipt, UUID, mount and source guards remain enforced. The four candidates use the explicitly selected accepted shared Python runtime; their standalone images are not covered by this native run. Worker limit remains 900 seconds; no public ports or image downloads.
+
+Evidence: infra/evidence/six-service-native-recovery-20261111.json. Remaining: native reference repairs, fresh checker/history rounds after patch/reset, final cleanup, then full participant solve/submission/score/patch rehearsal. Final-host capacity and event-length reliability remain separate gates. Older dated sections below retain their original checkpoint status.
+
 ## Native lifecycle accepted; six-service trial started - 10 November 2026
 
 The organizer supplied the final revision7 report:passed-native-event-lifecycle,all8 checkpoints,cleanup_errors:[],restored original host inventory/networking,retired temporary keys,and retained platform/team storage. The independent timer fired2026-11-10 18:11:25UTC (23:41:25IST),stopped platform/bound team containers,and refused expired startup. Before/after database history persisted;all four team/service pairs were OK again at tick8. DOWN/RECOVERING rows during the deliberate stop/restart remain visible;this was lifecycle/recovery acceptance,not uninterrupted-service or capacity certification.

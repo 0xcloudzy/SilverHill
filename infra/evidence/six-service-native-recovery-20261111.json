@@ -1,0 +1,50 @@
+{
+  "status": "partial-native-six-service-failure-cleanup-recovered",
+  "source": "organizer-supplied VM reports and source-recovery receipt",
+  "project": "silverhill-rehearsal-multi-6af149b5c0a7",
+  "teams": [5, 6],
+  "service_count": 6,
+  "completed_checkpoints": 6,
+  "initial_checker_pairs_ok": 12,
+  "intended_candidate_synthetic_reads_passed": 4,
+  "failure_step": "first post-reference-patch TelemetryHub retrieval after restart",
+  "failure_type": "ConnectionRefusedError",
+  "restart_readiness_race": "working diagnosis; corrected retry still needs native verification",
+  "initial_cleanup_failure": "final TCP 22222 bind reported address already in use",
+  "later_read_only_observation": {
+    "containers": 0,
+    "tcp_22222_listeners_or_connections": 0,
+    "udp_51820_listeners": 0,
+    "network_namespaces": 0
+  },
+  "cleanup_recheck": {
+    "main_status": "failed",
+    "cleanup_errors": [],
+    "original_inventory_preserved": true,
+    "original_host_network_state_restored": true,
+    "private_keys_retired": true,
+    "original_failed_report_preserved": true
+  },
+  "source_recovery": {
+    "status": "passed-known-source-restoration",
+    "only_changed_service": "telemetry-hub",
+    "application_data_touched": false,
+    "accepted_teams_1_to_4_touched": false,
+    "containers_started": false,
+    "new_disk_mib": 0
+  },
+  "retry": {
+    "project": "silverhill-rehearsal-multi-ed08ba4fcfa5",
+    "status": "prepared-not-native-tested",
+    "archive_sha256": "f389603ce0c7071a9a8eb9f91097feeb007691dc78d7af02cfd4bb69a7c445ea",
+    "new_disk_mib": 0,
+    "retained_disk_mib": 1536,
+    "worker_seconds": 900,
+    "local_linux_bundle_validation": "passed",
+    "restart_readiness_positive_and_negative_tests": "passed"
+  },
+  "participant_solve_tested": false,
+  "capacity_tested": false,
+  "public_ports_opened": false,
+  "native_reference_patch_acceptance_complete": false
+}

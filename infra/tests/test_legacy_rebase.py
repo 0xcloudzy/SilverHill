@@ -26,6 +26,7 @@ class CleanupRebaseTests(unittest.TestCase):
         exec(legacy_rebase.NATIVE, value)
         value['cleanup_baseline'] = lambda path: proof
         value['read'] = lambda path: {}
+        value['images'] = lambda: []
         return value
 
     def test_actual_scope_and_metadata_are_bound(self):
@@ -48,6 +49,12 @@ class CleanupRebaseTests(unittest.TestCase):
         ns['validate_originals'](Path('.'), [])
         with self.assertRaises(ValueError):
             ns['validate_originals'](Path('.'), [self.ids[0]+' silverhill-current exited'])
+
+    def test_clean_post_cleanup_fixture_can_reuse_unchanged_inventory(self):
+        ns=self.namespace((self.metadata,self.receipt))
+        ns['images']=lambda:['silverhill-game:accepted sha256:'+'a'*64]
+        old=dict(originals=[],images=ns['images']())
+        self.assertTrue(ns['prior_inventory_matches'](Path('.'),old,[]))
 
     def test_without_explicit_proof_legacy_guard_is_retained(self):
         ns = self.namespace(None)
