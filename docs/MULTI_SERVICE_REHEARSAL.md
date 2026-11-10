@@ -1,7 +1,7 @@
 # Two-challenge rehearsal
 
-10 November 2026. Local stack acceptance passes; native worker acceptance is pending.
-Revision4 passed native storage, common SSH/SFTP, private VPN, both-service startup and themed-page checks, then failed the complete checker-round gate. Its final report records clean cleanup. Revision5 is prepared; native scoring acceptance remains open.
+10 November 2026. Local stack acceptance and the scoped native private two-service rehearsal pass. Full event readiness remains open.
+Revision4 passed native storage, common SSH/SFTP, private VPN, both-service startup and themed-page checks, then failed the complete checker-round gate. Its final report records clean cleanup. The organiser final revision5 report now passes all seven groups, real checker/history rounds and cleanup. External participant solve and event-scale capacity remain open.
 
 ## What is implemented
 
@@ -42,7 +42,7 @@ participant rehearsal, not an already running public session.
 
 The private run:
 
-1. Provisions only fresh bounded filesystems; seeds only declared release files.
+1. Provisions only fresh bounded filesystems, or explicitly verifies the exact previously approved retained store; reused source is checked read-only without reseeding.
 2. Creates the private bridges before installing the production network guard.
 3. Installs the unchanged team broker, source-transfer gate and two temporary
    key-only team accounts behind a loopback-only SSH listener.
@@ -156,3 +156,24 @@ These checks do not establish live Azure reuse, scoring, systemd cleanup or load
 capacity; the next native retry must establish its own result.
 
 Evidence: [native checker-round failure and local correction](../infra/evidence/native-multi-checker-exec-20261110.json).
+
+
+## Accepted native revision5 result and release boundary
+
+The organiser supplied the final passed-native-private-multi-service report.
+All seven checkpoint groups and cleanup pass. All four team/service targets have
+status0 in both ticks0 and1. Exact retained storage was reused; no additional
+768 MiB allocation occurred. Original inventory/network preservation and retired
+keys are reported true, with no cleanup errors. This is the supplied execution
+record; the current host was not accessed or independently audited afterwards.
+
+This accepts the two-team/two-challenge private rehearsal, including common
+SSH/SFTP, real encrypted peers, independent service starts, approved theme,
+scoped edits/restarts/source resets and legitimate/history checks. It does not
+accept an external participant solve or the 100-plus-team, 5-6-challenge event.
+The fixture is temporary and timed, with automatic teardown. Event deployment,
+final challenge delivery, host sizing/load, actual access distribution and a
+rehearsed operational recovery plan remain release work. See READY01-READY05 in
+the main checklist and the existing event capacity plan.
+
+Evidence: [native private multi-service final pass](../infra/evidence/native-multi-service-pass-20261110.json).

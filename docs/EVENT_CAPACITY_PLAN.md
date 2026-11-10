@@ -1,10 +1,11 @@
 # Event capacity and possible AWS/Azure split
 
-Updated 7 November. Organizer reports **104 registered teams / 233 people** and
-requests planning for **110 teams** while registration closes. SecretBin is the
-only finished challenge today; the final event is expected to have **5-6
-challenges**, so final capacity planning uses six. The alumni confirms a planned final-day upgrade
-to 64 GB RAM; vCPU count, disk size/type and timing remain unconfirmed.
+Updated after the 10 November private two-service pass. The last supplied roster
+was **104 registered teams / 233 people**, with planning for **110 teams**.
+SecretBin and ArchiveRoom now pass the scoped private native integration; final
+event planning remains **5-6 challenges**. A 64 GB upgrade was initially planned
+and 128 GB was subsequently discussed; the final VM vCPU/RAM/disk configuration
+has not been verified. Attendance and resource figures need a fresh confirmation.
 
 ## What we can conclude
 
@@ -114,3 +115,13 @@ acceptance has now passed with a separately opt-in transfer gate; the old
 common-SSH pilot remains frozen. The new two-transfer limit is separate from
 shell sessions. Combined admission and measured host/guest transfer overhead
 remain open; source-transfer success does not establish fleet capacity.
+
+
+## Latest integration evidence
+
+The organiser final revision5 report passes the private two-team/two-service
+native rehearsal, real checker/history checks, scoped source resets and cleanup.
+It reused the prior 768 MiB test store with 0 MiB additional disk allocation.
+This is functional integration evidence, not an updated resource measurement,
+full-roster load result, current running deployment or event capacity approval.
+[Final pass](../infra/evidence/native-multi-service-pass-20261110.json).

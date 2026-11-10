@@ -1,0 +1,90 @@
+{
+  "source": "organiser-pasted final status report in this chat",
+  "execution_timestamp": "not supplied",
+  "stage": "/opt/silverhill-pilots/silverhill-rehearsal-multi-8c6f0a2d19b5",
+  "status": "passed-native-private-multi-service",
+  "teams": [
+    3,
+    4
+  ],
+  "services": [
+    "secretbin",
+    "archiveroom"
+  ],
+  "checks": [
+    "exact retained source/data store verified without provisioning; teams 1/2 excluded",
+    "applications initially stopped; team-scoped source-only common workspaces",
+    "both encrypted peers authenticate own SSH/SFTP; wrong-team keys refused",
+    "both independent services and approved themed scoreboard reachable through private VPN",
+    "real service checkers pass all four targets in tick 0",
+    "source uploads and restarts remain team-scoped",
+    "source reset restores starters and all four targets pass later tick 1 history checks"
+  ],
+  "successful_target_statuses": [
+    {
+      "tick": 0,
+      "team": 3,
+      "service": "secretbin",
+      "status": 0
+    },
+    {
+      "tick": 0,
+      "team": 3,
+      "service": "archiveroom",
+      "status": 0
+    },
+    {
+      "tick": 0,
+      "team": 4,
+      "service": "secretbin",
+      "status": 0
+    },
+    {
+      "tick": 0,
+      "team": 4,
+      "service": "archiveroom",
+      "status": 0
+    },
+    {
+      "tick": 1,
+      "team": 3,
+      "service": "secretbin",
+      "status": 0
+    },
+    {
+      "tick": 1,
+      "team": 3,
+      "service": "archiveroom",
+      "status": 0
+    },
+    {
+      "tick": 1,
+      "team": 4,
+      "service": "secretbin",
+      "status": 0
+    },
+    {
+      "tick": 1,
+      "team": 4,
+      "service": "archiveroom",
+      "status": 0
+    }
+  ],
+  "theme": "terminal-silver-native-scoreboard",
+  "new_storage_mib": 0,
+  "retained_storage_mib": 768,
+  "public_ports_opened": false,
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_host_network_state_restored": true,
+  "private_keys_retired": true,
+  "participant_solve_tested": false,
+  "native_capacity_tested": false,
+  "external_participant_device_tested": false,
+  "independently_audited_current_host": false,
+  "limitations": [
+    "private two-team/two-challenge timed fixture, not event deployment",
+    "no external participant solve/submission/leaderboard/defensive-patch acceptance",
+    "no full-fleet capacity, long-duration reliability or current host-state audit"
+  ]
+}
