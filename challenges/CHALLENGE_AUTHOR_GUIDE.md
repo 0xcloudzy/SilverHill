@@ -1,8 +1,21 @@
 # SilverHill - Challenge Author Guide
 
-Author-facing integration contract | Version 1.0 | 2 November 2026
+Author-facing integration contract and AI handoff | Version 2.0 | 10 November 2026
 
-For the 14 November 2026 attack-defence CTF: approximately 70 teams / 144 participants, five hours. This guide is self-contained and can be forwarded to challenge authors. It contains no infrastructure credentials, live flags or challenge solutions.
+For the 14 November 2026 attack-defence CTF, 12:00-17:00 Asia/Kolkata: plan for up to 104 teams / 234 participants and 5-6 challenges. Attendance may be lower; author services must still be lightweight. This guide is self-contained and can be forwarded to a human or AI challenge author. It contains no infrastructure credentials, live flags or challenge solutions.
+
+## Task for an AI challenge author
+
+Implement **one complete, runnable new challenge** following this contract, including the service, FAUST checker, tests, participant documentation and separate private author material. Do not stop at a design proposal. First provide a short proposal for the organizer to approve: theme, legitimate user flow, intended flaw, fair repair, slug, proposed port and dependencies. You may prepare the implementation locally while integration details are being confirmed; do not claim deployment approval.
+
+- Work in a new challenge directory. Do not alter existing challenges, infrastructure, scoring, firewall rules, user accounts or cloud resources. Do not create paid resources.
+- SecretBin and ArchiveRoom already exist; propose a distinct application and mechanic. A compact Python service with SQLite is a practical fit, but other languages are allowed within this contract.
+- Prioritize a working, understandable challenge over visual polish or extra components. No runtime package installs, external APIs, per-team database servers or Docker-in-Docker.
+- Report real failures explicitly. Never substitute canned flags, hardcoded successful checker results, disabled authorization or a silently weaker runtime to make tests pass.
+- If ARM64, Docker or gVisor is unavailable, finish everything that can run locally and mark those exact checks **NOT RUN**. Do not invent resource measurements or certification.
+- Deliver the layout in section 6 and a concise `HANDOFF.md`: files created, build/run/test commands, actual results, measurements, intended repair workflow and remaining organizer actions. Keep author solutions and checkers private; do not push or publish without organizer instruction.
+
+This document is the compatibility contract. Missing event credentials or final addresses do not prevent local challenge development. Ask for an assigned slug/port before final integration; use configurable local values until then.
 
 ## 1. Start here: what you are building
 
@@ -18,13 +31,13 @@ Before full implementation, send the organizer a short proposal: service name, l
 
 | Item | Contract |
 | --- | --- |
-| Hosting | AWS Linux/amd64 hosts; Docker Compose per host; gVisor `runsc` for team services |
+| Hosting | Current target: Azure Linux/ARM64; Docker Compose and gVisor `runsc` for team services; no cloud-specific dependency in challenges |
 | Team environments | Separate container and source/data volumes for each team/service; current generator supports up to six distinct services (updated 7 November) |
 | Application identity | UID 1000, GID 1000; no participant host-root or Docker access |
 | Filesystem | Read-only image root; writable `/workspace`, `/data` and a small temporary `/tmp` |
 | Network service | Start with one ordinary TCP listener, port 1024-65535, bound to `0.0.0.0` |
 | Game engine | FAUST pinned to `4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39` |
-| Patching | Source editing inside the application container; logs, status, bounded restart and restore-starter commands |
+| Patching | Common source-only workspace with SSH and SFTP/modern SCP; brokered per-service controls |
 
 Final service count, exact resource allocations, round settings, addresses and access endpoints still need release confirmation. Multiple containers, companion databases, extra ports, UDP, special privileges or unusual runtime requirements need organizer agreement before authors depend on them.
 
@@ -33,13 +46,13 @@ Final service count, exact resource allocations, round settings, addresses and a
 ```architecture
 Participant laptop -> WireGuard gateway -> Own and opponent challenge services
 Participant laptop -> WireGuard gateway -> Flag submission and public scoreboard
-Participant laptop -> Restricted SSH broker -> Own application container only
+Participant laptop -> WireGuard -> Restricted SSH/SFTP broker -> Own common source workspace
 FAUST checker workers -> Declared challenge port -> Each team's service copy
 FAUST checker workers / submission / scoreboard -> Private game database
 Each team/service container -> Own /workspace and own /data volumes
 ```
 
-The diagram describes the target architecture. Basic engine/VPN/access plumbing and three-team storage pilots have been tested. Final public VPN access, cross-host routes, storage-aware SSH, host-reboot recovery and 70-team real-challenge capacity are not yet certified.
+Private native ARM64 rehearsals have exercised two teams with SecretBin and ArchiveRoom, encrypted VPN, common SSH/SFTP, checkers, restart/reset and themed scoreboard. These small rehearsals do not certify final event capacity. External participant completion, final fleet sizing and recovery/load acceptance remain separate infrastructure work.
 
 | Connection | Purpose and boundary |
 | --- | --- |
@@ -51,27 +64,32 @@ The diagram describes the target architecture. Basic engine/VPN/access plumbing 
 
 Authors do not implement the VPN, submission server, scoreboard or scoring formula. Do not make your application depend on reaching those systems, host management, cloud metadata or participant laptops. Do not require outbound Internet during play. Addresses and team numbers come from infrastructure/checker configuration, never a hardcoded public IP.
 
-The current address-plan example is `10.78.<team>.2` for the first service and `.3` for a second service. This is illustrative, not an endpoint to deploy against now. Existing diagnostic VPN rules allow the toy TCP service on port 9999; they do not automatically authorize a new manifest port. The infrastructure team must register each declared port and final route before integration testing.
+The organizer assigns target addresses and registers declared ports in the network allowlist. Do not hardcode rehearsal subnets, public VM addresses or another service's port. SecretBin currently uses TCP 8080 and ArchiveRoom TCP 8081; request a port for the new service. A Dockerfile `EXPOSE` instruction alone does not open routing/firewall access.
 
 ### Participant management interface
 
-Example service slug `notes` and team 7:
+Participants authenticate into their own common workspace, starting at `/workspace/challenges`. For example, a new service `notes` appears at `/workspace/challenges/notes/`. Inside that shell:
 
 ```text
-ssh -t silverhill-team007@ACCESS_HOST shell notes
-ssh silverhill-team007@ACCESS_HOST logs notes
-ssh silverhill-team007@ACCESS_HOST status notes
-ssh silverhill-team007@ACCESS_HOST restart notes
-ssh silverhill-team007@ACCESS_HOST reset-source notes
+cd /workspace/challenges/notes
+ls
+silverhill status notes
+silverhill start notes
+silverhill logs notes
+silverhill restart notes
+silverhill stop notes
+silverhill reset-source notes
 ```
 
-These are the intended interface, not current public login details. The broker maps authenticated identity to a fixed team/service. Participants cannot choose arbitrary containers or host commands. SFTP and host SSH forwarding are not part of the editing interface. Include `/bin/sh` and a practical way to edit source; include a compiler/build tools if your repair workflow needs them. Restarts/resets currently have a 15-second cooldown.
+The broker binds authenticated identity to one team and its allowed services. SFTP and modern SCP transfer only that team's source; host forwarding, legacy SCP and host commands are refused. The common workspace supplies the shell/editor and remains available when applications are stopped. Applications begin stopped for explicit participant startup. Service actions are rate-limited; scripts must handle a refusal rather than bypassing it.
+
+The same source volume appears at `/workspace/challenges/notes` in the common workspace and `/workspace` in the notes application. Application `/data` is not exposed in the common workspace. For interpreted code, upload/edit source and run `silverhill restart notes`; no Docker image rebuild is needed. Participants cannot install image dependencies or access Docker. If compilation is necessary, propose the exact offline build tools, output path and workspace requirements before relying on them. Do not add artificial startup chores or implement your own SLA scoring.
 
 ## 3. Container, source and data requirements
 
 ### Runtime contract
 
-- Supply a Linux/amd64 OCI/Docker image and a reproducible Dockerfile with pinned dependencies. Freeze the base-image digest for release; a development tag is not a release identifier.
+- Supply a Linux/arm64 OCI/Docker image and a reproducible Dockerfile with pinned dependencies. Optional amd64 support helps local testing but does not replace ARM64 acceptance. Freeze the base-image digest for release; a development tag is not a release identifier. Prefer native ARM64 execution over CPU emulation during the event.
 - The process must start in the foreground as UID/GID `1000:1000`, without `sudo`, package installation, Internet downloads or a writable image root. Handle SIGTERM and release database/file handles cleanly.
 - Bind the declared nonprivileged TCP port to `0.0.0.0`. Binding only `127.0.0.1` inside the container makes the service unreachable to external checkers. HTTP is fine; other ordinary TCP protocols are possible with a documented client.
 - Use a simple explicit argument list as the startup command. Avoid an image ENTRYPOINT that ignores/reinterprets that command. Do not declare extra Docker volumes or require custom host mounts.
@@ -105,7 +123,7 @@ The service must treat flags as opaque strings and preserve them exactly, includ
 | File count | Provisional 4,096 inodes per filesystem | Estimate files/directories, caches and database side files |
 | Temporary space / logs | `/tmp` 16 MiB; container stdout/stderr rotates at 5 MiB x 2 | Bound uploads, caches and logs; handle disk-full errors without destroying old data |
 
-The disk pilot used smaller test settings: 64 MiB per filesystem and 512 inodes. Those are test limits, not the agreed author budget. Limits are applied outside the sandbox; do not assume they map one-to-one to application-visible thread counts.
+These are provisional ceilings, not measured needs or dedicated RAM reservations. Optimize and report actual usage; do not assume every service needs 128 MiB. Report the runtime/architecture, idle and loaded container memory, host runtime overhead where measurable, CPU, PID count, checker latency, source size and five-hour data growth including SQLite WAL/journals. Separate samples from measured peaks and estimates from executed endurance tests. Limits are applied outside gVisor; do not assume they map one-to-one to application-visible thread counts.
 
 The supported default is one self-contained application container per team/service. An embedded database can fit that model. A separate PostgreSQL/Redis sidecar, shared database or external managed service is not automatically provisioned; propose it first. Never use the game engine's database for challenge application data.
 
@@ -125,6 +143,8 @@ For example, an ownership flaw can allow a logged-in user to fetch another user'
 ## 5. FAUST checker integration
 
 Write a Python checker against the pinned engine's `ctf_gameserver.checkerlib`. Service language is independent of checker language. The checker runs on organizer infrastructure, outside the team's container. Pin and deliver its third-party dependencies too.
+
+The checker entrypoint must have a valid Python shebang and executable mode 0755 for direct engine execution. Lock third-party packages with hashes; an empty lock file is valid for standard-library-only code. Test the pinned engine runner as well as direct interpreter execution. Sessions may be in memory if the checker can re-login after restart; accounts, passwords and stored flag objects must persist in `/data`.
 
 Implement these methods on `checkerlib.BaseChecker` and call `checkerlib.run_check(YourChecker)`:
 
@@ -193,6 +213,8 @@ notes/
     acceptance-results.md
   resource-profile.md
   integration-request.json
+  HANDOFF.md                    # commands, actual results and remaining work
+  tests/                        # normal API, intended flaw, repair and persistence
   SHA256SUMS
 ```
 
@@ -234,7 +256,7 @@ Use this request shape as a checklist. It is author metadata, not a file passed 
 {
   "name": "Notes",
   "slug": "notes",
-  "architecture": "linux/amd64",
+  "architecture": "linux/arm64",
   "protocol": "tcp/http",
   "port": 8080,
   "command": ["python", "/workspace/server.py"],
@@ -309,7 +331,7 @@ The fastest start is a small, complete, repairable service with one declared por
 
 ## 10. References and status
 
-This guide was checked against SilverHill's workspace generator, access broker, source-reset helper, storage implementation and pinned FAUST source. Three-team SSH/reset and disk-limit/remount pilots passed. Full disk-aware SSH, host reboot, final public/multi-host networking and real-challenge capacity are still open; this document is an integration contract, not a claim that the final fleet is deployed.
+This guide reflects the common-workspace, source-transfer, service-control and two-service private native rehearsal contract as of 10 November. It is not proof of event-scale capacity or a completed participant solve. Authors must state their own actual validation results; organizers perform final image, checker, network, persistence and fleet acceptance.
 
 - Pinned FAUST checker API: https://github.com/fausecteam/ctf-gameserver/blob/4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39/src/ctf_gameserver/checkerlib/lib.py
 - Pinned flag-ID publication: https://github.com/fausecteam/ctf-gameserver/blob/4d144510f319bf6f87f6acfcfcb2f9d4bb1bfe39/src/ctf_gameserver/web/scoring/views.py
