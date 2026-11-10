@@ -61,10 +61,13 @@ three hours. Azure/network/resource changes still require the agreed approval.
 Only SecretBin and ArchiveRoom are required for this rehearsal; do not wait for
 the remaining event challenges or attempt full-roster provisioning on the small VM.
 
-- [ ] P01: Freeze the small native lifecycle trial package:512 MiB DB/64 MiB
+- [x] P01: Freeze the small native lifecycle trial package:512 MiB DB/64 MiB
   static contract, exact retained team-store identity/source checks, preservation
   of the46 old containers, bounded execution and independent shutdown. Existing
   local lifecycle/patch/interface results remain accepted within their scope.
+  Prepared native-event-lifecycle-20261110-4; 26 Linux checks pass (Windows25
+  pass/one skip), and the actual root installer/isolated CLI/checker modes pass.
+  Native mounts, timer firing and integrated restart remain P02, not accepted here.
 - [ ] P02: Obtain approval and run that native trial; require real quota/mount,
   start/stop/timer and integration results plus clean final preservation evidence.
 - [ ] P03: Prepare a fresh external participant session with both challenges,

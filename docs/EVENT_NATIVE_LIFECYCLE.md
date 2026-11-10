@@ -57,11 +57,40 @@ A small trial contract of512 MiB DB plus64 MiB static is proposed, not allocated
 or approved here. Reuse of existing pilot team disks requires exact identity/
 UUID/mount/source checks, not names alone. Final event hardware is still separate.
 
-## Next step
+## Prepared native trial (10 November)
 
-Prepare the bounded native trial adapter with installed guard/access prerequisites,
-exact original-inventory preservation, independent shutdown and non-destructive
-cleanup. Obtain approval for its concrete Azure changes before execution. After
-native acceptance, issue a fresh participant pack and allow enough practice time
-for interface/source/patch/restart and the intended solve/submission/score flow.
-Old retired packs and earlier short-lived sessions must not be reused.
+P01 is prepared in the private package native-event-lifecycle-20261110-4.
+The offline builder is infra/prepare_native_event_trial.py and the adapter is
+infra/pilot/native_event_lifecycle.py. It clones a checksum-frozen accepted
+two-service fixture; the original package and retained team stores are not edited.
+Older local preparation drafts are superseded and must not be uploaded/run.
+
+The trial reuses the accepted 768 MiB team store and explicitly allocates only
+512 MiB database +64 MiB static storage in a separate namespace. Those 576 MiB
+are disk, not reserved RAM. Both platform filesystems remain after the test.
+No image imports/downloads, public ports, cloud rules or VM power changes occur.
+Private fixture networking, temporary team accounts and capped containers are
+created and cleaned using the existing preservation checks for 46 old containers.
+
+The unmodified production runtime is invoked with isolated Python for explicit
+provision/initialize/start/status/stop. The native tests must prove UUID/mount
+guards, refused reinitialization, all four team/service checker results, approved
+Home/Guide/scoreboard, database history across stop/start and a new later round.
+A fixed six-minute platform deadline must actually fire and stop bound team IDs;
+expired startup must refuse. An independent 15-minute fixture worker cap and
+bounded stop/cleanup protect the setup stage. Cleanup removes owned containers,
+temporary networking/access and verified deadline units, retaining platform/team
+storage and reports. An uncertain live-project cleanup stops with explicit errors.
+
+Local evidence:26 focused Linux tests pass; Windows25 pass/one POSIX skip.
+Both Compose definitions parse (platform requires an explicitly supplied deadline,
+as intended). The exact prepared package installs under Linux/root, preserves
+private modes and executable checkers, verifies all file hashes, starts the
+isolated CLI help path and compiles45 Python sources. That local check had no
+Docker socket or network access. Native loop mounts/systemd/game acceptance are
+still unrun, and P02 remains open.
+
+Obtain approval for the concrete Azure changes before execution through the
+organizer terminal. After native acceptance, issue a fresh participant pack and
+allow enough practice time for source/patch/restart and the intended
+solve/submission/score flow. Old retired packs must not be reused.
