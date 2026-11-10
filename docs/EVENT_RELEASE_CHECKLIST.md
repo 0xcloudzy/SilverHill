@@ -1,5 +1,10 @@
 # SilverHill event release checklist
 
+**Execution order and deadlines:** [EVENT_TIMELINE.md](EVENT_TIMELINE.md) covers
+the next 2-3-hour preparation sprint, final scaling/testing on 13 November, the
+14 November 12:00-17:00 event, and approved cleanup afterwards. Use T01-T21 to
+track execution; R01-R09 below define what constitutes acceptance.
+
 Schedule confirmed by organiser: **14 November, 12:00-17:00**, with scaling
 proposed for **13 November**. Maximum 104 teams/234 people; expected attendance
 about 50 teams. Five/six-challenge sizing candidates and acceptance conditions:

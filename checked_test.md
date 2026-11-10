@@ -1,5 +1,9 @@
 # Current event release checklist
 
+**Timeline:** [EVENT_TIMELINE.md](docs/EVENT_TIMELINE.md). Next 2-3 hours target
+deployment preparation; final hardware/load/soak acceptance is scheduled for
+13 November before the 14 November 12:00-17:00 event. Prepared is not tested.
+
 Use [EVENT_RELEASE_CHECKLIST.md](docs/EVENT_RELEASE_CHECKLIST.md) for the ordered remaining release work (R01-R09). This file retains historical test evidence; accepted two-service results are not full event readiness.
 
 # SilverHill test checklist
