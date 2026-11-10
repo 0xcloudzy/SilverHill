@@ -1,0 +1,21 @@
+{
+  "status": "passed-local-terminal-app",
+  "synthetic_competition": true,
+  "real_faust_web_and_database": true,
+  "cloud_accessed": false,
+  "participant_solve_tested": false,
+  "checks": [
+    "/ returns 200 from participant Nginx",
+    "/guide/ returns 200 from participant Nginx",
+    "/competition/scoreboard/ returns 200 from participant Nginx",
+    "/assets/silverhill.css returns 200 from participant Nginx",
+    "/assets/silverhill.js returns 200 from participant Nginx",
+    "actual FAUST pre-game scoreboard/status JSON contract accepted",
+    "real controller/checker completed a round and two teams appear in the real score feed"
+  ],
+  "initial_tick": -2,
+  "completed_round": 0,
+  "teams": 2,
+  "owned_fixture_removed": true,
+  "original_container_and_image_identities_preserved": true
+}

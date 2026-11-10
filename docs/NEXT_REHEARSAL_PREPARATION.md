@@ -2,6 +2,11 @@
 
 10 November 2026. No Azure/AWS access or paid resources were used for this work.
 
+Later update: the initial theme preview below is superseded by the approved
+Terminal design. See [Terminal integration](TERMINAL_PARTICIPANT_UI.md) for the
+current pages, participant guide, actual local engine validation and prepared
+native trial package. The multi-challenge runner gap in this document remains.
+
 ## What is ready
 
 - An offline multi-challenge input preparer: `infra/rehearsal_prepare.py`.

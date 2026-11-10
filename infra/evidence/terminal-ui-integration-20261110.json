@@ -1,0 +1,34 @@
+{
+  "status": "passed-local-terminal-ui-native-trial-prepared",
+  "native_executed": false,
+  "cloud_accessed": false,
+  "paid_resources_started": false,
+  "pages": ["/", "/competition/scoreboard/", "/guide/"],
+  "engine_scoring_changed": false,
+  "static_pages_poll_feeds": false,
+  "windows_python_tests": {"executed": 81, "passed": 75, "platform_skips": 6},
+  "linux_permission_and_theme_tests": {"executed": 4, "passed": 4},
+  "javascript_test_groups_passed": 4,
+  "nginx_http_checkpoints_passed": 10,
+  "actual_local_faust_round_observed": true,
+  "participant_solve_tested": false,
+  "browser_observations": [
+    "home/scoreboard/guide navigation",
+    "actual FAUST team filtering and completed-round SLA values",
+    "guide section anchors and SFTP disclosure",
+    "narrow guide has no horizontal page overflow",
+    "upstream failure explicitly marks old results as stale"
+  ],
+  "screenshots": "clipped preview captures retained privately; not release screenshots",
+  "native_package": {
+    "name": "native-laptop-terminal-20261110-2",
+    "members": 50,
+    "bytes": 153025,
+    "sha256": "e16e61678245bbce626af05c935f6a53a1f666a4b38e3db52f110c7c12ff06eb",
+    "participant_seconds": 1200,
+    "independent_worker_seconds": 1500,
+    "native_permission_fix": "public asset copies use 0755 directories/0644 files; private originals unchanged"
+  },
+  "owned_local_fixtures_removed": true,
+  "original_container_and_image_identities_preserved": true
+}

@@ -86,7 +86,8 @@ class LaptopSession(unittest.TestCase):
             try:
                 output=io.StringIO()
                 with contextlib.redirect_stdout(output):exec(compile(code,'actual-web-probe','exec'),{})
-                self.assertEqual(len(json.loads(output.getvalue())),4);self.assertEqual(seen[0],'/')
+                self.assertEqual(len(json.loads(output.getvalue())),5);self.assertEqual(seen[0],'/')
+                self.assertIn('/guide/',seen)
                 status[0]=500
                 with self.assertRaises(Exception) as result:exec(compile(code,'actual-web-probe','exec'),{})
                 self.assertEqual(getattr(result.exception,'code',None),500)

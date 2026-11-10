@@ -1178,3 +1178,6 @@ Keep failed reports and frozen packages as history. Archive only exact reviewed 
 
 
 10 November 2026 - Local-only preparation while organizer is away: preserve accepted single-service native packages. Use a separate offline two-challenge review plan and fresh teams 3/4 rather than reusing teams 1/2 disks. Planned session: 3600 seconds play, 300 setup, 180 cleanup; no watchdog installed. Multi-service native runner/cleanup remains pending. Participant theme is opt-in, read-only and uses backend scores with explicit feed failures; no fabricated fallback. No Azure/AWS operations authorized or performed for this work. See docs/NEXT_REHEARSAL_PREPARATION.md.
+
+
+10 November 2026 - Organizer selected the minimal Terminal direction. Build the approved silver/green wordmark, faint silver waves and shorter/wider fading hex; use the supplied quote without attribution and remove the old subtitle. Match the scoreboard and add a separate participant guide. Preserve scoring, exact public route restrictions and existing native images/timers. New private Terminal trial package is prepared; cloud deployment requires separate permission.

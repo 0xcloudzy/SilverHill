@@ -448,7 +448,20 @@ def guard_checkpoint(guard,policy,stage,report,label):
     report.setdefault('network_guard_checkpoints',[]).append(label)
 
 
-def prepare_runtime(stage,state,parts,report,*,fixture_seconds=540):
+def install_participant_theme(stage,project,configuration):
+    """Copy only the package's pinned static UI; do not change images or access."""
+    theme=load('native_participant_theme',stage/'bundle/participant_theme.py')
+    return theme.apply(configuration,stage/project/'config')
+
+
+def bundle_member_name(name):
+    if not isinstance(name,str) or not re.fullmatch(r'(?:challenge/|templates/|participant_ui/)?[a-zA-Z0-9_.-]+',name) \
+            or name.rsplit('/',1)[-1] in ('.','..'):
+        raise ValueError('Unsafe bundle path')
+    return name
+
+
+def prepare_runtime(stage,state,parts,report,*,fixture_seconds=540,participant_theme=False):
     if fixture_seconds not in (540,1500):raise ValueError('Unreviewed fixture lifetime')
     base=parts['base'];game=parts['game']
     report['host_admin_file_limit']=host_admin_file_limit()
@@ -487,6 +500,9 @@ def prepare_runtime(stage,state,parts,report,*,fixture_seconds=540):
     prepared=json.loads((stage/state['project']/'compose.yaml').read_text())
     _,workspace=access.shell.prepare(access.policy,parts['mapping'].WORKSPACE)
     config=parts['mapping'].compose(prepared,access.policy,workspace,state['project'],LABEL)
+    if participant_theme:
+        config=install_participant_theme(stage,state['project'],config)
+        report['participant_theme']='terminal-silver'
     if fixture_seconds!=540:
         for team in (1,2):config['services'][f'workspace{team}']['command'][-1]=f'import time;time.sleep({fixture_seconds})'
     write(stage/state['project']/'compose.yaml',config)
@@ -680,7 +696,7 @@ def main():
     if digest(manifest)!=args.manifest_sha:raise ValueError('Combined bundle lock differs')
     values=json.loads(manifest);files={}
     for name,checksum in values.items():
-        if not re.fullmatch(r'(?:challenge/|templates/)?[a-zA-Z0-9_.-]+',name):raise ValueError('Unsafe bundle path')
+        bundle_member_name(name)
         path=args.bundle/name;info=path.lstat()
         if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>128*1024:raise ValueError('Unsafe bundle member')
         raw=path.read_bytes()

@@ -1,5 +1,10 @@
 # SilverHill: play SecretBin from your laptop
 
+The Terminal UI package adds a participant guide at `/guide/`, linked from Home
+and Scoreboard. It covers the common-shell/SFTP workflow without exposing team
+credentials. Use the addresses and commands in this pack for this timed practice;
+the shared guide uses the event alias `silverhill-team` as its example.
+
 This guide covers the infrastructure steps. It does not contain the vulnerability,
 solution, checker credentials or reference patch. You are **Team 1**; Team 2 is a
 synthetic opponent created for this rehearsal. Use only these test targets.

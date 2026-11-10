@@ -916,3 +916,10 @@ or public/cloud access changes were made while recording this result.
 - [x] UI02: Relevant Python regression set: 54 pass/1 platform skip; three JavaScript groups pass. Real Nginx nine checkpoints pass; browser navigation/search/empty/narrow-layout/503 stale-state checked. Own local fixture removed; original container/image identities preserved. Proxy memory sample 3.023 MiB/3 processes, not a peak or capacity claim.
 - [ ] PREP02: Multi-service native runner/initialization/gateway adapter and independent cleanup still need implementation. Prepared input files do not enable a native launch.
 - [ ] PREP03: New challenge ARM64/gVisor/image identity, fresh bounded storage, two-service checker/broker/participant solve and event-load acceptance remain open. No Azure/AWS access or paid resources used. [Handoff](docs/NEXT_REHEARSAL_PREPARATION.md).
+
+## 10 November - approved Terminal participant frontend
+
+- [x] UI03: Approved Terminal home integrated: silver/green palette, shortened/widened faded hex, subtle silver waves, exact requested quote without attribution; old subtitle removed. Matching real scoreboard and standalone /guide/ page added. Static pages do not poll the engine.
+- [x] UI04: 81 relevant Windows Python checks (75 pass, 6 platform skips), all 4 Linux theme/permission checks, 4 JS groups and all 10 real Nginx HTTP checkpoints pass. Actual local FAUST web/database/controller/checker reached a completed round with two teams; browser search, guide anchors/disclosures, narrow guide width and explicit stale-score error observed. No intended capture inferred. Owned local fixtures removed, original identities preserved.
+- [x] UI05: Private native-laptop-terminal-20261110-2 package frozen and hash-verified: 50 members, public assets readable by non-root Nginx while source bundle stays private; finite existing rehearsal timers retained. Old packages preserved.
+- [ ] UI06: Native Azure rollout and actual laptop check of the new theme remain pending approval/test. No cloud access or paid resources used. Two-challenge/native solve/load gates remain open. See docs/TERMINAL_PARTICIPANT_UI.md.

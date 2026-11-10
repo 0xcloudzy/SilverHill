@@ -24,7 +24,7 @@ OLD_SUPERVISOR='import subprocess,sys;subprocess.run(sys.argv[1:],timeout=540,ch
 WEB_PROBE=r'''import json,urllib.request,urllib.error
 client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 results=[]
-for path,kind in [('/', 'html'),('/competition/scoreboard/', 'html'),('/competition/scoreboard.json','json'),('/competition/teams.json','json')]:
+for path,kind in [('/', 'html'),('/competition/scoreboard/', 'html'),('/guide/','html'),('/competition/scoreboard.json','json'),('/competition/teams.json','json')]:
  try:response=client.open('http://participant-web:8080'+path,timeout=3)
  except urllib.error.HTTPError as error:
   error.close();raise
@@ -316,7 +316,7 @@ def worker(native,stage):
     def interrupted(signum,frame):raise InterruptedError('Manual session interrupted; systemd cleanup follows')
     for sig in (signal.SIGTERM,signal.SIGHUP,signal.SIGINT):signal.signal(sig,interrupted)
     try:
-        access,engine,raw,guard=native.prepare_runtime(stage,state,parts,report,fixture_seconds=LIFETIME)
+        access,engine,raw,guard=native.prepare_runtime(stage,state,parts,report,fixture_seconds=LIFETIME,participant_theme=True)
         engine.deadline=time.monotonic()+LIFETIME
         # Only the synthetic opponent starts automatically. Team1 is participant-operated.
         engine.compose('up','-d','--no-deps','team2',timeout=40)

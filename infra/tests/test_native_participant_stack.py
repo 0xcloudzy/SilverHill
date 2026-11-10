@@ -19,6 +19,34 @@ trial=importlib.util.module_from_spec(spec);spec.loader.exec_module(trial)
 
 
 class ParticipantStack(unittest.TestCase):
+    def test_native_theme_install_copies_assets_and_changes_only_participant_proxy(self):
+        import shutil
+        import generate
+        with tempfile.TemporaryDirectory() as d:
+            stage=Path(d);bundle=stage/'bundle';bundle.mkdir()
+            shutil.copyfile(INFRA/'participant_theme.py',bundle/'participant_theme.py')
+            shutil.copytree(INFRA/'participant_ui',bundle/'participant_ui')
+            config=stage/'test-project/config';config.mkdir(parents=True)
+            original=generate.compose(2,'test-project',19091)
+            with patch.object(trial,'trusted'):
+                result=trial.install_participant_theme(stage,'test-project',original)
+            self.assertTrue((config/'participant-ui/guide.html').is_file())
+            self.assertIn('/guide/',(config/'participant-nginx.conf').read_text())
+            for role in original['services']:
+                if role!='participant-web':self.assertEqual(result['services'][role],original['services'][role])
+            for key in ('image','read_only','user','networks'):
+                self.assertEqual(result['services']['participant-web'][key],original['services']['participant-web'][key])
+            with patch.object(trial,'trusted'),self.assertRaises(ValueError):
+                trial.install_participant_theme(stage,'test-project',original)
+
+    def test_theme_bundle_paths_allow_only_explicit_single_level_assets(self):
+        for name in ('participant_theme.py','participant_ui/index.html','participant_ui/guide.html',
+                     'participant_ui/main.conf','templates/event_settings.py'):
+            self.assertEqual(trial.bundle_member_name(name),name)
+        for name in ('../key','participant_ui/../key','/etc/passwd','participant_ui/..',
+                     'participant_ui/nested/index.html','participant_ui\\index.html'):
+            with self.subTest(name=name),self.assertRaises(ValueError):trial.bundle_member_name(name)
+
     def state(self):
         return dict(token='012345abcdef',project='silverhill-rehearsal-native-012345abcdef',
             unit='silverhill-participant-012345abcdef',originals=[f'{n:064x} old-container-{n} exited' for n in range(46)],
