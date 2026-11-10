@@ -1,3 +1,7 @@
+# Current event release checklist
+
+Use [EVENT_RELEASE_CHECKLIST.md](docs/EVENT_RELEASE_CHECKLIST.md) for the ordered remaining release work (R01-R09). This file retains historical test evidence; accepted two-service results are not full event readiness.
+
 # SilverHill test checklist
 
 ## Current priorities - updated 9 November 2026
