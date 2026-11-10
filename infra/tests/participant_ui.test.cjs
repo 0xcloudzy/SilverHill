@@ -1,6 +1,19 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {validate, visibleTeams} = require('../participant_ui/silverhill.js');
+const fs = require('node:fs');
+const vm = require('node:vm');
+test('landing and guide activate their nav link without any score polling', () => {
+  const source=fs.readFileSync(require.resolve('../participant_ui/silverhill.js'),'utf8');
+  for (const page of ['home','guide']) {
+    let selected;
+    const window={document:{body:{dataset:{page}},getElementById:id=>({
+      setAttribute:(name,value)=>{selected={id,name,value};}
+    })},fetch:()=>assert.fail('Static page requested a feed'),setInterval:()=>assert.fail('Static page started polling')};
+    vm.runInNewContext(source,{window,Intl});
+    assert.deepEqual(selected,{id:page+'-link',name:'aria-current',value:'page'});
+  }
+});
 const fixture = () => ({tick:4, 'status-descriptions':{'0':'OK','1':'DOWN'}, teams:[
   {id:1,rank:2,name:'<script>alert(1)</script>',offense:3,defense:2,sla:1,total:6,services:[{status:0}]},
   {id:2,rank:1,name:'Hill Climbers',offense:7,defense:2,sla:1,total:10,services:[{status:1}]}

@@ -85,7 +85,7 @@ http.server.HTTPServer(('0.0.0.0',8000),H).serve_forever()
                 if time.monotonic()>deadline:raise RuntimeError('Preview startup timed out')
                 time.sleep(.2)
             checks=[]
-            for path in ('/','/competition/scoreboard/','/assets/silverhill.js','/assets/silverhill.css',
+            for path in ('/','/competition/scoreboard/','/guide/','/assets/silverhill.js','/assets/silverhill.css',
                          '/competition/scoreboard.json','/competition/teams.json','/competition/status.json'):
                 code,headers,body=request(path);assert code==200,(path,code)
                 assert "default-src 'none'" in headers['Content-Security-Policy']

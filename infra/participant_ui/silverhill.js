@@ -28,6 +28,11 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
   const $ = id => root.document.getElementById(id);
+  const page = root.document.body.dataset.page;
+  const activeLink = $(({home:'home-link', board:'board-link', guide:'guide-link'})[page]);
+  if (activeLink) activeLink.setAttribute('aria-current','page');
+  // Landing and guide pages stay useful when the score feed is unavailable.
+  if (page !== 'board') return;
   const number = new Intl.NumberFormat('en', {maximumFractionDigits:2});
   let data = null, busy = false, lastSuccess = null;
   function cell(row, text, className) {
@@ -86,9 +91,6 @@
         (lastSuccess ? ' Showing previously loaded results; the next refresh will retry.' : ' No scores have been loaded. Please retry.');
     } finally { root.clearTimeout(timer); busy=false; $('refresh').disabled=false; }
   }
-  const boardPage=root.location.pathname==='/competition/scoreboard/';
-  if (boardPage) root.document.body.classList.add('scoreboard-page');
-  $(boardPage ? 'board-link' : 'home-link').setAttribute('aria-current','page');
   $('team-search').addEventListener('input',render); $('refresh').addEventListener('click',refresh);
   root.document.addEventListener('visibilitychange',() => {if (!root.document.hidden) refresh();});
   root.setInterval(() => {if (!root.document.hidden) refresh();},15000); refresh();

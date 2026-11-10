@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Scoreboard · SilverHill</title><link rel="stylesheet" href="/assets/silverhill.css"><script defer src="/assets/silverhill.js"></script></head>
+<body data-page="board"><a class="skip" href="#main">Skip to content</a>
+<div class="site-shell">
+  <header class="header"><a class="brand" href="/" aria-label="SilverHill home">silverhill<span>_</span></a><nav aria-label="Main navigation"><a href="/" id="home-link">Home</a><a href="/competition/scoreboard/" id="board-link">Scoreboard</a><a href="/guide/" id="guide-link">Guide</a></nav></header>
+  <main class="board page-content" id="main"><div class="page-heading"><h1>Scoreboard<span>_</span></h1><p class="muted">Completed round <strong id="round">—</strong></p></div>
+    <div class="board-toolbar"><p class="board-summary"><span id="teams">—</span> teams / <span id="services">—</span> services / <span id="feed-label">Connecting</span></p><div class="board-tools"><label><span class="sr-only">Find a team</span><input id="team-search" type="search" placeholder="Find a team" maxlength="100" autocomplete="off"></label><button id="refresh" class="button" type="button">Refresh</button></div></div>
+    <p id="notice" class="notice" role="status" aria-live="polite">Connecting to the competition score feed…</p>
+    <div class="table-wrap"><table><caption class="sr-only">Scores from the latest available completed round</caption><thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">Offense</th><th scope="col">Defense</th><th scope="col">SLA</th><th scope="col">Total</th><th scope="col">Service status</th></tr></thead><tbody id="standings-body"><tr><td colspan="7" class="empty">Waiting for competition data.</td></tr></tbody></table></div>
+    <div class="board-foot"><span id="updated">Waiting for the first update</span><span>Refreshes every 15 seconds</span></div>
+    <p class="score-help">SLA tracks service availability and correct behaviour. Results appear after a scoring round completes. <a href="/guide/#scoring">How scoring works →</a></p>
+  </main><footer class="footer"><span>silverhill // d4rkc0de</span><a href="/guide/">Participant guide</a></footer>
+</div></body></html>
