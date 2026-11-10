@@ -1,0 +1,34 @@
+{
+  "status": "passed-local-two-service-stack",
+  "checks": [
+    "two non-root networkless common workspaces expose both assigned sources and no application data or Docker socket",
+    "approved home/guide/theme and original scoreboard with two service columns load from actual FAUST/Nginx",
+    "real engine and two independent challenge checkers pass every team/service pair in one completed round",
+    "matching-source edits/restarts retain historical checker flags while neighboring team sources remain unchanged"
+  ],
+  "cloud_accessed": false,
+  "native_gvisor_tested": false,
+  "native_bounded_disks_tested": false,
+  "ssh_vpn_tested": false,
+  "participant_solve_tested": false,
+  "adapter": "local runc and capped RAM disks; original native deployment remains separate",
+  "scoreboard_team_count": 2,
+  "teams": [
+    3,
+    4
+  ],
+  "theme": "terminal-silver-native-scoreboard",
+  "owned_fixture_removed": true,
+  "original_container_and_image_identities_preserved": true,
+  "service_count": 2,
+  "engine_service_name_order_verified": true,
+  "private_challenge_names_redacted": true,
+  "regression_tests": {
+    "windows_executed": 89,
+    "windows_passed": 83,
+    "windows_platform_skips": 6,
+    "new_linux_suite_passed": 10,
+    "new_linux_suite_skips": 0,
+    "systemd_timer_test_uses_mock_commands": true
+  }
+}

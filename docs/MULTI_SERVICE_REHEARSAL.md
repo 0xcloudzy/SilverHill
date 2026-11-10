@@ -1,0 +1,95 @@
+# Two-challenge rehearsal
+
+10 November 2026. Prepared locally; no Azure/AWS access or native execution.
+
+## What is implemented
+
+`infra/rehearsal_stack.py` turns the frozen review inputs into a fresh combined
+game project. It includes the approved Terminal Home/Guide and the **original
+FAUST scoreboard**, with its stylesheet-only silver-wave skin. The engine keeps
+its own service ordering, scores, columns and scripts.
+
+The rehearsal uses fresh teams **3 and 4**, two challenges, four application
+containers, two common source-only workspaces and one checker master per service.
+Applications begin stopped. Every team/service pair has its own bounded source
+and data volumes. The planned new disk allocation is **768 MiB across 8 volumes**.
+Accepted teams 1/2 and their existing disks are excluded.
+
+`infra/native_multi_service.py` is the separate operator-run native adapter. It
+checks the reviewed hostname, all 46 stopped original container identities,
+loaded native image identities, the existing pinned Compose binary, available
+memory/disk, absent access paths/accounts, required tools and clear private ranges.
+It refuses existing/changed state rather than replacing it.
+
+The first native smoke profile requires Python `/workspace/server.py` and HTTP
+`/health`. Other protocols/languages need an explicit acceptance adapter; do not
+claim that this smoke profile validates an arbitrary future challenge.
+
+## Bounded private native test
+
+The prepared entry point uses a **900-second worker** with bounded stopping and
+cleanup (130 seconds each). A separate stop timer targets only that unique worker
+unit at 1,080 seconds. Component clocks use a fixed launch expiry; a reconnect
+does not extend the test. The longer 60-minute play plan is input for a later
+participant rehearsal, not an already running public session.
+
+The private run:
+
+1. Provisions only fresh bounded filesystems; seeds only declared release files.
+2. Creates the private bridges before installing the production network guard.
+3. Installs the unchanged team broker, source-transfer gate and two temporary
+   key-only team accounts behind a loopback-only SSH listener.
+4. Uses two encrypted WireGuard peers in isolated namespaces. The UDP transport
+   stays in a private namespace; no public host port or Azure rule is opened.
+5. Checks both source folders through authenticated common SSH/SFTP, refuses the
+   wrong team's key, and explicitly starts each assigned service.
+6. Runs the actual controller and separate checkers, checks all four team/service
+   results, edits/restarts matching source, resets source and checks later history.
+7. Removes owned containers, accounts, keys, code, sockets and network state,
+   checking original inventories and host snapshots. New bounded disks and the
+   imported challenge image are deliberately retained for the next rehearsal.
+
+No VM resize, reboot, shutdown, Docker restart, old-container changes, image prune
+or global firewall flush is performed. Uncertain ownership or incomplete cleanup
+is an error that preserves evidence. A worker success without its final cleanup
+report is shown as `cleanup-pending`, not accepted as complete.
+
+## Local verification
+
+- Real local FAUST/PostgreSQL/Nginx and both actual private challenge checkers ran
+  for teams 3/4. All four team/service pairs passed in a completed checker round.
+- Both networkless source-only workspaces showed both challenges. Source edits
+  and application restarts retained historical checker flags; neighboring team
+  source did not change. The themed original scoreboard exposed both columns.
+- The final feed check verifies FAUST's alphabetical `Service.name` order,
+  separately from the deployment's explicit address/checker order. The first
+  attempt's overstrict order assertion is retained privately as a failed test.
+- 89 focused Windows Python checks executed: 83 pass, 6 platform skips. The new
+  10-check stack suite also passed on Linux, including the POSIX journal and
+  mocked independent-timer ordering check.
+- Owned local fixtures were removed and original Docker container/image
+  identities preserved. No images were pulled or built for this verification.
+
+The local test uses an **explicit runc/RAM-volume adapter**. It does not establish
+native gVisor, host filesystem quotas, SSH/VPN, interrupted cleanup or final fleet
+acceptance. Unit tests of timer commands do not establish live systemd cleanup.
+Native execution is the next separately approved test.
+
+Evidence: [local two-service result](../infra/evidence/local-two-service-stack-20261110.json).
+
+## Private operator package and challenge handoff
+
+The frozen native package, image archive and credentials are kept only in the
+operational workspace. Its operator guide records checksums, the expected image
+config ID and the exact commands. Native launch remains pending approval.
+
+The clean **organiser-source ZIPs** are in the operational workspace's
+`ChallengeHandoffs/20261110-1/`, with `START_HERE.md` and an archive checksum
+manifest. Each includes its vulnerability notes, reference patch, checker and
+author demonstration. Build caches, image archives, local databases and
+credentials are excluded. These are trusted-organiser handoffs, not player packs.
+Only a challenge's `service/release/` belongs in a participant source workspace.
+
+Still open: native multi-service acceptance; the external-device participant
+solve/submission/leaderboard/defensive-patch rehearsal; connection/traffic and
+recovery limits; final 5-6-service load/capacity acceptance on the intended host.

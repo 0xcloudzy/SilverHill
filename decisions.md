@@ -1184,3 +1184,6 @@ Keep failed reports and frozen packages as history. Archive only exact reviewed 
 
 
 10 November 2026 - User requires the original scoreboard structure and no extra copy. Restore the engine-rendered FAUST scoreboard, retain native service columns/totals/navigation/scripts, and inject only a CSS stylesheet. Silver headings and subtle silver wave lines distinguish SilverHill. Home and Guide remain separate approved pages. Earlier custom scoreboard implementation is superseded. No cloud access.
+
+
+10 November 2026 - Include the approved Terminal Home/Guide and CSS-only original FAUST scoreboard in the new two-service rehearsal. Use fresh teams 3/4 and separate per-service checkers/source/data, preserving accepted pilot teams 1/2. Source-only organiser ZIPs include private writeups/patches/checkers but exclude images, build caches, databases and credentials; keep them outside the public repository. Native shared-host changes still require scoped permission; local unit/runc success is not native or event-capacity acceptance.

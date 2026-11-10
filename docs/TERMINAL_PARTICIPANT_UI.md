@@ -56,8 +56,14 @@ Current evidence: `infra/evidence/native-scoreboard-proxy-20261110.json` and
 
 ## Prepared native trial
 
-Use private package `native-laptop-terminal-20261110-4`, not the earlier local
-Terminal builds. It has 49 hashed payload files plus their manifest and is 151,433 bytes. Existing
+For the new **two-challenge** combined trial, use the current private operator
+package described in [multi-service rehearsal](MULTI_SERVICE_REHEARSAL.md). Its
+seven UI assets are byte-identical to the approved theme below. That native run
+is still pending scoped approval; the earlier one-service package is preserved.
+
+For a one-service theme-only trial, private package
+`native-laptop-terminal-20261110-4` is preserved. It has 49 hashed payload files
+plus their manifest and is 151,433 bytes. Existing
 images, service/storage controls, the 20-minute participant window and the
 independent 1,500-second worker deadline are retained. It does not change cloud
 rules or stop/reboot the shared VM. All earlier frozen packages remain preserved.

@@ -2,10 +2,15 @@
 
 10 November 2026. No Azure/AWS access or paid resources were used for this work.
 
-Later update: the initial theme preview below is superseded by the approved
+Later update: the multi-service builder/native adapter are now implemented and
+locally tested, with the approved theme included. Native execution is still
+pending approval. See [current two-service handoff](MULTI_SERVICE_REHEARSAL.md).
+The preparation-only restrictions below describe the earlier review bundle.
+
+The initial theme preview below is superseded by the approved
 Terminal design. See [Terminal integration](TERMINAL_PARTICIPANT_UI.md) for the
 current pages, participant guide, actual local engine validation and prepared
-native trial package. The multi-challenge runner gap in this document remains.
+native trial package. Do not use the historical preview as the current design.
 
 ## What is ready
 
