@@ -1,7 +1,7 @@
 # Two-challenge rehearsal
 
 10 November 2026. Local stack acceptance passes; native worker acceptance is pending.
-The first native attempt imported the verified challenge image and stopped in preflight.
+Revision4 passed native storage, common SSH/SFTP, private VPN, both-service startup and themed-page checks, then failed the complete checker-round gate. Its final report records clean cleanup. Revision5 is prepared; native scoring acceptance remains open.
 
 ## What is implemented
 
@@ -13,7 +13,7 @@ its own service ordering, scores, columns and scripts.
 The rehearsal uses fresh teams **3 and 4**, two challenges, four application
 containers, two common source-only workspaces and one checker master per service.
 Applications begin stopped. Every team/service pair has its own bounded source
-and data volumes. The planned new disk allocation is **768 MiB across 8 volumes**.
+and data volumes. Revision4 allocated **768 MiB across 8 volumes**. The corrective revision5 explicitly reuses those exact retained disks and allocates **0 additional MiB**.
 Accepted teams 1/2 and their existing disks are excluded.
 
 The organiser approved these sizes provisionally for this bounded two-team test.
@@ -88,7 +88,7 @@ Evidence: [local two-service result](../infra/evidence/local-two-service-stack-2
 
 The frozen native package, image archive and credentials are kept only in the
 operational workspace. Its operator guide records checksums, the expected image
-config ID and the exact commands. Native launch remains pending approval.
+config ID and the exact commands. The organiser approved the scoped native test; the corrective retry stays within that scope and still requires execution in their terminal.
 
 The clean **organiser-source ZIPs** are in the operational workspace's
 `ChallengeHandoffs/20261110-1/`, with `START_HERE.md` and an archive checksum
@@ -116,3 +116,43 @@ inspection parsed 14 networks including the built-in null entries. The fresh
 private retry retains the same provisional storage, approved theme and deadlines.
 The already imported image/archive can be reused; upload only the small bundle
 and launcher. See infra/evidence/native-multi-preflight-null-ipam-20261110.json.
+
+
+## Native checker-round failure and corrective retry
+
+Revision4's organiser-supplied journal records four successful setup/access groups,
+then `No complete successful two-team/all-service round before deadline`.
+Cleanup reports no errors and preservation of original containers/network state,
+with temporary keys retired. This is operator-supplied evidence, not a fresh
+independent host audit; no native scoring pass or capacity claim follows from it.
+The old failed report and storage remain intact.
+
+A concrete installer defect was found: every regular file was set to mode0644,
+including checkers that FAUST executes directly. A Linux test reproduces the
+permission denial and proves that only the declared checker paths receive0755.
+Both actual private checker scripts in the frozen retry also reach their CLI
+argument validation under Linux after the correction. Their old0644 mode fails
+before launch. Native checker logs were not retained by revision4, so this is a
+confirmed code defect and likely cause, not a retrospectively proven sole cause.
+
+Revision5 captures a bounded private status matrix, role state and checker log
+tails before cleanup on failure. Diagnostic errors cannot replace the primary
+failure or skip cleanup. These private logs can contain game flags; never publish
+them or the bundle. No timeout, checker-success rule or security guard was relaxed.
+
+Storage reuse must be selected explicitly from the frozen revision4 bundle.
+Preflight requires its clean final report, exact original container/image list,
+matching plan/source identities, trusted current store state, filesystem UUIDs,
+mounts and volume labels, and no consuming containers. Source verification mounts
+only source and seed read-only, and refuses edits, extra paths or links. It never
+reformats, clears data, or silently reseeds existing source. Normal test actions
+later exercise scoped edits/resets and checker-history retention.
+
+Validation: 20 focused tests on Windows (15 pass, 5 POSIX skips); all20 pass in
+Linux, including actual executable-mode semantics, source refusal, explicit
+no-provision reuse and diagnostic timeouts. A separate Linux run validates the
+frozen50-member archive, launcher Bash syntax and actual checker CLI startup.
+These checks do not establish live Azure reuse, scoring, systemd cleanup or load
+capacity; the next native retry must establish its own result.
+
+Evidence: [native checker-round failure and local correction](../infra/evidence/native-multi-checker-exec-20261110.json).

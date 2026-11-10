@@ -7,6 +7,7 @@ Team disks are bounded and retained. Cleanup never prunes or powers off the VM.
 import argparse
 import hashlib
 import importlib
+import importlib.util
 import json
 import os
 import platform
@@ -145,6 +146,69 @@ def compose(stage,state,*args,timeout=100):
     return call([state['compose'],'--project-directory',stage,'-p',state['project'],'-f',stage/'compose.yaml',*args],timeout=timeout)
 
 
+def install_modes(stage,plan):
+    """Directly executed checkers need x bits on native Linux bind mounts."""
+    executables={stage/'config/challenges'/slug/'checker.py' for slug in plan['services']}
+    for path in (stage,*stage.rglob('*')):
+        if path.is_symlink():raise ValueError('Linked install member refused')
+        path.chmod(0o755 if path.is_dir() or path in executables else 0o644)
+    stage.chmod(0o700);(stage/'.env').chmod(0o600)
+    if any(not p.is_file() or stat.S_IMODE(p.stat().st_mode)!=0o755 for p in executables):
+        raise ValueError('Checker executable mode differs')
+
+
+def retained_store(bundle,storage,before):
+    """Read-only validation of one explicitly frozen, cleaned prior attempt."""
+    plan=read(bundle/'runtime-plan.json');reuse=plan.get('storage_reuse')
+    if not isinstance(reuse,dict) or set(reuse)!={'previous_project','bundle_lock_sha256','storage_plan_sha256'} \
+            or not re.fullmatch(r'silverhill-rehearsal-multi-[0-9a-f]{12}',reuse.get('previous_project','')):
+        raise ValueError('Explicit retained-storage contract required')
+    previous=BASE/reuse['previous_project'];old=identity(previous)
+    for filename,key in (('bundle-lock.json','bundle_lock_sha256'),('storage-plan.json','storage_plan_sha256')):
+        storage.trusted(previous/filename)
+        if sha(previous/filename)!=reuse[key]:raise ValueError('Frozen prior storage contract changed')
+    storage.trusted(previous/'report.json');report=read(previous/'report.json')
+    if report.get('status')!='failed' or report.get('cleanup_errors')!=[] \
+            or not all(report.get(k) is True for k in ('original_inventory_preserved','original_host_network_state_restored','private_keys_retired')) \
+            or old['originals']!=before or old['images']!=images():
+        raise ValueError('Prior attempt does not prove clean cleanup and unchanged inventory')
+    disk_plan=read(bundle/'storage-plan.json')
+    if disk_plan!=read(previous/'storage-plan.json') or old['plan']['teams']!=plan['teams'] \
+            or old['plan']['services']!=plan['services'] or old['plan']['input_sha256']!=plan['input_sha256']:
+        raise ValueError('Retained disk/source identity differs')
+    store=storage.Store.load(Path(disk_plan['root'])/'state.json')
+    if store.plan!=disk_plan:raise ValueError('Retained storage state differs from the frozen plan')
+    store.no_containers();store.verify()
+    return store
+
+
+def select_store(r):
+    if 'storage_reuse' in r.plan:
+        return retained_store(r.stage,r.m['storage'],r.state['originals'])
+    return r.m['storage'].provision(read(r.stage/'storage-plan.json'),r.plan['storage_allocation_mib'])
+
+
+# Runs only in a network-none, non-root helper with source and seed mounted RO
+# for reuse. Data volumes are deliberately absent. No existing source is repaired.
+SOURCE_VERIFY="""from pathlib import Path
+import hashlib,os,stat
+assert os.getuid()==1000
+def files(root):
+    result={}
+    for p in root.rglob('*'):
+        rel=p.relative_to(root).as_posix()
+        if rel=='lost+found':continue
+        mode=p.lstat().st_mode
+        assert not stat.S_ISLNK(mode), 'Linked source refused'
+        if stat.S_ISREG(mode):result[rel]=hashlib.sha256(p.read_bytes()).hexdigest()
+        else:
+            assert stat.S_ISDIR(mode), 'Special source refused'
+            result[rel+'/']=None
+    return result
+assert files(Path('/workspace'))==files(Path('/seed')), 'Retained source changed; preserve for review'
+"""
+
+
 def preflight(bundle,expected_host,compose_path):
     if sys.platform!='linux' or os.geteuid()!=0 or socket.gethostname()!=expected_host:
         raise ValueError('Use root on the explicitly reviewed Linux host')
@@ -193,11 +257,16 @@ def preflight(bundle,expected_host,compose_path):
     for image in {r['image'] for x in policy['teams'].values() for r in x.values()}|{x['image'] for x in policy['workspaces'].values()}:
         if json.loads(docker('image','inspect',image).stdout)[0]['Config'].get('User')!='1000:1000':
             raise ValueError('Application/workspace image must default to UID1000')
-    for row in read(bundle/'storage-plan.json')['volumes']:
-        found=docker('volume','inspect',row['name'],check=False)
-        if found.returncode==0:raise ValueError('Fresh bounded pilot volume already exists')
-        docker('info','--format','{{.ServerVersion}}')
-    if Path(read(bundle/'storage-plan.json')['root']).exists():raise ValueError('New storage root already exists')
+    if 'storage_reuse' in plan:
+        spec=importlib.util.spec_from_file_location('_silverhill_retained_storage',bundle/'core/storage.py')
+        storage=importlib.util.module_from_spec(spec);spec.loader.exec_module(storage)
+        retained_store(bundle,storage,before)
+    else:
+        for row in read(bundle/'storage-plan.json')['volumes']:
+            found=docker('volume','inspect',row['name'],check=False)
+            if found.returncode==0:raise ValueError('Fresh bounded pilot volume already exists')
+            docker('info','--format','{{.ServerVersion}}')
+        if Path(read(bundle/'storage-plan.json')['root']).exists():raise ValueError('New storage root already exists')
     for name in read(bundle/'compose.yaml')['services']:
         spec=read(bundle/'compose.yaml')['services'][name]
         if spec.get('container_name') and docker('inspect',spec['container_name'],check=False).returncode==0:
@@ -225,8 +294,7 @@ def launch(bundle,expected_host,compose_path,seconds):
     if stage.exists() or stage.is_symlink():raise ValueError('Native stage already exists; inspect rather than rerun')
     BASE.mkdir(mode=0o700,exist_ok=True)
     shutil.copytree(bundle,stage)
-    for path in (stage,*stage.rglob('*')):path.chmod(0o755 if path.is_dir() else 0o644)
-    stage.chmod(0o700);(stage/'.env').chmod(0o600)
+    install_modes(stage,plan)
     verify_bundle(stage)
     m=modules(stage);m['rehearsal_host'].trusted(compose_path)
     host=m['rehearsal_host'].snapshot();wg_plan=m['rehearsal_host'].wireguard_plan()
@@ -313,19 +381,39 @@ class Run:
         until=min(time.monotonic()+160,time.monotonic()+self.state['expires_unix']-time.time()-30)
         while time.monotonic()<until:
             value=json.loads(self.query("import json;from ctf_gameserver.web.scoring.models import StatusCheck;print(json.dumps(list(StatusCheck.objects.values('task__tick','task__team__net_number','task__service__slug','status'))))"))
+            self.report['last_team_service_checks']=value[-64:]
             rows=[r for r in value if r['task__tick']>after and r['status']==0]
             for tick in sorted({r['task__tick'] for r in rows}):
                 if {(r['task__team__net_number'],r['task__service__slug']) for r in rows if r['task__tick']==tick}=={(t,s) for t in self.plan['teams'] for s in self.plan['services']}:return tick
             time.sleep(3)
         raise ValueError('No complete successful two-team/all-service round before deadline')
 
+    def diagnostics(self):
+        # Private root-only evidence, captured before ephemeral DB/logs disappear.
+        # Failure to collect it must never mask the original error or skip cleanup.
+        result={'last_team_service_checks':self.report.get('last_team_service_checks',[]),
+                'checker_modes':{slug:oct(stat.S_IMODE((self.stage/'config/challenges'/slug/'checker.py').stat().st_mode))
+                                 for slug in self.plan['services']}}
+        roles=['controller',*['checker-'+slug for slug in self.plan['services']]]
+        try:
+            value=compose(self.stage,self.state,'ps','--all','--format','json',timeout=8)
+            result['role_state']=value.stdout[-16000:]
+        except Exception as error:result['state_error']=type(error).__name__
+        try:
+            value=compose(self.stage,self.state,'logs','--no-color','--tail','30',*roles,timeout=8)
+            result['private_log_tail']=(value.stdout+value.stderr)[-24000:]
+        except Exception as error:result['log_error']=type(error).__name__
+        write(self.stage/'private-failure-diagnostics.json',result)
+        self.report['private_failure_diagnostics']='private-failure-diagnostics.json'
+
 
 def setup(r):
     s=r.state;stage=r.stage;m=r.m
     if inventory()!=s['originals'] or images()!=s['images'] or m['rehearsal_host'].snapshot()!=s['host']:
         raise ValueError('Host state changed since preflight')
-    store=m['storage'].provision(read(stage/'storage-plan.json'),r.plan['storage_allocation_mib'])
-    r.check('fresh bounded source/data filesystems provisioned; accepted teams 1/2 disks excluded')
+    store=select_store(r)
+    r.check('retained bounded source/data verified without provisioning; accepted teams 1/2 disks excluded'
+            if 'storage_reuse' in r.plan else 'fresh bounded source/data filesystems provisioned; accepted teams 1/2 disks excluded')
     r.own_dir(CORE,0o711)
     for p in (stage/'core').iterdir():r.put(CORE/p.name,p.read_bytes(),0o755 if p.name in ('team_access.py','ssh_gate.py','transfer_gate.py','team_transfer.py') else 0o644)
     r.own_dir(CORE/'releases',0o755)
@@ -362,10 +450,12 @@ def setup(r):
         for slug,row in rows.items():
             name=s['project']+'-seed-'+team+'-'+slug;s['seed_names']=s.get('seed_names',[])+[name];r.save()
             code="from pathlib import Path;import shutil,os;assert os.getuid()==1000;p=Path('/workspace');assert not [x for x in p.iterdir() if x.name!='lost+found'];shutil.copytree('/seed',p,dirs_exist_ok=True)"
+            reuse='storage_reuse' in r.plan
+            if reuse:code=SOURCE_VERIFY
             docker('run','--rm','--name',name,'--label',LABEL+'='+s['project'],'--pull','never','--runtime','runsc',
                 '--network','none','--user','1000:1000','--read-only','--cap-drop','ALL',
                 '--security-opt','no-new-privileges:true','--memory','128m','--cpus','.25','--pids-limit','64',
-                '--mount','type=volume,src='+row['source_volume']+',dst=/workspace',
+                '--mount','type=volume,src='+row['source_volume']+',dst=/workspace'+(',readonly' if reuse else ''),
                 '--mount','type=bind,src='+str(CORE/'releases'/slug)+',dst=/seed,readonly',r.policy['reset_image'],
                 'python','-I','-B','-c',code,timeout=50)
     # Hold tmpfs platform volumes across init's exit. They never contain team disks.
@@ -522,6 +612,8 @@ def worker(stage):
     except BaseException as error:
         r.report.update(status='failed',failure=type(error).__name__+': '+str(error))
         if isinstance(error,subprocess.CalledProcessError):r.report['operation_stderr']=(error.stderr or '')[-4000:]
+        try:r.diagnostics()
+        except Exception as diagnostic_error:r.report['diagnostic_error']=type(diagnostic_error).__name__
         raise
     finally:
         write(stage/'worker-report.json',r.report)

@@ -94,7 +94,7 @@ def verify_inputs(review):
     return plan, policy
 
 
-def prepare(review, out):
+def prepare(review, out, reuse_from=None):
     review, out = Path(review), Path(out)
     plan, policy = verify_inputs(review)
     lock = platform_images.load(review/'platform-lock.json')
@@ -110,6 +110,22 @@ def prepare(review, out):
         raise ValueError('Review addresses do not match team/service order')
     host = 'multi-'+token
     disk_plan = storage.make_plan(policy, host)
+    reuse = None
+    if reuse_from is not None:
+        # Existing volume names alone never authorize reuse of previous disks.
+        import native_multi_service
+        prior = Path(reuse_from)
+        old = native_multi_service.verify_bundle(prior)
+        retained = read(prior/'storage-plan.json')
+        if not re.fullmatch(r'silverhill-rehearsal-multi-[0-9a-f]{12}',prior.name) or prior.name==out.name \
+                or old['teams']!=plan['teams'] or old['services']!=plan['services'] \
+                or old['input_sha256']!=plan['input_sha256'] \
+                or read(prior/'platform-lock.json')!=lock \
+                or retained!=storage.make_plan(policy,'multi-'+prior.name.rsplit('-',1)[1]):
+            raise ValueError('Retained rehearsal identity, sources, images or disk mapping differ')
+        disk_plan=retained
+        reuse=dict(previous_project=prior.name,bundle_lock_sha256=hashlib.sha256((prior/'bundle-lock.json').read_bytes()).hexdigest(),
+                   storage_plan_sha256=hashlib.sha256((prior/'storage-plan.json').read_bytes()).hexdigest())
     policy['storage_state'] = disk_plan['root']+'/state.json'
     policy, shells = workspace_shell.prepare(policy, next(iter(read(review/'workspace-compose.yaml')['services'].values()))['image'])
     applications=read(review/'compose.yaml')
@@ -175,6 +191,8 @@ def prepare(review, out):
     summary.update(status='prepared-multi-service-stack',project=out.name,host=host,
         participant_theme='terminal-silver-native-scoreboard',native_executed=False,
         public_ports=False,services_begin_stopped=True,storage_allocation_mib=storage.total_mib(disk_plan))
+    if reuse is not None:summary['storage_reuse']=reuse
+    summary['new_storage_mib']=0 if reuse is not None else storage.total_mib(disk_plan)
     summary['pending']=['native image/config identity verification','fresh bounded storage and private native acceptance',
                         'external participant solve, submission, leaderboard and defensive patch','event load and capacity acceptance']
     def save(path,value):
@@ -201,4 +219,5 @@ def prepare(review, out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--review',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();print(json.dumps(prepare(a.review,a.out),indent=2))
+    p.add_argument('--reuse-from',type=Path,help='Explicit frozen prior bundle; native checks verify cleanup and retained disks')
+    a=p.parse_args();print(json.dumps(prepare(a.review,a.out,a.reuse_from),indent=2))

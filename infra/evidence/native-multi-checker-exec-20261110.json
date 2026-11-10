@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-10",
+  "source": "organiser-pasted native systemd journal/final report plus executed local checks",
+  "native_revision4": {
+    "status": "failed",
+    "passed_groups": 4,
+    "failure": "No complete successful two-team/all-service round before deadline",
+    "cleanup_errors": [],
+    "original_inventory_preserved": true,
+    "original_host_network_state_restored": true,
+    "private_keys_retired": true,
+    "independently_audited_this_turn": false,
+    "storage_retained_mib": 768
+  },
+  "correction": {
+    "defect": "Native installer set directly executed checker scripts to mode0644",
+    "declared_checker_mode": "0755",
+    "native_sole_cause_proven": false,
+    "windows_tests": {
+      "total": 20,
+      "passed": 15,
+      "skipped": 5
+    },
+    "linux_tests": {
+      "total": 20,
+      "passed": 20,
+      "skipped": 0
+    },
+    "frozen_archive_members": 50,
+    "actual_private_checker_startup_count": 2,
+    "actual_private_checker_cli_reached": true,
+    "linux_prior_permission_denial_reproduced": true,
+    "launcher_bash_syntax_passed": true,
+    "approved_theme_bytes_unchanged": true
+  },
+  "retry": {
+    "revision": 5,
+    "native_executed": false,
+    "new_storage_mib": 0,
+    "retained_storage_mib": 768,
+    "image_imports": 0,
+    "worker_seconds": 900,
+    "stop_timeout_seconds": 130,
+    "cleanup_timeout_seconds": 130,
+    "independent_stop_timer_seconds": 1080,
+    "public_ports_opened": false,
+    "cloud_rules_changed": false,
+    "vm_power_changed": false,
+    "storage_reuse": "explicit frozen prior contract; exact plan, clean report, unchanged inventories, store UUID/mount/volume verification and no consumers",
+    "source_reuse": "read-only comparison; changed files, extra directories and links refuse; no reseed or format",
+    "failure_diagnostics": "bounded private status/role/log evidence captured before cleanup; errors do not replace original failure"
+  },
+  "open_gates": [
+    "native retry scoring/reset/history and clean final report",
+    "per-service storage sizing",
+    "external participant solve/capture/leaderboard/patch",
+    "traffic/session limits and full-fleet capacity"
+  ]
+}
