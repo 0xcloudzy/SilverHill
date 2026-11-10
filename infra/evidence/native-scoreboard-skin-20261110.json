@@ -1,0 +1,30 @@
+{
+  "status": "passed-local-terminal-app",
+  "synthetic_competition": true,
+  "real_faust_web_and_database": true,
+  "cloud_accessed": false,
+  "participant_solve_tested": false,
+  "checks": [
+    "/ returns 200 from participant Nginx",
+    "/guide/ returns 200 from participant Nginx",
+    "/competition/scoreboard/ returns 200 from participant Nginx",
+    "/assets/silverhill.css returns 200 from participant Nginx",
+    "/assets/silverhill.js returns 200 from participant Nginx",
+    "native scoreboard HTML is identical except one stylesheet link; every original static dependency loads",
+    "actual FAUST pre-game scoreboard/status JSON contract accepted",
+    "real controller/checker completed a round and two teams appear in the real score feed"
+  ],
+  "native_scoreboard_structure_preserved": true,
+  "initial_tick": -2,
+  "completed_round": 0,
+  "teams": 2,
+  "owned_fixture_removed": true,
+  "original_container_and_image_identities_preserved": true,
+  "browser_verification": {
+    "original_service_and_total_columns_visible": true,
+    "rendered_team_rows": 2,
+    "silver_wave_background_visible": true,
+    "console_errors_or_warnings": 0,
+    "temporary_tab_closed": true
+  }
+}

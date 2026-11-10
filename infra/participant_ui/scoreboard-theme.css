@@ -1,0 +1,58 @@
+/* Presentation only. Native FAUST markup, columns, scripts and controls remain. */
+:root {
+  color-scheme: dark;
+  --bs-body-bg: #090b0a;
+  --bs-body-color: #d8dcda;
+  --bs-border-color: #303b36;
+  --bs-secondary-color: #98a59e;
+  --bs-tertiary-bg: #151c18;
+  --bs-link-color: #30b77d;
+  --bs-link-hover-color: #cbd5dc;
+  --bs-body-font-family: "Courier New", ui-monospace, monospace;
+}
+body {
+  background-color: #090b0a;
+  color: #d8dcda;
+  font-family: "Courier New", ui-monospace, monospace;
+  min-height: 100vh;
+  isolation: isolate;
+}
+/* Silver wave lines identify SilverHill without adding page content. */
+body::after {
+  content: "";
+  position: fixed;
+  left: -30%;
+  bottom: -140px;
+  width: 160%;
+  height: 340px;
+  z-index: -1;
+  pointer-events: none;
+  transform: rotate(-7deg);
+  background: repeating-radial-gradient(ellipse at 50% 140%, transparent 0 29px, rgba(200,215,226,.16) 30px 31px, transparent 32px 54px);
+  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+}
+.navbar.bg-dark { background-color: #0b100d !important; border-bottom: 1px solid #303b36; }
+.navbar-brand { color: #cbd5dc; }
+h1 { color: #cbd5dc; }
+.text-muted { color: #98a59e !important; }
+.nav-pills { --bs-nav-pills-link-active-bg: #25332d; --bs-nav-pills-link-active-color: #d8e3dd; }
+.nav-pills .nav-link { color: #aabbb1; }
+.nav-pills .nav-link.active { background-color: #25332d; color: #d8e3dd; }
+.dropdown-menu { --bs-dropdown-bg: #101712; --bs-dropdown-color: #d8dcda; --bs-dropdown-link-color: #d8dcda; --bs-dropdown-link-hover-bg: #25332d; }
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #d8dcda;
+  --bs-table-border-color: #303b36;
+  --bs-table-active-bg: #17211c;
+  --bs-table-active-color: #d8dcda;
+}
+.table-success { --bs-table-bg: #10291d; --bs-table-color: #d3e7db; --bs-table-border-color: #294537; }
+.table-danger { --bs-table-bg: #2b1918; --bs-table-color: #efcfca; --bs-table-border-color: #4e302d; }
+.table-warning { --bs-table-bg: #2b2719; --bs-table-color: #e6dcbc; --bs-table-border-color: #49432d; }
+.table-info { --bs-table-bg: #18272c; --bs-table-color: #cddfe6; --bs-table-border-color: #30474f; }
+.text-success { color: #63c18c !important; }
+.text-danger { color: #e2a193 !important; }
+.text-warning { color: #d1bb78 !important; }
+.text-info { color: #a4c9d8 !important; }
+.border-right, .border-left { border-color: #46594f !important; }
+a:focus-visible, button:focus-visible { outline-color: #b7cbd7; }

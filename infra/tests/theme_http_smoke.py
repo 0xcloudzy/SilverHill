@@ -41,6 +41,9 @@ def smoke(hold_seconds=0):
 class H(http.server.BaseHTTPRequestHandler):
  def do_GET(self):
   if os.path.exists('/tmp/fail'): self.send_error(503);return
+  if self.path=='/competition/scoreboard/':
+   body=b'<html><head></head><body><h1>Scoreboard</h1><table id="native-board"></table></body></html>'
+   self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(body);return
   data=json.load(open('/fixture/scores.json')) if self.path=='/competition/scoreboard.json' else {'services':['ArchiveRoom','SecretBin']}
   body=json.dumps(data).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(body)
 http.server.HTTPServer(('0.0.0.0',8000),H).serve_forever()
@@ -85,11 +88,15 @@ http.server.HTTPServer(('0.0.0.0',8000),H).serve_forever()
                 if time.monotonic()>deadline:raise RuntimeError('Preview startup timed out')
                 time.sleep(.2)
             checks=[]
-            for path in ('/','/competition/scoreboard/','/guide/','/assets/silverhill.js','/assets/silverhill.css',
+            for path in ('/','/competition/scoreboard/','/guide/','/assets/silverhill.js','/assets/silverhill.css','/assets/scoreboard-theme.css',
                          '/competition/scoreboard.json','/competition/teams.json','/competition/status.json'):
                 code,headers,body=request(path);assert code==200,(path,code)
                 assert "default-src 'none'" in headers['Content-Security-Policy']
                 checks.append(path+' returns 200 with restrictive CSP')
+            native=request('/competition/scoreboard/')[2]
+            expected=b'<html><head><link rel="stylesheet" href="/assets/scoreboard-theme.css"></head><body><h1>Scoreboard</h1><table id="native-board"></table></body></html>'
+            assert native==expected,'Scoreboard must be proxied with CSS only'
+            checks.append('original scoreboard body preserved exactly; only CSS link injected')
             for path in ('/admin/','/login/','/config/.env','/static/admin/','/assets/nginx.conf','/competition/scoreboard.json/extra'):
                 assert request(path)[0]==403,path
             assert request('/competition/scoreboard.json','POST')[0]==403

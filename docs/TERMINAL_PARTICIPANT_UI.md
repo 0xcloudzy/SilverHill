@@ -2,89 +2,72 @@
 
 Implemented 10 November 2026. Local verification completed; native Azure trial pending.
 
-## Pages
+## Current design
 
-- `/`: approved Terminal landing page: silver wordmark, green accent, shorter/wider
-  hex field fading toward the title, subtle silver waves and the requested quote.
-  The quote has no attribution line. The old marketing paragraph is removed.
-- `/competition/scoreboard/`: the same colours and monospace styling, backed by
-  the existing FAUST scoreboard/status feeds. Rank, total, offense, defense and
-  SLA remain engine values. Search, per-service status, refresh timestamps and
-  visible feed errors are retained.
-- `/guide/`: a dedicated participant guide with a contents list, numbered steps,
-  labelled laptop/team-shell commands, service controls, local editing via SCP
-  or SFTP, submission instructions, scoring, reset cautions and troubleshooting.
+- `/`: approved Terminal landing page, silver wordmark, green accent, faded hex,
+  subtle silver waves and the requested quote without attribution.
+- `/competition/scoreboard/`: the original FAUST scoreboard, with a CSS-only
+  SilverHill skin. Original service columns, per-service scores, totals,
+  navigation, scripts and data-loading behaviour remain unchanged. No added
+  summary, search, refresh controls, guide explanation or footer on this page.
+- `/guide/`: the separate participant guide: contents, numbered steps, labelled
+  laptop/team-shell commands, service controls, SCP/SFTP, submission, scoring,
+  resetting source and troubleshooting. It uses pack-specific instructions as
+  the authority for aliases, addresses and key preparation.
 
-The guide uses `silverhill-team` and SecretBin as examples. Each actual team pack's
-`START_HERE.md` remains authoritative for its alias, addresses, key preparation
-and submission endpoint. No credentials are embedded in these shared pages.
+## Original scoreboard preserved
 
-## Integration
+The proxy passes through the original engine-rendered scoreboard. Nginx adds
+one stylesheet link before `</head>`. It does not replace the page or inject
+body content or application code. The old custom scoreboard HTML and score-feed
+renderer have been removed. Home and Guide use only a small navigation script.
 
-`participant_theme.apply` installs static assets in a new prepared bundle and
-changes only the participant proxy's read-only mounts/configuration. The proxy
-still has its exact route allowlist and browser security policy. Only `/guide/`
-is added as a public page; admin, authentication, configuration paths and writes
-remain blocked. No CTFd theme/plugin dependency is required.
+The new stylesheet uses silver headings, the Terminal background and accent,
+existing semantic status colours, and faint silver wave lines behind the page.
+It does not hide or reorder columns, add explanatory text or change the scoring
+formula. Native refresh behaviour is retained; reload the page for new results.
 
-The landing and guide do not poll the engine. Only the scoreboard requests the
-two existing JSON feeds, every 15 seconds while visible, with a five-second
-timeout. Failure leaves old scores explicitly labelled as old, never replaced
-by a hardcoded result. All fetched team/service names use text nodes.
+Only the exact local Bootstrap/jQuery/Font Awesome/core scoreboard assets needed
+by the original page are served. The broad `/static/` path, admin assets,
+configuration files and writes remain blocked. Same-origin fonts are permitted
+for the original icons. The remaining browser policy stays restrictive. Asset
+copies remain readable by Nginx UID 101 without relaxing the private bundle.
 
-New native laptop packages explicitly opt into the Terminal theme before the
-participant proxy starts. The original automated combined runner remains opt-in
-and old frozen packages are preserved. Native package paths accept only the
-explicit additional `participant_ui/` prefix; traversal/nested paths are refused.
+## Verification and scope
 
-Public assets copied from a private, mode-0700 package directory become 0755
-directories/0644 files in their new output. The source package stays restricted.
-Nginx's existing UID 101, read-only root, two workers, image pin, resource caps and
-network assignments are retained.
+- The isolated actual-Nginx test verifies that the proxied scoreboard body is
+  byte-identical to the upstream fixture and only the CSS link is added.
+- The actual local FAUST test compares the complete themed scoreboard HTML with
+  upstream HTML plus that one link, checks its native service/total columns,
+  loads every original static dependency and runs a real two-team checker round.
+- Browser verified the populated original table, status icons and silver waves;
+  no console errors/warnings were observed, and the temporary tab was closed.
+- Static-page JavaScript tests check that Home/Guide only mark their navigation
+  link and that the native scoreboard is left alone.
+- Existing earlier Terminal integration records are retained as history. The
+  replacement scoreboard/extra text and its polling logic in those records are
+  superseded by this CSS-only correction.
+- No Azure/AWS access, new images or paid resources. The private native package
+  is prepared but has not been executed on Azure. Participant-solve and event-load
+  acceptance remain open.
 
-## Verification
-
-- Relevant Windows Python suite: 81 checks, 75 pass and 6 platform skips.
-- Linux permission/asset-install suite: all 4 checks pass, including a source
-  package with private permissions and readable public copies.
-- Four JavaScript groups pass: no feed polling on static pages, actual backend
-  ranking/search, invalid/nonfinite data rejection and empty pre-game results.
-- Actual local Nginx: all 10 checkpoints pass, including `/guide/`, private-route
-  and write refusals, and unchanged HTTP 503 propagation.
-- Actual local FAUST database/web/controller/checker: fresh pre-game JSON accepted;
-  a real completed checker round produced two teams in the actual score feed.
-  Browser showed later completed rounds and SLA results. No capture/solve inferred.
-- Browser: navigation, team search, guide anchors, expanded SFTP instructions and
-  visible stale-score error after deliberately stopping only the owned web role
-  were observed. Narrow guide page had no horizontal page overflow. Browser
-  viewport override reset and tab closed. Captures were clipped by the browser
-  preview, so they are retained privately rather than published as release images.
-- All owned local test containers/networks/volumes removed; original container
-  and image identities retained. No cloud access, image pulls or paid resources.
-
-Evidence: `infra/evidence/terminal-app-20261110.json`,
-`infra/evidence/terminal-theme-http-20261110.json`, and
-`infra/evidence/terminal-ui-integration-20261110.json`.
+Current evidence: `infra/evidence/native-scoreboard-proxy-20261110.json` and
+`infra/evidence/native-scoreboard-skin-20261110.json`.
 
 ## Prepared native trial
 
-Private package: `native-laptop-terminal-20261110-2` in the operational workspace's
-`infra/private/` directory. Its archive is 153,025 bytes, with 50 checksummed
-members. It preserves the existing images, two-team/SecretBin test scope, 20-minute
-participant window and independent 1,500-second worker deadline. It does not
-change cloud rules or stop/reboot the shared VM. The original accepted laptop
-revision2 and the earlier local Terminal build are retained separately.
+Use private package `native-laptop-terminal-20261110-4`, not the earlier local
+Terminal builds. It has 49 hashed payload files plus their manifest and is 151,433 bytes. Existing
+images, service/storage controls, the 20-minute participant window and the
+independent 1,500-second worker deadline are retained. It does not change cloud
+rules or stop/reboot the shared VM. All earlier frozen packages remain preserved.
 
 Archive SHA-256:
 
 ```text
-e16e61678245bbce626af05c935f6a53a1f666a4b38e3db52f110c7c12ff06eb
+90deef7558d05dc9877ce973d5643eb084ff5d7eb56706320a96e2a7af4f610a
 ```
 
-Before a native trial, confirm permission and the current laptop public IP, then
-use the established restricted UDP rule and operator-run package workflow. Do not
-blindly rerun an old start command or reuse retired participant keys. Inspect the
-final native cleanup report and remove the temporary cloud rule after testing.
-
-This work accepts the local frontend integration, not the native rollout, a full
-participant solve or final event capacity.
+A native trial still requires permission and a current laptop IP for the
+restricted temporary VPN rule. Use the established operator-run workflow,
+inspect cleanup, then remove the temporary rule. Do not reuse retired keys.

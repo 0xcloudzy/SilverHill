@@ -1,0 +1,22 @@
+{
+  "status": "passed-local-theme-http",
+  "checks": [
+    "/ returns 200 with restrictive CSP",
+    "/competition/scoreboard/ returns 200 with restrictive CSP",
+    "/guide/ returns 200 with restrictive CSP",
+    "/assets/silverhill.js returns 200 with restrictive CSP",
+    "/assets/silverhill.css returns 200 with restrictive CSP",
+    "/assets/scoreboard-theme.css returns 200 with restrictive CSP",
+    "/competition/scoreboard.json returns 200 with restrictive CSP",
+    "/competition/teams.json returns 200 with restrictive CSP",
+    "/competition/status.json returns 200 with restrictive CSP",
+    "original scoreboard body preserved exactly; only CSS link injected",
+    "unlisted/admin/config paths and writes denied by actual Nginx",
+    "upstream outage remains HTTP 503, never synthetic success"
+  ],
+  "synthetic_fixture": true,
+  "cloud_accessed": false,
+  "real_game_acceptance": false,
+  "own_containers_and_network_removed": true,
+  "original_container_and_image_identities_preserved": true
+}

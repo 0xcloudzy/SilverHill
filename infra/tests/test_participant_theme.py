@@ -57,6 +57,9 @@ class Theme(unittest.TestCase):
             self.assertIn('location / { return 403; }',config)
             self.assertNotIn('location /static/',config)
             self.assertIn('location = /competition/scoreboard.json',config)
+            self.assertIn('sub_filter',config)
+            self.assertNotIn('try_files /scoreboard.html',config)
+            self.assertIn('location = /static/scoreboard.js',config)
             self.assertIn("form-action 'none'",config)
             with self.assertRaises(ValueError): participant_theme.apply(original,Path(d))
 

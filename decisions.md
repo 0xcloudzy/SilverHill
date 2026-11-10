@@ -1181,3 +1181,6 @@ Keep failed reports and frozen packages as history. Archive only exact reviewed 
 
 
 10 November 2026 - Organizer selected the minimal Terminal direction. Build the approved silver/green wordmark, faint silver waves and shorter/wider fading hex; use the supplied quote without attribution and remove the old subtitle. Match the scoreboard and add a separate participant guide. Preserve scoring, exact public route restrictions and existing native images/timers. New private Terminal trial package is prepared; cloud deployment requires separate permission.
+
+
+10 November 2026 - User requires the original scoreboard structure and no extra copy. Restore the engine-rendered FAUST scoreboard, retain native service columns/totals/navigation/scripts, and inject only a CSS stylesheet. Silver headings and subtle silver wave lines distinguish SilverHill. Home and Guide remain separate approved pages. Earlier custom scoreboard implementation is superseded. No cloud access.

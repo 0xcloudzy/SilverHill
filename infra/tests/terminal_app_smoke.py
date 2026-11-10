@@ -26,6 +26,7 @@ def smoke(out,hold_seconds):
     if not 0<=hold_seconds<=240:raise ValueError('Preview hold must be 0..240 seconds')
     original=sorted(run(['ps','-aq','--no-trunc']).split())
     images=sorted(run(['image','ls','--no-trunc','--format','{{.Repository}}:{{.Tag}} {{.ID}}']).splitlines())
+    (out/'baseline.json').write_text(json.dumps(dict(containers=original,images=images),indent=2)+'\n')
     project='silverhill-rehearsal-terminal-'+uuid.uuid4().hex[:10]
     work=out/project
     generate.generate(work,2,participant_theme=True)
@@ -62,6 +63,21 @@ def smoke(out,hold_seconds):
             report['checks'].append(path+' returns 200 from participant Nginx')
         for path in ('/admin/','/login/','/guide.html','/participant-ui/main.conf'):
             assert get(path)[0]==403,path
+        native_html=run(compose+['exec','-T','web','python','-B','-c',
+            "import urllib.request;print(urllib.request.urlopen('http://127.0.0.1:8000/competition/scoreboard/').read().decode())"])
+        themed=get('/competition/scoreboard/')[1].decode().strip()
+        injection='<link rel="stylesheet" href="/assets/scoreboard-theme.css"></head>'
+        assert native_html.count('</head>')==1
+        assert themed==native_html.replace('</head>',injection),'Native scoreboard markup changed beyond CSS'
+        assert 'id="team-template-row"' in themed
+        assert 'Total Offense' in themed and 'Total Defense' in themed and 'Total SLA' in themed
+        import re
+        assets=set(re.findall(r'(?:src|href)="(/static/[^"?]+)',themed))
+        assert '/static/scoreboard.js' in assets
+        for path in sorted(assets):assert get(path)[0]==200,path
+        assert get('/assets/scoreboard-theme.css')[0]==200
+        report['checks'].append('native scoreboard HTML is identical except one stylesheet link; every original static dependency loads')
+        report['native_scoreboard_structure_preserved']=True
         scores=json.loads(get('/competition/scoreboard.json')[1])
         status=json.loads(get('/competition/status.json')[1])
         assert type(scores['tick']) is int and isinstance(scores['teams'],list)
@@ -96,11 +112,13 @@ def smoke(out,hold_seconds):
         raise
     finally:
         run(compose+['down','--volumes','--remove-orphans','--timeout','5'],timeout=65)
-        assert sorted(run(['ps','-aq','--no-trunc']).split())==original
-        assert sorted(run(['image','ls','--no-trunc','--format','{{.Repository}}:{{.Tag}} {{.ID}}']).splitlines())==images
+        container_match=sorted(run(['ps','-aq','--no-trunc']).split())==original
+        image_match=sorted(run(['image','ls','--no-trunc','--format','{{.Repository}}:{{.Tag}} {{.ID}}']).splitlines())==images
         report['owned_fixture_removed']=True
-        report['original_container_and_image_identities_preserved']=True
+        report['original_container_and_image_identities_preserved']=container_match and image_match
+        if not (container_match and image_match):report['status']='failed-cleanup'
         (out/'terminal-app-report.json').write_text(json.dumps(report,indent=2)+'\n')
+        if not (container_match and image_match):raise RuntimeError('Container/image inventory differs; compare saved baseline')
     print(json.dumps(report,indent=2))
 
 

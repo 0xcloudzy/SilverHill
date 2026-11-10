@@ -923,3 +923,10 @@ or public/cloud access changes were made while recording this result.
 - [x] UI04: 81 relevant Windows Python checks (75 pass, 6 platform skips), all 4 Linux theme/permission checks, 4 JS groups and all 10 real Nginx HTTP checkpoints pass. Actual local FAUST web/database/controller/checker reached a completed round with two teams; browser search, guide anchors/disclosures, narrow guide width and explicit stale-score error observed. No intended capture inferred. Owned local fixtures removed, original identities preserved.
 - [x] UI05: Private native-laptop-terminal-20261110-2 package frozen and hash-verified: 50 members, public assets readable by non-root Nginx while source bundle stays private; finite existing rehearsal timers retained. Old packages preserved.
 - [ ] UI06: Native Azure rollout and actual laptop check of the new theme remain pending approval/test. No cloud access or paid resources used. Two-challenge/native solve/load gates remain open. See docs/TERMINAL_PARTICIPANT_UI.md.
+
+
+## 10 November - original scoreboard retained
+
+- [x] UI07: Replaced custom scoreboard with the original FAUST page. Original service columns, totals, navigation and scripts preserved; one CSS link adds Terminal colours and silver waves. Extra summary/search/refresh/explanation/footer removed.
+- [x] UI08: 39 focused Python checks (34 pass, 5 platform skips), 2 JS groups and all 12 actual Nginx checkpoints pass. Actual FAUST HTML equals upstream plus the stylesheet; original dependencies load; real checker completes a two-team round. Owned fixture removed; original local containers/images preserved.
+- [x] UI09: Revised private native-laptop-terminal-20261110-4 frozen, 50 checksummed members / 151433 bytes. Earlier packages preserved. Prepared only; UI06 native Azure/laptop acceptance remains open. See docs/TERMINAL_PARTICIPANT_UI.md.
