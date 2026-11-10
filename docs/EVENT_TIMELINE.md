@@ -39,6 +39,9 @@ boxes are priorities and targets, not promises to conceal unresolved failures.
   Update: real event-platform configuration now assembled and locally tested
   with both reference patches, checker/history and database-service restart.
   Native persistent-volume/lifecycle acceptance remains open; see EVENT_PLATFORM.md.
+  Update: native installer/platform storage/lifecycle and fixed timer code now
+  pass local tests. Actual mount/timer/access integration still needs a bounded
+  native trial; see EVENT_NATIVE_LIFECYCLE.md. T02 is not fully accepted yet.
 - [ ] T03: Prepare distribution and instructions using team IDs/names, distinct
   VPN profiles per device, team-scoped SSH and known-host verification. Include
   source download/upload and per-challenge start/logs/restart/reset.

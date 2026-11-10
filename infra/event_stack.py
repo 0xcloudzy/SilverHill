@@ -58,6 +58,7 @@ def build(inputs,out):
     cfg['volumes']={name:{'external':True,'name':out.name+'-'+name} for name in ('pgdata','staticfiles')}
     for spec in services.values():spec.update(restart='no',cpus=1)
     services['db']['mem_limit']='1g';services['web']['command'][services['web']['command'].index('--workers=2')]='--workers=1'
+    services['db']['environment']['PGDATA']='/var/lib/postgresql/data/pgdata'
     words=services['submission']['command'];words[words.index('--teamregex')+1]=r'^10\.78\.('+ '|'.join(map(str,range(1,plan['team_count']+1)))+r')\.254$'
     for index,row in enumerate(plan['checker_plan']):
         slug=row['service'];checker=copy.deepcopy(base)
@@ -72,6 +73,14 @@ def build(inputs,out):
     for part in (apps,shells):
         if set(services)&set(part['services']):raise ValueError('Conflicting event service identity')
         services.update(part['services']);cfg['volumes'].update(part['volumes'])
+    # Docker's first-mount image population may chown a bounded filesystem root.
+    # Platform contents are initialized explicitly; never populate them implicitly.
+    for spec in services.values():
+        for index,mount in enumerate(spec.get('volumes',[])):
+            if isinstance(mount,str) and mount.split(':',1)[0] in ('pgdata','staticfiles'):
+                parts=mount.split(':')
+                spec['volumes'][index]={'type':'volume','source':parts[0],'target':parts[1],
+                    'read_only':len(parts)==3 and parts[2]=='ro','volume':{'nocopy':True}}
     if any(s.get('ports') or s.get('restart')!='no' or s.get('pull_policy')!='never' for s in services.values()):
         raise ValueError('Published port, automatic restart or unpinned pull refused')
     # Candidate-only storage contract: host lifecycle must enforce these bounds.
@@ -102,6 +111,9 @@ def build(inputs,out):
                    'event stop timer and persistent-state recovery acceptance','actual roster/rules/host confirmation',
                    'participant patch/game/interface and full-fleet load acceptance']}
     event.save(out/'platform-plan.json',result)
+    for name in ('event_runtime.py','event_install.py','platform_storage.py','storage.py','platform_images.py','team_access.py',
+                 'workspace_shell.py','network_guard.py'):
+        shutil.copyfile(Path(__file__).parent/name,out/name)
     (out/'READ_FIRST.md').write_text('# Private event platform candidate\n\nDo not deploy this directory directly.\n'
         'No host operations were performed. Team access remains disabled; networks and bounded\n'
         'persistent volumes must be explicitly verified by the native lifecycle adapter.\n'

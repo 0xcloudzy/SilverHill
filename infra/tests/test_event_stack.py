@@ -17,6 +17,11 @@ class Platform(unittest.TestCase):
             result=event_stack.build(inputs,out);cfg=event_prepare.read(out/'compose.yaml')
             self.assertFalse(result['deployment_enabled'])
             self.assertEqual(cfg['volumes']['pgdata'],{'external':True,'name':'silverhill-event-test-pgdata'})
+            self.assertEqual(cfg['services']['db']['environment']['PGDATA'],'/var/lib/postgresql/data/pgdata')
+            for role in cfg['services'].values():
+                for mount in role.get('volumes',[]):
+                    if isinstance(mount,dict) and mount.get('source') in ('pgdata','staticfiles'):
+                        self.assertEqual(mount['volume'],{'nocopy':True})
             self.assertTrue(all(not s.get('ports') and s.get('restart')=='no' for s in cfg['services'].values()))
             self.assertNotIn('checker',cfg['services']);self.assertNotIn('proxy',cfg['services'])
             self.assertNotIn('team1',cfg['services'])

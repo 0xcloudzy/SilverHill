@@ -145,7 +145,10 @@ def smoke(review,out,patched_inputs=None,event_inputs=None):
             run(compose+['up','-d','--wait','db'],timeout=50)
             after=int(web('from ctf_gameserver.web.scoring.models import StatusCheck;print(StatusCheck.objects.count())'))
             if after<before:raise ValueError('Database restart lost status history')
+            root_uid=run(compose+['exec','-T','db','stat','-c','%u','/var/lib/postgresql/data'])
+            if root_uid!='1000':raise ValueError('PostgreSQL changed the bounded filesystem root owner')
             check('event database service restart retains scoring history in the explicit local RAM-volume adapter')
+            report['postgres_filesystem_root_owner_preserved']=True
             report['event_platform_tested_locally']=True
             report['host_reboot_persistence_tested']=False
         scores=json.loads(get('/competition/scoreboard.json'));status=json.loads(get('/competition/status.json'))
