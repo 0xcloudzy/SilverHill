@@ -1,3 +1,13 @@
+## Native lifecycle accepted; six-service trial started - 10 November 2026
+
+The organizer supplied the final revision7 report:passed-native-event-lifecycle,all8 checkpoints,cleanup_errors:[],restored original host inventory/networking,retired temporary keys,and retained platform/team storage. The independent timer fired2026-11-10 18:11:25UTC (23:41:25IST),stopped platform/bound team containers,and refused expired startup. Before/after database history persisted;all four team/service pairs were OK again at tick8. DOWN/RECOVERING rows during the deliberate stop/restart remain visible;this was lifecycle/recovery acceptance,not uninterrupted-service or capacity certification.
+
+The inode correction is now native-validated:8192 file slots within the same64MiB static volume. The previous4096-slot failure and its clean cleanup remain in history. Latest supplied disk output after authorized image cleanup:29G total,15G used,14G free.
+
+Next native trial is running from private six-service-native-20261110-3 on fresh teams5/6:SecretBin,ArchiveRoom,and four repaired private candidates. It uses1536MiB new bounded storage (64MiB source plus64MiB data per team/service),existing pinned images,and900-second worker bound plus cleanup. The four standard-library candidates explicitly share the accepted Python3.12 runtime,with per-service HOST/PORT/DATA_DIR;their separately built images are not claimed native-tested by this shared-runtime run. No existing team data is replaced and no public port is opened.
+
+The six-service test includes12 real team/service checker combinations,the four new intended synthetic reads/reference repairs,neighbor source isolation,restart/reset and fresh checker rounds after changes,plus a bounded resource sample. Local Linux bundle/journal/port/CLI validation and the exact reference-hook clients against local vulnerable/patched fixtures passed. Current native report has only the first3 setup checks complete;all-six acceptance and participant solve/submission/leaderboard remain pending.
+
 ## Latest native failure and image cleanup - 10 November 2026
 
 The organizer completed exact image cleanup:64 backed-up image IDs removed first,then215 unneeded previous-event/build image IDs. The second pass recovered6438006784 bytes (about6.0GiB);all15 SilverHill-tagged/pinned images and ancestor images were verified unchanged. Files,volumes and current SilverHill configuration were untouched. These explicit image deletions supersede the earlier image-preserved checkpoint;the private successful receipts remain on D:.
@@ -94,7 +104,7 @@ the remaining event challenges or attempt full-roster provisioning on the small 
   Prepared native-event-lifecycle-20261110-4; 26 Linux checks pass (Windows25
   pass/one skip), and the actual root installer/isolated CLI/checker modes pass.
   Native mounts, timer firing and integrated restart remain P02, not accepted here.
-- [ ] P02: Obtain approval and run that native trial; require real quota/mount,
+- [x] P02: Native revision7 trial passed with final cleanup evidence; require real quota/mount,
   start/stop/timer and integration results plus clean final preservation evidence.
 - [ ] P03: Prepare a fresh external participant session with both challenges,
   approved theme/guide, VPN/SSH/SFTP credentials and restricted temporary public

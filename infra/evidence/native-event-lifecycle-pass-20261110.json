@@ -1,0 +1,37 @@
+{
+  "status": "passed-native-event-lifecycle",
+  "evidence_source": "Organizer-pasted final native report",
+  "checks_passed": 8,
+  "services": [
+    "secretbin",
+    "archiveroom"
+  ],
+  "teams": [
+    3,
+    4
+  ],
+  "platform_allocation_mib": 576,
+  "timer_last_trigger": "Tue 2026-11-10 18:11:25 UTC",
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_host_network_state_restored": true,
+  "private_keys_retired": true,
+  "retained_platform_storage_verified": true,
+  "participant_solve_tested": false,
+  "native_capacity_tested": false,
+  "host_reboot_tested": false,
+  "observed_ok_ticks": [
+    0,
+    1,
+    8
+  ],
+  "deliberate_stop_down_tick": 2,
+  "recovery_ticks": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "public_ports_opened": false
+}

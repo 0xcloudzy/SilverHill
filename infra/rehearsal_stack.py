@@ -94,7 +94,7 @@ def verify_inputs(review):
     return plan, policy
 
 
-def prepare(review, out, reuse_from=None):
+def prepare(review, out, reuse_from=None, data_mib=128):
     review, out = Path(review), Path(out)
     plan, policy = verify_inputs(review)
     lock = platform_images.load(review/'platform-lock.json')
@@ -109,7 +109,7 @@ def prepare(review, out, reuse_from=None):
            for team, rows in policy['teams'].items() for i,row in enumerate(rows.values())):
         raise ValueError('Review addresses do not match team/service order')
     host = 'multi-'+token
-    disk_plan = storage.make_plan(policy, host)
+    disk_plan = storage.make_plan(policy, host, data_mib=data_mib)
     reuse = None
     if reuse_from is not None:
         # Existing volume names alone never authorize reuse of previous disks.
@@ -121,7 +121,7 @@ def prepare(review, out, reuse_from=None):
                 or old['teams']!=plan['teams'] or old['services']!=plan['services'] \
                 or old['input_sha256']!=plan['input_sha256'] \
                 or read(prior/'platform-lock.json')!=lock \
-                or retained!=storage.make_plan(policy,'multi-'+prior.name.rsplit('-',1)[1]):
+                or retained!=storage.make_plan(policy,'multi-'+prior.name.rsplit('-',1)[1],data_mib=data_mib):
             raise ValueError('Retained rehearsal identity, sources, images or disk mapping differ')
         disk_plan=retained
         reuse=dict(previous_project=prior.name,bundle_lock_sha256=hashlib.sha256((prior/'bundle-lock.json').read_bytes()).hexdigest(),

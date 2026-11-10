@@ -19,6 +19,21 @@ import test_rehearsal_prepare as previous
 
 
 class Stack(unittest.TestCase):
+    def test_smaller_fresh_data_profile_and_declared_ports_override_image_defaults(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);review=self.review(root)
+            out=root/'silverhill-rehearsal-multi-123456abcdef'
+            result=rehearsal_stack.prepare(review,out,data_mib=64)
+            self.assertEqual(result['new_storage_mib'],512)
+            self.assertTrue(all(v['size_mib']==64 for v in json.loads((out/'storage-plan.json').read_text())['volumes']))
+            cfg=json.loads((out/'compose.yaml').read_text())
+            policy=json.loads((out/'access-policy.json').read_text())
+            for services in policy['teams'].values():
+                for row in services.values():
+                    env=cfg['services'][row['container']]['environment']
+                    self.assertEqual(env['PORT'],str(row['port']))
+                    self.assertEqual(env['DATA_DIR'],'/data')
+                    self.assertEqual(env['HOST'],'0.0.0.0')
     @unittest.skipIf(sys.platform=='win32','Requires real Linux executable permission semantics')
     def test_native_checker_permissions_reproduce_denial_then_allow_direct_execution(self):
         with tempfile.TemporaryDirectory() as d:
