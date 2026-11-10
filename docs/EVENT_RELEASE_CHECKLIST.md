@@ -1,5 +1,10 @@
 # SilverHill event release checklist
 
+Schedule confirmed by organiser: **14 November, 12:00-17:00**, with scaling
+proposed for **13 November**. Maximum 104 teams/234 people; expected attendance
+about 50 teams. Five/six-challenge sizing candidates and acceptance conditions:
+[VM sizing](VM_SIZING_14_NOVEMBER.md). Final host and challenge acceptance remain open.
+
 This is the current ordered release checklist. checked_test.md retains the full
 historical test record; a pass here requires the evidence stated below. Preparation
 is not live acceptance. Update these boxes as results arrive. No new feature work

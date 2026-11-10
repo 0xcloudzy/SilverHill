@@ -1,5 +1,10 @@
 # Event capacity and possible AWS/Azure split
 
+Latest organiser correction: event **14 November, 12:00-17:00**, scaling proposed
+for **13 November**, maximum **104 teams/234 people**, expected attendance about
+50 teams. The older 110-team arithmetic below is historical. Use the current
+[50/104-team sizing candidates](VM_SIZING_14_NOVEMBER.md); none is load-accepted yet.
+
 Updated after the 10 November private two-service pass. The last supplied roster
 was **104 registered teams / 233 people**, with planning for **110 teams**.
 SecretBin and ArchiveRoom now pass the scoped private native integration; final
