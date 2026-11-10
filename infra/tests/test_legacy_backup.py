@@ -16,6 +16,50 @@ import legacy_backup_remote as remote
 
 
 class BackupIntegrity(unittest.TestCase):
+    def test_inventory_resume_refuses_any_started_or_different_snapshot_attempt(self):
+        state = dict(session='same', phase='inventoried', snapshots=[], streams={})
+        client.verify_inventory_resume(state, 'same')
+        for changed in ({'session': 'different'}, {'phase': 'snapshotted'},
+                        {'snapshots': [{'image': 'already-created'}]},
+                        {'streams': {'images': {}}}, {'pending_snapshot': {'tag': 'pending'}}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                client.verify_inventory_resume({**state, **changed}, 'same')
+
+    def channel(self, raw, receipt=b''):
+        class Channel:
+            def __init__(self): self.raw = raw; self.error = receipt; self.reads = 0
+            def settimeout(self, value): pass
+            def exec_command(self, value): self.command = value
+            def sendall(self, value): pass
+            def shutdown_write(self): pass
+            def recv_stderr_ready(self): return bool(self.error)
+            def recv_stderr(self, count): value, self.error = self.error, b''; return value
+            def recv_ready(self): return bool(self.raw) and self.reads != 3
+            def recv(self, count):
+                value, self.raw = self.raw[:65536], self.raw[65536:]
+                self.reads += 1
+                return value
+            def exit_status_ready(self): return True
+            def recv_exit_status(self): return 0
+            def close(self): pass
+        channel = Channel()
+        ssh = SimpleNamespace(get_transport=lambda: SimpleNamespace(open_session=lambda **kw: channel))
+        return client.Remote(ssh, 'test-only-password', 'legacy-test', b'pass')
+
+    def test_exit_status_before_final_json_bytes_does_not_truncate_metadata(self):
+        expected = {'payload': 'x' * 500000, 'complete': True}
+        sender = self.channel(json.dumps(expected).encode())
+        self.assertEqual(sender.call('inventory'), expected)
+
+    def test_exit_status_before_final_archive_bytes_still_drains_through_eof(self):
+        raw = b'filesystem archive block' * 20000
+        receipt = dict(name='images.tar.gz', sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+        sender = self.channel(raw, ('SILVERHILL_STREAM ' + json.dumps(receipt) + '\n').encode())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'images.tar.gz'
+            self.assertEqual(sender.call('images', path), receipt)
+            self.assertEqual(path.read_bytes(), raw)
+
     def make(self, folder, corrupt=False, compressed=False):
         layer = b'filesystem layer with the stopped container writable changes'
         config = json.dumps({'rootfs': {'type': 'layers', 'diff_ids': ['sha256:' + hashlib.sha256(layer).hexdigest()]},

@@ -10,9 +10,11 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import secrets
 import shlex
 import shutil
+import socket
 import sys
 import tarfile
 import time
@@ -142,7 +144,7 @@ class Remote:
 
     def call(self, action, path=None):
         channel = self.ssh.get_transport().open_session(timeout=20)
-        channel.settimeout(30)
+        channel.settimeout(.25)
         channel.exec_command(shlex.join(['sudo', '-S', '-p', '', '/usr/bin/python3', '-I', '-B',
                                          '-c', self.program, action, self.session]))
         channel.sendall((self.password + '\n').encode()); channel.shutdown_write()
@@ -156,18 +158,22 @@ class Remote:
                     stderr.extend(channel.recv_stderr(65536))
                     if len(stderr) > 1024 * 1024:
                         raise ValueError('Unexpectedly large remote diagnostic output')
-                if channel.recv_ready():
+                # Exit status and stdout EOF are separate SSH events. A finished
+                # process can still have unread/in-flight stdout. Only recv()==b''
+                # establishes that the entire stream has been drained.
+                try:
                     raw = channel.recv(1024 * 1024)
+                except socket.timeout:
+                    raw = None
+                if raw == b'':
+                    break
+                if raw is not None:
                     if handle:
                         handle.write(raw); digest.update(raw); count += len(raw)
                     else:
                         output.extend(raw)
                         if len(output) > 32 * 1024**2:
                             raise ValueError('Unexpectedly large private metadata response')
-                elif channel.exit_status_ready():
-                    break
-                else:
-                    time.sleep(.03)
                 now = time.monotonic()
                 if now - started > (7200 if path else 1200):
                     raise TimeoutError('Remote backup deadline exceeded; partial state preserved')
@@ -176,8 +182,16 @@ class Remote:
                     if shutil.disk_usage(path.parent).free < 5 * 1024**3:
                         raise ValueError('Local reserve reached; partial backup preserved')
                     last = now
-            while channel.recv_stderr_ready(): stderr.extend(channel.recv_stderr(65536))
+            while not channel.exit_status_ready():
+                while channel.recv_stderr_ready():
+                    stderr.extend(channel.recv_stderr(65536))
+                    if len(stderr) > 1024 * 1024:
+                        raise ValueError('Unexpectedly large remote diagnostic output')
+                if time.monotonic() - started > (7200 if path else 1200):
+                    raise TimeoutError('Remote backup exit deadline exceeded')
+                time.sleep(.03)
             status = channel.recv_exit_status()
+            while channel.recv_stderr_ready(): stderr.extend(channel.recv_stderr(65536))
             if status != 0:
                 # Diagnostics may contain private metadata: keep them off chat/stdout.
                 if path:
@@ -195,10 +209,25 @@ class Remote:
                     raise ValueError('Sender/receiver stream checksum or byte count differs')
                 partial.rename(path)
                 return expected
-            return json.loads(output)
+            try:
+                return json.loads(output)
+            except (ValueError, UnicodeDecodeError):
+                if self.diagnostics:
+                    # Metadata can contain secrets. Preserve it privately instead
+                    # of printing partial contents or returning fabricated state.
+                    name = action + '-response-' + secrets.token_hex(4) + '.partial.json'
+                    (self.diagnostics / name).write_bytes(output)
+                raise
         finally:
             if handle: handle.close()
             channel.close()
+
+
+def verify_inventory_resume(state, session):
+    if state.get('session') != session or state.get('phase') != 'inventoried' \
+            or state.get('snapshots') != [] or state.get('streams') != {} \
+            or state.get('pending_snapshot') is not None:
+        raise ValueError('Remote session is not the same inventory-only journal; preserve it for separate recovery')
 
 
 def run(args):
@@ -206,8 +235,16 @@ def run(args):
     root = args.root.resolve(strict=True)
     if root.drive.upper() != 'D:' or 'onedrive' in str(root).lower() or root.is_symlink():
         raise ValueError('Use the prepared private backup directory on D:')
-    session = 'legacy-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + secrets.token_hex(4)
-    folder = root / session; folder.mkdir(mode=0o700)
+    if args.resume_inventory:
+        session = args.resume_inventory
+        if not re.fullmatch(r'legacy-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}', session):
+            raise ValueError('Invalid initial-inventory resume session')
+        folder = root / session
+        if folder.is_symlink() or not folder.is_dir() or any(folder.iterdir()):
+            raise ValueError('Initial-inventory resume requires the reviewed empty local session folder')
+    else:
+        session = 'legacy-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + secrets.token_hex(4)
+        folder = root / session; folder.mkdir(mode=0o700)
     print('Backup session:', session, '\nPrivate destination:', folder, flush=True)
     helper = Path(__file__).with_name('legacy_backup_remote.py').read_bytes()
     known = Path.home() / '.ssh/known_hosts'
@@ -220,7 +257,10 @@ def run(args):
                     allow_agent=False, timeout=20, auth_timeout=30, banner_timeout=30)
         ssh.get_transport().set_keepalive(15)
         remote = Remote(ssh, password, session, helper, folder)
-        state = remote.call('inventory'); dump(folder / 'inventory.json', state)
+        state = remote.call('verify' if args.resume_inventory else 'inventory')
+        if args.resume_inventory:
+            verify_inventory_resume(state, session)
+        dump(folder / 'inventory.json', state)
         estimate = sum(i['Size'] for i in state['original_images']) + 2 * sum(r.get('SizeRw', 0) for r in state['containers']) + 1024**3
         if shutil.disk_usage(root).free < estimate + 10 * 1024**3:
             raise ValueError('Not enough local space plus reserve for the image upper bound')
@@ -254,6 +294,8 @@ if __name__ == '__main__':
     parser.add_argument('--host', required=True)
     parser.add_argument('--user', required=True)
     parser.add_argument('--root', type=Path, default=Path('D:/SilverHill-backups'))
+    parser.add_argument('--resume-inventory', metavar='SESSION',
+                        help='Resume only a reviewed inventory-only journal with an empty local session directory')
     try:
         run(parser.parse_args())
     except Exception as error:

@@ -20,5 +20,18 @@
   "actual_vm_backup_complete": false,
   "actual_vm_restore_verified": false,
   "old_resources_removed": false,
-  "original_deletion_action_in_backup_helper": false
+  "original_deletion_action_in_backup_helper": false,
+  "initial_inventory_transport_correction": {
+    "failure_offset_bytes": 196608,
+    "failed_local_session_empty": true,
+    "early_exit_status_regression_reproduced": true,
+    "stdout_drained_until_eof": true,
+    "actual_loopback_ssh_regressions_passed": 2,
+    "windows_tests_passed": 15,
+    "windows_linux_only_skips": 1,
+    "linux_tests_passed": 14,
+    "linux_optional_paramiko_skips": 2,
+    "checked_inventory_only_resume_added": true,
+    "remote_recovery_executed": false
+  }
 }

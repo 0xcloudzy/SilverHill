@@ -75,3 +75,26 @@ The helper reports engine_restore_tested:false for the real backup. After that
 backup finishes, verify reconstruction against its actual metadata/data before
 removing original resources. On failure it retains partial archives/journals and
 does not substitute success, skip failed components or remove original data.
+
+## Initial inventory response correction
+
+The first real attempt failed while decoding the inventory response at byte
+196608. The local session directory is empty; no snapshot action was reached by
+the client. Preserve that session and its remote journal. The corrected client
+reads stdout until actual SSH EOF, independently of process exit status, and
+drains stderr before checking the sender receipt. Exit status can arrive before
+all response bytes; it is not a stream-completion signal.
+
+Regression tests reproduce the196608-byte cutoff and verify complete JSON and
+archive transfers after early exit status. Two actual local Paramiko SSH tests
+send status before the final payload, then verify full metadata and a late
+checksum receipt. Windows15 tests pass/one Linux-only skip; Linux14 pass/two
+optional Paramiko tests skip in the minimal container. No remote rerun occurred
+during this correction.
+
+The explicit --resume-inventory SESSION option requires the reviewed empty local
+session directory, rechecks the existing remote inventory, and accepts only the
+same inventoried session with no snapshots, pending snapshot or archive streams.
+It never recreates/overwrites the initial journal or resumes partial snapshot
+work. Other recovery states refuse for review. The actual backup/restore and
+old-resource deletion gates remain open.

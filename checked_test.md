@@ -983,3 +983,5 @@ or public/cloud access changes were made while recording this result.
 
 - [x] BACKUP01: Actual organizer audit confirms46 stopped containers,20 original image IDs and15.5 MiB writable layers. Private D: folder prepared; backup-only helper tested with11 Linux checks and actual local save/load/recreate/proof-file recovery. No real VM backup/deletion yet.
 - [ ] BACKUP02: Run private streamed backup, verify actual archives, reconstruct against actual VM metadata/data, then remove only backed-up approved old resources and freeze the post-removal baseline before EVT09.
+
+- [x] BACKUP03: Initial inventory SSH cutoff reproduced/fixed; stdout EOF and late receipt handling verified by two actual loopback SSH regressions. Checked inventory-only resume prepared; Windows15 pass/one skip and Linux14 pass/two optional skips. Existing failed session preserved. Real backup/recovery still pending.
