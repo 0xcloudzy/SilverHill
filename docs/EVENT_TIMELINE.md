@@ -36,6 +36,9 @@ boxes are priorities and targets, not promises to conceal unresolved failures.
   Partial: offline event input builder and hash-verified private 50/104-team
   two-service candidates now pass configuration tests. Platform/database and
   native lifecycle integration remain open; see EVENT_INPUT_BUILDER.md.
+  Update: real event-platform configuration now assembled and locally tested
+  with both reference patches, checker/history and database-service restart.
+  Native persistent-volume/lifecycle acceptance remains open; see EVENT_PLATFORM.md.
 - [ ] T03: Prepare distribution and instructions using team IDs/names, distinct
   VPN profiles per device, team-scoped SSH and known-host verification. Include
   source download/upload and per-challenge start/logs/restart/reset.
