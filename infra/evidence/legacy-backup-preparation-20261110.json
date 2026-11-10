@@ -1,0 +1,24 @@
+{
+  "status": "backup-helper-prepared-not-executed-on-vm",
+  "organizer_supplied_inventory": {
+    "containers": 46,
+    "running": 0,
+    "referenced_image_ids": 20,
+    "writable_layers_mib": 15.5,
+    "ctfd_parent_tree_mib": 372,
+    "overlapping_child_mounts_not_additive": true,
+    "docker_all_images": 60,
+    "docker_all_images_gb": 11.59
+  },
+  "linux_tests_passed": 11,
+  "windows_tests_passed": 10,
+  "windows_linux_only_skips": 1,
+  "local_fixture_save_load_recreate_proof_retrieval_passed": true,
+  "local_fixture_stopped_source_inspection_unchanged": true,
+  "restored_fixture_started": false,
+  "cloud_accessed_by_agent": false,
+  "actual_vm_backup_complete": false,
+  "actual_vm_restore_verified": false,
+  "old_resources_removed": false,
+  "original_deletion_action_in_backup_helper": false
+}

@@ -979,3 +979,7 @@ or public/cloud access changes were made while recording this result.
 
 - [x] EVT08: Native lifecycle trial package revision4 prepared/frozen; accepted team disks reused,576 MiB platform disk budget, real production runtime/guards and fixed timer. Local26 Linux checks pass; Windows25 pass/one skip; exact root install/CLI/checker modes and45 Python compile checks pass. Both Compose definitions parse. No cloud access or native storage allocation.
 - [ ] EVT09: Run scoped approved native lifecycle trial; require actual persistent mount/UUID guards, complete real checker round, later history after stop/start, systemd deadline firing, expired-start refusal and verified retained storage/clean preservation. Prepared is not native acceptance. Then proceed to fresh two-challenge participant play session (P03-P05).
+
+
+- [x] BACKUP01: Actual organizer audit confirms46 stopped containers,20 original image IDs and15.5 MiB writable layers. Private D: folder prepared; backup-only helper tested with11 Linux checks and actual local save/load/recreate/proof-file recovery. No real VM backup/deletion yet.
+- [ ] BACKUP02: Run private streamed backup, verify actual archives, reconstruct against actual VM metadata/data, then remove only backed-up approved old resources and freeze the post-removal baseline before EVT09.
