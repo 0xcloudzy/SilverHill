@@ -56,6 +56,32 @@ three hours. Azure/network/resource changes still require the agreed approval.
 
 ## Before 13 November: remove external blockers
 
+### Immediate two-challenge rehearsal path
+
+Only SecretBin and ArchiveRoom are required for this rehearsal; do not wait for
+the remaining event challenges or attempt full-roster provisioning on the small VM.
+
+- [ ] P01: Freeze the small native lifecycle trial package:512 MiB DB/64 MiB
+  static contract, exact retained team-store identity/source checks, preservation
+  of the46 old containers, bounded execution and independent shutdown. Existing
+  local lifecycle/patch/interface results remain accepted within their scope.
+- [ ] P02: Obtain approval and run that native trial; require real quota/mount,
+  start/stop/timer and integration results plus clean final preservation evidence.
+- [ ] P03: Prepare a fresh external participant session with both challenges,
+  approved theme/guide, VPN/SSH/SFTP credentials and restricted temporary public
+  VPN access. Confirm participant readiness before starting its fixed session
+  clock. Propose45-60 minutes of practice, subject to scoped approval; do not
+  silently extend an old timed fixture or reuse retired keys.
+- [ ] P04: Participant connects, enters the common shell, downloads/uploads source,
+  starts both services, sees checker/SLA status, solves an opponent service,
+  submits an engine-issued flag and observes the score change. Deploy a defensive
+  patch and verify legitimate/history checks, logs, restart and source reset.
+- [ ] P05: End the session, verify removal of temporary access/rules and owned
+  test services, retire credentials and preserve data/results as agreed.
+
+P01-P05 accept the two-challenge player experience and new lifecycle only. They
+do not accept104-team load, missing final challenges or full-event readiness.
+
 - [ ] T06: Host owner confirms final SKU, vCPU quota/availability, architecture,
   disk layout/performance, cost ceiling, resize downtime and early-13th access.
   Use VM_SIZING_14_NOVEMBER.md for 50/104-team candidates, not a capacity guarantee.
