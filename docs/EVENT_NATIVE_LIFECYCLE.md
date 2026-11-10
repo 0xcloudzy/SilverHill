@@ -1,3 +1,13 @@
+## Six-service native rehearsal passed - 11 November 2026
+
+The organizer supplied the final corrected-retry report: passed-native-private-multi-service, all nine checkpoints complete, cleanup_errors empty, original inventory/networking restored, temporary keys retired, and source/data storage retained. All 12 team/service combinations were OK in each of five reported rounds (ticks 0-4): 60 successful checker rows. Services: SecretBin, ArchiveRoom, TelemetryHub, KVS-Net, ByteCalc and BitVault; teams 5/6.
+
+All four new intended synthetic reads succeeded before repair. Their real reference patches then blocked the same foreign reads while preserving owner access, historical checker retrieval and the neighboring team's source. Team-scoped uploads/restarts and starter-source resets with retained data passed, followed by later real checker rounds. Restart listeners took approximately 1.48-1.66 seconds to become ready; the explicit wait resolved the previously observed immediate-restart connection refusal in this run.
+
+The retry reused the existing 1536 MiB bounded source/data stores and allocated zero new disk. No images were downloaded or public ports opened. A native Docker snapshot showed application memory around 28-29 MiB each, but this is a single sample, not peak memory, host runtime overhead, event capacity or five-hour reliability acceptance. The four candidates ran on the explicitly selected accepted shared Python runtime; their standalone image builds remain separately untested on the native host.
+
+Evidence: infra/evidence/six-service-native-pass-20261111.json. The previous failed run, recovered cleanup and guarded source restoration remain recorded separately. This closes the private two-team six-service functional/patch/reset rehearsal. Full external participant solve, submission, leaderboard and defensive-patch flow remains open, along with final-host capacity and event-length reliability. No server command is needed to repeat this accepted rehearsal.
+
 ## Six-service partial result and recovered cleanup - 11 November 2026
 
 The first six-service native trial (teams 5/6) completed six checkpoints: bounded stores, isolated workspaces, encrypted SSH/SFTP and wrong-team refusal, all six TCP listeners and themed scoreboard, all 12 real checker combinations OK, and all four new intended synthetic reads. It then failed on connection refusal during the first TelemetryHub post-patch retrieval immediately after restart. Reference-patch acceptance is incomplete; this is not an all-six pass.

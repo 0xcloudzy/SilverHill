@@ -1,0 +1,578 @@
+{
+  "status": "passed-native-private-multi-service",
+  "checks": [
+    "retained bounded source/data verified without provisioning; accepted teams 1/2 disks excluded",
+    "all applications begin stopped; two common workspaces contain only matching source mounts",
+    "both encrypted peers reach their own common SSH/SFTP with every challenge; wrong-team keys refused",
+    "all six declared TCP listeners and the approved themed scoreboard are reachable through VPN; real protocol health is verified by checkers",
+    "real per-service checkers complete every team/service combination in the same round",
+    "all four new services expose their intended synthetic record through the real private network",
+    "all four reference patches block foreign reads while all six real checker/history results pass and the neighboring team stays unchanged",
+    "per-service source uploads and restarts remain team-scoped",
+    "source reset restores each starter while later real checker/history checks pass for both services and teams"
+  ],
+  "participant_solve_tested": false,
+  "native_capacity_tested": false,
+  "public_ports_opened": false,
+  "storage_retained": true,
+  "last_team_service_checks": [
+    {
+      "task__tick": 0,
+      "task__team__net_number": 5,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 6,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 6,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 5,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 6,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 5,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 6,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 6,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 5,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 5,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 6,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 0,
+      "task__team__net_number": 5,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 6,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 5,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 6,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 6,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 5,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 5,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 6,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 5,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 6,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 5,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 6,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 1,
+      "task__team__net_number": 5,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 5,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 6,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 5,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 5,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 6,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 6,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 6,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 5,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 6,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 5,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 6,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 2,
+      "task__team__net_number": 5,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 6,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 6,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 5,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 5,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 5,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 6,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 6,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 5,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 5,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 6,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 5,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 3,
+      "task__team__net_number": 6,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 5,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 6,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 6,
+      "task__service__slug": "kvs-net",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 6,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 5,
+      "task__service__slug": "telemetry-hub",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 5,
+      "task__service__slug": "byte-calc",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 6,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 5,
+      "task__service__slug": "archiveroom",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 5,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 6,
+      "task__service__slug": "secretbin",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 6,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    },
+    {
+      "task__tick": 4,
+      "task__team__net_number": 5,
+      "task__service__slug": "bit-vault",
+      "status": 0
+    }
+  ],
+  "patch_restart_listener_seconds": {
+    "telemetry-hub": 1.4803857280639932,
+    "kvs-net": 1.6642414870439097,
+    "byte-calc": 1.583008987014182,
+    "bit-vault": 1.5372172069037333
+  },
+  "resource_scope": "one bounded two-team six-service sample; not event capacity or peak acceptance",
+  "services": [
+    "secretbin",
+    "archiveroom",
+    "telemetry-hub",
+    "kvs-net",
+    "byte-calc",
+    "bit-vault"
+  ],
+  "teams": [
+    5,
+    6
+  ],
+  "theme": "terminal-silver-native-scoreboard",
+  "external_participant_device_tested": false,
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_host_network_state_restored": true,
+  "private_keys_retired": true,
+  "source": "organizer-supplied final VM status report",
+  "project": "silverhill-rehearsal-multi-ed08ba4fcfa5",
+  "report_sha256": "8c99feb52fdca589b1aa7981a684848d825d43a0894163b525865c0aed4fa6fb",
+  "completed_checkpoints": 9,
+  "successful_checker_rows": 60,
+  "checker_rounds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "new_disk_mib": 0,
+  "retained_source_data_mib": 1536,
+  "candidate_runtime_scope": "accepted shared Python runtime; standalone candidate images not native-tested",
+  "resource_sample": [
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-checker-byte-calc-1",
+      "MemUsage": "44.86MiB / 512MiB",
+      "CPUPerc": "0.07%",
+      "PIDs": "7"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-controller-1",
+      "MemUsage": "30.8MiB / 256MiB",
+      "CPUPerc": "0.06%",
+      "PIDs": "4"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-checker-telemetry-hub-1",
+      "MemUsage": "44.6MiB / 512MiB",
+      "CPUPerc": "0.09%",
+      "PIDs": "7"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-submission-1",
+      "MemUsage": "33.21MiB / 256MiB",
+      "CPUPerc": "0.07%",
+      "PIDs": "4"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-checker-archiveroom-1",
+      "MemUsage": "44.9MiB / 512MiB",
+      "CPUPerc": "0.08%",
+      "PIDs": "7"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-checker-secretbin-1",
+      "MemUsage": "44.91MiB / 512MiB",
+      "CPUPerc": "0.16%",
+      "PIDs": "7"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-checker-bit-vault-1",
+      "MemUsage": "44.86MiB / 512MiB",
+      "CPUPerc": "0.08%",
+      "PIDs": "7"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-checker-kvs-net-1",
+      "MemUsage": "45.05MiB / 512MiB",
+      "CPUPerc": "0.08%",
+      "PIDs": "7"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-participant-web-1",
+      "MemUsage": "2.781MiB / 64MiB",
+      "CPUPerc": "0.00%",
+      "PIDs": "3"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-web-1",
+      "MemUsage": "71.6MiB / 256MiB",
+      "CPUPerc": "0.07%",
+      "PIDs": "5"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-db-1",
+      "MemUsage": "94.82MiB / 512MiB",
+      "CPUPerc": "0.29%",
+      "PIDs": "15"
+    },
+    {
+      "Name": "silverhill-team006-bit-vault",
+      "MemUsage": "27.82MiB / 128MiB",
+      "CPUPerc": "0.04%",
+      "PIDs": "37"
+    },
+    {
+      "Name": "silverhill-team006-workspace",
+      "MemUsage": "17.59MiB / 128MiB",
+      "CPUPerc": "0.04%",
+      "PIDs": "50"
+    },
+    {
+      "Name": "silverhill-team006-secretbin",
+      "MemUsage": "27.86MiB / 128MiB",
+      "CPUPerc": "0.07%",
+      "PIDs": "40"
+    },
+    {
+      "Name": "silverhill-team006-telemetry-hub",
+      "MemUsage": "27.9MiB / 128MiB",
+      "CPUPerc": "0.05%",
+      "PIDs": "38"
+    },
+    {
+      "Name": "silverhill-team005-archiveroom",
+      "MemUsage": "29.29MiB / 128MiB",
+      "CPUPerc": "0.20%",
+      "PIDs": "39"
+    },
+    {
+      "Name": "silverhill-team005-kvs-net",
+      "MemUsage": "28.13MiB / 128MiB",
+      "CPUPerc": "0.04%",
+      "PIDs": "39"
+    },
+    {
+      "Name": "silverhill-team006-byte-calc",
+      "MemUsage": "27.91MiB / 128MiB",
+      "CPUPerc": "0.02%",
+      "PIDs": "39"
+    },
+    {
+      "Name": "silverhill-team006-kvs-net",
+      "MemUsage": "27.82MiB / 128MiB",
+      "CPUPerc": "0.03%",
+      "PIDs": "38"
+    },
+    {
+      "Name": "silverhill-team005-telemetry-hub",
+      "MemUsage": "27.76MiB / 128MiB",
+      "CPUPerc": "0.04%",
+      "PIDs": "38"
+    },
+    {
+      "Name": "silverhill-team005-byte-calc",
+      "MemUsage": "27.67MiB / 128MiB",
+      "CPUPerc": "0.05%",
+      "PIDs": "38"
+    },
+    {
+      "Name": "silverhill-team005-bit-vault",
+      "MemUsage": "27.73MiB / 128MiB",
+      "CPUPerc": "0.03%",
+      "PIDs": "38"
+    },
+    {
+      "Name": "silverhill-team005-secretbin",
+      "MemUsage": "27.83MiB / 128MiB",
+      "CPUPerc": "0.09%",
+      "PIDs": "39"
+    },
+    {
+      "Name": "silverhill-team005-workspace",
+      "MemUsage": "17.2MiB / 128MiB",
+      "CPUPerc": "0.03%",
+      "PIDs": "50"
+    },
+    {
+      "Name": "silverhill-team006-archiveroom",
+      "MemUsage": "29.14MiB / 128MiB",
+      "CPUPerc": "0.16%",
+      "PIDs": "39"
+    },
+    {
+      "Name": "silverhill-rehearsal-multi-ed08ba4fcfa5-keeper",
+      "MemUsage": "12.65MiB / 128MiB",
+      "CPUPerc": "0.00%",
+      "PIDs": "32"
+    }
+  ]
+}

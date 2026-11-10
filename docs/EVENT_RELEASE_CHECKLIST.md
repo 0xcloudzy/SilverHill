@@ -17,6 +17,15 @@ or redesign is on the critical path.
 
 ## Accepted baseline
 
+- [x] B02: Private six-service rehearsal on teams 5/6 passes all nine checkpoints,
+  including all four new reference repairs, team-scoped source changes/reset and
+  60 OK checker results across five rounds. Cleanup restores the original
+  inventory/network and retires keys. Existing 1536 MiB source/data reused with
+  zero new allocation. The four candidates use the accepted shared Python
+  runtime; standalone candidate images, full player flow, resource pressure and
+  event capacity remain separate gates.
+  Evidence: infra/evidence/six-service-native-pass-20261111.json.
+
 - [x] B01: Native ARM64/gVisor private rehearsal with two teams and both SecretBin
   and ArchiveRoom: common SSH/SFTP, wrong-team key refusal, private encrypted
   access, independent starts, approved theme, all checker targets, scoped source
