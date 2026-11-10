@@ -110,6 +110,25 @@ class PlatformStorage(unittest.TestCase):
         changed=copy.deepcopy(state);changed['phase']='ready'
         with self.assertRaises(ValueError):disks.Store(changed)
 
+    def test_static_inode_profile_covers_real_assets_without_more_disk(self):
+        selected=disks.plan('silverhill-event-test',self.contract())
+        row=next(r for r in selected['volumes'] if r['name'].endswith('-staticfiles'))
+        self.assertEqual(selected['schema_version'],2)
+        self.assertEqual(row['size_mib'],64)
+        self.assertEqual(row['inodes'],8192)
+        self.assertGreater(row['inodes'],5738+1000)
+
+    def test_old_profile_is_readable_but_never_silently_upgraded(self):
+        selected=disks.plan('silverhill-event-test',self.contract())
+        selected['schema_version']=1
+        next(r for r in selected['volumes'] if r['name'].endswith('-staticfiles'))['inodes']=4096
+        state=dict(plan=selected,id='11111111-1111-4111-8111-111111111111',phase='preparing',uuids={})
+        self.assertEqual(disks.Store(state).plan,selected)
+        changed=copy.deepcopy(state)
+        next(r for r in changed['plan']['volumes'] if r['name'].endswith('-staticfiles'))['inodes']=8192
+        with self.assertRaises(ValueError):disks.Store(changed)
+
+
     def test_bad_name_role_limit_and_duplicate_refused(self):
         for change in ({'name':'silverhill-team001-secretbin-data'},{'role':'unknown'},
                        {'persistent':False},{'limit_mib':True},{'limit_mib':0}):
@@ -128,6 +147,25 @@ class PlatformStorage(unittest.TestCase):
         with patch.object(event_install.socket,'gethostname',return_value='wrong-host'),patch.object(event_install.shutil,'copytree') as copytree:
             with self.assertRaises(ValueError):event_install.install(Path('/tmp/silverhill-event-test'),'expected-host')
             copytree.assert_not_called()
+
+
+
+
+class PrivateDiagnostics(unittest.TestCase):
+    @unittest.skipUnless(hasattr(__import__('os'),'O_NOFOLLOW'),'Linux/root diagnostic creation')
+    def test_actual_failed_compose_output_is_saved_privately_and_error_propagates(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            obj=object.__new__(runtime.Runtime)
+            obj.stage=Path(folder);obj.project='silverhill-event-test';obj.compose=Path('/pinned/compose')
+            failure=subprocess.CalledProcessError(1,['compose','run'],output='migration output',stderr='No space left on device')
+            with patch.object(runtime.storage,'command',side_effect=failure):
+                with self.assertRaises(subprocess.CalledProcessError):obj.run('run','--rm','-T','init')
+            record=json.loads((obj.stage/'last-operation-error.json').read_text())
+            self.assertEqual(record['stderr'],'No space left on device')
+            self.assertEqual(record['stdout'],'migration output')
+
 
 
 if __name__=='__main__':unittest.main()

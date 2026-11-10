@@ -1,0 +1,14 @@
+{
+  "status": "failed-cleanup-passed",
+  "stage": "native-event-lifecycle-revision6",
+  "storage_checks_passed": 3,
+  "cleanup_errors": [],
+  "static_inodes_total": 4096,
+  "static_inodes_used": 4096,
+  "static_free_display": "21M",
+  "arm64_static_image_files": 5738,
+  "arm64_static_image_directories": 20,
+  "corrected_static_inodes": 8192,
+  "static_limit_mib_unchanged": 64,
+  "corrected_native_acceptance_pending": true
+}

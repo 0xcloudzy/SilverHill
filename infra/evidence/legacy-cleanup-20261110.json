@@ -1,0 +1,26 @@
+{
+  "status": "organizer-executed-exact-container-cleanup-passed",
+  "containers_removed": 46,
+  "off_host_engine_and_data_restore_passed": true,
+  "all_images_preserved": true,
+  "all_volumes_preserved": true,
+  "all_networks_preserved": true,
+  "silverhill_resources_preserved": true,
+  "bind_data_preserved": true,
+  "filesystem_deletions": [],
+  "evidence_source": "Private successful client receipt and organizer-pasted read-only VM output",
+  "vm_after": {
+    "containers": 0,
+    "root_total_display": "29G",
+    "root_used_display": "20G",
+    "root_free_display": "8.6G",
+    "image_entries": 100,
+    "image_usage_display": "11.61GB",
+    "overlay2_display": "12G",
+    "usr_display": "2.7G",
+    "home_display": "2.3G",
+    "opt_display": "501M",
+    "var_log_display": "690M"
+  },
+  "native_lifecycle_accepted": false
+}

@@ -28,8 +28,10 @@ def plan(project,contract):
                 or expected.pop(row['name'])!=row['role'] or row['persistent'] is not True \
                 or type(row['limit_mib']) is not int or not 64<=row['limit_mib']<=16384:
             raise ValueError('Unexpected platform volume identity/limit')
-        volumes.append({'name':row['name'],'size_mib':row['limit_mib'],'inodes':65536 if row['role']=='scoring-database' else 4096})
-    return {'schema_version':1,'project':project,'root':(BASE/project).as_posix(),'volumes':sorted(volumes,key=lambda r:r['name'])}
+        # The pinned FAUST image contains 5738 static files before Django's own
+        # assets. The old 4096-inode filesystem filled despite free data blocks.
+        volumes.append({'name':row['name'],'size_mib':row['limit_mib'],'inodes':65536 if row['role']=='scoring-database' else 8192})
+    return {'schema_version':2,'project':project,'root':(BASE/project).as_posix(),'volumes':sorted(volumes,key=lambda r:r['name'])}
 
 
 class Store(storage.Store):
@@ -39,7 +41,14 @@ class Store(storage.Store):
         contract={'stop_must_delete_volumes':False,'volumes':[dict(name=r['name'],
             role='scoring-database' if r['name'].endswith('-pgdata') else 'collected-static',
             limit_mib=r['size_mib'],persistent=True) for r in selected['volumes']]}
-        if selected!=plan(project,contract):raise ValueError('Platform storage plan changed')
+        expected=plan(project,contract)
+        # Historical stores remain readable with their exact old limits. They
+        # are never upgraded, reformatted, or mistaken for a new-profile store.
+        if selected.get('schema_version')==1:
+            expected['schema_version']=1
+            for row in expected['volumes']:
+                if row['name'].endswith('-staticfiles'):row['inodes']=4096
+        if selected!=expected:raise ValueError('Platform storage plan changed')
         if str(uuid.UUID(state['id']))!=state['id'] or state['phase'] not in ('preparing','ready'):
             raise ValueError('Invalid platform storage identity')
         names={r['name'] for r in selected['volumes']}

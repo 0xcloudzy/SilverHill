@@ -64,6 +64,7 @@ class NativePreparation(unittest.TestCase):
             candidate = stage / 'event-template' / result['event_project']
             platform = trial.read(candidate / 'compose.yaml')
             self.assertEqual(result['new_disk_mib'], 576)
+            self.assertNotIn(b'\r', (root / 'output/run-native-event-lifecycle.sh').read_bytes())
             self.assertEqual(trial.read(stage / 'storage-plan.json'), {'retained': 'unchanged'})
             self.assertEqual(trial.read(stage / 'runtime-plan.json')['storage_reuse'], {'previous_project': 'unchanged'})
             self.assertEqual(set(trial.read(stage / 'compose.yaml')['services']), {'team3-app', 'team3-workspace'})

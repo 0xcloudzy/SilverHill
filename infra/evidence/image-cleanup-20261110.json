@@ -1,0 +1,10 @@
+{
+  "status": "passed-exact-silverhill-image-retention",
+  "old_image_ids_removed_first": 64,
+  "additional_unneeded_image_ids_removed": 215,
+  "protected_images_verified": 15,
+  "bytes_recovered_final_pass": 6438006784,
+  "silverhill_resources_preserved": true,
+  "volumes_preserved": true,
+  "filesystem_deletions": []
+}

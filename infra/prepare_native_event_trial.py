@@ -77,7 +77,7 @@ def adapt_fixture(source):
     return source
 
 
-def build(accepted, expected_seal, out, token=None):
+def build(accepted, expected_seal, out, token=None, cleanup_receipt=None, backup_metadata=None, image_cleanup_receipts=None):
     accepted, out = Path(accepted), Path(out)
     verify(accepted, expected_seal)
     plan = read(accepted / 'runtime-plan.json')
@@ -109,7 +109,16 @@ def build(accepted, expected_seal, out, token=None):
     plan['native_executed'] = False
     save(stage / 'runtime-plan.json', plan)
     runner = stage / 'native_multi_service.py'
-    runner.write_text(adapt_fixture(runner.read_text()), encoding='utf-8')
+    adapted=adapt_fixture(runner.read_text())
+    if (cleanup_receipt is None) != (backup_metadata is None):
+        raise ValueError('Explicit cleanup receipt and actual backup metadata are both required')
+    if cleanup_receipt is not None:
+        import legacy_rebase
+        contract=legacy_rebase.baseline(read(cleanup_receipt),read(backup_metadata),
+                                        [read(p) for p in image_cleanup_receipts] if image_cleanup_receipts else None)
+        adapted=legacy_rebase.adapt(adapted)
+        save(stage/'post-cleanup-baseline.json',contract)
+    runner.write_text(adapted, encoding='utf-8')
     shutil.copyfile(Path(__file__).parent / 'pilot/native_event_lifecycle.py', stage / 'native_event_lifecycle.py')
     trial = dict(project=event_project, platform_mib=576, database_mib=512, static_mib=64,
                  deadline_seconds=360, team_disks_reused=True, public_ports=False, event_capacity_tested=False)
@@ -175,7 +184,7 @@ def build(accepted, expected_seal, out, token=None):
         f'tar -xzf "{archive.name}" -C "$HOME/silverhill/setup"\n'
         'sudo python3 -I -B "$target/native_multi_service.py" launch --bundle "$target" '
         '--expected-host hack0n2025-vm --compose '
-        '/opt/silverhill-pilots/arm-game-20261108/rehearsal-940fabe22fea/bundle/tools/cli-plugins/docker-compose --seconds 900\n', encoding='utf-8')
+        '/opt/silverhill-pilots/arm-game-20261108/rehearsal-940fabe22fea/bundle/tools/cli-plugins/docker-compose --seconds 900\n', encoding='utf-8', newline='\n')
     return dict(status='prepared-not-native-tested', project=project, event_project=event_project,
                 archive_sha256=checksum, archive_bytes=archive.stat().st_size, new_disk_mib=576,
                 retained_team_disk_mib=768, public_ports=False, cloud_accessed=False,
@@ -188,5 +197,10 @@ if __name__ == '__main__':
     p.add_argument('--accepted', required=True, type=Path)
     p.add_argument('--accepted-seal', required=True)
     p.add_argument('--out', required=True, type=Path)
+    p.add_argument('--cleanup-receipt', type=Path)
+    p.add_argument('--backup-metadata', type=Path)
+    p.add_argument('--image-cleanup-receipt', action='append', type=Path)
     a = p.parse_args()
-    print(json.dumps(build(a.accepted, a.accepted_seal, a.out), indent=2))
+    print(json.dumps(build(a.accepted, a.accepted_seal, a.out,
+                          cleanup_receipt=a.cleanup_receipt, backup_metadata=a.backup_metadata,
+                          image_cleanup_receipts=a.image_cleanup_receipt), indent=2))

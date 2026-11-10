@@ -41,7 +41,8 @@ def read(path):return json.loads(Path(path).read_text())
 def verify_bundle(stage):
     storage.trusted(stage,directory=True)
     lock=read(stage/'bundle-lock.json')
-    generated={'runtime-state.json','runtime-state.next','runtime.lock'}
+    generated={'runtime-state.json','runtime-state.next','runtime.lock',
+               'last-operation-error.json','last-operation-error.next'}
     actual={p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file()
             and p!=stage/'bundle-lock.json' and p.relative_to(stage).as_posix() not in generated}
     if set(lock)!=actual:raise ValueError('Installed bundle missing/unlisted files')
@@ -98,8 +99,20 @@ class Runtime:
         os.replace(temporary,self.state_path)
 
     def run(self,*args,timeout=100):
-        return storage.command([self.compose,'--project-directory',self.stage,'-p',self.project,
-                                '-f',self.stage/'compose.yaml',*args],timeout=timeout)
+        try:
+            return storage.command([self.compose,'--project-directory',self.stage,'-p',self.project,
+                                    '-f',self.stage/'compose.yaml',*args],timeout=timeout)
+        except __import__('subprocess').CalledProcessError as error:
+            # An init --rm container disappears before later Docker logs. Keep
+            # its actual output privately; routine/public status never emits it.
+            report={'arguments':list(map(str,args)),'returncode':error.returncode,
+                    'stdout':(error.stdout or '')[-32768:],'stderr':(error.stderr or '')[-32768:]}
+            temporary=self.stage/'last-operation-error.next'
+            fd=os.open(temporary,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+            with os.fdopen(fd,'w') as handle:
+                json.dump(report,handle);handle.flush();os.fsync(handle.fileno())
+            os.replace(temporary,self.stage/'last-operation-error.json')
+            raise
 
     def store(self):
         selected=platform_storage.plan(self.project,read(self.stage/'platform-storage.json'))
