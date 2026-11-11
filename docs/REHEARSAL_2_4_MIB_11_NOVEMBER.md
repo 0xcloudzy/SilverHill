@@ -13,7 +13,11 @@ apps were subsequently started before scoring. Actual laptop VPN connectivity,
 key-authenticated own-service status and protocol README download passed.
 The scored session is now running from **11 November 23:15:53 IST to
 12 November 00:15:53 IST** (17:45:53–18:45:53 UTC). The initial private board
-is reachable; the first completed checker/scoring round is still being verified.
+is reachable. The first completed scoreboard round (tick 0) shows all 60 service
+cells up and positive SLA points for all ten teams, independently read through
+the participant VPN feed. Source download of TelemetryHub's protocol README
+matches the prepared package. Initial startup recovery did not occur in that
+published round.
 Full play, quota pressure and final cleanup are not yet accepted.
 
 ## 1. Upload and setup — organizer

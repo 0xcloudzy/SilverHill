@@ -17,7 +17,9 @@
   pre-score sample shows 70 containers (60 apps + 10 workspaces).
 - [x] Start the common 60-minute clock: 11 November 23:15:53 IST through
   12 November 00:15:53 IST, with 11 platform containers running.
-- [ ] Inspect completed real checker rounds and participant play.
+- [x] First completed native round (tick 0): ten teams, 60 service cells up and
+  positive SLA points, verified through the actual participant VPN feeds.
+- [ ] Complete further participant play/capture/patch exercises and later rounds.
 - [ ] Review per-instance storage/resource peaks and frozen final game results.
 - [ ] Verify automatic cleanup for this new run. Final hardware/five-hour/
   participant-pressure capacity and recovery remain separate release gates.

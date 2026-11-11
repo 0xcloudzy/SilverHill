@@ -24,7 +24,7 @@
   ],
   "native_small_filesystem_setup_accepted": true,
   "native_full_rehearsal_accepted": false,
-  "scope": "Native 2+4 MiB setup, 60 apps started before scoring, actual laptop VPN/key-authenticated status and README download accepted. Fresh scored hour now running; first completed rounds, participant play, resource peaks and final cleanup remain open.",
+  "scope": "Native 2+4 MiB setup, pre-score application starts, actual laptop VPN/key/README access and first completed round with 60 up service cells accepted. Full hour, participant capture/patch, resource peaks and final cleanup remain open.",
   "applications_started_before_scoring": 60,
   "pre_scoring_running_container_sample": 70,
   "pre_scoring_host_memory_used_mib": 2968.48,
@@ -41,5 +41,13 @@
     "service": "bit-vault",
     "running": true
   },
-  "participant_protocol_readme_download_matches": true
+  "participant_protocol_readme_download_matches": true,
+  "first_completed_round": {
+    "source": "actual VPN-accessible native scoreboard.json and status.json read from participant laptop",
+    "published_tick": 0,
+    "teams": 10,
+    "service_cells": 60,
+    "up_cells": 60,
+    "all_teams_have_sla_points": true
+  }
 }
