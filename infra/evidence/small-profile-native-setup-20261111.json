@@ -2,7 +2,7 @@
   "source": "organizer-supplied VM setup/status output on 11 November 2026",
   "project": "silverhill-rehearsal-multi-86125b9bb1b7",
   "archive_sha256": "79b1d8598adc813c2fb2232fa3933d1ecba01225b534db4a837fb24c9df65d95",
-  "status": "session-running",
+  "status": "finished-disposable-rehearsal",
   "teams": 10,
   "services_per_team": 6,
   "devices_per_team": 2,
@@ -24,7 +24,7 @@
   ],
   "native_small_filesystem_setup_accepted": true,
   "native_full_rehearsal_accepted": false,
-  "scope": "Native small-storage setup, participant access, scored captures and tick-25 60/60 up observation accepted. Uploaded TelemetryHub source matches reviewed patch; live patch-blocking probe not repeated. User wrapping up before natural end; final cleanup and final whole-run metrics/export review remain open.",
+  "scope": "Observed ten-team scored hour accepted: 30 rounds, 1800 OK results, four captures, frozen final scores and successful cleanup receipts. Larger-roster, five-hour, pressure and live patch-blocking acceptance remain separate.",
   "applications_started_before_scoring": 60,
   "pre_scoring_running_container_sample": 70,
   "pre_scoring_host_memory_used_mib": 2968.48,
@@ -78,5 +78,18 @@
     "cleanup_confirmed": false,
     "scheduled_end_ist": "2026-11-12T00:15:53+05:30",
     "next_larger_testing_date_ist": "2026-11-13"
-  }
+  },
+  "final_verification": {
+    "final_tick": 29,
+    "rounds": 30,
+    "checker_results_ok": 1800,
+    "captures": 4,
+    "team01_rank": 1,
+    "team01_offense": 8.0,
+    "cleanup_confirmed": true,
+    "resource_samples": 182,
+    "scored_window_samples": 95,
+    "evidence": "small-profile-final-report-20261112.json"
+  },
+  "native_scored_hour_accepted": true
 }

@@ -1,9 +1,11 @@
 # Fresh 2+4 MiB rehearsal — 11 November 2026
 
-**Wrap-up checkpoint:** at 12 November 00:08:36 IST, tick 25 had all 60 service
-cells up and Team01 offense +8. The organizer is stopping active work; natural
-finish remains scheduled for 00:15:53 IST. Final cleanup is not yet confirmed.
-See [the wrap-up and next testing plan](WRAPUP_12_NOVEMBER.md).
+**Completed:** final exports and cleanup receipts confirm all 30 rounds had
+60/60 OK results. Team01 finished first with +8 offense and four captures;
+automatic cleanup completed without errors. Old access is retired: do not repeat
+this package's setup or reuse its keys. Commands below document the completed run.
+See [the final resource and scoring report](SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md)
+and [the next testing plan](WRAPUP_12_NOVEMBER.md).
 
 Package: `self-rehearsal-60-20261111-10`.
 Project: `silverhill-rehearsal-multi-86125b9bb1b7`.
@@ -16,14 +18,15 @@ storage adds 576 MiB: **936 MiB total**. The organizer supplied successful nativ
 `ready-for-participants` status with these exact source/data allocations. All 60
 apps were subsequently started before scoring. Actual laptop VPN connectivity,
 key-authenticated own-service status and protocol README download passed.
-The scored session is now running from **11 November 23:15:53 IST to
-12 November 00:15:53 IST** (17:45:53–18:45:53 UTC). The initial private board
-is reachable. The first completed scoreboard round (tick 0) shows all 60 service
+The scored session ran from **11 November 23:15:53 IST to
+12 November 00:15:53 IST** (17:45:53–18:45:53 UTC). Its initial private board
+was reachable during play. The first completed scoreboard round (tick 0) shows all 60 service
 cells up and positive SLA points for all ten teams, independently read through
 the participant VPN feed. Source download of TelemetryHub's protocol README
 matches the prepared package. Initial startup recovery did not occur in that
 published round.
-Full play, quota pressure and final cleanup are not yet accepted.
+The observed hour and final cleanup passed; deliberate quota pressure,
+five-hour growth and final-roster capacity remain separate acceptance gates.
 
 ## 1. Upload and setup — organizer
 

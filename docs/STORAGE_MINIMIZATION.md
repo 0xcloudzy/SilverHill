@@ -12,9 +12,12 @@ automatic small-journal sizing is checked explicitly because e2fsprogs rejects
 Production-code local mounting/reattachment and refusal checks passed. The
 organizer then supplied native `ready-for-participants` for the fresh ten-team
 2+4 package: 360 MiB team storage, scoring stopped. The session retains metrics
-per individual filesystem as well as totals. Full native play, pressure and
-cleanup for this new package remain open. Follow
-[the current session guide](REHEARSAL_2_4_MIB_11_NOVEMBER.md).
+per individual filesystem as well as totals. The completed native ten-team hour
+now has 1,800/1,800 OK checker results, frozen scores and successful cleanup.
+Minimum sampled free space was 0.657 MiB per source and 2.417 MiB per data store;
+no sampled byte/inode exhaustion occurred. Five-hour growth, participant write
+pressure and final-roster capacity remain open. See
+[the final report](SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md).
 
 ## 11 November: combined 2 MiB source + 4 MiB data candidate
 

@@ -1,10 +1,11 @@
 ## Fresh 2+4 MiB session — 11 November 2026
 
-Wrap-up on 12 November at 00:08 IST: organizer reports attacks worked. Actual
-tick-25 feed shows 60/60 up and Team01 offense +8. Uploaded TelemetryHub source
-matches the reviewed patch. Final cleanup/full-run reports remain pending until
-after the 00:15:53 IST timed end. Larger testing is planned for 13 November.
-See docs/WRAPUP_12_NOVEMBER.md.
+Final exports reviewed on 12 November: ticks 0-29 each contain 60 OK results
+(1,800 total); Team01 finished first with +8 offense and four captures. Automatic
+cleanup succeeded with no errors, 120 team/two platform images deleted and keys
+retired. Full-hour CPU averaged 48.86%, RAM peaked at 4.98 GiB; all sampled
+individual stores retained byte/inode headroom. Larger testing remains planned
+for 13 November. See docs/SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md.
 
 - [x] Explicit small-format version 2; legacy plans preserved and wrong journal,
   geometry, allocation and format downgrade refused.
@@ -25,10 +26,14 @@ See docs/WRAPUP_12_NOVEMBER.md.
   12 November 00:15:53 IST, with 11 platform containers running.
 - [x] First completed native round (tick 0): ten teams, 60 service cells up and
   positive SLA points, verified through the actual participant VPN feeds.
-- [ ] Complete further participant play/capture/patch exercises and later rounds.
-- [ ] Review per-instance storage/resource peaks and frozen final game results.
-- [ ] Verify automatic cleanup for this new run. Final hardware/five-hour/
-  participant-pressure capacity and recovery remain separate release gates.
+- [x] Actual participant captures and all 30 rounds reviewed: 1,800 OK
+  results, four captures, Team01 first with +8 offense. Uploaded defensive source
+  matches the reviewed patch.
+- [ ] Independently repeat live defensive-patch blocking/process acceptance.
+- [x] Review per-instance storage/resource peaks and frozen final game results.
+- [x] Verify automatic cleanup from final receipts: no errors, original inventory/
+  network restored, temporary keys retired, disposable data deleted.
+- [ ] Final hardware/five-hour/participant-pressure capacity and recovery gates.
 
 Current commands: docs/REHEARSAL_2_4_MIB_11_NOVEMBER.md. Earlier completed 8+8
 run: docs/RECHECK_RESOURCE_REPORT_11_NOVEMBER.md and its cleanup receipt.

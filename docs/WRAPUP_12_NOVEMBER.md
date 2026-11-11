@@ -1,3 +1,10 @@
+**Final review completed:** the scheduled hour finished with 1,800/1,800 checker
+results OK and successful automatic cleanup. Team01 finished first with +8
+offense and four captures. See [the final report](SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md).
+The checkpoint below was recorded before the end and is preserved as history;
+its pending final-export/cleanup items have now been resolved. Larger testing
+and the remaining acceptance gates are still open.
+
 # SilverHill wrap-up — 12 November 2026, 00:08 IST
 
 The organizer reports that their participant attacks worked and requested ending

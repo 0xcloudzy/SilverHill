@@ -1,6 +1,9 @@
-**Current session:** use [the 2+4 MiB rehearsal guide](REHEARSAL_2_4_MIB_11_NOVEMBER.md)
-for package `self-rehearsal-60-20261111-10`. It is running from 11 November
-23:15:53 IST to 12 November 00:15:53 IST. Earlier sessions below are historical.
+**Latest completed session:** package `self-rehearsal-60-20261111-10` finished
+its 2+4 MiB hour at 12 November 00:15:53 IST with 1,800 OK checker results and
+successful automatic cleanup. Old keys are retired; do not rerun its setup.
+See [the final report](SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md). The
+[2+4 MiB guide](REHEARSAL_2_4_MIB_11_NOVEMBER.md) and sessions below are historical;
+a later rehearsal needs fresh preparation and issued access.
 
 **Earlier extra run:** the organizer requested a separate fresh complete
 60-minute scoring recheck. Use

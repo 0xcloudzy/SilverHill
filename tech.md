@@ -1,3 +1,20 @@
+## Final rehearsal review — 12 November 2026
+
+The 2+4 MiB ten-team hour completed with all 1,800 recorded checker results OK
+across 30 rounds. Team01 finished first with four captures and +8 offense. Final
+score exports and checker summary survived successful automatic cleanup; receipts
+confirm original inventory/network restoration, retired keys and deletion of
+120 team/two platform images, with no cleanup errors or unrelated data touched.
+CPU averaged 48.86% over the scored hour, peaked at 95.93% by sampled interval;
+RAM averaged 3.55 GiB and peaked at 4.98 GiB. Source/data peaks across 60 stores
+were 1.602/8.676 MiB. Minimum individual free space was 0.657/2.417 MiB, with no
+sampled byte/inode exhaustion. Keep 2+4 for the next measured test. Five-hour,
+larger-roster, participant-pressure and live defensive-patch acceptance remain
+open. Historical preparation/running checkpoints below retain their original scope.
+See docs/SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md and
+infra/evidence/small-profile-final-report-20261112.json. No VM changes were made
+by report collection; post-cleanup RAM and public-site uptime were not measured.
+
 ## Version 2 small storage and new rehearsal — 11 November 2026
 
 storage.py now validates legacy/version 2 plans separately, formats new 2/4 MiB

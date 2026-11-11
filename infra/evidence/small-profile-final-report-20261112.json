@@ -1,0 +1,679 @@
+{
+  "project": "silverhill-event-friends-86125b9bb1b7-s01",
+  "start_ist": "2026-11-11T23:15:53+05:30",
+  "end_ist": "2026-11-12T00:15:53+05:30",
+  "total_samples": 182,
+  "game_samples": 95,
+  "median_sample_spacing_seconds": 35.19002056121826,
+  "cpu_covered_seconds": 3600.0,
+  "cpu_time_weighted_mean_percent": 48.86233487706818,
+  "cpu_peak_interval_percent": 95.93197278911565,
+  "cpu_minutes_at_least_80_percent": 5.8481374700864155,
+  "cpu_minutes_at_least_90_percent": 2.591468095779419,
+  "cpu_max_saved_rounding_error": 0.004950634696756051,
+  "ram_sampled_mean_mib": 3634.7344210526317,
+  "ram_sampled_peak_mib": 5103.27,
+  "ram_peak_ist": "2026-11-11T23:20:18.874635+05:30",
+  "ram_minimum_available_mib": 2812.76,
+  "observed_app_count_range": [
+    60,
+    60
+  ],
+  "observed_container_count_range": [
+    81,
+    81
+  ],
+  "aggregate_filesystems": {
+    "source": {
+      "first_saved_mib": 1.6015625,
+      "first_game_mib": 1.6015625,
+      "last_game_mib": 1.6015625,
+      "game_peak_mib": 1.6015625
+    },
+    "data": {
+      "first_saved_mib": 0.8203125,
+      "first_game_mib": 4.140625,
+      "last_game_mib": 8.67578125,
+      "game_peak_mib": 8.67578125
+    }
+  },
+  "baseline_samples": 73,
+  "baseline_mean_ram_mib": 970.3998630136987,
+  "baseline_mean_interval_cpu_percent": 0.5884722222222223,
+  "last_precleanup_container_memory_mib": {
+    "applications": 1728.63,
+    "workspaces": 150.77999999999997,
+    "platform": 494.35
+  },
+  "last_precleanup_host_free_gib": 10.774,
+  "final_scores": {
+    "tick": 29,
+    "teams": [
+      {
+        "id": 1,
+        "rank": 1,
+        "name": "Team 01",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 4.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 4.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 8.0,
+        "defense": 0.0,
+        "sla": 569.2099788303084,
+        "total": 577.2099788303084
+      },
+      {
+        "id": 3,
+        "rank": 2,
+        "name": "Team 03",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": 0.0,
+        "sla": 569.2099788303084,
+        "total": 569.2099788303084
+      },
+      {
+        "id": 4,
+        "rank": 3,
+        "name": "Team 04",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": 0.0,
+        "sla": 569.2099788303084,
+        "total": 569.2099788303084
+      },
+      {
+        "id": 5,
+        "rank": 4,
+        "name": "Team 05",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": 0.0,
+        "sla": 569.2099788303084,
+        "total": 569.2099788303084
+      },
+      {
+        "id": 6,
+        "rank": 5,
+        "name": "Team 06",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": 0.0,
+        "sla": 569.2099788303084,
+        "total": 569.2099788303084
+      },
+      {
+        "id": 7,
+        "rank": 6,
+        "name": "Team 07",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": 0.0,
+        "sla": 569.2099788303084,
+        "total": 569.2099788303084
+      },
+      {
+        "id": 2,
+        "rank": 7,
+        "name": "Team 02",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": -1.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": -1.0,
+        "sla": 569.2099788303084,
+        "total": 568.2099788303084
+      },
+      {
+        "id": 8,
+        "rank": 8,
+        "name": "Team 08",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": -1.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": -1.0,
+        "sla": 569.2099788303084,
+        "total": 568.2099788303084
+      },
+      {
+        "id": 9,
+        "rank": 9,
+        "name": "Team 09",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": -1.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": -1.0,
+        "sla": 569.2099788303084,
+        "total": 568.2099788303084
+      },
+      {
+        "id": 10,
+        "rank": 10,
+        "name": "Team 10",
+        "services": [
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": 0.0,
+            "sla": 94.86832980505139
+          },
+          {
+            "status": 0,
+            "flagstores": [],
+            "offense": 0.0,
+            "defense": -1.0,
+            "sla": 94.86832980505139
+          }
+        ],
+        "offense": 0.0,
+        "defense": -1.0,
+        "sla": 569.2099788303084,
+        "total": 568.2099788303084
+      }
+    ],
+    "status-descriptions": {
+      "0": "up",
+      "1": "down",
+      "2": "faulty",
+      "3": "flag not found",
+      "4": "recovering",
+      "5": "timeout",
+      "-1": "not checked"
+    }
+  },
+  "final_scores_frozen": true,
+  "checker_status_counts": {
+    "0": 1800
+  },
+  "recorded_captures": 4,
+  "cleanup_report": {
+    "status": "finished-disposable-rehearsal",
+    "checks": [
+      "fresh bounded source/data filesystems provisioned; retained earlier test volumes excluded by explicit namespace",
+      "all applications begin stopped; ten common workspaces contain only matching source mounts"
+    ],
+    "participant_solve_tested": false,
+    "native_capacity_tested": false,
+    "public_ports_opened": true,
+    "storage_retained": false,
+    "teams": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "devices_per_team": 2,
+    "scoring_started": false,
+    "cloud_ingress_configured": false,
+    "source_mib": 2,
+    "data_mib": 4,
+    "team_storage_mib": 360,
+    "cleanup_errors": [],
+    "original_inventory_preserved": true,
+    "original_host_network_state_restored": true,
+    "private_keys_retired": true,
+    "disposable_data_deleted": true
+  },
+  "discard_receipt": {
+    "status": "deleted-only-disposable-session-storage",
+    "team_images": 120,
+    "platform_images": 2,
+    "other_silverhill_data_touched": false
+  },
+  "report_status": "completed-observed-ten-team-hour",
+  "reviewed_utc": "2026-11-11T19:13:09.221335+00:00",
+  "source_mib": 2,
+  "data_mib": 4,
+  "team_storage_mib": 360,
+  "platform_storage_mib": 576,
+  "total_reserved_mib": 936,
+  "final_published_unix": 1794422767.1200943,
+  "checker_rounds": 30,
+  "checker_results_ok": 1800,
+  "all_completed_rounds_ok": true,
+  "cleanup_confirmed_from_saved_receipts": true,
+  "postcleanup_live_probe_performed": false,
+  "final_capacity_accepted": false,
+  "live_patch_blocking_probe_performed": false,
+  "source_report_sha256": {
+    "report.json": "c282668e7602efc789b6eee4fdd18699abb1dd3c16e2f5a6483a57b1c2bf1bcd",
+    "sessions.json": "2af4fe8d63e389054c411111f1130ac8bbd20630abc8c11444eb7d6b341ae198",
+    "metrics.jsonl": "723fb1d4d601dbb28ae061da4e95172a61b30dac229204ecb42921366383f162",
+    "discard-result.json": "6b8f5b24484a30f7230aaae1e46fbf89b3f697504a051f9af5be49358c96211b",
+    "scoring-summary.json": "f654ad72380e5433129bada99081290102440621d0f534ef661e759ecfa075ad",
+    "scoreboard-report/final.json": "1398cf535f9f60a0a9f8156420d93e55a70382f77ead4f6cdb0e6092360a9a3e",
+    "scoreboard-export-status.json": "073d6cb11c0e7455666b63c8b32deb5a99bcee27ec2ded933122f03366af5510",
+    "scoreboard-history.jsonl": "0b48507a05b8436e0037c47e2dcd6fb0598610ae0cfc666bd6c5f29047379939"
+  },
+  "filesystem_headroom": {
+    "source": {
+      "instances": 60,
+      "peak_individual_used_bytes": 35840,
+      "minimum_individual_available_bytes": 689152,
+      "peak_individual_used_inodes": 13,
+      "minimum_individual_available_inodes": 1011
+    },
+    "data": {
+      "instances": 60,
+      "peak_individual_used_bytes": 229376,
+      "minimum_individual_available_bytes": 2534400,
+      "peak_individual_used_inodes": 14,
+      "minimum_individual_available_inodes": 1010
+    }
+  }
+}
