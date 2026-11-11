@@ -1,5 +1,11 @@
 ## Fresh 2+4 MiB session — 11 November 2026
 
+Wrap-up on 12 November at 00:08 IST: organizer reports attacks worked. Actual
+tick-25 feed shows 60/60 up and Team01 offense +8. Uploaded TelemetryHub source
+matches the reviewed patch. Final cleanup/full-run reports remain pending until
+after the 00:15:53 IST timed end. Larger testing is planned for 13 November.
+See docs/WRAPUP_12_NOVEMBER.md.
+
 - [x] Explicit small-format version 2; legacy plans preserved and wrong journal,
   geometry, allocation and format downgrade refused.
 - [x] Source 2/4 MiB local edit/full-disk/remount cases, and six separate 4 MiB

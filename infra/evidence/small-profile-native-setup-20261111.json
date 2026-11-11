@@ -24,7 +24,7 @@
   ],
   "native_small_filesystem_setup_accepted": true,
   "native_full_rehearsal_accepted": false,
-  "scope": "Native 2+4 MiB setup, pre-score application starts, actual laptop VPN/key/README access and first completed round with 60 up service cells accepted. Full hour, participant capture/patch, resource peaks and final cleanup remain open.",
+  "scope": "Native small-storage setup, participant access, scored captures and tick-25 60/60 up observation accepted. Uploaded TelemetryHub source matches reviewed patch; live patch-blocking probe not repeated. User wrapping up before natural end; final cleanup and final whole-run metrics/export review remain open.",
   "applications_started_before_scoring": 60,
   "pre_scoring_running_container_sample": 70,
   "pre_scoring_host_memory_used_mib": 2968.48,
@@ -61,5 +61,22 @@
     "prior_team1_offense": 2.0,
     "prior_team10_defense": 0.0,
     "conclusion": "Team10 capture appeared on the next published scoring round; defensive patch and final cleanup remain separate."
+  },
+  "wrapup_checkpoint": {
+    "observed_utc": "2026-11-11T18:38:36+00:00",
+    "observed_ist": "2026-11-12T00:08:36+05:30",
+    "published_tick": 25,
+    "up_service_cells": 60,
+    "total_service_cells": 60,
+    "team01_offense": 8.0,
+    "team01_rank": 1,
+    "team01_telemetry_uploaded_source_matches_reference_patch": true,
+    "telemetry_source_sha256": "838d0f6b19e27ade8ed00b866ee12787c2815a41b23848020f93d3b187b145f9",
+    "source_loaded_by_running_process_independently_verified": false,
+    "new_live_patch_probe_performed": false,
+    "organizer_reports_attacks_worked": true,
+    "cleanup_confirmed": false,
+    "scheduled_end_ist": "2026-11-12T00:15:53+05:30",
+    "next_larger_testing_date_ist": "2026-11-13"
   }
 }

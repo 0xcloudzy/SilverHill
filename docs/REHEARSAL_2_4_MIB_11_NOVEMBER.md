@@ -1,5 +1,10 @@
 # Fresh 2+4 MiB rehearsal — 11 November 2026
 
+**Wrap-up checkpoint:** at 12 November 00:08:36 IST, tick 25 had all 60 service
+cells up and Team01 offense +8. The organizer is stopping active work; natural
+finish remains scheduled for 00:15:53 IST. Final cleanup is not yet confirmed.
+See [the wrap-up and next testing plan](WRAPUP_12_NOVEMBER.md).
+
 Package: `self-rehearsal-60-20261111-10`.
 Project: `silverhill-rehearsal-multi-86125b9bb1b7`.
 Archive SHA256: `79b1d8598adc813c2fb2232fa3933d1ecba01225b534db4a837fb24c9df65d95`.
