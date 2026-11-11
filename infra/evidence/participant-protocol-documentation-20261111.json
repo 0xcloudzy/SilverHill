@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-11",
+  "status": "six-source-protocol-readmes-prepared-for-future-builds",
+  "future_release_checks": [
+    {
+      "service": "secretbin",
+      "readme_in_future_input": true,
+      "release_bytes": 20716
+    },
+    {
+      "service": "archiveroom",
+      "readme_in_future_input": true,
+      "release_bytes": 20370
+    },
+    {
+      "service": "telemetry-hub",
+      "readme_in_future_input": true,
+      "release_bytes": 7455
+    },
+    {
+      "service": "kvs-net",
+      "readme_in_future_input": true,
+      "release_bytes": 8373
+    },
+    {
+      "service": "byte-calc",
+      "readme_in_future_input": true,
+      "release_bytes": 8546
+    },
+    {
+      "service": "bit-vault",
+      "readme_in_future_input": true,
+      "release_bytes": 8494
+    }
+  ],
+  "frozen_running_archive_hash_preserved": true,
+  "live_vm_updated": false,
+  "attack_code_added": false
+}
