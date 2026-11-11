@@ -8,8 +8,13 @@ Ten teams, six applications per team, two device VPN profiles per team. Each
 service receives 2 MiB source and 4 MiB data with explicit 1024-byte filesystem
 blocks and a verified 1 MiB journal. Team stores reserve 360 MiB; shared platform
 storage adds 576 MiB: **936 MiB total**. The organizer supplied successful native
-`ready-for-participants` status with these exact source/data allocations. Scoring
-has not started. Full play, quota pressure and final cleanup are not yet accepted.
+`ready-for-participants` status with these exact source/data allocations. All 60
+apps were subsequently started before scoring. Actual laptop VPN connectivity,
+key-authenticated own-service status and protocol README download passed.
+The scored session is now running from **11 November 23:15:53 IST to
+12 November 00:15:53 IST** (17:45:53–18:45:53 UTC). The initial private board
+is reachable; the first completed checker/scoring round is still being verified.
+Full play, quota pressure and final cleanup are not yet accepted.
 
 ## 1. Upload and setup — organizer
 

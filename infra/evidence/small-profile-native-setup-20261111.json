@@ -2,7 +2,7 @@
   "source": "organizer-supplied VM setup/status output on 11 November 2026",
   "project": "silverhill-rehearsal-multi-86125b9bb1b7",
   "archive_sha256": "79b1d8598adc813c2fb2232fa3933d1ecba01225b534db4a837fb24c9df65d95",
-  "status": "ready-for-participants",
+  "status": "session-running",
   "teams": 10,
   "services_per_team": 6,
   "devices_per_team": 2,
@@ -10,9 +10,36 @@
   "data_mib": 4,
   "team_storage_mib": 360,
   "platform_storage_mib_when_started": 576,
-  "scoring_started": false,
-  "sessions": [],
+  "scoring_started": true,
+  "sessions": [
+    {
+      "project": "silverhill-event-friends-86125b9bb1b7-s01",
+      "minutes": 60,
+      "start_utc": "2026-11-11T17:45:53+00:00",
+      "end_utc": "2026-11-11T18:45:53+00:00",
+      "start_ist": "2026-11-11T23:15:53+05:30",
+      "end_ist": "2026-11-12T00:15:53+05:30",
+      "platform_running": 11
+    }
+  ],
   "native_small_filesystem_setup_accepted": true,
   "native_full_rehearsal_accepted": false,
-  "scope": "Fresh bounded team storage and ten source-only common workspaces ready. Actual scored session, user flow, resource peaks, pressure and final cleanup remain unverified for this package."
+  "scope": "Native 2+4 MiB setup, 60 apps started before scoring, actual laptop VPN/key-authenticated status and README download accepted. Fresh scored hour now running; first completed rounds, participant play, resource peaks and final cleanup remain open.",
+  "applications_started_before_scoring": 60,
+  "pre_scoring_running_container_sample": 70,
+  "pre_scoring_host_memory_used_mib": 2968.48,
+  "pre_scoring_host_memory_available_mib": 4947.55,
+  "pre_scoring_host_cpu_percent": 4.6,
+  "pre_scoring_sample_unix": 1794418969.3671885,
+  "participant_vpn_tcp_check": {
+    "target": "10.78.2.7:8085",
+    "connected": true,
+    "elapsed_seconds": 0.06,
+    "application_bytes_sent": 0
+  },
+  "participant_key_authenticated_status": {
+    "service": "bit-vault",
+    "running": true
+  },
+  "participant_protocol_readme_download_matches": true
 }

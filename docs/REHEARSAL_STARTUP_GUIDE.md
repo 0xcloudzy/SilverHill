@@ -1,6 +1,6 @@
 **Current session:** use [the 2+4 MiB rehearsal guide](REHEARSAL_2_4_MIB_11_NOVEMBER.md)
-for package `self-rehearsal-60-20261111-10`. Its native setup is ready; the clock
-is stopped pending participant connection. Earlier sessions below are historical.
+for package `self-rehearsal-60-20261111-10`. It is running from 11 November
+23:15:53 IST to 12 November 00:15:53 IST. Earlier sessions below are historical.
 
 **Earlier extra run:** the organizer requested a separate fresh complete
 60-minute scoring recheck. Use

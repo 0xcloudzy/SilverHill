@@ -9,9 +9,10 @@ per-service data workload/recovery checks. Final-roster/five-hour pressure is
 still open; full-disk HTTP reads can fail and recover after space is released.
 
 The organizer requested another 60-minute disposable run. Fresh package
-self-rehearsal-60-20261111-10 is native-ready; all 60 application starts succeeded
-while scoring remains stopped. Start apps during unscored preparation, connect
-fresh participant credentials, then explicitly start the hour. Retain resource,
+self-rehearsal-60-20261111-10 is running from 11 November 23:15:53 IST to
+12 November 00:15:53 IST; all 60 apps were started before scoring. Actual laptop
+VPN/SSH and protocol README download passed. Start apps during unscored preparation,
+connect fresh participant credentials, then explicitly start the hour. Retain resource,
 individual filesystem and final-score reports before automatic scoped deletion.
 Keep the independent public website and retained friends data unchanged.
 See docs/REHEARSAL_2_4_MIB_11_NOVEMBER.md for the current commands and scope.

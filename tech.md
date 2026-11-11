@@ -14,9 +14,12 @@ unscored preparation and verifies storage before starting applications. The
 60-minute worker preserves score exports before disposable cleanup as before.
 The organizer supplied ready-for-participants for project
 silverhill-rehearsal-multi-86125b9bb1b7, with source_mib=2, data_mib=4 and 360 MiB
-team reservation; the explicit start command subsequently returned count 60,
-scoring_started false. A post-start sampler/participant connection check is
-pending. Full native hour, pressure and final cleanup are not yet accepted.
+team reservation; the explicit preparation start returned count 60 with scoring
+stopped. A fresh sampler then showed 70 app/workspace containers. Actual laptop
+opponent TCP, own key-authenticated status and matching protocol README download
+passed. The scored hour is running from 11 November 23:15:53 IST to 12 November
+00:15:53 IST with 11 platform containers. Completed rounds, full native hour,
+pressure and final cleanup are not yet accepted.
 
 Local checks: 47 focused Linux unit tests; exact production provision/reload/
 attach, UID1000 editing, legacy compatibility and wrong-journal refusal using

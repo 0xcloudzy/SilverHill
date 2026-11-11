@@ -12,8 +12,12 @@
   app start, session rerun/expiry and missing-final deletion refusal.
 - [x] Organizer confirms native ready-for-participants at 2+4 MiB, 360 MiB team
   storage; start-apps returns 60, scoring still stopped. Fresh packs downloaded.
-- [ ] Confirm actual participant VPN/SSH/application endpoints and fresh sampler.
-- [ ] Start the common 60-minute clock; inspect real checker rounds and play.
+- [x] Confirm actual laptop VPN TCP connection to opponent BitVault, own key-
+  authenticated service status and matching protocol README download. Fresh
+  pre-score sample shows 70 containers (60 apps + 10 workspaces).
+- [x] Start the common 60-minute clock: 11 November 23:15:53 IST through
+  12 November 00:15:53 IST, with 11 platform containers running.
+- [ ] Inspect completed real checker rounds and participant play.
 - [ ] Review per-instance storage/resource peaks and frozen final game results.
 - [ ] Verify automatic cleanup for this new run. Final hardware/five-hour/
   participant-pressure capacity and recovery remain separate release gates.
