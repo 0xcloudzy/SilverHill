@@ -47,8 +47,10 @@ User confirmed public web access, and that the timeouts occurred on the
 VPN-connected Windows laptop. First two targets used 10.68 rather than 10.78;
 later targets used the correct 10.78.2.7 address. The supplied client defaults to
 TCP 8085; its second positional argument is a record locator, not the port.
-Source review found different packet-header widths between that local client
-and the frozen deployed BitVault server. No attack was executed. Because one
+The earlier header-width observation is superseded for the client inspected
+after its 13:31:04 UTC modification: its header is now 16 bytes and matches the
+frozen server. The current user-reported status-2 response means the requested
+slot was absent, not a TCP timeout. No attack was executed by the assistant. Because one
 exception handler reports both connect and receive timeouts identically, the
 historical failure cannot be attributed to routing alone. SSH/SCP success proves
 the access endpoint worked, not that every application endpoint was reachable.

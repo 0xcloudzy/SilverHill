@@ -10,9 +10,11 @@ client was read and left unchanged; no record-recovery request was executed.
 - `10.78.2.7` is the declared Team02 BitVault address.
 - The local client's default TCP port 8085 matches that service's declared port.
 - The second positional argument `1000` is a record locator, not a port.
-- The local client constructs an 18-byte request header while the frozen server
-  reads a 16-byte header. This is a definite client/server format mismatch.
-  No corrected attack implementation is supplied as part of this review.
+- The earlier review recorded a header-width mismatch. That observation is
+  superseded for the current client: the file was modified at 13:31:04 UTC on
+  11 November, and its current `>HHHH8s` header is 16 bytes, matching the frozen
+  server. Do not apply the earlier header warning to this version. No attack
+  implementation was executed, written or modified by the assistant.
 - The same exception handler reports TCP-connect and response-read timeouts as
   the same generic error. The old output cannot identify which stage failed.
 - A correct locator is not established merely by typing 1000. A nonexistent
@@ -30,6 +32,17 @@ SCP/SSH success establishes that the team access endpoint worked. The service
 listeners use a separate forwarded path; file transfer success is not complete
 challenge connectivity acceptance. The editing workspace has no general network
 access, so application clients belong on a VPN-connected participant laptop.
+
+## Fresh run observations — 11 November
+
+The fresh run's own-team and opponent BitVault TCP checks connected in 38 ms
+and 45 ms respectively, sending zero application bytes. The organizer later
+reported an application reply with status 2 for slot 1000. In the frozen BitVault
+server, status 2 on a read means the requested record is absent. That attempt
+therefore reached the application; it is not another observed network timeout.
+Do not infer that an arbitrary slot or data from an older disposable session
+exists in this fresh database. A successful capture/score change is not proven
+by a connection or a not-found response.
 
 ## Neutral check for the next live rehearsal
 

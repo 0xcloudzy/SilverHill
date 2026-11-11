@@ -61,8 +61,10 @@ python check_connection.py --team 1 --service bit-vault
 
 This opens one TCP connection and sends no application request. A timeout here
 must be investigated before interpreting an application client's error. The
-earlier reviewed client has a protocol-header mismatch; TCP success alone does
-not establish that client's application behavior or a successful solve.
+current client inspected after its 13:31:04 UTC update has a matching 16-byte
+header. The older header warning does not apply to this version. TCP success
+alone does not establish application behavior or a successful solve. A later
+user-reported status-2 reply means the requested record was not found.
 
 ## 4 Start the full hour and all applications
 
