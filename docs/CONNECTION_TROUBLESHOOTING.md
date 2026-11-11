@@ -73,3 +73,25 @@ priority-330 deny for 8080 and priority-390 all-inbound deny preceded the new
 priority-400 allow. The organizer corrected only the new allow to priority 290;
 public HTTP then worked. That explains the public website timeout. It does not
 retroactively diagnose private 8085 traffic encapsulated inside the VPN.
+
+## Per-service checker and placement verification — 19:10 IST
+
+Read-only live status history showed 60 OK results in each of ticks 3 through 7:
+ten teams for each of ArchiveRoom, BitVault, ByteCalc, KVS-Net, SecretBin and
+TelemetryHub. The participant metadata feed published six locators per team for
+every service at this snapshot. Team02 BitVault's published locators did not
+include the user-tried 1000, 1003 or 1004. No flag values were read or printed.
+
+The frozen BitVault checker generates a random 32-bit slot per stored team/tick
+state. It writes a flag, reads it back, publishes that slot with set_flagid, then
+runs service and current/historical flag checks. The common checker runner only
+reports OK if those stages pass. Tick 4 therefore does not imply slot 1004.
+The live evidence supports successful placement/retrieval; it does not indicate
+that placement is absent or an infrastructure failure caused these responses.
+
+The participant metadata feed is available over VPN at
+http://10.78.0.20:8080/competition/teams.json. It contains locators, not secret
+flags, and publishes completed-round metadata. The official public site blocks
+this feed. The source guide and future pack builder now explain its location;
+the immutable running rehearsal package and installed public site were not
+changed during this verification. No attack was run or modified.

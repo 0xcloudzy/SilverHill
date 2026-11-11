@@ -1,0 +1,96 @@
+{
+  "observed_utc": "2026-11-11T13:40:30.051103+00:00",
+  "service_names": [
+    "archiveroom",
+    "bit-vault",
+    "byte-calc",
+    "kvs-net",
+    "secretbin",
+    "telemetry-hub"
+  ],
+  "status_history": [
+    {
+      "tick": 3,
+      "counts": {
+        "0": 60
+      }
+    },
+    {
+      "tick": 4,
+      "counts": {
+        "0": 60
+      }
+    },
+    {
+      "tick": 5,
+      "counts": {
+        "0": 60
+      }
+    },
+    {
+      "tick": 6,
+      "counts": {
+        "0": 60
+      }
+    },
+    {
+      "tick": 7,
+      "counts": {
+        "0": 60
+      }
+    }
+  ],
+  "team02_bitvault_attempted_slots_published": {
+    "1000": false,
+    "1003": false,
+    "1004": false
+  },
+  "flag_values_read": false,
+  "valid_locator_values_printed": false,
+  "attack_executed": false,
+  "attack_script_modified": false,
+  "services": [
+    {
+      "name": "telemetry-hub",
+      "teams_with_locators": 10,
+      "locator_counts_per_team": [
+        6
+      ]
+    },
+    {
+      "name": "bit-vault",
+      "teams_with_locators": 10,
+      "locator_counts_per_team": [
+        6
+      ]
+    },
+    {
+      "name": "archiveroom",
+      "teams_with_locators": 10,
+      "locator_counts_per_team": [
+        6
+      ]
+    },
+    {
+      "name": "byte-calc",
+      "teams_with_locators": 10,
+      "locator_counts_per_team": [
+        6
+      ]
+    },
+    {
+      "name": "kvs-net",
+      "teams_with_locators": 10,
+      "locator_counts_per_team": [
+        6
+      ]
+    },
+    {
+      "name": "secretbin",
+      "teams_with_locators": 10,
+      "locator_counts_per_team": [
+        6
+      ]
+    }
+  ]
+}
