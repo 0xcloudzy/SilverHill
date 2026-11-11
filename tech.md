@@ -1,3 +1,19 @@
+## Persistent public website and connection diagnostics — 11 November 2026
+
+Public website: infra/public_site.py serves a strict read-only route set using
+sanitized snapshots and declared static assets. Its independent systemd unit
+has no game-end timer or Docker/database access. The separately linked root
+publisher validates the official game stage, closes scoring writers at the end,
+exports native FAUST results with the official capture timestamp cutoff and
+publishes one immutable final snapshot. Late capture audit rows remain intact.
+Deployment and manual shutdown: docs/PUBLIC_WEBSITE.md.
+
+infra/connection_check.py performs one bounded TCP connection and sends no
+application bytes. Fresh preparation uses journaled source/data filesystems of
+8 MiB each with 1024 inodes; allocation budgets derive from the actual plan.
+Legacy defaults and existing stores remain compatible. See
+docs/CONNECTION_TROUBLESHOOTING.md and docs/STORAGE_MINIMIZATION.md.
+
 ## Six-service native rehearsal passed - 11 November 2026
 
 The organizer supplied the final corrected-retry report: passed-native-private-multi-service, all nine checkpoints complete, cleanup_errors empty, original inventory/networking restored, temporary keys retired, and source/data storage retained. All 12 team/service combinations were OK in each of five reported rounds (ticks 0-4): 60 successful checker rows. Services: SecretBin, ArchiveRoom, TelemetryHub, KVS-Net, ByteCalc and BitVault; teams 5/6.

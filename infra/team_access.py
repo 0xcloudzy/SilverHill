@@ -44,8 +44,15 @@ def target(policy, team, service):
     except KeyError:
         raise ValueError('That service is not assigned to your team on this host') from None
     expected = f'silverhill-team{int(team):03}-{service}'
-    if selected['container'] != expected or selected['source_volume'] != expected+'-source' \
-            or selected['data_volume'] != expected+'-data':
+    namespace = policy.get('volume_namespace', '')
+    if not isinstance(namespace, str) or (namespace and not re.fullmatch(r'[a-z][a-z0-9]{0,7}', namespace)):
+        raise ValueError('Invalid explicit storage namespace')
+    scoped = (namespace+'-' if namespace else '') + service
+    if not re.fullmatch(r'[a-z][a-z0-9-]{0,29}', scoped):
+        raise ValueError('Namespaced service exceeds the storage identity bound')
+    volume = f'silverhill-team{int(team):03}-{scoped}'
+    if selected['container'] != expected or selected['source_volume'] != volume+'-source' \
+            or selected['data_volume'] != volume+'-data':
         raise ValueError('Invalid organizer mapping')
     if not re.fullmatch(r'sha256:[0-9a-f]{64}', selected['image']):
         raise ValueError('Organizer image must be pinned')
@@ -135,7 +142,9 @@ def execute(policy, selected, team, service, action):
         subprocess.run(DOCKER+['logs','--tail','100','--since','10m',name], check=True, timeout=15)
     elif action == 'shell':
         args = DOCKER+['exec','-i'] + (['-t'] if sys.stdin.isatty() else [])
-        subprocess.run(args+['--user','1000:1000','--workdir','/workspace',name,'/bin/sh'], check=True)
+        workspace = load_workspace_module()
+        with workspace.shell_slot(team, trusted):
+            subprocess.run(args+['--user','1000:1000','--workdir','/workspace',name,'/bin/sh'], check=True)
     else:
         import fcntl
         lockdir = Path('/run/silverhill-access')

@@ -87,11 +87,13 @@ class CommonWorkspace(unittest.TestCase):
     def test_workspace_shell_uses_uid1000_and_matching_source_mounts(self):
         policy,_=self.fixture();policy['workspace_access_enabled']=True;broker=Mock(DOCKER=['docker'])
         with patch.object(shell,'verify_runtime'),patch.object(shell,'verify_socket'),patch.object(shell.subprocess,'check_output',return_value=json.dumps([self.info(policy)]).encode()), \
-             patch.object(shell.subprocess,'run') as run,patch.object(shell.sys.stdin,'isatty',return_value=False):
+             patch.object(shell.subprocess,'run') as run,patch.object(shell.sys.stdin,'isatty',return_value=False), \
+             patch.object(shell,'shell_slot') as slot:
             shell.execute(policy,'1',broker)
         self.assertEqual(run.call_args.args[0],['docker','exec','-i','--user','1000:1000','--workdir',
             '/workspace/challenges','silverhill-team001-workspace','/bin/sh'])
         broker.load_storage.return_value.verify.assert_called_once_with(set(shell.mounts(policy,'1').values()))
+        slot.assert_called_once_with('1',broker.trusted)
 
     def test_bad_runtime_registration_refuses_workspace_before_container_access(self):
         policy,_=self.fixture();policy['workspace_access_enabled']=True

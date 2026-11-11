@@ -56,12 +56,17 @@ def prepare(roster_path,services_path,inputs_path,lock_path,workspace_image,sett
     if not isinstance(workspace_image,str) or not workspaces.IMAGE.fullmatch(workspace_image):
         raise ValueError('Pin the native workspace image by config ID')
     contents=read_inputs(Path(inputs_path),specs)
-    required=len(counts)*len(specs)*192
+    # Fixed small journaled filesystems, chosen from executed source/data measurements.
+    # Old frozen stores remain readable; fresh event inputs use this explicit profile.
+    source_mib, data_mib, inodes = 8, 8, 1024
+    required=len(counts)*len(specs)*(source_mib+data_mib)
     if required>settings['storage_budget_mib']:
         raise ValueError('Declared team source/data allocation exceeds the explicit budget')
     if out.exists() or out.is_symlink():raise ValueError('Preserve existing output; use a fresh private directory')
     workspaces.prepare(roster_path,services_path,out,settings['host'],1,len(counts),lock,workspace_image)
-    policy=read(out/'access-policy.json');disks=read(out/'storage-plan.json')
+    policy=read(out/'access-policy.json')
+    disks=storage.make_plan(policy,settings['host'],source_mib=source_mib,data_mib=data_mib,inodes=inodes)
+    save(out/'storage-plan.json',disks)
     if storage.total_mib(disks)!=required:raise ValueError('Generated disk allocation differs from budget calculation')
     hashes={};checkers=[]
     for index,spec in enumerate(specs):
@@ -83,7 +88,7 @@ def prepare(roster_path,services_path,inputs_path,lock_path,workspace_image,sett
         architecture=lock['architecture'],team_count=len(counts),declared_devices=sum(counts.values()),
         services=[s['slug'] for s in specs],application_containers=len(counts)*len(specs),
         workspace_containers=len(counts),storage_allocation_mib=required,
-        storage_budget_mib=settings['storage_budget_mib'],schedule=clock,checker_plan=checkers,
+        storage_budget_mib=settings['storage_budget_mib'],storage_profile={'source_mib':source_mib,'data_mib':data_mib,'inodes':inodes},schedule=clock,checker_plan=checkers,
         input_sha256=hashes,credentials_generated=False,
         pending=['actual roster/device and final challenge confirmation','host identity, budget and final hardware acceptance',
                  'event platform/database/SSH/VPN lifecycle integration and persistent-state recovery',

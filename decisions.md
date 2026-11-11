@@ -1,3 +1,17 @@
+## Public website and smaller rehearsal storage — 11 November 2026
+
+Keep the public website independent from game containers and rehearsal cleanup,
+running until the organizer stops it. Hide rankings before the official event,
+publish native scores during play and retain an immutable final board afterward.
+Remove scoreboard navigation/login and the homepage footer guide link. The
+official event must be linked explicitly; rehearsal dates are rejected.
+
+Use 8 MiB source + 8 MiB data with 1024 inodes as the next measured rehearsal
+candidate. Preserve old stores and frozen packages. Local filesystem pressure
+checks passed, but native combined-workload and final-event capacity acceptance
+remain required. Diagnose participant timeouts through code/config and a bounded
+zero-byte connection check; do not execute or author an attack for this review.
+
 ## Six-service native rehearsal passed - 11 November 2026
 
 The organizer supplied the final corrected-retry report: passed-native-private-multi-service, all nine checkpoints complete, cleanup_errors empty, original inventory/networking restored, temporary keys retired, and source/data storage retained. All 12 team/service combinations were OK in each of five reported rounds (ticks 0-4): 60 successful checker rows. Services: SecretBin, ArchiveRoom, TelemetryHub, KVS-Net, ByteCalc and BitVault; teams 5/6.

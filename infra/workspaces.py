@@ -9,7 +9,7 @@ import shutil
 from pathlib import Path
 from roster import load
 from generate import APP
-from storage import make_plan
+from storage import make_plan, volume_base
 from startup import unit_text
 from platform_images import validate as validate_platform_lock, load as load_platform_lock
 
@@ -46,7 +46,8 @@ def service_specs(path):
     return services
 
 
-def prepare(roster, specifications, out, host, first, last, platform_lock=None, workspace_image=None):
+def prepare(roster, specifications, out, host, first, last, platform_lock=None, workspace_image=None,
+            volume_namespace=None):
     counts = load(roster)
     specifications = service_specs(specifications)
     lock = validate_platform_lock(platform_lock) if platform_lock is not None else None
@@ -64,12 +65,16 @@ def prepare(roster, specifications, out, host, first, last, platform_lock=None, 
               'storage_required': True, 'storage_state': f'/var/lib/silverhill-storage/{host}/state.json',
               'teams': {}}
     definitions, volumes = {}, {}
+    if volume_namespace is not None:
+        policy['volume_namespace'] = volume_namespace
+        volume_base(policy, first, specifications[0]['slug'])
     for team in range(first, last + 1):
         team_services = {}
         for index, spec in enumerate(specifications):
             slug = spec['slug']
             name = f'silverhill-team{team:03}-{slug}'
-            source, data = name + '-source', name + '-data'
+            scoped = volume_base(policy, team, slug)
+            source, data = scoped + '-source', scoped + '-data'
             # Storage must be provisioned and bounded by the organizer first, not silently created unlimited.
             volumes[source] = {'name': source, 'external': True}
             volumes[data] = {'name': data, 'external': True}

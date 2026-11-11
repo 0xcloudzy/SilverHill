@@ -42,8 +42,8 @@ def validate_plan(plan):
         match = VOLUME.fullmatch(name) if isinstance(name, str) else None
         if not match or not 1 <= int(match[1]) <= 250 or name in names:
             raise ValueError('Invalid or duplicate team volume')
-        if type(row['size_mib']) is not int or not 64 <= row['size_mib'] <= 4096:
-            raise ValueError('Each volume needs 64..4096 MiB')
+        if type(row['size_mib']) is not int or not 8 <= row['size_mib'] <= 4096:
+            raise ValueError('Each explicitly planned volume needs 8..4096 MiB')
         if type(row['inodes']) is not int or not 512 <= row['inodes'] <= 65536 or row['inodes'] % 512:
             raise ValueError('Use 512..65536 inodes, in multiples of 512')
         names.add(name)
@@ -53,6 +53,16 @@ def validate_plan(plan):
     return plan
 
 
+def volume_base(policy, team, service):
+    namespace = policy.get('volume_namespace', '')
+    if not isinstance(namespace, str) or (namespace and not re.fullmatch(r'[a-z][a-z0-9]{0,7}', namespace)):
+        raise ValueError('Invalid explicit storage namespace')
+    scoped = (namespace + '-' if namespace else '') + service
+    if not re.fullmatch(r'[a-z][a-z0-9-]{0,29}', scoped):
+        raise ValueError('Namespaced service exceeds the storage identity bound')
+    return f'silverhill-team{int(team):03}-{scoped}'
+
+
 def make_plan(policy, host, source_mib=64, data_mib=128, inodes=4096):
     rows = []
     for team, services in policy['teams'].items():
@@ -60,7 +70,7 @@ def make_plan(policy, host, source_mib=64, data_mib=128, inodes=4096):
             raise ValueError('Invalid team mapping')
         for service, selected in services.items():
             for role in ('source', 'data'):
-                name = f'silverhill-team{int(team):03}-{service}-{role}'
+                name = volume_base(policy, team, service) + '-' + role
                 if selected[role + '_volume'] != name:
                     raise ValueError('Storage mapping differs from team/service identity')
                 rows.append(dict(name=name, size_mib=source_mib if role == 'source' else data_mib,

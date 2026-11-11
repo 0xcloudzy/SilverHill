@@ -94,9 +94,9 @@ http.server.HTTPServer(('0.0.0.0',8000),H).serve_forever()
                 assert "default-src 'none'" in headers['Content-Security-Policy']
                 checks.append(path+' returns 200 with restrictive CSP')
             native=request('/competition/scoreboard/')[2]
-            expected=b'<html><head><link rel="stylesheet" href="/assets/scoreboard-theme.css"></head><body><h1>Scoreboard</h1><table id="native-board"></table></body></html>'
+            expected=b'<html><head><link rel="stylesheet" href="/assets/scoreboard-theme.css"><script defer src="/assets/scoreboard-chrome.js"></script></head><body><h1>Scoreboard</h1><table id="native-board"></table></body></html>'
             assert native==expected,'Scoreboard must be proxied with CSS only'
-            checks.append('original scoreboard body preserved exactly; only CSS link injected')
+            checks.append('original scoreboard table preserved; theme and requested navigation removal script injected')
             for path in ('/admin/','/login/','/config/.env','/static/admin/','/assets/nginx.conf','/competition/scoreboard.json/extra'):
                 assert request(path)[0]==403,path
             assert request('/competition/scoreboard.json','POST')[0]==403

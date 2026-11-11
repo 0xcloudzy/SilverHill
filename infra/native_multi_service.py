@@ -725,7 +725,7 @@ def cleanup(stage):
         for name in {**state['owned_files'],**state['keys']}:Path(name).unlink(missing_ok=True)
         access=Path('/run/silverhill-access')
         if access.exists():
-            allowed={'operations.lock'}|{f'{team}-{slug}.lock' for team in state['plan']['teams'] for slug in state['plan']['services']}|{f'team{team:03}-transfer-{n}.lock' for team in state['plan']['teams'] for n in (0,1)}
+            allowed={'operations.lock'}|{f'{team}-{slug}.lock' for team in state['plan']['teams'] for slug in state['plan']['services']}|{f'team{team:03}-{kind}-{n}.lock' for team in state['plan']['teams'] for kind in ('transfer','shell') for n in (0,1)}
             for p in access.iterdir():
                 if p.name not in allowed or not p.is_file() or p.is_symlink() or p.stat().st_uid!=0:raise ValueError('Unrecognized broker state; preserve')
                 p.unlink()

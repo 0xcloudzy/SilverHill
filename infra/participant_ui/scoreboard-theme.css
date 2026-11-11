@@ -1,4 +1,4 @@
-/* Presentation only. Native FAUST markup, columns, scripts and controls remain. */
+/* Keep the native scoring table; remove unused participant navigation. */
 :root {
   color-scheme: dark;
   --bs-body-bg: #090b0a;
@@ -31,8 +31,7 @@ body::after {
   background: repeating-radial-gradient(ellipse at 50% 140%, transparent 0 29px, rgba(200,215,226,.16) 30px 31px, transparent 32px 54px);
   mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
 }
-.navbar.bg-dark { background-color: #0b100d !important; border-bottom: 1px solid #303b36; }
-.navbar-brand { color: #cbd5dc; }
+.navbar, .nav-pills { display: none !important; }
 h1 { color: #cbd5dc; }
 .text-muted { color: #98a59e !important; }
 .nav-pills { --bs-nav-pills-link-active-bg: #25332d; --bs-nav-pills-link-active-color: #d8e3dd; }

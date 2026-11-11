@@ -60,7 +60,10 @@ def relay(left, right, seconds=600):
         left.close();right.close()
 
 
-def serve(mode, unix_path, address=None, port=None):
+def serve(mode, unix_path, address=None, port=None, seconds=600, max_connections=MAX_CONNECTIONS):
+    if type(seconds) is not int or not 60 <= seconds <= 10800 \
+            or type(max_connections) is not int or not 1 <= max_connections <= 64:
+        raise ValueError('Relay duration or connection budget exceeds reviewed bounds')
     path=Path(unix_path)
     if os.geteuid()!=0 or not path.is_absolute() or path.parent.stat().st_uid!=0 or path.parent.stat().st_mode&0o077:
         raise ValueError('Root-only organizer socket directory required')
@@ -73,15 +76,15 @@ def serve(mode, unix_path, address=None, port=None):
         if not ip.is_private or not str(ip).startswith('10.') or port!=2222:
             raise ValueError('VPN relay requires its private control address and declared SSH port')
         listener.bind((str(ip),port))
-    listener.listen(MAX_CONNECTIONS)
-    slots=threading.BoundedSemaphore(MAX_CONNECTIONS)
+    listener.listen(max_connections)
+    slots=threading.BoundedSemaphore(max_connections)
     def worker(incoming):
         outgoing=None
         try:
             outgoing=socket.socket(socket.AF_INET if mode=='host' else socket.AF_UNIX,socket.SOCK_STREAM)
             outgoing.settimeout(3)
             outgoing.connect(('127.0.0.1',22222) if mode=='host' else str(path))
-            relay(incoming,outgoing)
+            relay(incoming,outgoing,seconds=seconds)
         except OSError:
             incoming.close()
             if outgoing:outgoing.close()
@@ -103,4 +106,6 @@ if __name__=='__main__':
     parser.add_argument('--unix-path',required=True)
     parser.add_argument('--address')
     parser.add_argument('--port',type=int)
-    args=parser.parse_args();serve(args.mode,args.unix_path,args.address,args.port)
+    parser.add_argument('--seconds',type=int,default=600)
+    parser.add_argument('--max-connections',type=int,default=MAX_CONNECTIONS)
+    args=parser.parse_args();serve(args.mode,args.unix_path,args.address,args.port,args.seconds,args.max_connections)

@@ -1,5 +1,23 @@
 # Terminal participant pages
 
+## 11 November requested simplification
+
+The scoreboard keeps its native score/service columns and totals, while its
+navbar and competition tabs (including services/teams/login links) are removed.
+The private proxy supplies the existing skin plus a small navigation-removal
+script; unused HTML status navigation is no longer routed. The public site
+strips navigation from exported native markup and removes dead status-page
+links from the native renderer. Participant login is unused: identity for game
+access comes from the issued VPN/SSH credentials, not a web login.
+
+The homepage's bottom-right Participant guide link is removed; the existing
+Guide/Getting started links remain. The actual public Home and upcoming-scoreboard
+pages were browser-verified. Local live/frozen native-table previews were also
+verified with synthetic standings; those previews never went to the real site.
+See [PUBLIC_WEBSITE.md](PUBLIC_WEBSITE.md) for persistent hosting, official timing,
+the immutable final snapshot and the required official-source binding. Older
+CSS-only/no-navigation-changes paragraphs below describe the superseded design.
+
 Implemented 10 November 2026. Local verification completed; native Azure trial pending.
 
 ## Current design

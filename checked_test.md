@@ -1,3 +1,40 @@
+## Public site and rehearsal review — 11 November 2026
+
+The persistent public homepage and pre-event scoreboard are installed and
+externally/browser verified. The final publisher update receipt confirms the
+scoring cutoff change was installed without restarting the site or starting
+gameplay. Navigation/login and the homepage footer guide link were removed.
+Real local PostgreSQL/FAUST final export excluded late captures while retaining
+audit rows and refused a final overwrite. Focused checks passed: 54 passed,
+three platform-dependent skips; Nginx smoke checks also passed.
+
+The smaller journaled 8+8 MiB source/data profile passed local write pressure,
+inode exhaustion/recovery and remount retention. The next retained ten-team
+package reserves 960 MiB team stores plus 576 MiB platform (1.5 GiB total).
+It is prepared and locally validated, not deployed. The timeout investigation
+read code/config only; no supplied attack was executed. Native combined-load
+validation, a live laptop endpoint check and official event publisher binding
+remain open. See docs/REHEARSAL_REVIEW_ACTIONS_11_NOVEMBER.md and
+docs/PUBLIC_WEBSITE.md for the full scope and release checks.
+
+## One-hour external rehearsal and automatic cleanup — 11 November 2026
+
+The organizer supplied final cleanup/status and all 146 saved metric snapshots.
+The 13:28:17–14:28:17 IST session completed automatic disposable cleanup with no
+errors, preserved original inventory/network state, retired temporary keys and
+deleted only its 120 team plus two platform filesystem images. Reports remain.
+Maximum observed workload was 55 running applications plus ten workspaces and
+eleven platform/checker containers; this was not a full 60-application load.
+Mean host CPU was 48.63% over the scoring hour, with roughly 7.44 minutes of
+sample intervals at least 90%; the 55-application period averaged 49.03%.
+Sampled host RAM peaked at 4170 MiB; application data peaked at 7.926 MiB across
+the team data stores. Final metrics precede cleanup and do not describe current
+running containers or post-cleanup free space. Full-hour checker/SLA/capture
+totals were not exported before disposable database deletion; participant solve,
+event-scale capacity, concurrent-player load and five-hour reliability remain
+unverified. No VM changes were made while collecting/analyzing these reports.
+See [the detailed report](docs/ONE_HOUR_REHEARSAL_11_NOVEMBER.md).
+
 ## Six-service native rehearsal passed - 11 November 2026
 
 The organizer supplied the final corrected-retry report: passed-native-private-multi-service, all nine checkpoints complete, cleanup_errors empty, original inventory/networking restored, temporary keys retired, and source/data storage retained. All 12 team/service combinations were OK in each of five reported rounds (ticks 0-4): 60 successful checker rows. Services: SecretBin, ArchiveRoom, TelemetryHub, KVS-Net, ByteCalc and BitVault; teams 5/6.

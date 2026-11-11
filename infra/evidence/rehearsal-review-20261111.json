@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-11",
+  "status": "review-implemented-public-site-live-release-checks-remain",
+  "focused_tests": {
+    "passed": 54,
+    "skipped": 3
+  },
+  "nginx_smoke_passed": true,
+  "public_http_and_browser_verified": true,
+  "publisher_cutoff_update_installed": true,
+  "website_restarted_for_update": false,
+  "official_source_linked": false,
+  "local_postgres_native_final_export_passed": true,
+  "late_capture_excluded_audit_retained": true,
+  "final_overwrite_refused": true,
+  "storage_candidate": {
+    "source_mib": 8,
+    "data_mib": 8,
+    "inodes_each": 1024,
+    "local_pressure_recovery_remount_passed": true,
+    "native_combined_load_tested": false,
+    "ten_team_mib": 960,
+    "platform_mib": 576,
+    "total_mib": 1536
+  },
+  "attack_executed": false,
+  "attack_script_created": false,
+  "new_rehearsal_deployed": false,
+  "remaining": [
+    "live laptop application-endpoint check",
+    "native combined workload on smaller profile",
+    "official event publisher binding and final roster acceptance"
+  ],
+  "additional_workspace_access_tests": {
+    "passed": 41,
+    "skipped": 4
+  },
+  "canonical_checkout_tests_verified": true
+}

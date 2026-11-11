@@ -39,9 +39,14 @@ def selection(policy, team):
 
 def mounts(policy, team):
     result = {}
+    namespace = policy.get('volume_namespace', '')
+    if not isinstance(namespace, str) or (namespace and not re.fullmatch(r'[a-z][a-z0-9]{0,7}', namespace)):
+        raise ValueError('Invalid explicit storage namespace')
     for slug, service in policy['teams'][team].items():
+        scoped = (namespace+'-' if namespace else '') + slug
         if not re.fullmatch(r'[a-z][a-z0-9-]{0,29}', slug) or slug == 'workspace' \
-                or service['source_volume'] != f'silverhill-team{int(team):03}-{slug}-source':
+                or not re.fullmatch(r'[a-z][a-z0-9-]{0,29}', scoped) \
+                or service['source_volume'] != f'silverhill-team{int(team):03}-{scoped}-source':
             raise ValueError('Unexpected workspace source identity')
         result['/workspace/challenges/'+slug] = service['source_volume']
     return result
@@ -120,6 +125,39 @@ def verify_socket(policy, team, trusted):
         raise ValueError('Expected this team\'s restricted control socket')
 
 
+@contextlib.contextmanager
+def shell_slot(team, trusted):
+    """Two aggregate interactive shells per team, including separate SSH transports."""
+    import fcntl
+    if not isinstance(team, str) or not re.fullmatch(r'[1-9][0-9]{0,2}', team) or not 1 <= int(team) <= 250:
+        raise ValueError('Invalid shell team identity')
+    PAUSE_ROOT.mkdir(mode=0o700, exist_ok=True)
+    trusted(PAUSE_ROOT, directory=True)
+    selected = None
+    try:
+        for number in (0, 1):
+            path = PAUSE_ROOT / f'team{int(team):03}-shell-{number}.lock'
+            fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+            handle = os.fdopen(fd, 'r+')
+            info = os.fstat(handle.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_nlink != 1 or info.st_mode & 0o077:
+                handle.close()
+                raise ValueError('Untrusted shell admission file')
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                handle.close()
+                continue
+            selected = handle
+            break
+        if selected is None:
+            raise ValueError('Two shells are already open for this team; close one and retry')
+        yield
+    finally:
+        if selected is not None:
+            selected.close()
+
+
 def execute(policy, team, broker):
     if policy.get('participant_access_enabled') is not True or policy.get('workspace_access_enabled') is not True:
         raise ValueError('Common workspace access is disabled pending organizer validation')
@@ -132,7 +170,8 @@ def execute(policy, team, broker):
     info = json.loads(subprocess.check_output(broker.DOCKER+['inspect',item['container']],timeout=10))[0]
     validate(info, policy, team)
     args = broker.DOCKER+['exec','-i']+(['-t'] if sys.stdin.isatty() else [])
-    subprocess.run(args+['--user','1000:1000','--workdir','/workspace/challenges',item['container'],'/bin/sh'],check=True)
+    with shell_slot(team, broker.trusted):
+        subprocess.run(args+['--user','1000:1000','--workdir','/workspace/challenges',item['container'],'/bin/sh'],check=True)
 
 
 def pause_journal(team):
