@@ -29,7 +29,7 @@ def contract(stage):
     value = multi.read(stage/'friends-plan.json')
     token = stage.name.rsplit('-', 1)[1]
     if value['teams'] != list(range(1, 11)) or value['devices_per_team'] != 2 \
-            or (value['source_mib'], value['data_mib']) not in ((16,32),(8,8)) \
+            or (value['source_mib'], value['data_mib']) not in ((16,32),(8,8),(2,4)) \
             or value['volume_namespace'] != 'r'+token[:6] \
             or not 0 < value['hard_deadline_unix'] < 4102444800 \
             or value['session_limit'] != 1 or value['platform_mib_per_session'] != 576 \
@@ -37,6 +37,16 @@ def contract(stage):
             or type(value['purge_after_shutdown']) is not bool \
             or value['purge_after_shutdown'] != (value['session_minutes'] == 60):
         raise ValueError('Friends rehearsal contract differs')
+    if (value['source_mib'], value['data_mib']) == (2,4):
+        disks = multi.read(stage/'storage-plan.json')
+        if value.get('storage_schema_version') != 2 or disks.get('schema_version') != 2 \
+                or len(disks.get('volumes', [])) != 120:
+            raise ValueError('Small rehearsal requires the explicit version 2 storage contract')
+        for row in disks['volumes']:
+            if row.get('block_bytes') != 1024 or row.get('journal_mib') != 1 \
+                    or row.get('inodes') != 1024 \
+                    or row.get('size_mib') != (2 if row['name'].endswith('-source') else 4):
+                raise ValueError('Small rehearsal storage format differs')
     return value
 
 
@@ -129,15 +139,22 @@ def live_snapshot(stage):
             data['host_cpu_percent'] = round(100*(sum(delta)-delta[3]-delta[4])/sum(delta), 2)
     plan = multi.read(stage/'storage-plan.json')
     disk = {'source': {'used_bytes': 0, 'available_bytes': 0}, 'data': {'used_bytes': 0, 'available_bytes': 0}}
+    instances = []
     for row in plan['volumes']:
         mount = Path(plan['root'])/'mounts'/row['name']
         if not os.path.ismount(mount):
             raise ValueError('Expected retained storage mount missing')
         v = os.statvfs(mount)
-        group = disk[row['name'].rsplit('-', 1)[1]]
+        role = row['name'].rsplit('-', 1)[1]
+        group = disk[role]
         group['used_bytes'] += (v.f_blocks-v.f_bfree)*v.f_frsize
         group['available_bytes'] += v.f_bavail*v.f_frsize
+        instances.append(dict(name=row['name'], role=role,
+            used_bytes=(v.f_blocks-v.f_bfree)*v.f_frsize,
+            available_bytes=v.f_bavail*v.f_frsize,
+            used_inodes=v.f_files-v.f_ffree, available_inodes=v.f_favail))
     data['team_filesystems'] = disk
+    data['team_filesystem_instances'] = instances
     projects = [state['project']] + [r['project'] for r in sessions(stage)['sessions']]
     ids = []
     for project in projects:
@@ -511,11 +528,14 @@ def discard_disposable_data(stage):
 def start_applications(stage, opponents_only=False):
     with operation(stage):
         ready(stage)
-        row, target = current(stage)
-        if time.time() >= row['end_unix'] or row['phase'] != 'running':
-            raise ValueError('Only an active session can start applications')
+        rows = sessions(stage)['sessions']
+        if rows:
+            row, target = current(stage)
+            if time.time() >= row['end_unix'] or row['phase'] != 'running':
+                raise ValueError('Only preparation or an active session can start applications')
         policy = multi.read(multi.CORE/'access-policy.json')
         modules = multi.modules(stage)
+        modules['storage'].Store.load(Path(policy['storage_state'])).verify()
         names = []
         for team, services in policy['teams'].items():
             if opponents_only and team == '1':
@@ -526,7 +546,8 @@ def start_applications(stage, opponents_only=False):
                 modules['team_access'].validate_container(info, selected, policy, team, slug)
                 names.append(selected['container'])
         multi.compose(stage, multi.identity(stage), 'up', '-d', '--no-deps', *names, timeout=240)
-        return {'status': 'applications-started', 'count': len(names), 'opponents_only': opponents_only}
+        return {'status': 'applications-started', 'count': len(names), 'opponents_only': opponents_only,
+                'scoring_started': bool(rows)}
 
 
 def metrics_summary(stage):

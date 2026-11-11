@@ -1,0 +1,22 @@
+{
+  "source": "organizer-supplied VM status output on 11 November 2026",
+  "project": "silverhill-rehearsal-multi-9019ab9396e8",
+  "session_project": "silverhill-event-friends-9019ab9396e8-s01",
+  "status": "finished-disposable-rehearsal",
+  "minutes": 60,
+  "start_unix": 1794403512,
+  "end_unix": 1794407112,
+  "source_mib": 8,
+  "data_mib": 8,
+  "team_storage_mib": 960,
+  "cleanup_errors": [],
+  "original_inventory_preserved": true,
+  "original_host_network_state_restored": true,
+  "private_keys_retired": true,
+  "disposable_data_deleted": true,
+  "storage_retained": false,
+  "platform_running": 0,
+  "platform_containers": 0,
+  "platform_expired": true,
+  "scope": "Latest 60-minute rehearsal cleanup accepted from supplied final status; final scores, full checker history, resource metrics and public website uptime not independently inspected in this check. Stored session phase running and public_ports_opened describe earlier session state."
+}

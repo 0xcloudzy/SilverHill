@@ -150,3 +150,28 @@ JavaScript checks cover newer-round reload, unchanged rounds and update outage
 recovery. Actual local Nginx HTTP smoke verifies the new script is served and
 injected while private routes/writes remain blocked. These are local checks;
 the VM run and laptop path still need their actual execution results.
+
+## Observed cleanup outcome — 11 November 2026
+
+The organizer supplied the latest run's final VM status:
+`finished-disposable-rehearsal`, empty `cleanup_errors`,
+`disposable_data_deleted: true`, and `storage_retained: false`.
+Platform status shows expired, zero running containers and zero containers.
+Original inventory and host networking were preserved/restored, and temporary
+private keys were retired. This confirms automatic cleanup for the latest
+60-minute, ten-team, six-service 8+8 MiB run; no manual cleanup is required.
+
+The stored session `phase: running` and `public_ports_opened: true` are historical
+session fields, not evidence of active access after this completed cleanup.
+The VM remains available. The independent public website is outside this cleanup;
+its current uptime was not checked. Final score exports, full checker history
+and resource measurements still need collection/review before reporting run-wide
+results or capacity. Earlier preparation-only statements above retain their
+original scope. Evidence: `infra/evidence/recheck-cleanup-20261111.json`.
+
+The organizer subsequently collected 114 saved resource snapshots read-only.
+Full-hour CPU averaged 49.35%, with a 95.88% interval peak; host RAM averaged
+3584.65 MiB and peaked at 5015.49 MiB. All 60 applications were visible for
+approximately 59 minutes. The 8+8 MiB profile therefore has native one-hour
+resource evidence; final-roster/five-hour/participant-pressure acceptance remains
+open. See [resource report](RECHECK_RESOURCE_REPORT_11_NOVEMBER.md).

@@ -1,0 +1,170 @@
+{
+  "status": "local-data-capacity-and-recovery-verified-with-full-disk-availability-limit",
+  "source_mib_candidate": 2,
+  "data_mib_candidate": 4,
+  "data_block_bytes": 1024,
+  "services": [
+    {
+      "service": "secretbin",
+      "data_mib": 4,
+      "block_bytes": 1024,
+      "inodes": 1024,
+      "accelerated_rounds": 180,
+      "marker_bytes": 39,
+      "sampled_peak_files_bytes": 237792,
+      "sampled_peak_filesystem_used_bytes": 276480,
+      "initial_available_bytes": 2716672,
+      "accelerated_seconds": 64.77680096199998,
+      "after_180_rounds": {
+        "files_bytes": 176128,
+        "filesystem_used_bytes": 223232,
+        "available_bytes": 2540544
+      },
+      "full_disk_existing_read_result": "FLAG_NOT_FOUND",
+      "bounded_full_disk_and_new_write_recovery": true,
+      "journal_preserved": true,
+      "remount_restart_history": true,
+      "database_integrity": true,
+      "status": "passed-local-data-profile",
+      "temporary_mount_removed": true,
+      "evidence_folder": "infra/private/data-profile-4mib-20261111-fa4e5c2f"
+    },
+    {
+      "service": "archiveroom",
+      "data_mib": 4,
+      "block_bytes": 1024,
+      "inodes": 1024,
+      "accelerated_rounds": 180,
+      "marker_bytes": 39,
+      "sampled_peak_files_bytes": 311592,
+      "sampled_peak_filesystem_used_bytes": 338944,
+      "initial_available_bytes": 2716672,
+      "accelerated_seconds": 67.334613698,
+      "after_180_rounds": {
+        "files_bytes": 253952,
+        "filesystem_used_bytes": 302080,
+        "available_bytes": 2461696
+      },
+      "full_disk_existing_read_result": "DOWN",
+      "bounded_full_disk_and_new_write_recovery": true,
+      "journal_preserved": true,
+      "remount_restart_history": true,
+      "database_integrity": true,
+      "status": "passed-local-data-profile",
+      "temporary_mount_removed": true,
+      "evidence_folder": "infra/private/data-profile-4mib-20261111-fa4e5c2f"
+    },
+    {
+      "service": "telemetry-hub",
+      "data_mib": 4,
+      "block_bytes": 1024,
+      "inodes": 1024,
+      "accelerated_rounds": 180,
+      "marker_bytes": 39,
+      "sampled_peak_files_bytes": 283472,
+      "sampled_peak_filesystem_used_bytes": 331776,
+      "initial_available_bytes": 2716672,
+      "accelerated_seconds": 1.6850809499999997,
+      "after_180_rounds": {
+        "files_bytes": 254512,
+        "filesystem_used_bytes": 302080,
+        "available_bytes": 2461696
+      },
+      "bounded_full_disk_and_existing_read_and_new_write_recovery": true,
+      "journal_preserved": true,
+      "remount_restart_history": true,
+      "database_integrity": true,
+      "status": "passed-local-data-profile",
+      "temporary_mount_removed": true,
+      "evidence_folder": "infra/private/data-profile-4mib-20261111-5ce13b45"
+    },
+    {
+      "service": "kvs-net",
+      "data_mib": 4,
+      "block_bytes": 1024,
+      "inodes": 1024,
+      "accelerated_rounds": 180,
+      "marker_bytes": 39,
+      "sampled_peak_files_bytes": 312096,
+      "sampled_peak_filesystem_used_bytes": 360448,
+      "initial_available_bytes": 2716672,
+      "accelerated_seconds": 1.9473906349999908,
+      "after_180_rounds": {
+        "files_bytes": 274432,
+        "filesystem_used_bytes": 322560,
+        "available_bytes": 2441216
+      },
+      "bounded_full_disk_and_existing_read_and_new_write_recovery": true,
+      "journal_preserved": true,
+      "remount_restart_history": true,
+      "database_integrity": true,
+      "status": "passed-local-data-profile",
+      "temporary_mount_removed": true,
+      "evidence_folder": "infra/private/data-profile-4mib-20261111-5ce13b45"
+    },
+    {
+      "service": "byte-calc",
+      "data_mib": 4,
+      "block_bytes": 1024,
+      "inodes": 1024,
+      "accelerated_rounds": 180,
+      "marker_bytes": 39,
+      "sampled_peak_files_bytes": 246560,
+      "sampled_peak_filesystem_used_bytes": 294912,
+      "initial_available_bytes": 2716672,
+      "accelerated_seconds": 1.475319497000001,
+      "after_180_rounds": {
+        "files_bytes": 184320,
+        "filesystem_used_bytes": 232448,
+        "available_bytes": 2531328
+      },
+      "bounded_full_disk_and_existing_read_and_new_write_recovery": true,
+      "journal_preserved": true,
+      "remount_restart_history": true,
+      "database_integrity": true,
+      "status": "passed-local-data-profile",
+      "temporary_mount_removed": true,
+      "evidence_folder": "infra/private/data-profile-4mib-20261111-5ce13b45"
+    },
+    {
+      "service": "bit-vault",
+      "data_mib": 4,
+      "block_bytes": 1024,
+      "inodes": 1024,
+      "accelerated_rounds": 180,
+      "marker_bytes": 39,
+      "sampled_peak_files_bytes": 295712,
+      "sampled_peak_filesystem_used_bytes": 344064,
+      "initial_available_bytes": 2716672,
+      "accelerated_seconds": 2.2117956539999994,
+      "after_180_rounds": {
+        "files_bytes": 295712,
+        "filesystem_used_bytes": 344064,
+        "available_bytes": 2419712
+      },
+      "bounded_full_disk_and_existing_read_and_new_write_recovery": true,
+      "journal_preserved": true,
+      "remount_restart_history": true,
+      "database_integrity": true,
+      "status": "passed-local-data-profile",
+      "temporary_mount_removed": true,
+      "evidence_folder": "infra/private/data-profile-4mib-20261111-5ce13b45"
+    }
+  ],
+  "largest_sampled_filesystem_used_mib": 0.34375,
+  "initial_usable_data_mib": 2.5908203125,
+  "ten_team_six_service_budget_mib": {
+    "source": 120,
+    "data": 240,
+    "shared_platform": 576,
+    "total": 936
+  },
+  "known_limit": "At deliberate zero-free-space, SecretBin history returned FLAG_NOT_FOUND and ArchiveRoom returned DOWN. Both recovered existing history after freeing space and remount/restart; this is not uninterrupted availability while full.",
+  "scope": "Six independent local mounted-filesystem workloads, each 180 accelerated real checker rounds with synthetic markers; not five elapsed hours, concurrent event load, or native ARM64/gVisor acceptance.",
+  "earlier_failure_history": [
+    "First trial helper retained a SQLite inspection connection; corrected with explicit close and isolated mount namespaces.",
+    "Second trial stopped on HTTP service full-disk read status. Four candidate cases passed unchanged; two HTTP cases were rechecked with the failing read status retained as evidence and recovery required."
+  ],
+  "production_profile_changed": false,
+  "cloud_changes": false
+}

@@ -25,7 +25,7 @@ VOLUME = re.compile(r'silverhill-team([0-9]{3})-([a-z][a-z0-9-]{0,29})-(source|d
 def validate_plan(plan):
     if not isinstance(plan, dict) or set(plan) != {'schema_version', 'host', 'root', 'volumes'}:
         raise ValueError('Unexpected storage-plan fields')
-    if type(plan['schema_version']) is not int or plan['schema_version'] != 1:
+    if type(plan['schema_version']) is not int or plan['schema_version'] not in (1, 2):
         raise ValueError('Unsupported storage-plan version')
     if not isinstance(plan['host'], str) or not HOST.fullmatch(plan['host']):
         raise ValueError('Invalid storage host label')
@@ -36,14 +36,23 @@ def validate_plan(plan):
         raise ValueError('Expected 2..3000 explicit source/data volumes')
     names, pairs = set(), {}
     for row in rows:
-        if not isinstance(row, dict) or set(row) != {'name', 'size_mib', 'inodes'}:
+        fields = {'name', 'size_mib', 'inodes'}
+        if plan['schema_version'] == 2:
+            fields |= {'block_bytes', 'journal_mib'}
+        if not isinstance(row, dict) or set(row) != fields:
             raise ValueError('Unexpected volume fields')
         name = row['name']
         match = VOLUME.fullmatch(name) if isinstance(name, str) else None
         if not match or not 1 <= int(match[1]) <= 250 or name in names:
             raise ValueError('Invalid or duplicate team volume')
-        if type(row['size_mib']) is not int or not 8 <= row['size_mib'] <= 4096:
-            raise ValueError('Each explicitly planned volume needs 8..4096 MiB')
+        if plan['schema_version'] == 1:
+            if type(row['size_mib']) is not int or not 8 <= row['size_mib'] <= 4096:
+                raise ValueError('Each legacy volume needs 8..4096 MiB')
+        elif type(row['size_mib']) is not int or row['size_mib'] != {'source': 2, 'data': 4}[match[3]] \
+                or type(row['block_bytes']) is not int or row['block_bytes'] != 1024 \
+                or type(row['journal_mib']) is not int or row['journal_mib'] != 1 \
+                or type(row['inodes']) is not int or row['inodes'] != 1024:
+            raise ValueError('Small format requires 2 MiB source/4 MiB data, 1 KiB blocks, 1 MiB journal and 1024 inodes')
         if type(row['inodes']) is not int or not 512 <= row['inodes'] <= 65536 or row['inodes'] % 512:
             raise ValueError('Use 512..65536 inodes, in multiples of 512')
         names.add(name)
@@ -63,7 +72,9 @@ def volume_base(policy, team, service):
     return f'silverhill-team{int(team):03}-{scoped}'
 
 
-def make_plan(policy, host, source_mib=64, data_mib=128, inodes=4096):
+def make_plan(policy, host, source_mib=64, data_mib=128, inodes=4096, *, filesystem_profile=1):
+    if type(filesystem_profile) is not int or filesystem_profile not in (1, 2):
+        raise ValueError('Unknown explicit filesystem profile')
     rows = []
     for team, services in policy['teams'].items():
         if not isinstance(team, str) or not team.isdecimal() or str(int(team)) != team:
@@ -73,9 +84,11 @@ def make_plan(policy, host, source_mib=64, data_mib=128, inodes=4096):
                 name = volume_base(policy, team, service) + '-' + role
                 if selected[role + '_volume'] != name:
                     raise ValueError('Storage mapping differs from team/service identity')
-                rows.append(dict(name=name, size_mib=source_mib if role == 'source' else data_mib,
-                                 inodes=inodes))
-    return validate_plan(dict(schema_version=1, host=host, root=str(BASE / host),
+                row = dict(name=name, size_mib=source_mib if role == 'source' else data_mib, inodes=inodes)
+                if filesystem_profile == 2:
+                    row.update(block_bytes=1024, journal_mib=1)
+                rows.append(row)
+    return validate_plan(dict(schema_version=filesystem_profile, host=host, root=str(BASE / host),
                               volumes=sorted(rows, key=lambda row: row['name'])))
 
 
@@ -127,7 +140,38 @@ def image_info(path, row):
         raise ValueError('Image must be a private, ordinary organizer file')
     if info.st_size != size or info.st_blocks * 512 < size:
         raise ValueError('Image size/allocation differs; sparse images are refused')
+    if 'block_bytes' in row:
+        verify_small_format(path, row)
     return command(['/usr/sbin/blkid', '-p', '-s', 'UUID', '-o', 'value', path]).stdout.strip()
+
+
+def verify_small_format(path, row):
+    """Verify the real format; a successful mkfs exit alone can omit journaling."""
+    raw = command(['/usr/sbin/dumpe2fs', '-h', path]).stdout
+    fields = {k.strip(): v.strip() for k, v in
+              (line.split(':', 1) for line in raw.splitlines() if ':' in line)}
+    try:
+        valid = 'has_journal' in fields['Filesystem features'].split() \
+            and int(fields['Block size']) == row['block_bytes'] \
+            and int(fields['Inode count']) == row['inodes'] \
+            and int(fields['Total journal blocks']) * row['block_bytes'] == row['journal_mib'] * MIB
+    except (KeyError, ValueError):
+        valid = False
+    if not valid:
+        raise ValueError('Filesystem block size, inode count or retained journal differs from the small format')
+
+
+def format_image(path, row):
+    words = ['/usr/sbin/mkfs.ext4', '-q', '-F', '-b', str(row.get('block_bytes', 4096)),
+             '-m', '0', '-N', str(row['inodes']),
+             '-E', 'nodiscard,lazy_itable_init=0,lazy_journal_init=0']
+    # On a 2 MiB ext4 image the formatter rejects explicit -J size=1,
+    # although its automatic small-filesystem sizing creates that exact
+    # 1024-block journal. Require the declared result below, never accept
+    # successful formatting that omitted or resized the journal.
+    command([*words, path], timeout=60)
+    if 'block_bytes' in row:
+        verify_small_format(path, row)
 
 
 def check_mount(row, path, image, expected_uuid):
@@ -152,6 +196,8 @@ def check_mount(row, path, image, expected_uuid):
     usage = os.statvfs(path)
     if usage.f_blocks * usage.f_frsize > row['size_mib'] * MIB or not 0 < usage.f_files <= row['inodes']:
         raise ValueError('Filesystem block/inode bounds differ from the plan')
+    if 'block_bytes' in row and usage.f_frsize != row['block_bytes']:
+        raise ValueError('Mounted block size differs from the small format')
     return dict(name=row['name'], size_bytes=usage.f_blocks * usage.f_frsize,
                 available_bytes=usage.f_bavail * usage.f_frsize,
                 inodes=usage.f_files, available_inodes=usage.f_favail)
@@ -260,7 +306,7 @@ def provision(plan, max_total_mib):
         raise ValueError('Explicit allocation ceiling exceeded (absolute maximum 160 GiB)')
     if sys.platform != 'linux' or os.geteuid() != 0:
         raise ValueError('Provision storage only as root on the reviewed Linux host')
-    for tool in ('mkfs.ext4', 'mount', 'umount', 'findmnt', 'losetup', 'blkid', 'docker'):
+    for tool in ('mkfs.ext4', 'mount', 'umount', 'findmnt', 'losetup', 'blkid', 'dumpe2fs', 'docker'):
         if not shutil.which(tool):
             raise ValueError('Required existing tool is missing: ' + tool)
     parent = Path(str(BASE))
@@ -293,8 +339,7 @@ def provision(plan, max_total_mib):
             os.fsync(descriptor)
         finally:
             os.close(descriptor)
-        command(['/usr/sbin/mkfs.ext4', '-q', '-F', '-b', '4096', '-m', '0',
-                 '-N', str(row['inodes']), '-E', 'nodiscard,lazy_itable_init=0,lazy_journal_init=0', image], timeout=60)
+        format_image(image, row)
         store.state['uuids'][row['name']] = image_info(image, row)
         store.save()
         folder.mkdir(mode=0o000)
@@ -321,6 +366,7 @@ def main():
     planning.add_argument('--source-mib', type=int, default=64)
     planning.add_argument('--data-mib', type=int, default=128)
     planning.add_argument('--inodes', type=int, default=4096)
+    planning.add_argument('--filesystem-profile', type=int, choices=(1, 2), default=1)
     applying = commands.add_parser('provision')
     applying.add_argument('--plan', type=Path, required=True)
     applying.add_argument('--max-total-mib', type=int, required=True)
@@ -329,7 +375,8 @@ def main():
     args = parser.parse_args()
     if args.action == 'plan':
         policy = json.loads(args.policy.read_text(encoding='utf-8-sig'))
-        plan = make_plan(policy, args.host, args.source_mib, args.data_mib, args.inodes)
+        plan = make_plan(policy, args.host, args.source_mib, args.data_mib, args.inodes,
+                         filesystem_profile=args.filesystem_profile)
         with args.out.open('x', encoding='utf-8') as output:
             json.dump(plan, output, indent=2); output.write('\n')
         print(json.dumps(dict(prepared=str(args.out), volumes=len(plan['volumes']),

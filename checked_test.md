@@ -1,3 +1,26 @@
+## Fresh 2+4 MiB session — 11 November 2026
+
+- [x] Explicit small-format version 2; legacy plans preserved and wrong journal,
+  geometry, allocation and format downgrade refused.
+- [x] Source 2/4 MiB local edit/full-disk/remount cases, and six separate 4 MiB
+  data workloads with 180 accelerated real checker rounds and history recovery.
+  Full-disk HTTP availability failures remain recorded; recovery passed.
+- [x] 47 focused Linux unit checks; four format checks after the journal-option
+  correction; exact production local provision/reload/mount and refusal smoke.
+  Docker volume metadata was mocked; this is not native runtime acceptance.
+- [x] Fresh frozen ten-team Linux package validation: contracts, CLI, preparation
+  app start, session rerun/expiry and missing-final deletion refusal.
+- [x] Organizer confirms native ready-for-participants at 2+4 MiB, 360 MiB team
+  storage; start-apps returns 60, scoring still stopped. Fresh packs downloaded.
+- [ ] Confirm actual participant VPN/SSH/application endpoints and fresh sampler.
+- [ ] Start the common 60-minute clock; inspect real checker rounds and play.
+- [ ] Review per-instance storage/resource peaks and frozen final game results.
+- [ ] Verify automatic cleanup for this new run. Final hardware/five-hour/
+  participant-pressure capacity and recovery remain separate release gates.
+
+Current commands: docs/REHEARSAL_2_4_MIB_11_NOVEMBER.md. Earlier completed 8+8
+run: docs/RECHECK_RESOURCE_REPORT_11_NOVEMBER.md and its cleanup receipt.
+
 ## Fresh complete hour prepared — 11 November 2026
 
 The organizer selected a new 60-minute scoring run to test laptop connectivity,

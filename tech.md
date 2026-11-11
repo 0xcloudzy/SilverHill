@@ -1,3 +1,29 @@
+## Version 2 small storage and new rehearsal — 11 November 2026
+
+storage.py now validates legacy/version 2 plans separately, formats new 2/4 MiB
+images with 1024-byte blocks and verifies actual journal/block/inode metadata.
+A missing/wrong journal is refused rather than silently accepted after mkfs.
+Small ext4 automatic journal sizing is verified because explicit -J size=1 is
+rejected on 2 MiB images. Version 1 geometry/defaults and platform stores remain
+unchanged. Event inputs explicitly select version 2; fresh friends bundles carry
+the same format in core/runtime copies and contracts.
+
+friends_rehearsal.py now records each individual source/data filesystem's bytes
+and inodes alongside aggregate metrics. Explicit start-apps is supported during
+unscored preparation and verifies storage before starting applications. The
+60-minute worker preserves score exports before disposable cleanup as before.
+The organizer supplied ready-for-participants for project
+silverhill-rehearsal-multi-86125b9bb1b7, with source_mib=2, data_mib=4 and 360 MiB
+team reservation; the explicit start command subsequently returned count 60,
+scoring_started false. A post-start sampler/participant connection check is
+pending. Full native hour, pressure and final cleanup are not yet accepted.
+
+Local checks: 47 focused Linux unit tests; exact production provision/reload/
+attach, UID1000 editing, legacy compatibility and wrong-journal refusal using
+real loop filesystems and mocked Docker metadata; frozen Linux bundle/CLI and
+session-start/deletion guards. Raw data/failed local trials remain private.
+Current runbook: docs/REHEARSAL_2_4_MIB_11_NOVEMBER.md.
+
 ## Persistent public website and connection diagnostics — 11 November 2026
 
 Public website: infra/public_site.py serves a strict read-only route set using

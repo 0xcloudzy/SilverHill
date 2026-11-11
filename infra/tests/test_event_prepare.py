@@ -26,7 +26,9 @@ class EventPreparation(unittest.TestCase):
                 value=event.prepare(*args,out)
                 self.assertEqual(value['application_containers'],teams*2)
                 self.assertEqual(value['workspace_containers'],teams)
-                self.assertEqual(value['storage_allocation_mib'],teams*2*16)
+                self.assertEqual(value['storage_allocation_mib'],teams*2*6)
+                self.assertEqual(value['storage_profile']['schema_version'],2)
+                self.assertEqual(event.read(out/'storage-plan.json')['schema_version'],2)
                 self.assertEqual(value['schedule']['scoring_rounds'],150)
                 self.assertEqual(value['schedule']['start_utc'],'2026-11-14T06:30:00+00:00')
                 self.assertFalse(value['deployment_enabled']);self.assertFalse(value['credentials_generated'])
@@ -42,7 +44,7 @@ class EventPreparation(unittest.TestCase):
             root=Path(d);args=self.inputs(root);path=args[-1];original=event.read(path)
             mutations=[{'start':'2026-11-14T12:00:00'}, {'end':'2026-11-14T18:00:00+05:30'},
                        {'tick_seconds':119},{'tick_seconds':True},{'shutdown_grace_seconds':0},
-                       {'storage_budget_mib':3327},{'storage_budget_mib':160*1024+1}]
+                       {'storage_budget_mib':1247},{'storage_budget_mib':160*1024+1}]
             for mutation in mutations:
                 value=copy.deepcopy(original);value.update(mutation);path.write_text(json.dumps(value));out=root/'candidate'
                 with self.subTest(mutation=mutation),self.assertRaises(ValueError):event.prepare(*args,out)
@@ -59,7 +61,7 @@ class EventPreparation(unittest.TestCase):
             for path,value in ((args[1],specs),(args[2],inputs),(args[-1],settings)):Path(path).write_text(json.dumps(value))
             value=event.prepare(*args,root/'candidate')
             self.assertEqual(value['application_containers'],624)
-            self.assertEqual(value['storage_allocation_mib'],9984)
+            self.assertEqual(value['storage_allocation_mib'],3744)
             self.assertEqual(len(event.read(root/'candidate/storage-plan.json')['volumes']),1248)
             self.assertEqual(len(value['checker_plan']),6)
 

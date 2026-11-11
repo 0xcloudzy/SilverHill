@@ -1,4 +1,8 @@
-**Current extra run:** the organizer requested a separate fresh complete
+**Current session:** use [the 2+4 MiB rehearsal guide](REHEARSAL_2_4_MIB_11_NOVEMBER.md)
+for package `self-rehearsal-60-20261111-10`. Its native setup is ready; the clock
+is stopped pending participant connection. Earlier sessions below are historical.
+
+**Earlier extra run:** the organizer requested a separate fresh complete
 60-minute scoring recheck. Use
 [FULL_REHEARSAL_RECHECK_11_NOVEMBER.md](FULL_REHEARSAL_RECHECK_11_NOVEMBER.md)
 for package `self-rehearsal-60-20261111-7`. The original disposable self-test below

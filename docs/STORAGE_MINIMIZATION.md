@@ -1,5 +1,93 @@
 # Review disk quotas before final sizing
 
+## Current integration checkpoint — new 2+4 profile
+
+The new version 2 format is integrated in storage planning/provisioning, runtime
+verification and fresh rehearsal packaging. Version 1 stores remain unchanged
+and readable. Actual block geometry, inode count and the 1 MiB journal are
+verified; formatter success with a missing journal is refused. The formatter's
+automatic small-journal sizing is checked explicitly because e2fsprogs rejects
+`-J size=1` on a 2 MiB image even though its default creates that exact journal.
+
+Production-code local mounting/reattachment and refusal checks passed. The
+organizer then supplied native `ready-for-participants` for the fresh ten-team
+2+4 package: 360 MiB team storage, scoring stopped. The session retains metrics
+per individual filesystem as well as totals. Full native play, pressure and
+cleanup for this new package remain open. Follow
+[the current session guide](REHEARSAL_2_4_MIB_11_NOVEMBER.md).
+
+## 11 November: combined 2 MiB source + 4 MiB data candidate
+
+The organizer also requested reducing data storage after the native one-hour
+run occupied only 9.527 MiB across 60 data stores. That aggregate is an average
+of about 0.159 MiB per instance; it does not establish the busiest instance's
+peak. Follow-up local bounded-filesystem trials measured each service separately.
+
+All six frozen services completed 180 accelerated legitimate checker rounds on
+4 MiB data filesystems (1024-byte blocks, 1024 inodes and a retained 1 MiB ext4
+journal). Each round placed a synthetic 39-byte marker, ran the real ordinary
+functionality check and retrieved up to six rounds of historical markers.
+The largest sampled filesystem occupation was 360448 bytes (0.344 MiB, KVS-Net).
+Each filesystem initially provided 2716672 usable bytes (2.591 MiB). Database
+integrity, bounded full-disk refusal, subsequent writes, remount/restart and
+old/current history recovery passed. These are six independent local workloads,
+not a simultaneous native event or an elapsed-time soak.
+
+Known negative result: when deliberately filled to zero free space, SecretBin
+history retrieval returned FLAG_NOT_FOUND and ArchiveRoom returned DOWN. Both
+recovered writes and existing history after space was freed and restart/remount.
+Do not describe the trial as uninterrupted availability while full. Earlier
+test-helper cleanup failures and the original failed full-disk-read assertion
+remain recorded; cleanup was verified, the helper connection was closed explicitly,
+and only the affected HTTP cases were repeated. No trial mounts/listeners remain.
+
+The proposed next profile is **2 MiB source + 4 MiB data** per service, with the
+smaller block format explicit in both roles. For ten teams/six services: 120 MiB
+source + 240 MiB data + unchanged 576 MiB platform = **936 MiB (0.914 GiB)**,
+down from 1536 MiB. Team source/data reservation falls 62.5%; total falls 39.1%.
+This offers substantially more data headroom than a 2 MiB data filesystem for
+participant-generated writes. The current integrated/native-observed profile
+remains 8+8 MiB until the explicit versioned format, builder/identity/runtime
+integration and focused native acceptance are completed. No existing filesystem
+or cloud allocation changed. Five-hour/participant-pressure acceptance is open.
+
+Evidence: `infra/evidence/smaller-data-profile-local-20261111.json`; raw private
+results are in its six per-service evidence paths. This combined candidate
+supersedes the earlier source-only proposal below, whose data allowance stayed
+at 8 MiB pending these measurements.
+
+## 11 November: smaller source-only candidate measured locally
+
+After the completed 8+8 MiB native run, the organizer requested another source
+allocation review. Local disposable-image probes with the exact current 4096-byte
+block formatting options show that 4–7 MiB filesystems silently omit the journal,
+despite a successful formatter exit. The current 8 MiB profile uses a 4 MiB
+journal. Simply lowering the size validator would therefore change the promised
+filesystem properties.
+
+Using an explicit 1024-byte block profile preserves a 1 MiB journal on both
+2 MiB and 4 MiB source filesystems. Twelve mounted local cases passed: both sizes
+with each of the six frozen latest-rehearsal release folders, UID1000 backup/edit/
+atomic replacement, deliberate full-disk refusal and recovery, source restoration,
+read-only filesystem checking and remount/hash retention. All temporary mounts
+were removed. On 2 MiB stores, 656384–670720 bytes remained free after source;
+4 MiB stores left 2695168–2709504 bytes. Future protocol README additions and
+participant-added files must be included in final packaging/headroom validation.
+
+This makes **2 MiB source + unchanged 8 MiB data** a measured local candidate,
+with 4 MiB source available if larger releases or editing headroom require it.
+For ten teams/six services, source reservation would fall from 480 to 120 MiB;
+team plus unchanged 576 MiB platform storage would become 1176 MiB, about
+1.148 GiB. At 104 teams/six services, the source-only saving would be 3744 MiB
+(3.656 GiB). These are planning calculations, not applied allocations.
+
+The integrated/native-observed profile remains 8+8 MiB. No production profile,
+frozen delivery, Azure storage or old filesystem was changed. Adoption requires
+an explicit versioned per-role filesystem format and coordinated builder/identity/
+runtime checks, followed by focused native transfer/restart/reset acceptance.
+Do not silently reformat old stores or alter the data-volume journal profile.
+Private raw evidence: `infra/private/source-sizing-2-4-20261111.json`.
+
 ## 11 November measured smaller profile
 
 New event inputs and the prepared friends version 5 use **8 MiB source + 8 MiB

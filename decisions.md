@@ -1,3 +1,21 @@
+## Smaller storage profile and fresh session — 11 November 2026
+
+Use explicit version 2 journaled team storage for new preparations: 2 MiB source
+and 4 MiB data per service, with 1024-byte blocks, 1024 inodes and a verified
+1 MiB journal. Existing version 1 stores remain readable and are not converted.
+Ten teams/six services reserve 360 MiB plus 576 MiB shared platform: 936 MiB.
+This replaces the new-allocation 8+8 profile after local source and 180-round
+per-service data workload/recovery checks. Final-roster/five-hour pressure is
+still open; full-disk HTTP reads can fail and recover after space is released.
+
+The organizer requested another 60-minute disposable run. Fresh package
+self-rehearsal-60-20261111-10 is native-ready; all 60 application starts succeeded
+while scoring remains stopped. Start apps during unscored preparation, connect
+fresh participant credentials, then explicitly start the hour. Retain resource,
+individual filesystem and final-score reports before automatic scoped deletion.
+Keep the independent public website and retained friends data unchanged.
+See docs/REHEARSAL_2_4_MIB_11_NOVEMBER.md for the current commands and scope.
+
 ## Public website and smaller rehearsal storage — 11 November 2026
 
 Keep the public website independent from game containers and rehearsal cleanup,
