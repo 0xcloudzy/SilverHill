@@ -49,5 +49,17 @@
     "service_cells": 60,
     "up_cells": 60,
     "all_teams_have_sla_points": true
+  },
+  "participant_capture_score_observation": {
+    "source": "actual participant VPN scoreboard; paired with organizer-provided OK submission responses",
+    "observed_utc": "2026-11-11T18:04:47+00:00",
+    "published_tick": 8,
+    "team1_offense": 4.0,
+    "team2_defense": -1.0,
+    "team10_defense": -1.0,
+    "prior_published_tick": 7,
+    "prior_team1_offense": 2.0,
+    "prior_team10_defense": 0.0,
+    "conclusion": "Team10 capture appeared on the next published scoring round; defensive patch and final cleanup remain separate."
   }
 }
