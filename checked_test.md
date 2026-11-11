@@ -1,3 +1,16 @@
+## Fresh complete hour prepared — 11 November 2026
+
+The organizer selected a new 60-minute scoring run to test laptop connectivity,
+all 60 applications, smaller source/data filesystems and live score updates.
+Package self-rehearsal-60-20261111-7 is prepared, not VM-executed. The native
+scoreboard now detects newer rounds; score exports, final standings and full-hour
+checker/capture aggregates are retained before disposable cleanup. Local checks:
+11 focused tests, four JavaScript refresh scenarios, 13 actual Nginx HTTP checks
+and Linux frozen-bundle/CLI plus missing-final deletion guard passed. The actual
+VPN path, native run, observed live updates and cleanup remain pending.
+See docs/FULL_REHEARSAL_RECHECK_11_NOVEMBER.md. The public official site and
+retained friends package are unchanged. No attack was run or authored.
+
 ## Public site and rehearsal review — 11 November 2026
 
 The persistent public homepage and pre-event scoreboard are installed and

@@ -1,3 +1,9 @@
+**Current extra run:** the organizer requested a separate fresh complete
+60-minute scoring recheck. Use
+[FULL_REHEARSAL_RECHECK_11_NOVEMBER.md](FULL_REHEARSAL_RECHECK_11_NOVEMBER.md)
+for package `self-rehearsal-60-20261111-7`. The original disposable self-test below
+remains completed; do not reuse its keys or restart its setup.
+
 # SilverHill rehearsal startup guide
 
 **11 November review:** the disposable self-test below has completed with clean

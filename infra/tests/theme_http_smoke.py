@@ -88,13 +88,19 @@ http.server.HTTPServer(('0.0.0.0',8000),H).serve_forever()
                 if time.monotonic()>deadline:raise RuntimeError('Preview startup timed out')
                 time.sleep(.2)
             checks=[]
-            for path in ('/','/competition/scoreboard/','/guide/','/assets/silverhill.js','/assets/silverhill.css','/assets/scoreboard-theme.css',
+            # The frontend can accept requests before the separate fixture's
+            # Python listener is ready. Wait for the upstream, not only '/' .
+            deadline=time.monotonic()+15
+            while request('/competition/scoreboard/')[0]!=200:
+                if time.monotonic()>=deadline:raise RuntimeError('Synthetic upstream did not become ready')
+                time.sleep(.2)
+            for path in ('/','/competition/scoreboard/','/guide/','/assets/silverhill.js','/assets/silverhill.css','/assets/scoreboard-theme.css','/assets/scoreboard-live.js',
                          '/competition/scoreboard.json','/competition/teams.json','/competition/status.json'):
                 code,headers,body=request(path);assert code==200,(path,code)
                 assert "default-src 'none'" in headers['Content-Security-Policy']
                 checks.append(path+' returns 200 with restrictive CSP')
             native=request('/competition/scoreboard/')[2]
-            expected=b'<html><head><link rel="stylesheet" href="/assets/scoreboard-theme.css"><script defer src="/assets/scoreboard-chrome.js"></script></head><body><h1>Scoreboard</h1><table id="native-board"></table></body></html>'
+            expected=b'<html><head><link rel="stylesheet" href="/assets/scoreboard-theme.css"><script defer src="/assets/scoreboard-chrome.js"></script><script defer src="/assets/scoreboard-live.js"></script></head><body><h1>Scoreboard</h1><table id="native-board"></table></body></html>'
             assert native==expected,'Scoreboard must be proxied with CSS only'
             checks.append('original scoreboard table preserved; theme and requested navigation removal script injected')
             for path in ('/admin/','/login/','/config/.env','/static/admin/','/assets/nginx.conf','/competition/scoreboard.json/extra'):

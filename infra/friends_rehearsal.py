@@ -367,6 +367,16 @@ def worker(stage):
                 raise ValueError('An owned access/control process exited; inspect logs')
             live_snapshot(stage)
             rows = sessions(stage)['sessions']
+            if rows and contract(stage).get('capture_score_reports') is True:
+                import rehearsal_score_report
+                try:
+                    result = rehearsal_score_report.record(stage, final=time.time() >= rows[-1]['end_unix'])
+                    multi.write(stage/'scoreboard-export-status.json', result)
+                except Exception as error:
+                    # Preserve failure evidence and never treat an export failure as
+                    # permission to discard the scoring database.
+                    multi.write(stage/'scoreboard-export-status.json',
+                        {'status': 'export-failed', 'error': type(error).__name__+': '+str(error)})
             if rows and (rows[-1].get('ended_early') or time.time() >= rows[-1]['end_unix']):
                 r.report['status'] = 'session-finished'
                 break
@@ -450,6 +460,10 @@ def discard_disposable_data(stage):
     c = contract(stage)
     if not c['purge_after_shutdown'] or c['session_minutes'] != 60:
         raise ValueError('Retained-session deletion is not authorized')
+    if c.get('capture_score_reports') is True and sessions(stage)['sessions']:
+        final = stage/'scoreboard-report'/'final.json'
+        if not final.exists() or multi.read(final).get('final') is not True:
+            raise ValueError('Final score export missing; preserve rehearsal database and team stores')
     modules = multi.modules(stage)
     storage = modules['storage']
     expected = multi.read(stage/'storage-plan.json')

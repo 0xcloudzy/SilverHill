@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-11",
+  "status": "prepared-full-hour-not-deployed",
+  "duration_minutes": 60,
+  "teams": 10,
+  "applications": 60,
+  "team_storage_mib": 960,
+  "platform_storage_mib": 576,
+  "native_small_profile_run_completed": false,
+  "focus_tests_passed": 11,
+  "native_nginx_http_checks_passed": 13,
+  "refresh_scenarios_passed": 4,
+  "linux_bundle_cli_and_missing_final_deletion_guard_passed": true,
+  "attack_executed": false,
+  "official_public_site_changed": false,
+  "new_behavior": [
+    "native scoreboard detects newer rounds every 15 seconds",
+    "separate rehearsal snapshots and immutable final before disposable data deletion",
+    "full-hour checker aggregates and raw capture count retained"
+  ],
+  "pending": [
+    "organizer authenticated upload/setup",
+    "fresh laptop VPN connection checks",
+    "real 60 minute scoring run and live board observations",
+    "natural final export and scoped cleanup verification"
+  ]
+}
