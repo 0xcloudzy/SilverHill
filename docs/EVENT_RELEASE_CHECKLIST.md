@@ -1,5 +1,11 @@
 # SilverHill event release checklist
 
+**Latest offline progress:** [13 November preparation handoff](OFFLINE_PREPARATION_13_NOVEMBER.md)
+records the real 104-team/234-person mapping, fresh provisional six-service
+75/104-team packages, participant/operator guides and 26 passing Linux checks.
+No final-service approval, device enrollment, native installation or release is
+implied. The release gates below remain open for the actual final environment.
+
 **13 November readiness review:** not yet release-ready. The six-service scored
 hour and separate database record-volume probe passed within their scope, but
 the inspected older official candidates still contain two services and 64+128

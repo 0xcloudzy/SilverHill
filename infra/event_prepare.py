@@ -49,7 +49,8 @@ def schedule(settings):
                 tick_seconds=tick,scoring_rounds=int(seconds)//tick,stop_deadline_unix=end.timestamp()+grace)
 
 
-def prepare(roster_path,services_path,inputs_path,lock_path,workspace_image,settings_path,out):
+def prepare(roster_path,services_path,inputs_path,lock_path,workspace_image,settings_path,out,
+            *,volume_namespace=None):
     out=Path(out);settings=read(settings_path);clock=schedule(settings)
     counts=roster.load(roster_path);specs=workspaces.service_specs(services_path);lock=load_lock(lock_path)
     if len(counts)>104:raise ValueError('This event candidate is capped at 104 declared teams')
@@ -63,8 +64,15 @@ def prepare(roster_path,services_path,inputs_path,lock_path,workspace_image,sett
     if required>settings['storage_budget_mib']:
         raise ValueError('Declared team source/data allocation exceeds the explicit budget')
     if out.exists() or out.is_symlink():raise ValueError('Preserve existing output; use a fresh private directory')
-    workspaces.prepare(roster_path,services_path,out,settings['host'],1,len(counts),lock,workspace_image)
+    workspaces.prepare(roster_path,services_path,out,settings['host'],1,len(counts),lock,workspace_image,
+                       volume_namespace=volume_namespace)
     policy=read(out/'access-policy.json')
+    # Explicit participant routes are needed by the guard's submission/scoreboard
+    # allowlist. Checkers live on the game bridge and need no external-source entry.
+    policy['participant_endpoints']={
+        'submission':{'address':'10.78.0.10','port':6666},
+        'scoreboard':{'address':'10.78.0.20','port':8080}}
+    save(out/'access-policy.json',policy)
     disks=storage.make_plan(policy,settings['host'],source_mib=source_mib,data_mib=data_mib,
                             inodes=inodes,filesystem_profile=2)
     save(out/'storage-plan.json',disks)
@@ -126,5 +134,8 @@ if __name__=='__main__':
     p.add_argument('--roster',type=Path,required=True);p.add_argument('--services',type=Path,required=True)
     p.add_argument('--inputs',type=Path,required=True);p.add_argument('--platform-lock',type=Path,required=True)
     p.add_argument('--workspace-image',required=True);p.add_argument('--settings',type=Path,required=True)
-    p.add_argument('--out',type=Path,required=True);a=p.parse_args()
-    print(json.dumps(prepare(a.roster,a.services,a.inputs,a.platform_lock,a.workspace_image,a.settings,a.out),indent=2))
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--volume-namespace',help='Explicit fresh team-volume namespace; existing stores are unchanged')
+    a=p.parse_args()
+    print(json.dumps(prepare(a.roster,a.services,a.inputs,a.platform_lock,a.workspace_image,a.settings,a.out,
+                             volume_namespace=a.volume_namespace),indent=2))

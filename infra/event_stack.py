@@ -40,10 +40,13 @@ print('Fresh event database initialized; fixed schedule applied.')
 '''
 
 
-def build(inputs,out):
+def build(inputs,out,*,database_mib=8192,static_mib=256):
     inputs,out=Path(inputs),Path(out);plan=event.verify(inputs)
     if out.exists() or out.is_symlink() or not re.fullmatch('silverhill-event-[a-z0-9-]{1,40}',out.name):
         raise ValueError('Use a fresh silverhill-event-<label> directory')
+    if type(database_mib) is not int or not 512<=database_mib<=16384 \
+            or type(static_mib) is not int or not 64<=static_mib<=1024:
+        raise ValueError('Use an explicit 512..16384 MiB database and 64..1024 MiB static budget')
     lock=event.read(inputs/'platform-lock.json');apps=event.read(inputs/'compose.yaml')
     shells=event.read(inputs/'workspace-compose.yaml');policy=event.read(inputs/'access-policy.json')
     if plan['deployment_enabled'] is not False or policy['participant_access_enabled'] is not False:
@@ -85,8 +88,8 @@ def build(inputs,out):
         raise ValueError('Published port, automatic restart or unpinned pull refused')
     # Candidate-only storage contract: host lifecycle must enforce these bounds.
     storage={'status':'requires-native-provisioning-and-verification','volumes':[
-        {'name':out.name+'-pgdata','role':'scoring-database','limit_mib':8192,'persistent':True},
-        {'name':out.name+'-staticfiles','role':'collected-static','limit_mib':256,'persistent':True}],
+        {'name':out.name+'-pgdata','role':'scoring-database','limit_mib':database_mib,'persistent':True},
+        {'name':out.name+'-staticfiles','role':'collected-static','limit_mib':static_mib,'persistent':True}],
         'quota_basis':'provisional; measure final-roster growth, not a capacity result',
         'stop_must_delete_volumes':False}
     out.mkdir(parents=True,mode=0o700);shutil.copytree(inputs,out/'inputs')
@@ -107,6 +110,7 @@ def build(inputs,out):
     event.save(out/'platform-lock.json',lock)
     result={'status':'prepared-event-platform-not-deployed','deployment_enabled':False,'team_count':plan['team_count'],
         'services':plan['services'],'platform_persistent_volumes':2,'public_ports':False,
+        'platform_storage_mib':database_mib+static_mib,
         'pending':['bounded platform volume provisioning and guard-first native lifecycle',
                    'event stop timer and persistent-state recovery acceptance','actual roster/rules/host confirmation',
                    'participant patch/game/interface and full-fleet load acceptance']}
@@ -127,4 +131,6 @@ def build(inputs,out):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--inputs',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();print(json.dumps(build(a.inputs,a.out),indent=2))
+    p.add_argument('--database-mib',type=int,default=8192,help='Candidate disk budget, pending native workload validation')
+    p.add_argument('--static-mib',type=int,default=256)
+    a=p.parse_args();print(json.dumps(build(a.inputs,a.out,database_mib=a.database_mib,static_mib=a.static_mib),indent=2))

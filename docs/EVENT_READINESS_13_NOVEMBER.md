@@ -1,8 +1,17 @@
-# Event readiness review — 13 November 2026
+# Event readiness review â€” 13 November 2026
+
+**Offline progress completed:** fresh provisional six-service 75/104-team
+candidates, private Team1..Team104 mapping from the real 104-team/234-person
+Unstop export, participant/operator guides and 26 passing focused Linux checks
+are now recorded in [the preparation handoff](OFFLINE_PREPARATION_13_NOVEMBER.md).
+The final service set is explicitly unconfirmed. Real device assignment,
+production installation, scaled/venue/recovery tests and final rules remain
+open. The older-package gap below is preserved as the reason for rebuilding;
+new provisional candidates now exist and are not yet released.
 
 **Status: not yet release-ready.** The working rehearsal and storage measurements
 are accepted within their recorded scope. Scaling and capacity testing are not
-the only remaining work for 14 November, 12:00–17:00 IST.
+the only remaining work for 14 November, 12:00â€“17:00 IST.
 
 ## Verified foundation
 
@@ -35,7 +44,7 @@ packages must not be used as the production launcher.
    services/versions, per-team device/session policy and the owner-approved host.
    Freeze setup timing, common start, round/flag lifetime, scoring/ties, target
    scope/traffic rules, source reset effects and outage policy. If scoring is
-   12:00–17:00, arrange the unscored setup before 12:00; do not silently move
+   12:00â€“17:00, arrange the unscored setup before 12:00; do not silently move
    the scoring window or publish an unagreed setup time.
 2. **Build the fresh official deployment.** Assemble the six-service package with
    current source/data quotas, agreed database budget, fixed event schedule and
@@ -63,7 +72,7 @@ packages must not be used as the production launcher.
    results and required evidence, and keep destructive cleanup separate. The
    public final board must not disappear with a disposable rehearsal teardown.
 
-Rows 1–3 and preparation for 5–6 can proceed while waiting for the VM owner.
+Rows 1â€“3 and preparation for 5â€“6 can proceed while waiting for the VM owner.
 Final hardware/venue acceptance depends on the actual deployed environment.
 Any changed/new challenge requires the affected acceptance checks before release.
 No final capacity, rules, credential distribution or production deployment is

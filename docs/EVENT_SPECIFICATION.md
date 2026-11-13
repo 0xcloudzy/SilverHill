@@ -1,33 +1,42 @@
-# Event specification - release preparation
+# Event specification — updated 13 November 2026
 
-Status: planning inputs recorded; not an approved deployment manifest.
+Status: confirmed inputs and private preparation recorded; not an approved live
+deployment. See [offline preparation](OFFLINE_PREPARATION_13_NOVEMBER.md).
 
 | Input | Current value |
 |---|---|
-| Event | 14 November, 12:00-17:00 Asia/Kolkata |
-| Final host scaling/test day | 13 November, early enough for full testing |
-| Maximum teams | 104 |
-| Registered participants | 234 |
-| Expected attendance | About 50 teams; not a fixed admission limit |
-| Desired final challenges | 5-6; count/deliveries not frozen |
-| Accepted combined private test services | SecretBin, ArchiveRoom |
-| Host architecture baseline | ARM64 |
-| Final VM SKU/vCPUs/RAM/disk/region | Pending owner confirmation; see VM sizing document |
-| Spending ceiling and upgrade approval | Pending; affordability discussion is not resize authorization |
-| Current deployment state | Accepted timed private fixture cleaned up; event deployment still required |
-| Known resource limit evidence | Two-team/two-service private acceptance, not full-fleet capacity |
+| Event window | 14 November 2026, 12:00–17:00 Asia/Kolkata |
+| Scaling/test day | 13 November, pending host owner |
+| Registered teams | 104, verified from supplied Unstop CSV |
+| Registered participants | 234, including 104 team leaders |
+| Expected attendance | About 150 people; active team/device counts unconfirmed |
+| Team labels | Team1–Team104, private mapping to original Unstop IDs/names |
+| Numbering policy | Registration time ascending; retain IDs for no-shows |
+| Capacity scenarios | 75 and 104 teams; synthetic 150-device planning distributions |
+| Final challenges | Still provisional, explicitly confirmed by organizer |
+| Provisional service set | SecretBin, ArchiveRoom, TelemetryHub, KVS-Net, ByteCalc, BitVault |
+| Host architecture | ARM64 baseline |
+| Host request | 32 vCPU/128 GiB test candidate; SKU/quota/cost approval pending |
+| Team storage | 2 MiB source + 4 MiB data per service, explicit small journaled format |
+| Database storage | Explicit 4-GiB candidate for full-load validation; generic builder default stays 8 GiB |
+| Latest host snapshot | Two vCPUs, 7,916 MiB total RAM, about 7.00 GiB available; 11.5896 GiB disk free after probe |
+| Deployment state | Fresh offline six-service candidates built; not installed/released |
+| Participant credentials | None generated for the final event release |
+| Accepted observations | Native functional rehearsals, ten-team scored hour and isolated database record-volume probe |
+| Final capacity | Not yet accepted; scaling/VPN/venue/full-load/recovery gates remain |
 
 ## Decisions still to freeze
 
-- Actual roster/team-ID mapping and private credential-distribution process.
-- Final challenge count, author delivery deadline and per-challenge measured limits.
-- Per-device VPN profiles and aggregate team shell/transfer limits.
-- Participant setup/check-in time, first scored round, tick length, flag lifetime,
-  scoring/tie/outage rules and source-reset semantics.
-- Owner-approved final hardware, persistent disk layout, available test window,
-  price and operational contacts.
+- Final challenge set and exact source/image/checker versions.
+- Admitted roster and actual device/session policy; registration is not attendance.
+- Check-in/setup opening time, initial application state and common scoring start.
+- Round/flag lifetime, traffic/target scope, scoring/tie and outage rules.
+- Owner-approved exact hardware, disk/performance budget, price and downtime.
+- Native team/core/gateway integration, private pack handoff and public official
+  scoreboard binding, monitoring, backup/restore and event-end retention.
 
-Use accepted services to develop and test the deployment candidate while waiting
-for other deliveries; do not advertise that this accepts the desired final set.
-Keep the 15-minute pilot separate from the fixed event scoring/deployment window.
-See EVENT_TIMELINE.md for actions and EVENT_RELEASE_CHECKLIST.md for acceptance.
+The roster import preserves original grouping by Unstop Team ID; it does not
+merge teams by blank or similar names. Original names and all contacts remain
+private. The challenge set and rules are not approved merely because candidates
+have been generated. See [rules decisions](EVENT_RULES_DECISIONS_14_NOVEMBER.md)
+and [release gates](EVENT_RELEASE_CHECKLIST.md).

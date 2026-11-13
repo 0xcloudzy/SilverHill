@@ -125,7 +125,8 @@ def prepare(roster, specifications, out, host, first, last, platform_lock=None, 
     (out/'silverhill-workspaces.service').write_text(unit_text(
         PurePosixPath('/opt/silverhill/startup.py'), PurePosixPath('/opt/silverhill'), host))
     for name in ['team_access.py', 'ssh_gate.py', 'reset_source.py', 'storage.py', 'startup.py','network_guard.py',
-                 'platform_images.py','workspace_shell.py','workspace_control.py','workspace_boot.py','workspace_runtime.py']:
+                 'platform_images.py','workspace_shell.py','workspace_control.py','workspace_boot.py','workspace_runtime.py',
+                 'team_transfer.py','transfer_gate.py']:
         shutil.copyfile(Path(__file__).parent/name, out/name)
     print(json.dumps({'prepared':str(out), 'service_containers':len(definitions), 'started':False}))
 

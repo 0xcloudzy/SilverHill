@@ -1,3 +1,27 @@
+## Provisional event packaging and real team mapping — 13 November 2026
+
+The organizer supplied the Unstop export and explicitly kept the six-service
+selection provisional. The export maps 104 teams/234 registered participants
+(one leader each) to Team1..Team104 in registration order. Private Teams/Members
+workbook, original-ID mapping and normalized packaging CSV are prepared; all
+234 rows reconcile once. Contacts/IDs stay outside Git. Preserve numbering for
+no-shows and append later registrations rather than reassigning issued IDs.
+
+Fresh private 75/104-team capacity candidates now include all six protocol
+READMEs, 2+4 MiB team filesystems, explicit 4-GiB DB/256-MiB static candidate
+budgets and separate volume namespaces. These are not approved deployments;
+their synthetic 150-device distributions are not actual enrollment. No team
+credentials were generated/distributed. The generic DB default remains 8 GiB.
+Event input preparation now declares the private submission/scoreboard guard
+routes; workspace bundles include the existing SFTP helper/gate. Access stays
+disabled. All 26 focused Linux checks, both actual candidate Compose validations,
+locked bundle/archive checks and generated Python compilation passed. No VM or
+cloud changes were made. Participant quick start, operator runbook and pending
+rules worksheet are prepared. Final challenge/device/rules/host confirmation,
+native installation, scaled load/venue/restore and final release remain open.
+See docs/OFFLINE_PREPARATION_13_NOVEMBER.md and
+infra/evidence/offline-event-preparation-20261113.json.
+
 ## Database sizing probe — 13 November 2026
 
 The organizer executed a bounded native PostgreSQL storage probe: a synthetic

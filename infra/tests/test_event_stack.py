@@ -45,5 +45,20 @@ class Platform(unittest.TestCase):
             with self.assertRaises(ValueError):event_stack.build(inputs,out)
             self.assertFalse(out.exists())
 
+    def test_explicit_candidate_budget_does_not_change_default_or_accept_invalid_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=fixtures.EventPreparation().inputs(root,2);inputs=root/'inputs'
+            event_prepare.prepare(*args,inputs)
+            selected=root/'silverhill-event-small';event_stack.build(inputs,selected,database_mib=4096,static_mib=256)
+            rows=event_prepare.read(selected/'platform-storage.json')['volumes']
+            self.assertEqual([r['limit_mib'] for r in rows],[4096,256])
+            default=root/'silverhill-event-default';event_stack.build(inputs,default)
+            self.assertEqual(event_prepare.read(default/'platform-storage.json')['volumes'][0]['limit_mib'],8192)
+            for db,static in ((True,256),(511,256),(16385,256),(4096,True),(4096,63),(4096,1025)):
+                out=root/'silverhill-event-invalid'
+                with self.subTest(db=db,static=static),self.assertRaises(ValueError):
+                    event_stack.build(inputs,out,database_mib=db,static_mib=static)
+                self.assertFalse(out.exists())
+
 
 if __name__=='__main__':unittest.main()

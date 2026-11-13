@@ -1,3 +1,21 @@
+## Offline release preparation and roster — 13 November 2026
+
+- [x] Source Unstop export grouped by actual Team ID: 104 teams, 234 people,
+  one leader each; assigned Team1..Team104 with every source row preserved once.
+- [x] Private organizer workbook and packaging mapping verified; original IDs/
+  names retained privately, contacts excluded from Git, numbering frozen.
+- [x] Fresh provisional 75/104-team six-service packages: all six protocol READMEs,
+  2+4 MiB filesystems, explicit 4-GiB DB candidate, separate volume namespaces.
+- [x] Private participant guard endpoints and existing SFTP helper inclusion;
+  26 focused Linux checks, both actual Compose files, locked hashes/archive
+  paths/modes and generated source syntax validated without deploying services.
+- [x] Participant quick start, operator reference and rules decision worksheet.
+- [ ] Final challenge selection, real device/admission/rules/owner approval;
+  native integration/credentials, scaled event tests, venue/restore and release.
+
+No participant credentials were generated. Device distributions in candidate
+rosters remain synthetic. See docs/OFFLINE_PREPARATION_13_NOVEMBER.md.
+
 ## Database disk capacity probe — 13 November 2026
 
 - [x] Native isolated synthetic 104-team/five-hour record volume and 9,640,800

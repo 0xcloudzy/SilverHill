@@ -11,6 +11,25 @@ import test_rehearsal_prepare as fixtures
 
 
 class EventPreparation(unittest.TestCase):
+    def test_namespaced_storage_and_private_participant_routes_are_frozen(self):
+        import network_guard
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);args=self.inputs(root,2);out=root/'candidate'
+            event.prepare(*args,out,volume_namespace='e261114')
+            policy=event.read(out/'access-policy.json');plan=event.read(out/'storage-plan.json')
+            self.assertEqual(policy['volume_namespace'],'e261114')
+            self.assertTrue(all('-e261114-' in row['name'] for row in plan['volumes']))
+            network=dict(Id='a'*64,Options={},Name=policy['network'],Driver='bridge',Internal=True,
+                         EnableIPv6=False,Labels={'silverhill.kind':'guarded-game'},
+                         IPAM={'Config':[{'Subnet':'10.78.0.0/16','Gateway':'10.78.0.1'}]})
+            guard=network_guard.configuration(policy,network,[])
+            self.assertEqual(set(map(tuple,guard['participant_endpoints'])),
+                             {('10.78.0.10',6666),('10.78.0.20',8080)})
+            self.assertFalse(policy['participant_access_enabled'])
+            self.assertTrue((out/'team_transfer.py').is_file())
+            self.assertTrue((out/'transfer_gate.py').is_file())
+            self.assertEqual(event.verify(out)['team_count'],2)
+
     def inputs(self,root,teams=104):
         args=fixtures.Preparation().inputs(root)
         Path(args[0]).write_text(json.dumps({'teams':[{'team':n,'devices':1} for n in range(1,teams+1)]}))

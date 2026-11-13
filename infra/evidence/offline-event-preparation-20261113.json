@@ -1,0 +1,127 @@
+{
+  "status": "offline-provisional-candidates-not-deployed",
+  "final_challenge_set_confirmed": false,
+  "real_team_mapping_prepared": true,
+  "registered_teams": 104,
+  "registered_participants": 234,
+  "actual_device_counts_confirmed": false,
+  "expected_active_vpn_load": 150,
+  "participant_credentials_generated": false,
+  "cloud_or_vm_changes": false,
+  "services": [
+    "secretbin",
+    "archiveroom",
+    "telemetry-hub",
+    "kvs-net",
+    "byte-calc",
+    "bit-vault"
+  ],
+  "source_hashes": {
+    "secretbin": {
+      "server.py": "e5b8315b60fc235782748ba0e581a1c31ea2549dbb2b8425ec42b6696be0ba1a",
+      "README.md": "0f28f5138bbe0ed75a735fade191b7da2fc5f709730ac65e5ca55db649b489ab",
+      "checker.py": "4664f64a2502752958f9fe29ca8d67eee34c8813b5cb4bfde976b61525993f6c"
+    },
+    "archiveroom": {
+      "server.py": "4b90d25928f53bd43253f44f452722343a4673bbf0dd9e0e61a7d340f7d9a530",
+      "README.md": "38dc6587ba6b18f7c3ea801088b21bc021759de82ed445ee1088494485310e5f",
+      "checker.py": "99bac9455d44259196b3d2fe89f626b973b4d017e4f8b1af0f6160d862b0dae7"
+    },
+    "telemetry-hub": {
+      "server.py": "ac397cdc94862799ddeeeafe2007e4466b28fca0b4564168395a1dd2645c5bd7",
+      "README.md": "01d5ca671e0c5e1f65d1e099e9bac0b2eeec56e3bc2dddb228bfd4b72308f8e4",
+      "checker.py": "55447bc778b2a4d02f57921ca152f00ed8e8ac470121be7232282464beaf0b64"
+    },
+    "kvs-net": {
+      "server.py": "045147a0a83727cdb94a98bd5e7b7a06e34b728fcdac8a61ff929cfae5a080e3",
+      "README.md": "87f1d20721a8de4299ac28159b47a298966d90580afcf97d8fd48eee8bde3142",
+      "checker.py": "23cbf2fc66b2671b12407045ea6556870f5ad230b27237675ba64affbb730c9d"
+    },
+    "byte-calc": {
+      "server.py": "7407f1f4104e16690c29ab5fac12376d2a2f5346db11d0a5a394490a6c2def1b",
+      "README.md": "7895f70e8c976aec33c6194846df0215c6ec746f935685aa012c92b4f8a47bda",
+      "checker.py": "db441b45a877f2806a8e7f308ff13ba60e55fcb5d499d4c739d68c4be2210b04"
+    },
+    "bit-vault": {
+      "server.py": "0cc237dccb9e8f4e6ef8a33ca2968b4257f1130c2c2bb41b7246bc73509d9dbf",
+      "README.md": "12f28170841718e1b60ce4b1bb3841f5501dca600554f79a5461ac1c1285fa61",
+      "checker.py": "3f9a42c97c910ce319705499185fe776de5821599ccaee5fee35c9f74386a0d5"
+    }
+  },
+  "candidates": [
+    {
+      "teams": 75,
+      "project": "silverhill-event-261114-75-v3",
+      "application_containers": 450,
+      "workspace_containers": 75,
+      "platform_containers": 11,
+      "total_containers": 536,
+      "team_storage_mib": 2700,
+      "platform_storage_mib": 4352,
+      "total_storage_mib": 7052,
+      "namespace": "e75v3",
+      "archive": "silverhill-event-261114-75-v3.tar.gz",
+      "archive_sha256": "147d4b4e3eaf4beb06a88b290d36fa187910bfbc86c597a75cce0843cd5f8f8e",
+      "participant_protocol_readmes": 6,
+      "access_enabled": false,
+      "deployment_enabled": false
+    },
+    {
+      "teams": 104,
+      "project": "silverhill-event-261114-104-v3",
+      "application_containers": 624,
+      "workspace_containers": 104,
+      "platform_containers": 11,
+      "total_containers": 739,
+      "team_storage_mib": 3744,
+      "platform_storage_mib": 4352,
+      "total_storage_mib": 8096,
+      "namespace": "e104v3",
+      "archive": "silverhill-event-261114-104-v3.tar.gz",
+      "archive_sha256": "8ab868b337882fc3d770c5c7beedf9f5610194cc9fbebbbfd279b1909791443f",
+      "participant_protocol_readmes": 6,
+      "access_enabled": false,
+      "deployment_enabled": false
+    }
+  ],
+  "roster_summary": {
+    "source_sha256": "a6a7b0d1e8d2a641a93f85d6bbe02844f7690174ab732c5d2237c849e20fcd6a",
+    "teams": 104,
+    "registered_participants": 234,
+    "leaders": 104,
+    "team_size_distribution": {
+      "1": 54,
+      "2": 15,
+      "3": 12,
+      "4": 8,
+      "5": 8,
+      "6": 7
+    },
+    "all_registrations_complete": true,
+    "duplicate_participants": 0,
+    "missing_team_ids": 0,
+    "every_source_row_mapped_once": true,
+    "numbering": "Team1 through Team104, earliest registration first",
+    "contacts_kept_private": true,
+    "access_credentials_generated": false,
+    "challenge_set_provisional": true
+  },
+  "tests": {
+    "linux_focused_tests": 26,
+    "linux_failures": 0,
+    "linux_skips": 0,
+    "real_candidate_compose_configs_validated": 2,
+    "generated_python_files_compiled": 150,
+    "archive_paths_and_private_modes_verified": true,
+    "all_protocol_readmes_present": true,
+    "workbook_team_rows": 104,
+    "workbook_member_rows": 234,
+    "workbook_counts_and_full_phone_digits_verified": true,
+    "workbook_rendered_sheets": 2,
+    "source_csv_unchanged": true
+  },
+  "final_deployment_accepted": false,
+  "participant_credentials_distributed": false,
+  "roster_policy": "Team1..Team104, earliest registration first, original Unstop grouping preserved; no-shows retain their IDs",
+  "actual_registered_member_counts_are_not_vpn_enrollment": true
+}
