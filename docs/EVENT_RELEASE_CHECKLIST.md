@@ -1,5 +1,13 @@
 # SilverHill event release checklist
 
+**13 November readiness review:** not yet release-ready. The six-service scored
+hour and separate database record-volume probe passed within their scope, but
+the inspected older official candidates still contain two services and 64+128
+MiB team storage. Fresh final packaging/roster, rules/access distribution, official
+score-source binding and operational recovery remain alongside final-host load
+acceptance. See [the current ordered readiness review](EVENT_READINESS_13_NOVEMBER.md).
+Older dated checkpoint text below retains its original scope.
+
 **Execution order and deadlines:** [EVENT_TIMELINE.md](EVENT_TIMELINE.md) covers
 the next 2-3-hour preparation sprint, final scaling/testing on 13 November, the
 14 November 12:00-17:00 event, and approved cleanup afterwards. Use T01-T21 to
