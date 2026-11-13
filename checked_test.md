@@ -1,3 +1,16 @@
+## Database disk capacity probe — 13 November 2026
+
+- [x] Native isolated synthetic 104-team/five-hour record volume and 9,640,800
+  capture rows in a 4-GiB filesystem: sampled peak 2.938 GiB, 0.905 GiB usable free.
+- [x] Scratch cleanup without errors; original container inventory preserved;
+  host disk restored to 11.5896 GiB free and RAM available 7.00 GiB.
+- [ ] Accept the candidate 4-GiB DB quota with real scoring queries, submission
+  churn/concurrency and event-length behavior. Production still reserves 8 GiB.
+- [ ] Final fleet, CPU/RAM, VPN/device/venue and I/O capacity gates remain open.
+
+See docs/SCORING_DATABASE_SIZING_13_NOVEMBER.md. The storage fixture is not a
+full migrated/live FAUST platform acceptance.
+
 ## Fresh 2+4 MiB session — 11 November 2026
 
 Final exports reviewed on 12 November: ticks 0-29 each contain 60 OK results

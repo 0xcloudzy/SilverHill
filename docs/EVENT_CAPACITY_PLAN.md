@@ -1,3 +1,10 @@
+**Database probe completed:** see [the measured storage result](SCORING_DATABASE_SIZING_13_NOVEMBER.md).
+A 4-GiB scratch filesystem held the synthetic 104-team five-hour record volume
+and all 9.64 million opponent captures, with 2.938 GiB sampled occupied and clean
+teardown. Candidate DB quota is 4 GiB; production's 8-GiB default remains until
+live scoring/submission/full-load validation. Current measured host free disk is
+11.5896 GiB. This does not accept CPU/RAM/VPN/venue capacity.
+
 **13 November update:** use [the recalculated 75/104-team sizing review](VM_SIZING_14_NOVEMBER.md).
 The current measured team quotas are 2+4 MiB, not the historical 64+128 MiB
 arithmetic below. A 32-vCPU/128-GiB ARM64 VM is the recommended test candidate;

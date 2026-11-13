@@ -1,0 +1,1012 @@
+{
+  "status": "completed-synthetic-record-capacity-probe",
+  "scope": "104-team five-hour record volume with synthetic captures; not a live event or throughput acceptance",
+  "started_utc": "2026-11-13T06:42:59.839259+00:00",
+  "finished_utc": "2026-11-13T06:50:14.370732+00:00",
+  "teams": 104,
+  "services": 6,
+  "ticks": 150,
+  "expected_tasks": 93600,
+  "maximum_captures": 9640800,
+  "postgres_memory_limit_mib": 512,
+  "cpu_limit": 0.75,
+  "scratch_image_mib": 4096,
+  "sample_count": 391,
+  "sampled_filesystem_peak_used_bytes": 3154751488,
+  "sampled_filesystem_min_available_bytes": 972148736,
+  "postgres_sampled_peak_memory_mib": 320.5,
+  "sampled_host_peak_used_mib": 878.91796875,
+  "original_container_inventory_preserved": true,
+  "cleanup": {
+    "status": "removed-only-database-sizing-scratch",
+    "errors": [],
+    "report_retained": true
+  },
+  "production_database_quota_changed": false,
+  "current_production_database_mib": 8192,
+  "candidate_database_mib": 4096,
+  "candidate_requires_full_load_validation": true,
+  "actual_flag_submissions_performed": false,
+  "venue_or_device_concurrency_tested": false,
+  "full_migrated_schema_used": false,
+  "fixture_models_scoring_column_types_and_indexes": true,
+  "source_sha256": {
+    "fixture": "f667bcc305b3ede1f1355ae627b4fc3ef258d1a667eb30e59151f3e592e4cc36",
+    "worker": "a85c24e5ecfde155f2e88fc46cfea4fc1989ad3a6ad63b429dc6f4d2c9fe5738",
+    "client": "150d00eaf38426e9e852f3c5d217edb4b4809858618a457c65ad693d42a4e54c",
+    "model": "a671484a949329b3df03e30c61ad46cfff89233b84441bf871133ef84869fed9"
+  },
+  "raw_report_sha256": "6d4c225f48c90ef4610c6f9f48824a484da49b580f463975241d42223c8fd139",
+  "checkpoints": [
+    {
+      "label": "base-records-no-captures",
+      "opponents_per_flag": 0,
+      "capture_rows": 0,
+      "database_bytes": 143447731,
+      "wal_bytes": 251658240,
+      "pgdata_allocated_bytes": 418439168,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69754880,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29261824,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20914176,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15253504,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 40960,
+          "heap_bytes": 0,
+          "index_bytes": 40960
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-1-opponents-per-flag",
+      "opponents_per_flag": 1,
+      "capture_rows": 93600,
+      "database_bytes": 160085683,
+      "wal_bytes": 301989888,
+      "pgdata_allocated_bytes": 485404672,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69754880,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29261824,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20914176,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 16678912,
+          "heap_bytes": 5644288,
+          "index_bytes": 11010048
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15253504,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-5-opponents-per-flag",
+      "opponents_per_flag": 5,
+      "capture_rows": 468000,
+      "database_bytes": 258299571,
+      "wal_bytes": 503316480,
+      "pgdata_allocated_bytes": 784953344,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 114860032,
+          "heap_bytes": 28196864,
+          "index_bytes": 86630400
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-10-opponents-per-flag",
+      "opponents_per_flag": 10,
+      "capture_rows": 936000,
+      "database_bytes": 320648883,
+      "wal_bytes": 771751936,
+      "pgdata_allocated_bytes": 1115750400,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 177209344,
+          "heap_bytes": 56385536,
+          "index_bytes": 120782848
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-20-opponents-per-flag",
+      "opponents_per_flag": 20,
+      "capture_rows": 1872000,
+      "database_bytes": 512841395,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 1610182656,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 369401856,
+          "heap_bytes": 112762880,
+          "index_bytes": 256581632
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-30-opponents-per-flag",
+      "opponents_per_flag": 30,
+      "capture_rows": 2808000,
+      "database_bytes": 696964787,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 1794314240,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 553525248,
+          "heap_bytes": 169148416,
+          "index_bytes": 384303104
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-40-opponents-per-flag",
+      "opponents_per_flag": 40,
+      "capture_rows": 3744000,
+      "database_bytes": 814339763,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 1911689216,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 670900224,
+          "heap_bytes": 225525760,
+          "index_bytes": 445292544
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-50-opponents-per-flag",
+      "opponents_per_flag": 50,
+      "capture_rows": 4680000,
+      "database_bytes": 1076106931,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 2173620224,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 932667392,
+          "heap_bytes": 281903104,
+          "index_bytes": 650665984
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-60-opponents-per-flag",
+      "opponents_per_flag": 60,
+      "capture_rows": 5616000,
+      "database_bytes": 1228109491,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 2325622784,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1084669952,
+          "heap_bytes": 338288640,
+          "index_bytes": 746258432
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-70-opponents-per-flag",
+      "opponents_per_flag": 70,
+      "capture_rows": 6552000,
+      "database_bytes": 1387321011,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 2484834304,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1243881472,
+          "heap_bytes": 394665984,
+          "index_bytes": 849084416
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-80-opponents-per-flag",
+      "opponents_per_flag": 80,
+      "capture_rows": 7488000,
+      "database_bytes": 1600657075,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 2698170368,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1457217536,
+          "heap_bytes": 451043328,
+          "index_bytes": 1006026752
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-90-opponents-per-flag",
+      "opponents_per_flag": 90,
+      "capture_rows": 8424000,
+      "database_bytes": 1716762291,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 2814275584,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1573322752,
+          "heap_bytes": 507428864,
+          "index_bytes": 1065730048
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-100-opponents-per-flag",
+      "opponents_per_flag": 100,
+      "capture_rows": 9360000,
+      "database_bytes": 1991956147,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 3089477632,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1848524800,
+          "heap_bytes": 563806208,
+          "index_bytes": 1284538368
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "captures-103-opponents-per-flag",
+      "opponents_per_flag": 103,
+      "capture_rows": 9640800,
+      "database_bytes": 2036389555,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 3133902848,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1892950016,
+          "heap_bytes": 580722688,
+          "index_bytes": 1312038912
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    },
+    {
+      "label": "after-final-checkpoint",
+      "opponents_per_flag": 103,
+      "capture_rows": 9640800,
+      "database_bytes": 2036389555,
+      "wal_bytes": 1073741824,
+      "pgdata_allocated_bytes": 3133902848,
+      "version": "PostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "shared_buffers": "64MB",
+      "tables": [
+        {
+          "relname": "scoring_capture",
+          "total_bytes": 1892950016,
+          "heap_bytes": 580722688,
+          "index_bytes": 1312038912
+        },
+        {
+          "relname": "scoring_checkerstate",
+          "total_bytes": 69763072,
+          "heap_bytes": 54771712,
+          "index_bytes": 14942208
+        },
+        {
+          "relname": "scoring_flag",
+          "total_bytes": 29270016,
+          "heap_bytes": 23961600,
+          "index_bytes": 5275648
+        },
+        {
+          "relname": "scoring_checkertask",
+          "total_bytes": 20922368,
+          "heap_bytes": 6389760,
+          "index_bytes": 14499840
+        },
+        {
+          "relname": "scoring_statuscheck",
+          "total_bytes": 15261696,
+          "heap_bytes": 5644288,
+          "index_bytes": 9584640
+        },
+        {
+          "relname": "scoring_scoreboard",
+          "total_bytes": 237568,
+          "heap_bytes": 114688,
+          "index_bytes": 98304
+        },
+        {
+          "relname": "scoring_service",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        },
+        {
+          "relname": "registration_team",
+          "total_bytes": 24576,
+          "heap_bytes": 8192,
+          "index_bytes": 16384
+        }
+      ]
+    }
+  ],
+  "host_before": {
+    "memory": {
+      "total_mib": 7916.03125,
+      "available_mib": 7151.91015625,
+      "used_mib": 764.12109375
+    },
+    "disk_free_gib": 11.589935302734375
+  },
+  "host_after": {
+    "memory": {
+      "total_mib": 7916.03125,
+      "available_mib": 7167.1171875,
+      "used_mib": 748.9140625
+    },
+    "disk_free_gib": 11.589618682861328
+  },
+  "candidate_allocation_scenarios": [
+    {
+      "teams": 75,
+      "team_reserved_gib": 2.63671875,
+      "database_plus_static_gib": 4.25,
+      "total_new_gib": 6.88671875,
+      "remaining_host_free_gib": 4.702899932861328
+    },
+    {
+      "teams": 104,
+      "team_reserved_gib": 3.65625,
+      "database_plus_static_gib": 4.25,
+      "total_new_gib": 7.90625,
+      "remaining_host_free_gib": 3.683368682861328
+    }
+  ],
+  "limits": [
+    "Native ARM64 PostgreSQL storage fixture, not full FAUST deployment",
+    "Large SQL batches rather than individual network submissions",
+    "No live scoreboard recalculation or query temporary-space peak test",
+    "No duplicate/invalid-submit churn or five-hour wall-clock soak",
+    "512 MiB memory limit with shared_buffers=64MB and max_connections=20; live RAM requirement unaccepted",
+    "104-team maximum synthetic capture rows tested; future service/flag-store/tick changes alter record counts"
+  ]
+}

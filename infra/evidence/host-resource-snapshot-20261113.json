@@ -1,0 +1,41 @@
+{
+  "source": "organizer-supplied read-only VM terminal output",
+  "observed_date_ist": "2026-11-13",
+  "host": "hack0n2025-vm",
+  "vcpus": 2,
+  "memory_mib": {
+    "total": 7916,
+    "used": 730,
+    "free": 4032,
+    "shared": 4,
+    "buff_cache": 3368,
+    "available": 7185
+  },
+  "swap_mib": 0,
+  "root_disk_human_rounded": {
+    "size": "29G",
+    "used": "17G",
+    "available": "12G",
+    "use_percent": 59
+  },
+  "running_containers": 0,
+  "root_directory_totals_human_rounded": {
+    "/var": "11G",
+    "/usr": "2.7G",
+    "/home": "2.4G",
+    "/opt": "526M"
+  },
+  "docker_root_du_human_rounded": "5.8G",
+  "docker_overlay2_du_human_rounded": "5.8G",
+  "docker_system_df": {
+    "images": 10,
+    "active_images": 0,
+    "image_size_human": "951.8MB",
+    "containers": 0,
+    "local_volumes": 17,
+    "reported_local_volume_bytes": 0,
+    "build_cache_bytes": 0
+  },
+  "interpretation": "Occupied host disk includes system, images, artifacts and retained files, independently of per-service source/data quotas. Docker accounting differs from physical directory totals; no orphan/deletable classification established.",
+  "destructive_cleanup_authorized_or_performed": false
+}

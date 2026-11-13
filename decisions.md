@@ -1,3 +1,22 @@
+## Database sizing probe — 13 November 2026
+
+The organizer executed a bounded native PostgreSQL storage probe: a synthetic
+104-team/six-service/150-round dataset plus all 9,640,800 opponent captures fit
+in a 4-GiB scratch filesystem. Sampled filesystem use peaked at 2.938 GiB and
+PostgreSQL container memory at 320.5 MiB; minimum usable free space was 0.905 GiB.
+Cleanup removed only scratch data/container, with no errors and original container
+inventory preserved. Host afterward had 7.00 GiB RAM available and 11.5896 GiB
+disk free. Read-only breakdown identified 2.6 GiB retained team stores and 1.2 GiB
+retained platform stores; these were not deleted. A 4-GiB database is now the next
+storage candidate; production still reserves 8 GiB. This bulk SQL fixture does
+not accept real scoring queries, duplicate/concurrent submissions, five-hour
+operation, venue/VPN load or full-host capacity. CPU/RAM scaling recommendation
+is unchanged. With candidate 4-GiB DB plus 256-MiB static, total new allocation is
+6.887 GiB for 75 teams or 7.906 GiB for 104, leaving 4.703/3.683 GiB on the measured
+host before additional logs/builds/backups. See
+docs/SCORING_DATABASE_SIZING_13_NOVEMBER.md and
+infra/evidence/database-sizing-20261113.json. No event quota or cloud size changed.
+
 ## 13 November sizing review — recommendation pending owner approval
 
 Using the completed 2+4 MiB ten-team run, calculate 75 teams/150 VPN devices and

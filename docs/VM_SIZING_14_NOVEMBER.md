@@ -1,5 +1,16 @@
 # VM sizing for 14 November — measured review on 13 November 2026
 
+**Database probe update:** the native synthetic 104-team record-volume test
+completed with 9,640,800 captures, 2.938 GiB sampled filesystem peak, 320.5 MiB
+sampled PostgreSQL RAM and successful scratch cleanup. **4 GiB is the next DB
+storage candidate**, pending real scoring/submission/full-load validation; the
+production builder still reserves 8 GiB. Measured post-cleanup disk free is
+11.5896 GiB. With a 4-GiB DB and 256-MiB static allocation, fresh fleet totals
+are 6.887/7.906 GiB for 75/104 teams, leaving 4.703/3.683 GiB. The older 16/17-GiB
+free-space budget below assumes the unchanged 8-GiB default and is not a measured
+minimum. See [the database probe report](SCORING_DATABASE_SIZING_13_NOVEMBER.md).
+The full-host CPU/RAM recommendation remains unchanged.
+
 Recommendation to ask the VM owner: **32 ARM64 vCPUs / 128 GiB RAM**, with
 `Standard_D32ps_v6` as an example subject to compatibility, availability, quota
 and price. Test both **75 teams / 150 active VPN devices** and **104 teams / 150
@@ -88,20 +99,23 @@ has not been accepted for a five-hour, 75/104-team event.
 The code also enforces a minimum reserve of max(2 GiB, 10% of the backing
 filesystem). The 5-GiB planning reserve above is an operational proposal, not a
 change to that guard. More room is needed if retaining simultaneous test fleets,
-new image builds or large backups. Five-hour database size was not measured.
+new image builds or large backups. A later native probe measured a five-hour-
+equivalent synthetic record volume, not five hours of live database operation.
 
-The last saved root-free sample was 10.774 GiB before cleanup; deleting this
-run's 0.914 GiB images could recover roughly that amount, but **current free
-space has not been verified**. Do not treat tiny occupied flag files as proof
-that a 29-GiB root can fit the production preallocation and reserve.
+The 13 November probe measured **11.5896 GiB free after scratch cleanup**.
+With the unchanged 8-GiB production DB default, the table above still exceeds
+current space once the reserve is included. With the **4-GiB DB candidate**,
+new allocation becomes 6.887/7.906 GiB for 75/104 teams, leaving 4.703/3.683 GiB.
+That fits the backing-disk guard but falls below the proposed 5-GiB operational
+buffer and has not been accepted under live scoring/submission load. See the
+[database sizing report](SCORING_DATABASE_SIZING_13_NOVEMBER.md).
 
-Do not request a new 256-GiB disk by default. First get current disk type, size,
-free space and performance limits. If the expected roughly 12 GiB free remains,
-request a modest expansion of the existing managed OS disk to 64 GiB, followed
-by Linux partition/filesystem expansion. This can avoid an additional data disk.
-Do not shrink the scoring DB allocation solely to fit an unmeasured budget.
-VM CPU/RAM resizing does not enlarge managed disks or remove their IOPS limits.
-A new disk/tier change is conditional on measured capacity or I/O failure.
+Do not request a new 256-GiB disk by default. Confirm current disk type and
+performance limits. A modest existing managed OS-disk expansion to 64 GiB,
+followed by Linux partition/filesystem expansion, remains a headroom option.
+Review the candidate quota against real load before choosing the final disk
+budget. VM CPU/RAM resizing does not enlarge managed disks or remove their IOPS
+limits. A new disk/tier change is conditional on capacity or I/O evidence.
 
 ## VPN and venue network
 
