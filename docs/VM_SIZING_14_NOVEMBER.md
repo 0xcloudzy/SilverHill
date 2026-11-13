@@ -1,84 +1,172 @@
-# VM sizing for the 14 November event
+# VM sizing for 14 November — measured review on 13 November 2026
 
-Organiser correction: event is 14 November, 12:00-17:00 local time. Final host
-scaling is proposed for 13 November. Maximum registration is 104 teams/234
-people; expected attendance is about 50 teams. Five/six challenges are proposed,
-but only two currently have private native combined acceptance.
+Recommendation to ask the VM owner: **32 ARM64 vCPUs / 128 GiB RAM**, with
+`Standard_D32ps_v6` as an example subject to compatibility, availability, quota
+and price. Test both **75 teams / 150 active VPN devices** and **104 teams / 150
+active VPN devices**. If all registered participants may connect, add a
+234-device stress case. This is a starting machine for validation, not an
+accepted capacity or an authorized cloud change.
 
-## Planning candidates, not measured requirements
+The 150-person estimate does not mean 150 copies of each service. Each team has
+six applications and one common workspace. Extra laptops add VPN peers and
+SSH/transfer/request load. Six final services with the same measured profiles
+are assumed; different/heavier challenges invalidate these figures.
 
-Assume lightweight services, one application per team/challenge and one shared
-workspace per team. Platform services run on the same host. Future challenges
-must supply measured profiles; a heavier service can invalidate these candidates.
+## Evidence
 
-| Teams | Starting point to test | More headroom if measured necessary/owner approves | Persistent event data SSD |
-|---|---|---|---|
-| 50 | 16 vCPUs / 64 GiB RAM | 32 vCPUs / 128 GiB | 256 GiB |
-| 104 | 32 vCPUs / 128 GiB RAM | 48 vCPUs / 192 GiB | 256 GiB |
+Three completed one-hour rehearsals ran on two vCPUs and about 7,916 MiB RAM:
 
-The larger options are not mandatory purchases. Test the starting point before
-claiming it fits or paying for more capacity. CPU/RAM are sizing judgments, not
-measurements. No VM size is accepted for the full fleet yet.
+| Run | Applications observed | Mean host CPU | Sampled host RAM peak |
+|---|---:|---:|---:|
+| Original 16+32 MiB profile | 55 for much of the hour | 48.63% | 4.07 GiB |
+| 8+8 MiB recheck | 60 after scoring startup | 49.35% | 4.90 GiB |
+| Latest 2+4 MiB profile | 60 throughout scoring | 48.86% | 4.98 GiB |
 
-Use ARM64 and the accepted Ubuntu/runtime stack. Azure Dpsv6 examples are
-D16ps_v6 (16/64), D32ps_v6 (32/128), D48ps_v6 (48/192). Exact resize compatibility,
-regional availability, quota and cost require owner confirmation. This does not
-authorize a resize or new disk.
+The latest run averaged 3.55 GiB RAM, with 0.948 GiB quiet baseline. It had
+30 rounds × 60 OK checks and successful cleanup. CPU was time-weighted over the
+actual scored hour, with a highest interval of 95.93%. That near-saturated
+measurement cannot establish unserved CPU demand or a worst-case traffic bound.
 
-## Arithmetic with current provisional quotas
+Sources: [completed report](SMALL_PROFILE_REHEARSAL_REPORT_12_NOVEMBER.md),
+[previous recheck](RECHECK_RESOURCE_REPORT_11_NOVEMBER.md), and
+[calculation inputs/results](../infra/evidence/capacity-calculation-20261113.json).
+Older synthetic one-service checks are not substituted for a full six-service
+human/concurrency test.
 
-Disk minimisation is open: [review and measurements](STORAGE_MINIMIZATION.md).
-The256-GiB candidate below reflects current generic quotas, not measured workload
-requirements. Recalculate after accepting smaller per-challenge quotas; do not
-treat it as a mandatory purchase. Current team disks are preallocated upfront.
+## Calculations: estimates rather than load-test results
 
-| Teams | Challenges | Apps + workspaces | Source/data allocation | Sum of 128-MiB team-container limits |
-|---|---|---:|---:|---:|
-| 50 | 5 | 300 | 46.875 GiB | 37.5 GiB |
-| 50 | 6 | 350 | 56.25 GiB | 43.75 GiB |
-| 104 | 5 | 624 | 97.5 GiB | 78 GiB |
-| 104 | 6 | 728 | 117 GiB | 91 GiB |
+| Quantity | 75 teams | 104 teams |
+|---|---:|---:|
+| Applications | 450 | 624 |
+| Common workspaces | 75 | 104 |
+| Platform/checker containers | 11 | 11 |
+| Total containers | 536 | 739 |
+| Team source/data filesystems | 900 | 1,248 |
+| Rough mean CPU, core-equivalents | 7.33 | 10.16 |
+| Rough interval-peak CPU, core-equivalents | 14.39 | 19.95 |
+| Rough mean host RAM | 20.46 GiB | 28.01 GiB |
+| Peak RAM model sensitivity, not a bound | 31.22–37.38 GiB | 42.92–51.83 GiB |
+| Sum of existing 128-MiB team-container ceilings | 65.625 GiB | 91 GiB |
+| Team source/data image reservation | 2.637 GiB | 3.656 GiB |
 
-Disk assumes 64 MiB source + 128 MiB data per team/challenge. Memory limits are
-ceilings, not reservations or predictions. Host/runtime processes, OS and game/
-database/checker services need additional capacity. Platform/image/log/backup
-storage and free-space reserve are excluded from disk arithmetic. Merely
-upgrading RAM does not establish CPU or disk-I/O capacity.
+CPU model: `2 × measured_CPU_fraction × teams/10`. On 16 vCPUs this projects
+45.8% mean / 89.9% peak for 75 teams and 63.5% / 124.7% for 104. On 32 vCPUs
+it projects 22.9% / 45.0% and 31.8% / 62.4%. These percentages exclude additional
+traffic beyond the rehearsal activity and assume equal per-vCPU performance.
+They are not a throughput guarantee; contention, throttling, checker deadlines,
+scoring/DB growth and active human traffic can invalidate linear scaling.
 
-Use a persistent SSD event data disk, separate from adequate OS/image storage;
-do not use temporary/scratch storage for flags, team data or scoring DB. A 256-GiB
-data disk is a capacity candidate for both cases at current quotas. Measure
-sustained IOPS/latency under concurrent SQLite and scoring writes; disk capacity
-alone does not establish performance. Keep backups off the same failure domain.
-The existing 160-GiB per-host team-storage allocation guard remains in place;
-117 GiB is below it. Extra disk capacity does not automatically raise quotas.
+RAM mean model: `baseline + (observed_mean - baseline) × teams/10`.
+The lower peak estimate uses the same fixed-baseline model; the higher estimate
+scales all observed peak RAM. Neither is a guaranteed upper bound. Container
+ceilings are permitted maxima, not reservations or measured consumption; they
+exclude platform and additional host/runtime accounting.
 
-## Checks before the 13th
+For 75 teams, 16 vCPU / 64 GiB is a lower-cost test candidate only. The projected
+CPU burst leaves little room for active participants and its RAM is below the
+sum of team ceilings. For 104 teams, do not select it as the deployment target
+from these data. The 32/128 candidate provides room to test both scenarios.
+Existing application/workspace and per-checker CPU/RAM limits do not increase
+with VM size. Review actual frozen limits and checker deadlines during tests;
+do not raise them blindly or silently substitute new policy.
 
-- Confirm exact SKU, architecture, vCPU quota, target-size availability, persistent
-  disk layout/performance, agreed cost and owner contact. Confirm resize downtime.
-- Obtain all final challenge images/checkers/profiles; freeze the actual roster
-  and participant device/session counts. Issue separate VPN profiles per device.
-- Prepare event deployment, fixed scoring window, credentials, limits, monitoring,
-  backup/restore and shutdown operations. The short-lived rehearsal is not the
-  production launcher.
+## Disk: old 256-GiB assumption is superseded
 
-## Acceptance on the 13th
+At 2 MiB source + 4 MiB data, six services reserve **36 MiB per team**.
+Team storage is no longer the old 64+128 MiB planning allocation. However,
+production `event_stack.py` still preallocates **8 GiB database + 256 MiB static**.
+The completed rehearsal used only 512+64 MiB; that smaller platform reservation
+has not been accepted for a five-hour, 75/104-team event.
 
-Resize early enough to test and recover. Verify disks, runtime, mounts, network
-guards and access after the restart. Increase load in stages to 50 teams and, if
-104 teams may be admitted, to 104 with all final challenges and realistic peers,
-SSH/SFTP, checker/submission and service-control concurrency. Run the five-hour
-soak, pressure/recovery and actual participant game rehearsal before freezing.
-Check memory/CPU/disk reserves, responsive typing, completed rounds and no OOM or
-restart loops. If a gate fails, explicitly agree a tested smaller scope or scale
-and retest; expected low attendance is not an admission cap.
+| Fresh single event fleet | 75 teams | 104 teams |
+|---|---:|---:|
+| Team image reservation | 2.637 GiB | 3.656 GiB |
+| Current production platform reservation | 8.250 GiB | 8.250 GiB |
+| Total new allocation | 10.887 GiB | 11.906 GiB |
+| Free space needed before allocation, including a proposed 5-GiB operational reserve | 15.887 GiB | 16.906 GiB |
 
-Resize may restart the VM and may require deallocation or unavailable capacity.
-Keep a rollback plan; do not leave availability/quota discovery until game start.
-No cloud access or host changes were performed to write this document.
+The code also enforces a minimum reserve of max(2 GiB, 10% of the backing
+filesystem). The 5-GiB planning reserve above is an operational proposal, not a
+change to that guard. More room is needed if retaining simultaneous test fleets,
+new image builds or large backups. Five-hour database size was not measured.
 
-Sources:
-- https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dpsv6-series
-- https://learn.microsoft.com/en-us/azure/virtual-machines/resize-vm
-- https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types
+The last saved root-free sample was 10.774 GiB before cleanup; deleting this
+run's 0.914 GiB images could recover roughly that amount, but **current free
+space has not been verified**. Do not treat tiny occupied flag files as proof
+that a 29-GiB root can fit the production preallocation and reserve.
+
+Do not request a new 256-GiB disk by default. First get current disk type, size,
+free space and performance limits. If the expected roughly 12 GiB free remains,
+request a modest expansion of the existing managed OS disk to 64 GiB, followed
+by Linux partition/filesystem expansion. This can avoid an additional data disk.
+Do not shrink the scoring DB allocation solely to fit an unmeasured budget.
+VM CPU/RAM resizing does not enlarge managed disks or remove their IOPS limits.
+A new disk/tier change is conditional on measured capacity or I/O failure.
+
+## VPN and venue network
+
+The sampler saved whole-host CPU/RAM and Docker counters; it did not save
+WireGuard interface/per-peer byte deltas, packet rate, RTT/loss, handshake
+concurrency, or attributable WireGuard CPU/RAM. Real participant access worked,
+but neither 150 nor 234 concurrently active devices was tested. It is not
+possible to derive a measured per-peer RAM cost or VPN Mbps figure from these
+reports. Docker NetIO also includes internal checker traffic and is not VPN load.
+
+Profiles route the event subnet rather than all laptop Internet traffic; retain
+this split routing. Each concurrently active device needs its own VPN profile.
+An idle peer and an attacking device have very different traffic/CPU costs.
+
+For illustration only, 150 users each averaging 0.5 / 1 / 5 Mbps would require
+75 / 150 / 750 Mbps aggregate in the chosen direction. Sustained for five hours,
+that is about 168.75 / 337.5 / 1,687.5 decimal GB in that direction, before tunnel
+overhead. These are traffic assumptions, not measurements or an expected bill.
+Check outbound allowance/cost with the owner. Venue Wi-Fi, its Internet uplink,
+UDP policy, latency and packet rate need testing too. Advertised VM NIC speed
+is not measured VPN throughput.
+
+## What to ask the owner and how to resize
+
+- Current/target SKU, ARM64 compatibility, region/zone availability, both regional
+  and VM-family vCPU quota, actual hourly price/budget and rollback SKU.
+- Resize the existing VM to the compatible 32/128 candidate today, 13 November,
+  allowing time for validation. Preserve managed disks, runtime/config and NSGs.
+- Confirm the public IP is static and preserve the existing endpoint. Keep VPN
+  UDP 51820 reachable from the venue's egress addresses; keep internal game/SSH
+  ports private. Confirm campus Wi-Fi allows the traffic.
+- Report managed disk type, capacity, IOPS/throughput limits and current Linux
+  free space. Approve a 64-GiB OS disk expansion only if needed; take a recoverable
+  backup/snapshot first and expand the guest filesystem afterward.
+- Agree the downtime window, test/event availability and when to scale down
+  after results/backup, without deleting retained event data or the public site.
+
+Azure Portal: Virtual machines → existing VM → Availability + scale → Size →
+compatible target → Resize. It restarts the VM; some changes require deallocation.
+Deallocation can release a dynamic public IP. Quota permission does not guarantee
+regional capacity. Verify guest vCPU/RAM and actual VM power/size after completion;
+a failed resize can leave the requested size displayed without actual allocation.
+No cloud changes were made for this analysis.
+
+## Validation after owner-approved resize
+
+1. Verify actual CPU/RAM/architecture, mounted filesystems/free space, Docker and
+   both sandbox runtimes, access isolation, static endpoint and public website.
+2. Start fresh bounded stages: 25 → 50 → 75 → 104 teams with all six services.
+   Clean up disposable stages or budget retained copies explicitly. Check loop
+   mounts, container startup time and the full expected service count.
+3. Exercise 150 concurrent active VPN devices, SSH/SFTP, legitimate service
+   traffic, submissions and source edit/restart flows; add 234 peers if attendance
+   can reach the registration ceiling. Multiple synthetic clients on one host
+   do not establish venue Wi-Fi or real-device success.
+4. Record whole-host CPU/RAM, per-container limits/OOM/throttling, WireGuard RX/TX,
+   packet rate/loss/reconnects and latency; score/checker timing and DB/filesystem
+   byte/inode growth; disk latency/IOPS/queue pressure and final-score completion.
+5. Run the intended five-hour window/soak with representative traffic and recovery.
+   Compare results with deadlines and responsiveness; report any shorter test
+   honestly. A successful boot or a few idle peers does not accept event capacity.
+
+Official references checked 13 November 2026:
+- [Azure Dpsv6 sizes](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dpsv6-series)
+- [Resize a VM](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm?tabs=portal)
+- [Regional/family quota and capacity](https://learn.microsoft.com/en-us/azure/virtual-machines/quotas)
+- [Expand Linux disks](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/expand-disks)
+- [VM and disk performance limits](https://learn.microsoft.com/en-us/azure/virtual-machines/disks-performance)

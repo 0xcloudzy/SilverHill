@@ -1,3 +1,10 @@
+**13 November update:** use [the recalculated 75/104-team sizing review](VM_SIZING_14_NOVEMBER.md).
+The current measured team quotas are 2+4 MiB, not the historical 64+128 MiB
+arithmetic below. A 32-vCPU/128-GiB ARM64 VM is the recommended test candidate;
+VPN concurrency and final capacity remain untested. A new 256-GiB disk is not
+mandatory: include production platform preallocation and verify current free
+space/performance before deciding on a modest existing-disk expansion.
+
 # Event capacity and possible AWS/Azure split
 
 Latest organiser correction: event **14 November, 12:00-17:00**, scaling proposed

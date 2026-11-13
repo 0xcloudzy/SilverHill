@@ -1,0 +1,110 @@
+{
+  "review_date_ist": "2026-11-13",
+  "event_date_ist": "2026-11-14",
+  "status": "planning-extrapolation-not-capacity-acceptance",
+  "final_services_assumed": 6,
+  "expected_active_vpn_devices": 150,
+  "registration_vpn_stress_case": 234,
+  "source_report_sha256": "cee1856ee9a56347d07f5d43d755b7dd2f3c6082396306b5de99f2f620554389",
+  "source_report": "infra/evidence/small-profile-final-report-20261112.json",
+  "measurements": {
+    "teams": 10,
+    "vcpus": 2,
+    "host_ram_mib": 7916.03,
+    "baseline_ram_mib": 970.3998630136987,
+    "mean_cpu_percent": 48.86233487706818,
+    "peak_cpu_interval_percent": 95.93197278911565,
+    "ram_sampled_mean_mib": 3634.7344210526317,
+    "ram_sampled_peak_mib": 5103.27,
+    "active_vpn_peer_count_measured": false,
+    "separate_wireguard_usage_measured": false,
+    "wireguard_bandwidth_measured": false,
+    "production_database_size_measured": false
+  },
+  "assumptions": {
+    "cpu_model": "two-vCPU host usage multiplied by target_teams / 10; does not recover unmet or throttled CPU demand",
+    "ram_model": "baseline + (observed_host_ram - baseline) * target_teams / 10; also show full-host peak scaling as sensitivity, neither an upper bound",
+    "quota_mib_per_team": 36,
+    "production_platform_preallocated_gib": 8.25,
+    "planning_free_reserve_gib": 5,
+    "container_memory_ceiling_mib": 128,
+    "all_104_scenario_vpn_devices": 150
+  },
+  "scenarios": [
+    {
+      "teams": 75,
+      "active_vpn_devices": 150,
+      "applications": 450,
+      "workspaces": 75,
+      "platform_containers": 11,
+      "total_containers": 536,
+      "team_filesystem_count": 900,
+      "team_reserved_mib": 2700,
+      "team_reserved_gib": 2.63671875,
+      "production_platform_reserved_gib": 8.25,
+      "total_new_preallocation_gib": 10.88671875,
+      "free_gib_before_provision_with_5gib_reserve": 15.88671875,
+      "rough_mean_cpu_core_equivalents": 7.329350231560227,
+      "rough_peak_cpu_core_equivalents": 14.389795918367348,
+      "rough_mean_cpu_percent_on_16_vcpu": 45.80843894725142,
+      "rough_peak_cpu_percent_on_16_vcpu": 89.93622448979592,
+      "rough_mean_cpu_percent_on_32_vcpu": 22.90421947362571,
+      "rough_peak_cpu_percent_on_32_vcpu": 44.96811224489796,
+      "rough_mean_ram_gib": 20.461825242486032,
+      "rough_peak_ram_fixed_baseline_gib": 31.217701064854456,
+      "rough_peak_ram_all_host_scaled_gib": 37.3774658203125,
+      "team_container_ceiling_sum_gib": 65.625,
+      "recommended_test_vm_vcpus": 32,
+      "recommended_test_vm_ram_gib": 128,
+      "capacity_accepted": false
+    },
+    {
+      "teams": 104,
+      "active_vpn_devices": 150,
+      "applications": 624,
+      "workspaces": 104,
+      "platform_containers": 11,
+      "total_containers": 739,
+      "team_filesystem_count": 1248,
+      "team_reserved_mib": 3744,
+      "team_reserved_gib": 3.65625,
+      "production_platform_reserved_gib": 8.25,
+      "total_new_preallocation_gib": 11.90625,
+      "free_gib_before_provision_with_5gib_reserve": 16.90625,
+      "rough_mean_cpu_core_equivalents": 10.163365654430182,
+      "rough_peak_cpu_core_equivalents": 19.953850340136057,
+      "rough_mean_cpu_percent_on_16_vcpu": 63.52103534018864,
+      "rough_peak_cpu_percent_on_16_vcpu": 124.71156462585036,
+      "rough_mean_cpu_percent_on_32_vcpu": 31.76051767009432,
+      "rough_peak_cpu_percent_on_32_vcpu": 62.35578231292518,
+      "rough_mean_ram_gib": 28.00730397130723,
+      "rough_peak_ram_fixed_baseline_gib": 42.92211844499145,
+      "rough_peak_ram_all_host_scaled_gib": 51.83008593750001,
+      "team_container_ceiling_sum_gib": 91.0,
+      "recommended_test_vm_vcpus": 32,
+      "recommended_test_vm_ram_gib": 128,
+      "capacity_accepted": false
+    }
+  ],
+  "bandwidth_scenarios_not_measurements": [
+    {
+      "active_devices": 150,
+      "mbps_per_device": 0.5,
+      "aggregate_mbps": 75.0,
+      "one_direction_decimal_gb_over_five_hours": 168.75
+    },
+    {
+      "active_devices": 150,
+      "mbps_per_device": 1,
+      "aggregate_mbps": 150,
+      "one_direction_decimal_gb_over_five_hours": 337.5
+    },
+    {
+      "active_devices": 150,
+      "mbps_per_device": 5,
+      "aggregate_mbps": 750,
+      "one_direction_decimal_gb_over_five_hours": 1687.5
+    }
+  ],
+  "cloud_changes_performed": false
+}

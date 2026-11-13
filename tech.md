@@ -1,3 +1,21 @@
+## 13 November sizing review — recommendation pending owner approval
+
+Using the completed 2+4 MiB ten-team run, calculate 75 teams/150 VPN devices and
+104 teams/150 devices separately. Ask the owner for a compatible 32 ARM64 vCPU /
+128 GiB test machine (D32ps_v6 example); this is not load acceptance or permission
+to spend/resize. VM availability, quota, static endpoint, price and downtime need
+owner confirmation. Team images reserve only 2.637/3.656 GiB, but production
+platform defaults still add 8.25 GiB. Allow about 16/17 GiB free before a fresh
+single fleet including 5 GiB planning reserve. Do not buy a 256-GiB data disk by
+default: verify current free space/type/IOPS and consider an existing OS-disk
+expansion to 64 GiB if needed. Do not reduce the DB budget without measurements.
+RAM was measured; separate WireGuard resource/traffic usage and 150 active peers
+were not. Test 25/50/75/104 teams and active VPN concurrency after owner-approved
+resize, then five-hour growth/recovery. No cloud or VM changes were made.
+See docs/VM_SIZING_14_NOVEMBER.md and
+infra/evidence/capacity-calculation-20261113.json. Older sizing/checkpoints below
+are historical and do not supersede these smaller-quota calculations.
+
 ## Final rehearsal review — 12 November 2026
 
 The 2+4 MiB ten-team hour completed with all 1,800 recorded checker results OK
